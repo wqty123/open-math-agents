@@ -78,3 +78,4 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Green14_W_3_15_R2_H2_R2_H3_R1.H
     · exact h4.2.2.2.2.2 c l0 l1 l2 l3 l4 l5 hp118 hp86 noRed noBlue
 
 end OMA.R_Green14_W_3_15_R2_H2_R2_H3_R1_H4_R9
+
