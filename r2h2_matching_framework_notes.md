@@ -183,3 +183,7 @@ The independent audit of `check_maf.py` is broadly positive for *finding* MAF wi
 - random brute-force checks found no mismatch in the cycle finder.
 
 Caveats: the script is missing `filter_critical.py` in the distributed bundle; `N c` in the Lean theorem is not explicitly restricted to actual pair edges or even syntactically to `M`, so the CP-SAT search is a sound restriction but UNSAT/timeout is not a NoMAF proof; timeout and UNSAT are not distinguished; positive witnesses should be exported and checked by an independent simple checker rather than the same incremental cycle finder. Thus 450/450 positives are strong heuristic evidence that exact-5 high-support candidates usually admit MAF, but not yet a theorem or certificate set.
+
+## MAF enumeration filter caveat
+
+The canonical-enumeration lane found a serious `gen_biglines_par.cpp` filtering bug: terminal filtering used `cost<15`, but the counting sieve only proves the upper-bound direction `cost=2x3+5x4+9x5<=23`; it does not justify `15<=cost`. Consequently exact-chromatic candidates with cost 12--14 were systematically omitted, including star-like examples such as `(0,1,2),(0,3,4),(0,5,6),(0,7,8),(0,11,12),(1,3,5)`. The `L.card` arithmetic is `78+m-(3x3+6x4+10x5)`, so `55<=L.card` is indeed equivalent to `2x3+5x4+9x5<=23`. All MAF-positive sampling conclusions must therefore be rerun without the spurious lower cost bound before being treated even as heuristic evidence.
