@@ -306,3 +306,18 @@ A promising certificate compression is therefore not to store canonical dead row
 ## K-even factorization prototype is OMA-compatible
 
 I extracted the `EvenFactorization` section from the external `SingleBlockHnk.lean` into `prototypes/factorproto.lean` and compiled it under the OMA Lean v4.33.1/mathlib environment with no edits. It returns rc 0, and `#print axioms exists_perfect_matching_factorization` reports only `propext`, `Classical.choice`, `Quot.sound`. Thus the round-robin/near-factorization ingredient needed for factorization-MAF can be reused directly in future OMA proof bodies. For `K13`, instantiate the theorem on a 14th vertex/dummy set and delete the dummy point externally to the theorem statement.
+
+## Pair-first strong coloring heuristic: structural assessment
+
+The heuristic colors the uncovered pair edges first with 13 colors, while forward-checking that every large block retains a nonempty common unused color at all its vertices and that the large-block intersection graph remains list-colorable. This is mathematically a hypergraph-aware list-completion problem, not an ordinary degeneracy problem of the pair-edge line graph.
+
+Why a simple ordering/list-degeneracy theorem is unlikely:
+- The pair-edge graph itself is easy to 13-edge-color because it embeds in K13 and K13 has a round-robin 13-edge-coloring. The difficulty is entirely in creating common absent colors for large blocks.
+- Those constraints involve intersections of absent-color sets over all vertices of a block, plus list coloring of the large-block intersection graph. A vertex ordering of pair edges does not capture this higher-order constraint.
+- DSATUR success is evidence of large slack in high-support n=13 instances, not yet a proof. If a simple ordering theorem existed, it would amount to a new short proof of the difficult support<=13 case close to Hindman Theorem 8.3.
+
+A more plausible structural proof is a Kempe-chain/local-recoloring argument: start with any round-robin-induced 13-coloring of the pair-edge graph, then recolor pair edges to increase the number of large blocks whose common list is nonempty and whose block intersection graph is list-colorable. The key inverse relation remains helpful: vertices with high pair degree have little large-block excess, while vertices in large blocks have more initial unused colors. This is the same demand-versus-slack structure exploited by strict MAF, so a proof may ultimately be equivalent to a slot-graph/b-matching theorem rather than a degeneracy theorem.
+
+Support12 and support13 should be treated separately. In support12 there is a pure-pair vertex outside the large-block union; its 12 incident pair edges use 12 distinct colors, making the boundary coloring rigid but potentially enabling reduction/transfer arguments. In support13 every vertex may carry large-block incidence, so there is more flexibility but no forced star boundary.
+
+Even if unproved, the heuristic is valuable as a witness-discovery mechanism. It can directly produce a full completion coloring; terminal validation is then just a properness check. It can also be converted toward MAF data by taking the colors used on large blocks and assigning all pair edges of those colors to the corresponding `N c`. Residual degree then drops by the number of large colors, although the Fournier forest side condition is not automatic. Thus it is a useful search/witness compressor, but not yet a replacement for the MAF theorem or canonical enumeration completeness.
