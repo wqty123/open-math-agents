@@ -777,3 +777,72 @@ But linearity implies every pair of the `N` non-private vertices co-occurs in at
 These exactly match the full canonical scan maxima. Together with the elementary replication bound `r<=5` (all triples through one vertex pairwise intersect and need distinct colors), this gives useful arithmetic constraints for the allocation min-cut proof.
 
 Incidence arithmetic also gives low-count constraints. If `s` is the number of replication2 vertices and high vertices have replication3–5, then feasibility of `Σ r=33` with high vertices in `[3,5]` yields finite possible `(q,s)` ranges. For support13 with `q<=6`, these give `q+s<=10`, matching the observed maximum. For support12 the same arithmetic permits `q+s<=9`, while the scan maximum is8; this residual gap is one of the joint replication constraints still needing a sharper proof. The remaining allocation margin issue is concentrated in the `(3,3,3,1,1)` color partition for joint `(q,s)` extremes; that case needs either a sharper pair-counting inequality or a partition-dependent argument.
+
+### Zero-incidence allocation: finite arithmetic proof sketch
+
+The allocation layer now has a proof-quality finite arithmetic core, independent of canonical row enumeration. It concerns only hit-incidence assignment, not yet matching realization.
+
+#### Replication-category classification
+
+Let `q` be the number of replication1 vertices, `s` replication2, and `h` replication3–5. The following facts are structural:
+
+1. `r<=5`: triples through one vertex pairwise intersect and hence receive distinct colors in any proper5 coloring.
+2. Pair counting gives `q<=6` on support13 and `q<=4` on support12, as above.
+3. Extremal missing-pair arguments sharpen the joint bounds:
+   - support13, `q=6`: equality forces every pair of the seven non-private vertices to co-occur. A replication2 vertex has only two incident triples, hence at most4 distinct neighbors, but would need6; therefore `s=0`.
+   - support12, `q=4`: there are eight non-private vertices and at most3 missing non-private pairs. Each replication2 vertex misses at least3 of the other7; two such vertices would force at least5 distinct missing edges. Therefore `s<=1`.
+4. Incident-set packing: if the high vertices have replications `r_1,...,r_h`, their incident triple sets are subsets of the11 triples and pairwise intersect in at most one triple. Hence
+   `Σ r_i - C(h,2) <= 11`.
+5. Total incidence is `q+2s+Σr_i=33`.
+
+Finite arithmetic over these constraints gives exactly the observed category table:
+
+```text
+support13:
+q=0: s=6..10
+q=1: s=4..9
+q=2: s=2..7
+q=3: s=0..5
+q=4: s=0..4
+q=5: s=0..2
+q=6: s=0
+
+support12:
+q=0: s=3..8
+q=1: s=1..6
+q=2: s=0..5
+q=3: s=0..3
+q=4: s=0..1
+```
+
+This matches all56 categories in the full canonical scan, but the derivation above uses only linearity, coloring degree, and incidence/packing arithmetic.
+
+#### Max-flow cut calculation
+
+Use zero-saturation hit demands `h_0=5,h_1=3,h_2=1` (support12 can only make the r0 case easier after the hub). For a cut with `y` color vertices on the source side, a replication-`r` vertex has at least `max(0,5-r-y)` available colors outside that set. Thus its net contribution is at least
+
+```text
+max(0,5-r-y)-h_r.
+```
+
+The minimum margins over the finite category table are nonnegative for every balanced color partition:
+
+```text
+support13
+(3,2,2,2,2): y margins 0,4,4,4,4,10
+(3,3,2,2,1): y margins 0,4,2,2,2,12
+(3,3,3,1,1): y margins 0,4,2,0,4,14
+
+support12
+(3,2,2,2,2): y margins 0,3,4,4,5,10
+(3,3,2,2,1): y margins 0,3,2,2,3,12
+(3,3,3,1,1): y margins 0,3,2,0,5,14
+```
+
+Therefore every cut has capacity at least the total demand. By max-flow/min-cut there is an integer assignment of every required hit incidence to a color not incident at the vertex, respecting per-color incidence capacities 10/6/4. Computation agrees: balanced zero-incidence allocation is feasible for 200/200 random depth11 rows and all6139 high-zero-demand rows.
+
+Important limitation: 10/6/4 are only outside-size upper capacities. They do **not** by themselves prove that those incidences can be realized by matchings. Indeed, in arbitrary fixed balanced colorings the maximum uncovered matching outside a color support is sometimes deficient (especially size3 classes). The next proof layer must exploit that assigned target vertices are low-replication, or choose the coloring/allocation to realize them.
+
+### k>5 absorber-color observation
+
+The MAF existential permits `k>5`. With `k=6`, one color is completely free of large-block avoidance. Zero-residual targets become `(r0,r1,r2)=(5,4,2)`. A single free-color hit on every low vertex reduces the constrained-color residual demand exactly to the k=5 targets `(4,3,1)` for support12 hubs, or `(r1,r2)=(3,1)` on support13. More generally extra free colors can absorb difficult vertices/edges before the constrained five colors are used. This makes free colors structurally valuable even though total demand increases. Any structural theorem should quantify over `k` rather than fixing k=5.
