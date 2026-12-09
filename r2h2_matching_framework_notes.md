@@ -279,3 +279,16 @@ R1's canonical parent-link trace gives a much smaller relevant subtree than the 
 The useful-pair and direct pair-compression artifacts are formally correct but should **not** be treated as a mainline simplification of the Brooks high-degree critical leaf. In that leaf `K.card >= 2n+1`. Direct pair compression cannot suffice even in principle: coloring `m` edges with `n` colors solely by pairing requires at least `m-n` disjoint pairs, hence at least `2(m-n)` distinct endpoints, impossible when `m > 2n`. Thus the negative/compression-deficient branch is automatic and is essentially the original problem. Similarly, a useful-pair configuration with `2(K.card-n)` pairwise-intersecting endpoints is ruled out in the high-density regime by the Fisher bound. These files are useful general finite compression machinery, but the real dense critical core must use groups of three or more disjoint edges; this confirms that the pre-existing group-packing reductions are the relevant frontier.
 
 Audit references for the machinery, if needed elsewhere: sparse useful reduction `OMA_AUDIT_4046450233fe58d2f407ac2a603742f7`, sparse useful-pair proof `OMA_AUDIT_fcbf4e20e5e35c6ad3f9e0951bb3adcc`, correct dense useful reduction `OMA_AUDIT_23e5ab66d796ccd8c64b2f252059dabd`, dense useful-pair proof `OMA_AUDIT_efcbeece0d0558b0b194b9fd18adc611`, sparse direct compression reduction `OMA_AUDIT_4a16d8447806200ed2362df254e6dbf6`, sparse compression proof `OMA_AUDIT_7c059c2e68fb531eef1e59e39e7038db`.
+
+## plby asymptotic proof independently build-verified
+
+The full `plby/lean-proofs` checkout builds successfully (`8962` jobs, rc 0). Its final `#print axioms` output confirms `asymptotic_efl`, `asymptotic_efl_set_hypergraphs`, and `erdos19` depend only on `propext`, `Classical.choice`, and `Quot.sound`. Thus the repository is a genuine kernel-verified asymptotic EFL formalization, not merely source text. It still does not solve the exact all-small-n problem: the threshold is existential/nonconstructive and the proof combines few-missing-pairs and many-missing-pairs eventual branches.
+
+The high-level dense branch is `eventually_color_pairComplete_of_few_missing_pairs`: it colors the pair completion using small classes/support, degree outliers, cross-matchings, and dense induced matching packing. This explains why the exact critical leaves are difficult: the asymptotic proof does not rely on a simple Brooks critical-core argument, but on a large pipeline whose quantitative slack disappears for small `n`. Reusable finite components may still include matching packing/outlier lemmas, pair completion, compression, and projective-core interfaces.
+
+The relevant exact theorem signatures are:
+- `eventually_color_pairComplete_of_few_missing_pairs`
+- `eventually_color_of_few_missing_pairs`
+- `eventually_edgeColorable_of_many_missing_pairs`
+- `eventually_edgeColorable_of_large_minimum_size`
+- `eventually_large_medium_dichotomy`
