@@ -239,3 +239,13 @@ Lemma 5.1 itself is not directly applicable without a constants audit. It requir
 ## Terminology warning: two different matchings
 
 Do not conflate a hypergraph matching (a set of pairwise vertex-disjoint hyperedges) with a matching in the complement of the line graph. In the latter, each matched pair consists of two disjoint hyperedges and no hyperedge is reused, but hyperedges from different pairs may intersect. Observation 5.2 and the useful-pair arguments use the latter. Consequently vertex-capacity bounds such as `matching_size <= n/r` do **not** bound complement-line-graph matchings, and Fisher's bound does not trivially make dense high-minrank leaves vacuous.
+
+## Exact useful-pair threshold for the structural leaf
+
+The useful-pair machinery may fit the structural leaf better than the asymptotic `(1±delta)sqrt n` wording suggests. For two intersecting edges `e,f` meeting at `w`, the standard estimate is
+
+`|N(e)∩N(f)| <= (|e|-1)(|f|-1) + d(w) - 2`.
+
+In the structural leaf `d(w) <= (n-1)/(r-1) = O(r)`. If `|e|,|f| <= 4r/3`, then for most `r` the first term is at most about `16r^2/9`, strictly below `n ~= 2r^2` with a linear-order margin; exact arithmetic gives positivity of `2r^2/9 - r/3 - 1`, hence the pair is useful for sufficiently large `r` (and `r=3` needs separate finite handling). Thus intersecting pairs of smallish edges are automatically useful.
+
+Moreover, large edges above such a threshold must be rare in the dense critical regime: pair-volume counting gives `sum_E |E|(|E|-1) <= n(n-1)`, while the baseline `r(r-1)K` already consumes almost all available volume when `K >= 2n+1` and `n ~= 2r^2`. Each edge above `(4/3)r` consumes an additional positive fraction of `r^2`, so asymptotically only `O(r)` such edges can occur versus `Theta(r^2)` total edges. This is precisely the counting reason the useful-pair/complement-matching route is plausible. The remaining hard formal work is to turn this volume rarity into a sufficiently large useful-pair family inside the unmatched line-graph clique, rather than to establish usefulness pair-by-pair.
