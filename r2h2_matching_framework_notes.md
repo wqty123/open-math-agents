@@ -1,0 +1,73 @@
+# R2.H2 matching/Vizing framework notes
+
+Date: 2026-12-09. Scope: whether Cameron-Lyons PR #237529 (k=4) and #239090 (k=5) can help dense `R2.H2` / k>=6. This is an analysis note only; no competitor proof is copied here.
+
+## Reusable general components
+
+The genuinely reusable part is not the K4/K5 finite dispatch but the general matching-family interface:
+
+- `color_of_matchFamily` is fully general in `n,m`. If large blocks are already properly colored into `m` colors, `S c` is the union of blocks of color `c`, and `F` is a `MatchFamily` covering vertices enough that `m <= sum_{B ni v}(|B|-1) + cov F v`, then Vizing colors the remaining pair edges with `n-m` extra colors.
+- `circleOddMatch`/`circleEvenMatch` and `circleZFamily` are general outside-vertex factorizations. For a set `Z` disjoint from all large blocks and all `S c`, they cover every vertex of `Z` in every color when `|Z|` is odd and `m <= |Z|`, or even and `m+1 <= |Z|`. In the odd case they need one free inside witness `w c` outside `Z ∪ S c` for each color.
+- `unionMF` and `mfOfPairs` are generic constructions for combining explicit matching families.
+
+Important comparison: our accepted R1-derived artifacts already contain related matching/Vizing machinery (`F.N`, complement pair graph, residual Vizing edge coloring), but much of it is specialized to `Fin 13` or embedded inside large reductions. The Cameron-Lyons interface is cleaner and fully general in `n,m`; copying the exact fixed-k proofs is not needed to reuse the abstraction.
+
+## Why fixed K4/K5 dispatch does not directly generalize
+
+The final k=5 theorem assumes exactly five large blocks and classifies their intersection graph:
+
+1. two vertex-disjoint nonedges;
+2. three pairwise disjoint blocks;
+3. one disjoint pair/star (`chi <= 4`); or
+4. complete K5, then finite maximum-incidence tables.
+
+This is not a black-box route for k>=6:
+
+- the intersection graph classification grows with k;
+- the finite tables are tied to four/five blocks;
+- dense `R2.H2` has `n < k`, so even an injective large-block coloring already uses too many colors;
+- merging disjoint blocks can reduce the number of colors, but finding enough disjointness is precisely the hard structural part.
+
+## Best target interface
+
+The best immediate target is the sparse/count-bounded residual, not the dense `n<k` residual:
+
+`Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.H2.R1.H1`
+
+and its transported twin under `R2.H2.R1.H2...`.
+
+This leaf has large-block count `m <= n`, a critical core, pair-degree/high-slack obstructions, and Theorem-C-style exclusions. Because `m <= n`, one can color large blocks injectively with `m` colors. The remaining problem is exactly to construct a `MatchFamily` satisfying the coverage inequality. Thus `color_of_matchFamily` is a natural compression interface here.
+
+`circleZFamily` should remove vertices outside the union of large blocks when the outside set is large. The difficult residual is vertices inside large blocks, especially vertices lying in only one large block; criticality and the pair-degree assumptions must supply enough internal matching edges. This remains the mathematical core and is not solved by the competitor dispatch.
+
+For dense `n < k`, the same interface cannot start with injective coloring. It first needs a separate theorem coloring/merging the large-block intersection graph into fewer than `n` color classes. The disjoint-pair/disjoint-triple frontier under the large-core branch is therefore more relevant than K4/K5 fixed-count machinery.
+
+## Frontier categories in `r2h2_minimal.json`
+
+The exact 26 open leaves split into three categories:
+
+- 10 small-finite leaves under the sparse/dense `H1` finite branches: one n=12 `H2.R1.H4` leaf per side, plus four n=13 high-support leaves per side. Matching/Vizing is not the first tool here; finite certificates or the existing high-support analytic tables are more relevant.
+- 8 remaining-critical direct-H3 leaves: four large-block residual leaves and four small-block residual leaves, duplicated across the sparse/dense R2 transport lines. The small-block `H2.R1.H1` leaf is the best matching-family target.
+- 8 dense large-core structural leaves: disjoint-triple and disjoint-pair/matching frontier. These need large-block intersection-graph coloring/merging, not fixed-count K4/K5 dispatch.
+
+## Consequences for artifact scanning
+
+High-value scan targets:
+
+1. any generalized `MatchFamily` construction or theorem proving the coverage inequality from critical-core/pair-degree assumptions;
+2. any theorem coloring the intersection graph of large blocks with fewer than `n` colors in dense cases;
+3. disjoint-pair/triple matching results that reduce chromatic number of large-block intersection graphs.
+
+Low-value scan targets:
+
+1. exact k=4/k=5 proofs whose main content is finite intersection-graph dispatch;
+2. finite n=11/12/13 certificates, except for the small finite leaves already tracked in `r2h2_minimal.json`;
+3. Vizing restatements without a matching-coverage construction.
+
+## Batch packaging observations
+
+`r2h2_status.json` now includes `size_bytes`, `batch_memory_risk`, `lean_seconds`, and `peak_rss_bytes` where measured.
+
+Measured example: the two small-H2 `H3` proofs are only about 485 KiB but their Lean processes reached VmHWM about 9.0 GB sparse / 8.8 GB dense and each took about 13.6 minutes. They must not be put in a 6G-capped batch lane. Treat all files over about 400 KiB as high-risk single-file PRs unless a direct peak measurement says otherwise; 300-400 KiB files still need measurement.
+
+Batch topology rule confirmed by the main-session audit: a `[batch]` may combine a proof with its direct reduction because proofs are checked after accepted reductions, but it cannot carry chained multi-level reductions because all reductions in a batch are checked against the same phase-start TIP.
