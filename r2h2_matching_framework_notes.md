@@ -1110,3 +1110,13 @@ Useful extra measurements/observations:
 - Best achievable minimum BKW slack over balanced valid cuts is 3 or4 in all tested exact5 and random non-exact5 rows. Thus a stronger structural cut theorem with slack3 may be true, although simple expectation counting only proves slack1 and fails for slack2/3.
 - If internal edges on both sides can be colored using the *same small color set* of size s, then a crossing edge loses at most s colors rather than q_u+q_v. If s=3–4 and cut slack is at least that, internal-first followed by BKW crossing becomes rigorous. This is currently the most promising uncoupling idea.
 - After stripping universal spare matchings, residual internal graphs are often subcubic; Juvan–Mohar–Skrekovski gives a strong list theorem in the subcubic regime. The remaining question is whether the internal color palette can be globally compressed to3–4 colors while respecting block-generated forbidden lists.
+
+### Round-robin/template route
+
+The round-robin bridge is sound. A proper 13-edge-coloring of `K13` restricted to all uncovered pair edges is automatically proper. If every large block `B` is assigned a distinct color absent at every vertex of `B`, then inserting the large blocks preserves properness. This is exactly the reverse-SDR interface; there is no hidden need for MAF, core peeling, forest arguments, or palette-disjointness.
+
+Important structural reformulation: in a 13-color 1-factorization of odd `K13`, each color class is a near-perfect matching missing exactly one vertex. A color is safe for a block `B` iff every edge of that color incident with `B` is covered inside some large block. For an isolated triple considered alone, this would force two vertices to be matched in that color and the third to be the missed vertex. Under the cyclic round-robin template, after labeling vertices by `Z13`, that local condition is the arithmetic-progression condition `x+y=2z`. However cross-block covered pairs make the actual condition weaker and explain why random permutations succeed much more often than the isolated-AP probability would suggest.
+
+Independent random-permutation measurements on exact5/m11 rows: success probabilities are positive but small, typically about0.5–3% per random permutation; over1000 random permutations even tested harder rows had about7–15 successes. Thus the empirical 100/100 row coverage is plausible, but a simple independent-events or naive LLL proof is unlikely. A proof would need exploit strong overlap/geometry or use a finite algebraic/combinatorial enumeration argument.
+
+This route is extremely attractive as a compressed certificate format even if no structural proof emerges: one permutation plus the induced color assignment/SDR witness is tiny and mechanically checkable.
