@@ -1,0 +1,209 @@
+{
+  "branch": "devin/r2h2-artifacts-20261209",
+  "checker_accepted": {
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.lean": {
+      "audit": "OMA_AUDIT_b9aec52db32a215fb1848e1ee96cd32e",
+      "basis": "accepted earlier in this session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.lean": {
+      "audit": "OMA_AUDIT_cb831e6425974816a99fe36941e617f0",
+      "basis": "accepted earlier in this session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.lean": {
+      "audit": "OMA_AUDIT_e0c8218df1417cdfb4e3ecbf3a1dc0e3",
+      "basis": "accepted earlier in this session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.lean": {
+      "audit": "OMA_AUDIT_9878f15be027a4b1cf336d8449d3e272",
+      "basis": "accepted earlier in this session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H2.lean": {
+      "audit": "OMA_AUDIT_ebc7982c896fe9a61bab44b12a2abb48",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_6688113195f8f774e0028456c84eeb9b"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_19c1463de2b10929288067c4e87d68cd"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_14f7697157b8d32d6df7c36076fd2d22"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean": {
+      "audit": "OMA_AUDIT_8cbabff04f601b9d5aee8642e3813e8f"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_8542b10a7e8d3eceedcbbf12aa83be4b"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_5a3ce3bd567ba44463dccc829b4ee737"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean": {
+      "audit": "OMA_AUDIT_9760fc4199d9d8205a78fd3818b29e29"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_fcf7071d49b9ad1ebdc6168dd3e2f830"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_b6843f5c77ebcb66b072df639a0848c8"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.lean": {
+      "audit": "OMA_AUDIT_c3b78944c86165b567522483fb082b19"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.lean": {
+      "audit": "OMA_AUDIT_a1e3e8c4498d7f452b448f70741e0e37"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_9b59af6b231316335df5feba6d68dab8"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_3deb75ddc9b328cd9c4b5c80f83a5042"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.H1.R2.lean": {
+      "audit": "OMA_AUDIT_c949abc5d30f21d909719315277b5742"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_524e1e04927c32f7cf71d7fc483db6f0"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.lean": {
+      "audit": "OMA_AUDIT_7a8f241ced1430b6202134e6da1d20b2",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_98a2210d20fc59edf045cd5dfc786c81",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_bb7741e4fff6045ea5d555e204e39862"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_96878e418fd154100b952a0ce37d0fb7"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_a12891d61cd1aa34d4acafcda831f9c6"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean": {
+      "audit": "OMA_AUDIT_05f1bc16c0660a212895ada865e81ed7"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_d1a67d2f46ec81d75d47b4866d009ae3"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_3631d4fcb1840e7c2c0d879763e00286"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean": {
+      "audit": "OMA_AUDIT_77a84000f8a89b8913a94b3ec8cc5578"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_5129ba9e0e1889ee4a7ccdd6f50fd0be"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_3932686718051938daf3688aaf5e3087"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.lean": {
+      "audit": "OMA_AUDIT_aaf052026e1a091f1dbec962189d65af"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean": {
+      "audit": "OMA_AUDIT_9a1a45389ee07d775bfb46f73c7e7a90"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_f1be26a7b8b887a2fb0121db556b74a0",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_92e71d5cd197bf164f8628d91d8c71f4"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.lean": {
+      "audit": "OMA_AUDIT_603ea27f9319ec4bc561dc70250f8b37"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_a549216383ab03a41fda3e52727e4c33"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H3.R1.lean": {
+      "audit": "OMA_AUDIT_ed26c3147f6e52a647cf756ed1f5cbd0",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_0807d47c52f5ae7bb8387201d70d5edf"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_4c15b8e93557331c2b667309f22539fb",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R2.lean": {
+      "audit": "OMA_AUDIT_ac2547c301403fb9124c9438d8a67747",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.lean": {
+      "audit": "OMA_AUDIT_92be8c98e9818a667861c6db35c899f4",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.lean": {
+      "audit": "OMA_AUDIT_7b960fa66378e878361b0519ef47734f",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_0b3a0ab39156d12ace5b0c3ee9157ea5",
+      "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_222fb0253c941001592755fe2dce0c75",
+      "basis": "accepted earlier in this session"
+    }
+  },
+  "counts": {
+    "checker_accepted": 45,
+    "lint_only_or_failed": 36,
+    "proofs": 41,
+    "reductions": 41,
+    "submitted_parent_excluded": 1
+  },
+  "generated_utc": "2026-12-09T15:54:33Z",
+  "lint_only_or_failed": [
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H4.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H4.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.lean",
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.lean"
+  ],
+  "notes": [
+    "proofs/...R1.H2 files are direct kernel proofs closing near-block branches in both sparse and dense pair-core lines",
+    "all files pass tools/lint.py; checker_accepted entries were validated by official tools/check.sh",
+    "lint_only entries are mechanical ports awaiting official checker validation; do not submit them as proofs until individually accepted",
+    "submission order must wait for prerequisite parent reductions to merge"
+  ],
+  "parent_pr": 238721,
+  "submitted_parent_file": "reductions/Erdos19.erdos_19.R2.H2.R1.lean"
+}
