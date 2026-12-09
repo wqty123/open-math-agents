@@ -934,3 +934,36 @@ A plausible proof split is therefore:
 2. prove a tiny two/three-color deficiency matching lemma for the remaining r1 vertices.
 
 For the backbone, sequential density is promising: in a singleton color the outside graph has10 vertices, and r1/r2/r3 vertices have initial uncovered degrees at least7/5/3 within it. Even after as many as4 earlier color matchings, an r1 vertex retains at least3 potential partners. The obstruction is matching/Hall structure, not raw degree.
+
+### Unified fixed-distinct k12 edge-coloring target (current best global formulation)
+
+The high-k experiments collapse the m9–m11 structural problem into a single clean theorem candidate:
+
+> Let `B_1,...,B_m` be the large blocks (`m<=11`) of a 13-point low-m triple/quadruple configuration, and let `G` be the uncovered pair graph. Then `G` has a proper edge coloring with12 colors in which color `i` is forbidden on every pair edge touching `B_i` (`1<=i<=m`); the remaining `12-m` colors are unrestricted.
+
+If true, take all large blocks with distinct colors and color **all** core pair edges. The MAF residual is empty, so degree and forest conditions are trivial. No exact5, criticality, balanced coloring, or canonical enumeration assumption is needed.
+
+Equivalent k11 form for m11: leave a near-perfect matching uncolored with the11 block colors and use the twelfth/free color for it. Computationally the two forms behave the same.
+
+For triple-only rows the edge-count/capacity heuristic is very favorable:
+
+```text
+m11: 45 pair edges, color capacity55 (11 x outside-triple matching size5)
+m10 triples: 48 edges, capacity56 plus one free color
+m9 triples: 51 edges, capacity57 plus two free colors
+```
+
+For m11/support13 exact5 rows, independently reproduced here:
+
+- fixed-distinct k11 residual<=1: 100/100 random and 6139/6139 high-zero rows feasible;
+- every optimum witness uses exactly39 edges, as forced by the degree count;
+- fixed-distinct k12 full coloring: 100/100 random rows feasible;
+- residual pattern in k11 witnesses is always twelve vertices of degree1 and one of degree0, i.e. a near-perfect matching.
+
+Most importantly, the theorem does not appear to depend on exact5: in 500/500 randomly generated linear systems of11 triples on13 points (not selected for exactness/chromatic criticality), fixed-distinct k11 was still feasible. This strongly supports a universal small-n edge-coloring theorem.
+
+For support12 there is an especially rigid reformulation. The replication-zero vertex `z` has pair degree12, so all12 colors occur on its star. If `z y_c` has color `c`, then color `c` must form a near-perfect matching on the other11 support vertices avoiding `y_c` (and avoiding block `B_c` when `c` is a block color). Thus the support12 case is a structured round-robin/one-factorization completion problem around the universal hub.
+
+No direct literature theorem was found that applies verbatim. Vertex/edge-dependent forbidden colors make the problem list-edge-coloring-like, so a generic Vizing+2 theorem is false/unsupported. The relevant literature is on restricted/precolored edge colorings of complete graphs, but the present result needs the specific complement-of-linear-space structure.
+
+This is now the highest-value structural target. If proved, it subsumes the singleton-backbone route for low-m and removes the need for exact5 terminal enumeration in the affected leaves.
