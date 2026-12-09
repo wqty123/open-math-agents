@@ -1124,3 +1124,9 @@ This route is extremely attractive as a compressed certificate format even if no
 ### Enumeration/round-robin scope warning
 
 The all-geometry enumerator and round-robin certificate route only cover the **reduced finite leaf** satisfying `55≤L.card` (equivalently cost≤23), `6≤k≤11`, support≥12. They do not by themselves cover raw `R2.H2`, which lacks the `55≤L.card` hypothesis. A simple outside-scope shape is one6-block plus five linear triples: cost24, pair completion size54, k6/support13. Therefore any certificate architecture must explicitly depend on the upstream reduction that introduces `55≤L.card`; do not cite these terminal witnesses as a standalone raw-root proof.
+
+### Round-robin full exact5 scan milestone
+
+R1 reports that deterministic library `rr10000-v1` covers all corrected exact5 canonical rows: **2,371,480/2,371,480**, independently validated. Maximum first-hit index is7807, so a fixed13-bit template index suffices. Fixed-width payload is estimated34–45 bits/row depending on `m`, about12.99MB bitpacked for exact5 terminals. The same library covers all300,477 allgeom reduced low-m depth6–8 rows and all but2 of28,679 χ≥6 terminals.
+
+This eliminates terminal coloring/certificate semantics as the exact5 fallback bottleneck. It is not a structural proof or necessary normal form; remaining proof burden is canonical completeness and the reduced-leaf enumeration certificate, plus the upstream reductions that justify the finite leaf scope.
