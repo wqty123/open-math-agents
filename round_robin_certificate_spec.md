@@ -60,3 +60,18 @@ This is much smaller than storing colors for all 40–45 uncovered pair edges (r
 Any proper 13-coloring of the completed linear hypergraph induces a proper edge-coloring of `K13`: color each vertex pair by the unique hyperedge containing it. Properness of the hypergraph coloring is exactly what makes this a proper edge-coloring at every vertex. Conversely, a proper edge-coloring of `K13` in which all pairs inside each large block receive one common color induces a hypergraph coloring.
 
 The round-robin template is therefore a **sufficient but stronger normal form**, not an equivalent reformulation of arbitrary EFL colorings. It requires the pair-edge colors to come from one cyclic/affine-base 1-factorization under vertex relabelling. There are many non-isomorphic 1-factorizations of `K13`, so failure of this restricted template on a row would not disprove colorability. Its small positive random success probability is unsurprising. The template should be treated as a compressed witness family that happens to cover the finite rows empirically, not as a necessary structural form.
+
+## Exact mapping to `color_of_match_absorb_fournier`
+
+The certificate plugs into the existing peeled Match-Absorb-Fournier interface in the residual-empty case:
+
+- `k = 13`;
+- `c3` is the injective block-color assignment `bc` restricted to large blocks;
+- for each color `c`, `N c` is the set of uncovered pair edges whose template color is `c`;
+- `hNmatch` follows from template properness at vertices;
+- `hNL3` is exactly the block-incidence absence check;
+- the union of all `N c` is the entire uncovered pair-edge set, so the residual pair graph is empty;
+- `hdeg` becomes `13+0≤13`;
+- `hforest` is trivial because internal residual degree is0 for every vertex.
+
+Thus no separate Fournier/fan reasoning is needed once the finite certificate conditions are verified; the existing theorem is used only as a clean packaging interface.
