@@ -757,3 +757,23 @@ Thus every m11 triple-only exact5 configuration has a proper 5-coloring with col
 ```
 
 Consequently the support sizes are exactly multiples of3 as previously used: size1/2/3 classes have support3/6/9 and outside-set sizes10/7/4. This removes the largest unproved coloring assumption from both the support13 low-low framework and the support12 rainbow-hub framework.
+
+### Proof-quality replication bounds from pair counting
+
+A simple pair-counting argument gives sharp upper bounds on the number of replication1 (private) vertices, with no chromatic or enumerative assumption.
+
+Let `q` be the number of private vertices and let `N` be the number of non-private support vertices. In each triple write `p_B` for the number of private vertices in that triple. Then `Σ_B p_B=q`, because each private vertex occurs exactly once. The number of non-private/non-private co-occurrences inside triples is minimized by spreading the private incidences as evenly as possible. Direct minimization over `p_B∈{0,1,2,3}` gives:
+
+```text
+q=6 -> minimum nonprivate co-occurrences 21
+q=7 -> minimum 19
+```
+
+But linearity implies every pair of the `N` non-private vertices co-occurs in at most one triple, so the total number of such co-occurrences is at most `C(N,2)`.
+
+- support13: `N=13-q`. If `q=7`, lower bound19 exceeds `C(6,2)=15`; hence `q<=6`. At `q=6`, the two sides are both21, so extremal q6 configurations are extremely rigid: six triples contain exactly one private vertex, five contain none, and every pair of the seven non-private vertices co-occurs exactly once.
+- support12: `N=12-q`. If `q=5`, lower bound23 exceeds `C(7,2)=21`; hence `q<=4`.
+
+These exactly match the full canonical scan maxima. Together with the elementary replication bound `r<=5` (all triples through one vertex pairwise intersect and need distinct colors), this gives useful arithmetic constraints for the allocation min-cut proof.
+
+Incidence arithmetic also gives low-count constraints. If `s` is the number of replication2 vertices and high vertices have replication3–5, then feasibility of `Σ r=33` with high vertices in `[3,5]` yields finite possible `(q,s)` ranges. For support13 with `q<=6`, these give `q+s<=10`; for support12 with `q<=4`, `q+s<=7`, matching the observed maxima. The remaining allocation margin issue is concentrated in the `(3,3,3,1,1)` color partition for joint `(q,s)` extremes; that case needs either a sharper pair-counting inequality or a partition-dependent argument.
