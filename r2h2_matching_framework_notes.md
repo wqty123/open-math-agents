@@ -112,3 +112,17 @@ The three validated backup leaves from `...H1.R2` are strict group-packing impro
 `(sum_i |R i|) < |biUnion G'| - |G'|`.
 
 A merge/split is nontrivial because cross-cluster `Disjoint` in the hypotheses is only disjointness as finsets of blocks, not vertex-disjointness of the blocks themselves. The star hypotheses provide some vertex-disjoint large leaders (`Disjoint (L i0) (L j)`), but do not directly imply that entire clusters can be merged. This is the precise mathematical bottleneck; it is not merely a missing Lean glue proof.
+
+## Faber-Harris medium-edge route
+
+A potentially better structural decomposition target is the Faber-Harris theorem (`arXiv:1707.08372`): for fixed minimum edge size `i>=3` and `eps>0`, a linear hypergraph whose edge sizes are at most `C_{i,eps} sqrt n` has list chromatic index at most `(1+eps)n/(i-1)`. The paper is only five pages because it delegates to two deep ingredients:
+
+1. Kahn's fixed-rank asymptotic list edge-coloring theorem (already formalized upstream in the `variants.kahn` subtree);
+2. a locally-sparse graph list-coloring theorem: max degree `d` and at most `f` triangles per vertex implies `chi_list = O(d / log(d^2/f))` (not currently known to be formalized in the artifact tree).
+
+This is directly relevant to the structural H2 leaf (`r <= |A| < 2r`). If `n` is sufficiently large compared with `r^2`, then `2r <= C sqrt n`, and the Faber-Harris bound is at most about `n/(r-1) <= n/2` for `r>=3`, far below the available `n` colors. Thus a profitable split is conceptually:
+
+- medium-edge regime: `n` large relative to `r^2`, attack through Faber-Harris/local-sparsity list coloring;
+- near-projective regime: `n = O(r^2)`, where the criticality degree inequalities are tight and the problem becomes the hard projective-plane-like structural core.
+
+The second ingredient is the missing formal theorem. The first ingredient alone is insufficient because fixed-rank Kahn thresholds are exponential in the rank, while `r` can grow with `n`.
