@@ -473,3 +473,11 @@ Main obstacle to a universal proof: hit requirements at different vertices are c
 3. prove a round-system SDR lemma for each demand type;
 4. handle the few near-star critical obstruction patterns separately;
 5. verify acyclicity directly or strengthen the degree slack so saturated vertices are rare/structured.
+
+## Non-strict modular-factor MAF is the right unifying target
+
+The exact Lean/Fournier interface uses residual degree at most `13-k`; for exact5 this is 8, not 7. Thus hit-schedule and MAF have the same degree budget. The difference is only the saturated-set condition: hit-schedule demands at most two saturated vertices, whereas Fournier/MAF allows arbitrarily many provided the degree-8 induced residual graph is acyclic (leaf-removal/degeneracy-one form). This exactly explains why many hit failures have minimum saturated count 3–4 yet still admit MAF witnesses.
+
+Independent check on one severe m6 near-star hit exception (`minsat=12` under hit scheduling) found a round-robin factor assignment with residual maximum 8, equality set of size 3, and equality-induced residual graph a forest (two edges). Prototype: `prototypes/modfactor_model.py`. Thus the rigid hit exceptions are not exceptional for non-strict modular-factor MAF.
+
+Consequently the structural target should be refined to: prove that for the relevant triple-dominated configurations there exists a proper large-block coloring and an injective assignment of colors to K13 near-factors such that (i) residual degree is at most `13-k`, and (ii) equality vertices induce a forest. Strict residual `<=12-k` is stronger than needed and can fail even when the required MAF exists.
