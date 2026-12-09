@@ -996,3 +996,62 @@ Current proof decomposition:
 4. **Reverse-SDR/fixed-label bridge.** Convert the coloring into MAF input as specified in `reverse_sdr_bridge_spec.md`.
 
 The fixed-label formulation is equivalent up to color permutation. For m<11 the extra `11-m` colors are unrestricted absorber colors and only make these lemmas easier.
+
+### Proof-grade probabilistic cut lemma (new)
+
+For triple-only low-m configurations with 11 triples on 13 points, the balanced-cut existence lemma has a short exact counting proof. This does **not** use exact5 or chromaticity.
+
+Let every vertex replication be `r(v)`. In the full uncovered pair graph,
+
+```text
+d(v) = 12 - 2r(v),     sum_v r(v) = 33.
+```
+
+Choose a uniformly random balanced cut of the 13 vertices with side sizes 6 and 7. For a pair edge `uv` with replications `a<b`, the BKW condition can fail only if the lower-replication endpoint has fewer than `b-a` same-side pair-neighbors. Call such an edge potentially bad (this ignores whether `uv` itself is crossing, so it only overestimates the probability).
+
+For fixed endpoint type `(a,b)`, if the lower endpoint lies in the size-6 side there are 5 other same-side slots; if in the size-7 side there are 6. Thus its same-side neighbor count is hypergeometric. Evaluating the finite table gives nonzero probabilities only for
+
+```text
+(1,5): 10/143
+(2,4): 2/429
+(2,5): 37/429
+(3,4): 7/1716
+(3,5): 133/1716
+(4,5): 7/143
+```
+
+and possibly types involving replication6; but a replication6 vertex has pair degree `12-12=0`, hence is incident with no pair edge at all. Types `(0,r)` are also irrelevant: a replication0 vertex has degree12 and in a balanced cut always has at least5 same-side neighbors, while no endpoint of a pair edge has replication6.
+
+Charge every potentially bad edge to its higher-replication endpoint:
+
+- a replication5 vertex has degree2, so contributes at most `2*(37/429)=74/429` in expectation;
+- a replication4 vertex has degree4 and, after excluding edges already charged to replication5 endpoints, contributes at most `4*(2/429)=8/429`.
+
+If `x4,x5` are the numbers of replication4/5 vertices, then
+
+```text
+E[#potentially bad edges] <= (74/429)x5 + (8/429)x4.
+```
+
+For support13 every vertex has replication at least1, so
+
+```text
+33 = sum r(v) >= 5x5 + 4x4 + (13-x5-x4)
+    = 13 + 4x5 + 3x4,
+```
+
+hence `4x5+3x4<=20`. Since the `x5` coefficient dominates the `x4` coefficient per unit constraint,
+
+```text
+E <= (74/429)*(20/4) = 370/429 < 1.
+```
+
+For support12 there are only12 positive-support vertices (one replication0 vertex), giving `4x5+3x4<=21` and
+
+```text
+E <= (74/429)*(21/4) = 259/286 < 1.
+```
+
+Therefore in both cases some balanced cut has **zero** potentially bad edges. Along that cut every crossing edge satisfies the local degree-list inequality required by Borodin--Kostochka--Woodall.
+
+This reduces the first structural leg of the k12/k13 program to a proved finite hypergeometric estimate. The remaining hard parts are the BKW crossing theorem itself and the internal completion lemma on the two sides of size at most7.
