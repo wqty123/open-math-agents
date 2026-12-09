@@ -223,3 +223,15 @@ The proposed K13 round-robin construction is structurally compatible with `E19H4
 This is a much smaller existence problem than arbitrary CP-SAT MAF search: for fixed color-support/replication data there are only `13*12*11*10*9 = 154440` color-to-round injections. The reported high yield of valid injections is therefore credible as a structural phenomenon rather than a numerical accident. It also explains the inverse degree/availability tradeoff: vertices in no large block have maximum pair degree but all five colors available; vertices in larger/more numerous large blocks need fewer matching edges but have fewer available colors.
 
 Independent-audit caveat: the exact factorization-search script was not included in the attachments available here, so edge filtering, round-robin indexing, and forest validation could not yet be line-checked. Before treating even positive results as witnesses, export one `(color -> round, selected edges)` witness per configuration and recheck actual-pair membership, support avoidance, residual degrees, and acyclicity independently. If the uniform existence theorem can be proved over replication patterns rather than configurations, this is currently the most promising finite n=13 route.
+
+## Kang--Kelly--Kuehn--Methuku--Osthus large-edge machinery relevant to high-degree residual
+
+The high-line-degree residual is in the large-edge regime of the published EFL proof. Section 5 of arXiv:2101.04698 has three elementary components that are more realistic formalization targets than the full nibble proof:
+
+1. Observation 5.2: a matching of size `e(H)-n` in the complement of the line graph gives an `n`-edge-coloring by assigning each matched disjoint pair one color.
+2. Proposition 5.3: if `2t` distinct pairwise-intersecting edges can be ordered into `t` “useful pairs” (`|N(e)∩N(f)| <= n-2`), then a greedy choice of outside partners produces such a complement matching.
+3. Proposition 5.4: if a large unmatched clique in the line graph consists of useful pairs, the same closure applies.
+
+These connect directly to the formalized Fisher bound: unmatched vertices of a maximal complement matching are pairwise intersecting in the hypergraph, hence form a clique bounded by the Fisher/de Bruijn--Erdos theorem. Fisher alone gives only about half the required matching size, so the useful-pair/common-neighborhood structure is the missing step.
+
+Lemma 5.1 itself is not directly applicable without a constants audit. It requires every edge size at least `(1-delta)*sqrt n` with `delta` in a small hierarchy. Our structural leaf has `r <= |A| < 2r` and `n ~= 2r^2`, so the lower ratio is only about `1/sqrt 2` (`delta ~= 0.293`), likely far larger than the hierarchy permits. The exact propositions 5.2--5.4 are nevertheless constant-free and should be ported/ compared against the existing `E19TutteBerge`/group-packing machinery before attempting the asymptotic lemma.
