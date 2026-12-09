@@ -8,11 +8,11 @@ import Mathlib.Logic.Relation
 
 Closes analytically inside `main`:
 1. Near-block regimes `u = 4` (`(n = 11, |b| = 7)` and `(n = 12, |b| = 8)`) via König + greedy
-   (`E19NearBlock.color_by_u_bound`), and `u = 5` (`(n = 11, |b| = 6)` and `(n = 12, |b| = 7)`)
+   (`E19NearBlock.color_by_u_bound_local`), and `u = 5` (`(n = 11, |b| = 6)` and `(n = 12, |b| = 7)`)
    via the Petersen 6-1-factor pigeonhole and Theorem A (`E19SmallOutside.u5_color_ge6`).
 2. All `|L_{≥3}| = 3` spaces for both `n = 11` (`max|b| ≤ 4`) and `n = 12` (`max|b| ≤ 5`), plus
    the full Theorem C-Sharp region on `n = 12`, via Potential-Guided Hybrid Peeling + Tutte +
-   Mendelsohn-Dulmage + Vizing (`E19Agent9.color_of_theorem_c`).
+   Mendelsohn-Dulmage + Vizing (`E19Agent9.color_of_theorem_c_local`).
 3. Maximal peeled critical core extraction (`E19H2Core.exists_maximal_peeled_core`) together with
    direct Vizing extension on the peeled core (`E19H2Core.color_of_vizing_on_core`: whenever
    `χ'(L_{≥3}) + Δ(G_2(S_max)) + 1 ≤ n`, coloring `L_{≥3}` and applying Vizing to the peeled
@@ -34,7 +34,7 @@ namespace E19NearBlock
 
 /- ## Section 1: König's bipartite edge-coloring theorem -/
 
-lemma exists_walk_of_reflTransGen {γ : Type*} {r : γ → γ → Prop} {u v : γ}
+lemma exists_walk_of_reflTransGen_local {γ : Type*} {r : γ → γ → Prop} {u v : γ}
     (h : Relation.ReflTransGen r u v) :
     ∃ (k : ℕ) (p : ℕ → γ), p 0 = u ∧ p k = v ∧ ∀ i < k, r (p i) (p (i + 1)) := by
   induction h using Relation.ReflTransGen.head_induction_on with
@@ -47,20 +47,20 @@ lemma exists_walk_of_reflTransGen {γ : Type*} {r : γ → γ → Prop} {u v : �
     · simpa [hp0] using hab
     · simpa using hp i (by omega)
 
-lemma swapCol_inj {D : ℕ} (γ₁ γ₂ : Fin D) :
+lemma swapCol_inj_local {D : ℕ} (γ₁ γ₂ : Fin D) :
     Function.Injective (fun γ : Fin D => if γ = γ₁ then γ₂ else if γ = γ₂ then γ₁ else γ) := by
   intro x y hxy
   by_cases hx1 : x = γ₁ <;> by_cases hx2 : x = γ₂ <;>
     by_cases hy1 : y = γ₁ <;> by_cases hy2 : y = γ₂ <;> simp_all
 
-lemma ite_swapCol_eq {D : ℕ} (γ₁ γ₂ x : Fin D) :
+lemma ite_swapCol_eq_local {D : ℕ} (γ₁ γ₂ x : Fin D) :
     (if x = γ₁ ∨ x = γ₂ then (if x = γ₁ then γ₂ else if x = γ₂ then γ₁ else x) else x) =
     (if x = γ₁ then γ₂ else if x = γ₂ then γ₁ else x) := by
   by_cases h1 : x = γ₁ <;> by_cases h2 : x = γ₂ <;> simp [h1, h2]
 
 /-- König's edge-coloring theorem for finite bipartite graphs: if every vertex on each side has
 degree at most `D`, then the edge set `E ⊆ α × β` admits a proper `D`-edge-coloring. -/
-theorem bipartite_edge_coloring {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
+theorem bipartite_edge_coloring_local {α β : Type*} [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β]
     (E : Finset (α × β)) (D : ℕ)
     (hL : ∀ a : α, (E.filter (fun e => e.1 = a)).card ≤ D)
     (hR : ∀ b : β, (E.filter (fun e => e.2 = b)).card ≤ D) :
@@ -142,7 +142,7 @@ theorem bipartite_edge_coloring {α β : Type*} [DecidableEq α] [DecidableEq β
     have hnot_reach_a : γ₁ ≠ γ₂ → ¬ Reach (Sum.inl a) := by
       intro hne hreach
       have hex : ∃ k : ℕ, ∃ p : ℕ → α ⊕ β, p 0 = Sum.inr b ∧ p k = Sum.inl a ∧
-          ∀ i < k, Hstep (p i) (p (i + 1)) := exists_walk_of_reflTransGen hreach
+          ∀ i < k, Hstep (p i) (p (i + 1)) := exists_walk_of_reflTransGen_local hreach
       let k := Nat.find hex
       obtain ⟨p, hp0, hpk, hp⟩ := Nat.find_spec hex
       have hnoback : ∀ i, i + 2 ≤ k → p (i + 2) ≠ p i := by
@@ -245,7 +245,7 @@ theorem bipartite_edge_coloring {α β : Type*} [DecidableEq α] [DecidableEq β
         exact hγ₁ y hcol
     -- Define the swapped coloring on E' (when γ₁ = γ₂, swap is identity!)
     let swapCol : Fin D → Fin D := fun γ => if γ = γ₁ then γ₂ else if γ = γ₂ then γ₁ else γ
-    have hswap_inj : Function.Injective swapCol := swapCol_inj γ₁ γ₂
+    have hswap_inj : Function.Injective swapCol := swapCol_inj_local γ₁ γ₂
     let c'' : E' → Fin D := fun e =>
       if Reach (Sum.inl e.1.1) ∧ (c' e = γ₁ ∨ c' e = γ₂) then swapCol (c' e) else c' e
     have hreach_edge : ∀ e : E', (c' e = γ₁ ∨ c' e = γ₂) →
@@ -263,9 +263,9 @@ theorem bipartite_edge_coloring {α β : Type*} [DecidableEq α] [DecidableEq β
       by_cases hr : Reach (Sum.inl e₁.1.1)
       · simp only [hr, true_and] at hcol
         have h1 : (if c' e₁ = γ₁ ∨ c' e₁ = γ₂ then swapCol (c' e₁) else c' e₁) = swapCol (c' e₁) :=
-          ite_swapCol_eq γ₁ γ₂ (c' e₁)
+          ite_swapCol_eq_local γ₁ γ₂ (c' e₁)
         have h2 : (if c' e₂ = γ₁ ∨ c' e₂ = γ₂ then swapCol (c' e₂) else c' e₂) = swapCol (c' e₂) :=
-          ite_swapCol_eq γ₁ γ₂ (c' e₂)
+          ite_swapCol_eq_local γ₁ γ₂ (c' e₂)
         rw [h1, h2] at hcol
         exact hne_c (hswap_inj hcol)
       · simp only [hr, false_and, ↓reduceIte] at hcol
@@ -287,9 +287,9 @@ theorem bipartite_edge_coloring {α β : Type*} [DecidableEq α] [DecidableEq β
       by_cases hr : Reach (Sum.inr e₁.1.2)
       · simp only [hr, true_and] at hcol
         have h1 : (if c' e₁ = γ₁ ∨ c' e₁ = γ₂ then swapCol (c' e₁) else c' e₁) = swapCol (c' e₁) :=
-          ite_swapCol_eq γ₁ γ₂ (c' e₁)
+          ite_swapCol_eq_local γ₁ γ₂ (c' e₁)
         have h2 : (if c' e₂ = γ₁ ∨ c' e₂ = γ₂ then swapCol (c' e₂) else c' e₂) = swapCol (c' e₂) :=
-          ite_swapCol_eq γ₁ γ₂ (c' e₂)
+          ite_swapCol_eq_local γ₁ γ₂ (c' e₂)
         rw [h1, h2] at hcol
         exact hne_c (hswap_inj hcol)
       · simp only [hr, false_and, ↓reduceIte] at hcol
@@ -365,7 +365,7 @@ theorem bipartite_edge_coloring {α β : Type*} [DecidableEq α] [DecidableEq β
 /- ## Section 2: Greedy graph coloring -/
 
 /-- Any finite family with maximum intersection degree at most `D` is `(D + 1)`-colorable. -/
-theorem greedy_block_coloring {α : Type*} [DecidableEq α] (F : Finset (Finset α)) (D : ℕ)
+theorem greedy_block_coloring_local {α : Type*} [DecidableEq α] (F : Finset (Finset α)) (D : ℕ)
     (hdeg : ∀ a ∈ F, ((F.erase a).filter (fun b => (a ∩ b).Nonempty)).card ≤ D) :
     ∃ c : F → Fin (D + 1),
       ∀ A B : F, A ≠ B → (A.1 ∩ B.1).Nonempty → c A ≠ c B := by
@@ -430,7 +430,7 @@ theorem greedy_block_coloring {α : Type*} [DecidableEq α] (F : Finset (Finset 
 Given a complete linear space `(Fin n, L)` with a block `b ∈ L`, let `U = univ \ b` and
 `L_U = {a ∈ L \ {b} : 2 ≤ |a ∩ U|}`. If `I₀ ⊆ L_U` is a pairwise-disjoint subfamily disjoint
 from `b`, `L_U \ I₀` admits a proper `k`-coloring, and `k + 1 ≤ |b|`, then `L` is `n`-colorable. -/
-theorem color_of_small_outside {n k : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n))
+theorem color_of_small_outside_local {n k : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n))
     (hb : b ∈ L)
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ c ∈ L, a ≠ c → (a ∩ c).card ≤ 1)
@@ -1008,7 +1008,7 @@ theorem color_of_small_outside {n k : ℕ} (L : Finset (Finset (Fin n))) (b : Fi
         rintro ⟨⟨heG, _⟩, rfl⟩; exact hyU ((hG_mem e).mp heG).2.1
       rw [hempty]; simp
   -- Apply König's theorem to G' with F colors
-  obtain ⟨cG', hcG'L, hcG'R⟩ := bipartite_edge_coloring G' F hG'_L hG'_R
+  obtain ⟨cG', hcG'L, hcG'R⟩ := bipartite_edge_coloring_local G' F hG'_L hG'_R
   -- Assemble the full n-coloring c : L → Fin n
   have hex_pair : ∀ a ∈ L, a ≠ b → a ∉ LU → ∃ p ∈ G, a = {p.1, p.2} := by
     intro a ha hab haLU
@@ -1127,7 +1127,7 @@ theorem color_of_small_outside {n k : ℕ} (L : Finset (Finset (Fin n))) (b : Fi
 
 /-- Exact degree bound in `L_U`: for `a ∈ L_U` with `s = |a ∩ U|`, the number of lines in `L_U \ {a}`
 meeting `a` is at most `s * (u - s) + (u - s) / 2`. -/
-theorem degree_LU_le {n : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n))
+theorem degree_LU_le_local {n : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n))
     (hb : b ∈ L)
     (hlin : ∀ a ∈ L, ∀ c ∈ L, a ≠ c → (a ∩ c).card ≤ 1)
     {a : Finset (Fin n)}
@@ -1271,7 +1271,7 @@ theorem degree_LU_le {n : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n)
   omega
 
 /-- Concrete degree bound `Δ(L_U) ≤ D` for each `u ≤ 6`. -/
-lemma color_by_u_bound {n D : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n))
+lemma color_by_u_bound_local {n D : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n))
     (hb : b ∈ L)
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ c ∈ L, a ≠ c → (a ∩ c).card ≤ 1)
@@ -1284,13 +1284,13 @@ lemma color_by_u_bound {n D : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fi
   let LU := (L.erase b).filter (fun e => 2 ≤ (e ∩ U).card)
   have hdeg : ∀ a ∈ LU, ((LU.erase a).filter (fun e => (a ∩ e).Nonempty)).card ≤ D := by
     intro a ha
-    have h1 := degree_LU_le L b hb hlin ha
+    have h1 := degree_LU_le_local L b hb hlin ha
     have hs2 : 2 ≤ (a ∩ U).card := (Finset.mem_filter.mp ha).2
     have hsu : (a ∩ U).card ≤ U.card := Finset.card_le_card Finset.inter_subset_right
     exact h1.trans (hD (a ∩ U).card hs2 hsu)
-  obtain ⟨cU, hcU⟩ := greedy_block_coloring LU D hdeg
+  obtain ⟨cU, hcU⟩ := greedy_block_coloring_local LU D hdeg
   have hLU_eq : LU \ ∅ = LU := Finset.sdiff_empty
-  refine color_of_small_outside L b hb hsize hlin hcov ∅ (Finset.empty_subset _)
+  refine color_of_small_outside_local L b hb hsize hlin hcov ∅ (Finset.empty_subset _)
     (fun _ h => (Finset.notMem_empty _ h).elim) (fun _ h => (Finset.notMem_empty _ h).elim) ?_ (by omega)
   exact ⟨fun A => cU ⟨A.1, hLU_eq ▸ A.2⟩, fun A B hne hmeet =>
     hcU ⟨A.1, hLU_eq ▸ A.2⟩ ⟨B.1, hLU_eq ▸ B.2⟩ (fun h => hne (Subtype.ext (congrArg (fun z : LU => z.1) h))) hmeet⟩
@@ -1445,7 +1445,7 @@ theorem color_of_small_outside_gen {n k : ℕ} (L : Finset (Finset (Fin n))) (b 
       _ ≤ (U \ (a ∩ U)).card := Finset.card_le_card hsub
       _ = u - (a ∩ U).card := Finset.card_sdiff_of_subset Finset.inter_subset_right
       _ ≤ u - 2 := Nat.sub_le_sub_left haU2 u
-  -- Ty and Sy counts (same as color_of_small_outside)
+  -- Ty and Sy counts (same as color_of_small_outside_local)
   let Ty : Fin n → Finset (Finset (Fin n)) := fun y => LU'.filter (fun a => y ∈ a ∧ (a ∩ b).Nonempty)
   let Sy : Fin n → Finset (Finset (Fin n)) := fun y => LU'.filter (fun a => y ∈ a ∧ Disjoint a b)
   have hTy_add_Sy : ∀ y ∈ U, (Ty y).card + (Sy y).card ≤ u - 1 := by
@@ -2061,7 +2061,7 @@ theorem color_of_small_outside_gen {n k : ℕ} (L : Finset (Finset (Fin n))) (b 
         rintro ⟨⟨heG, _⟩, rfl⟩; exact hyU ((hG_mem e).mp heG).2.1
       rw [hempty]; simp
   -- König bipartite edge-coloring on G' with F colors
-  obtain ⟨cG', hcG'L, hcG'R⟩ := E19NearBlock.bipartite_edge_coloring G' F hG'_L hG'_R
+  obtain ⟨cG', hcG'L, hcG'R⟩ := E19NearBlock.bipartite_edge_coloring_local G' F hG'_L hG'_R
   have hex_pair : ∀ a ∈ L, a ≠ b → a ∉ LUset → ∃ p ∈ G, a = {p.1, p.2} := by
     intro a ha hab haLU
     obtain ⟨x, hxb, y, hyU, heq⟩ := hclass a ha hab haLU
@@ -2242,7 +2242,7 @@ theorem color_of_small_outside_eq {n k : ℕ} (L : Finset (Finset (Fin n))) (b :
         _ < k := by have := c₀.isLt; omega
     let eim : { c : Fin k // c ∈ im } ≃ Fin im.card := Fintype.equivFinOfCardEq (by simp [Fintype.card_coe])
     let cU' : ↑(LU L b \ I₀) → Fin im.card := fun A => eim ⟨cU A, Finset.mem_image_of_mem cU (Finset.mem_univ A)⟩
-    refine E19NearBlock.color_of_small_outside L b hb hsize hlin hcov I₀ hI₀_sub hI₀_disj_b hI₀_pw ⟨cU', ?_⟩ (by omega)
+    refine E19NearBlock.color_of_small_outside_local L b hb hsize hlin hcov I₀ hI₀_sub hI₀_disj_b hI₀_pw ⟨cU', ?_⟩ (by omega)
     intro A B hne hmeet heq
     exact hcU_prop A B hne hmeet (congrArg Subtype.val (eim.injective heq))
 
@@ -2460,7 +2460,7 @@ theorem color_of_small_outside_plus1 {n k : ℕ} (L : Finset (Finset (Fin n))) (
     have hcU'_prop : ∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → cU' A ≠ cU' B := fun A B hne hmeet heq =>
       hcU_prop A B hne hmeet (congrArg Subtype.val (eim.injective heq))
     by_cases hlt_b : im.card < b.card
-    · exact E19NearBlock.color_of_small_outside L b hb hsize hlin hcov I₀ hI₀_sub hI₀_disj_b hI₀_pw ⟨cU', hcU'_prop⟩ (by omega)
+    · exact E19NearBlock.color_of_small_outside_local L b hb hsize hlin hcov I₀ hI₀_sub hI₀_disj_b hI₀_pw ⟨cU', hcU'_prop⟩ (by omega)
     · have him_eq : im.card = b.card := by omega
       have hUcov'_eq : ∀ c : Fin im.card, UcovOf b cU' c = UcovOf b cU (eim.symm c).1 := by
         intro c; dsimp only [UcovOf, classOf]; congr 1; ext a
@@ -3522,7 +3522,7 @@ theorem u5_color_ge6 {n : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n)
     fun {m k S} b cU c => (classOf cU c).biUnion (fun a => a ∩ (Finset.univ \ b))
   obtain ⟨k, cU, hk6, hc_prop, hnonfull, _⟩ := u5_chi_le_6 L b hb hlin hcov hu5
   by_cases hlt : k + 1 ≤ b.card
-  · exact E19NearBlock.color_of_small_outside L b hb hsize hlin hcov ∅ (Finset.empty_subset _)
+  · exact E19NearBlock.color_of_small_outside_local L b hb hsize hlin hcov ∅ (Finset.empty_subset _)
       (fun _ h => (Finset.notMem_empty _ h).elim) (fun _ h => (Finset.notMem_empty _ h).elim)
       ⟨cU, hc_prop⟩ hlt
   · have hk_eq : k = b.card := by omega
@@ -3903,7 +3903,7 @@ private lemma kempe_unique_free_endpoint {n C : ℕ}
 
 /-- **Vizing's edge-coloring theorem**: any simple graph `E` on `Fin n` (represented as a finset
 of 2-element finsets) with maximum degree `≤ D` admits a proper `(D + 1)`-edge-coloring. -/
-theorem vizing_edge_coloring {n : ℕ} (E : Finset (Finset (Fin n))) (D : ℕ)
+theorem vizing_edge_coloring_local {n : ℕ} (E : Finset (Finset (Fin n))) (D : ℕ)
     (h2 : ∀ e ∈ E, e.card = 2)
     (hdeg : ∀ v : Fin n, (E.filter (fun e => v ∈ e)).card ≤ D) :
     ∃ c : E → Fin (D + 1), ∀ e₁ e₂ : E, e₁ ≠ e₂ → (e₁.1 ∩ e₂.1).Nonempty → c e₁ ≠ c e₂ := by
@@ -4325,7 +4325,7 @@ private lemma card_oddComp_parity {W : Type*} [Fintype W] (G : SimpleGraph W) (U
 If for every `S : Finset V`, the number of odd connected components of `G - S` whose vertices
 all lie in `T` is at most `S.card + d`, then `G` has a matching leaving at most `d` vertices
 of `T` uncovered. -/
-theorem tutte_cover_with_deficiency {V : Type*} [Fintype V] [DecidableEq V]
+theorem tutte_cover_with_deficiency_local {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (T : Finset V) (d : ℕ)
     (htutte : ∀ S : Finset V,
       let GS := ((⊤ : G.Subgraph).deleteVerts (S : Set V)).coe
@@ -4759,7 +4759,7 @@ lemma tutte_quad_bound {V : Type*} [Fintype V] [DecidableEq V]
 /-- **Mendelsohn-Dulmage combination (deficiency ≤ 1)**:
 Given `T ⊆ A` and matchings `M1` covering all of `T` and `M2` leaving at most 1 vertex of `A`
 uncovered, there exists a matching `M` covering all of `T` and leaving at most 1 vertex of `A` uncovered. -/
-theorem mendelsohn_dulmage_one {V : Type*} [Fintype V] [DecidableEq V]
+theorem mendelsohn_dulmage_one_local {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (T A : Finset V) (hTA : T ⊆ A)
     (M1 M2 : G.Subgraph) (hM1 : M1.IsMatching) (hM2 : M2.IsMatching)
     (hcov1 : ∀ v ∈ T, v ∈ M1.verts)
@@ -4981,7 +4981,7 @@ private lemma pair_unique_block {n : ℕ} {L : Finset (Finset (Fin n))}
   have h1 := hlin a ha b hb hne
   omega
 
-private lemma deg_partition {n : ℕ} {L : Finset (Finset (Fin n))}
+private lemma deg_partition_local {n : ℕ} {L : Finset (Finset (Fin n))}
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
     (v : Fin n) :
@@ -5011,7 +5011,7 @@ private lemma deg_partition {n : ℕ} {L : Finset (Finset (Fin n))}
   refine Finset.sum_congr rfl fun e he => ?_
   exact (Finset.card_erase_of_mem (Finset.mem_filter.mp he).2).symm
 
-private lemma deg2_add_large {n : ℕ} {L : Finset (Finset (Fin n))}
+private lemma deg2_add_large_local {n : ℕ} {L : Finset (Finset (Fin n))}
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
@@ -5037,7 +5037,7 @@ private lemma deg2_add_large {n : ℕ} {L : Finset (Finset (Fin n))}
       by_cases h2 : a.card = 2
       · exact Or.inl ⟨⟨haL, h2⟩, hva⟩
       · exact Or.inr ⟨⟨haL, by omega⟩, hva⟩
-  have hpart := deg_partition hlin hcov v
+  have hpart := deg_partition_local hlin hcov v
   change ∑ e ∈ S, (e.card - 1) = n - 1 at hpart
   rw [← hunion, Finset.sum_union hdisj] at hpart
   have hS2 : ∑ e ∈ S2, (e.card - 1) = S2.card := by
@@ -5056,7 +5056,7 @@ private lemma deg2_add_two_t_le {n : ℕ} {L : Finset (Finset (Fin n))}
     (v : Fin n) :
     ((L.filter (fun a => a.card = 2)).filter (fun e => v ∈ e)).card +
       2 * ((L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a)).card ≤ n - 1 := by
-  have hpart := deg2_add_large hsize hlin hcov v
+  have hpart := deg2_add_large_local hsize hlin hcov v
   have hge : 2 * ((L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a)).card ≤
       ∑ a ∈ (L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a), (a.card - 1) := by
     calc 2 * ((L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a)).card
@@ -5240,7 +5240,7 @@ For any complete linear space `(Fin n, L)` with `2 ≤ |L3|` and a slack thresho
 2. EITHER `3 * |L3| ≤ n - |b| + 2` (completely unrestricted `Δ_3` and block intersections!),
    OR `∀ v ∉ b, 2 * |L3| + ∑_{a ∈ L3, v ∈ a} (|a| - 1) ≤ n - |b| + 1`,
 then `L` admits a proper `n`-coloring (extending 1-block-per-color on `L3`). -/
-theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
+theorem color_of_theorem_c_local (n : ℕ) (L : Finset (Finset (Fin n)))
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
@@ -5494,7 +5494,7 @@ theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
         have hrel := hG_deg_rel u
         have hd0 := hd0_le u.1
         dsimp only [L2] at hd0
-        have hpart := deg2_add_large hsize hlin hcov u.1
+        have hpart := deg2_add_large_local hsize hlin hcov u.1
         have hsum_eq : ∑ a ∈ (L.filter (fun a => 3 ≤ a.card)).filter (fun a => u.1 ∈ a), (a.card - 1) =
             ∑ a ∈ L.filter (fun a => 3 ≤ a.card ∧ u.1 ∈ a), (a.card - 1) := by
           congr 1; ext a; simp [and_assoc]
@@ -5504,12 +5504,12 @@ theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
         rw [hV_card]; have := hC1 Bk hBkL hBk3; omega
       -- Step 1: Matching M2 leaving ≤ 1 vertex of A uncovered
       have hM2_ex : ∃ M2 : G.Subgraph, M2.IsMatching ∧ (A.filter (fun u => u ∉ M2.verts)).card ≤ 1 := by
-        refine E19Agent9Tutte.tutte_cover_with_deficiency G A 1 fun S => ?_
+        refine E19Agent9Tutte.tutte_cover_with_deficiency_local G A 1 fun S => ?_
         exact (E19Agent9Tutte.tutte_quad_bound G A (m + K) S (fun u hu => by convert hdeg_A u hu)).1 hC1_Bk
       obtain ⟨M2, hM2, hcovA2⟩ := hM2_ex
       -- Step 2: Matching M1 covering ALL of T (d = 0)
       have hM1_ex : ∃ M1 : G.Subgraph, M1.IsMatching ∧ (T.filter (fun u => u ∉ M1.verts)).card ≤ 0 := by
-        refine E19Agent9Tutte.tutte_cover_with_deficiency G T 0 fun S => ?_
+        refine E19Agent9Tutte.tutte_cover_with_deficiency_local G T 0 fun S => ?_
         by_cases hSne : S.Nonempty
         · have h2m : 2 * m ≤ Fintype.card V := by omega
           exact (E19Agent9Tutte.tutte_quad_bound G T m S (fun u hu => by convert hdeg_T u hu)).2 hSne h2m
@@ -5702,7 +5702,7 @@ theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
           Finset.card_pos.mpr ⟨u, Finset.mem_filter.mpr ⟨hu, hnot⟩⟩
         omega
       -- Step 3: Combine M1 and M2 via Mendelsohn-Dulmage!
-      obtain ⟨M, hM, hM_T, hM_A⟩ := E19Agent9Tutte.mendelsohn_dulmage_one G T A hTA M1 M2 hM1 hM2 hcovT1' hcovA2
+      obtain ⟨M, hM, hM_T, hM_A⟩ := E19Agent9Tutte.mendelsohn_dulmage_one_local G T A hTA M1 M2 hM1 hM2 hcovT1' hcovA2
       -- Step 4: Extract matching edge set Nk ⊆ E and update E' = E \ Nk
       let Nk : Finset (Finset (Fin n)) := E.filter (fun e => ∃ (u w : V), M.Adj u w ∧ e = {u.1, w.1})
       have hNk_sub_E : Nk ⊆ E := Finset.filter_subset _ _
@@ -5879,7 +5879,7 @@ theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
   have h2E : ∀ e ∈ E, e.card = 2 := fun e he => hL2_2 e (hEL2 he)
   have hdegE : ∀ v : Fin n, (E.filter (fun e => v ∈ e)).card ≤ D := by
     intro v; have := hPhi v; rw [hrm v, add_zero] at this; exact this
-  obtain ⟨cE, hcE⟩ := vizing_edge_coloring E D h2E hdegE
+  obtain ⟨cE, hcE⟩ := vizing_edge_coloring_local E D h2E hdegE
   have hL_split : ∀ a ∈ L, a ∈ L3 ∨ a ∈ L2 := by
     intro a ha
     have hge := hsize a ha
@@ -6097,7 +6097,7 @@ theorem color_of_vizing_on_core {n k : ℕ} (hn : 0 < n) (L M : Finset (Finset (
     have := hviz v
     dsimp only [D]
     omega
-  obtain ⟨c2, hc2⟩ := E19Agent9.vizing_edge_coloring E2 D hE2_2 hE2_deg
+  obtain ⟨c2, hc2⟩ := E19Agent9.vizing_edge_coloring_local E2 D hE2_2 hE2_deg
   let L3 := L.filter fun b => 3 ≤ b.card
   refine ⟨fun A =>
     if h3 : 3 ≤ A.1.card then
@@ -6143,7 +6143,7 @@ theorem color_u4_ge7 {n : ℕ} (L : Finset (Finset (Fin n))) (b : Finset (Fin n)
     (hu4 : (Finset.univ \ b).card = 4)
     (hb7 : 7 ≤ b.card) :
     ∃ c : L → Fin n, ∀ A B : L, A ≠ B → (A.1 ∩ B.1).Nonempty → c A ≠ c B := by
-  refine E19NearBlock.color_by_u_bound (D := 5) L b hb hsize hlin hcov ?_ (by omega)
+  refine E19NearBlock.color_by_u_bound_local (D := 5) L b hb hsize hlin hcov ?_ (by omega)
   intro s hs2 hsu
   rw [hu4] at hsu ⊢
   interval_cases s <;> decide
@@ -6266,7 +6266,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
     omega
   -- Step 4: Close |L3| = 3 unconditionally via Theorem C-Sharp (K = 1)
   by_cases hm3 : (L.filter fun b => 3 ≤ b.card).card = 3
-  · refine E19Agent9.color_of_theorem_c n L hsize hlin hcov (by omega) 1 (by omega)
+  · refine E19Agent9.color_of_theorem_c_local n L hsize hlin hcov (by omega) 1 (by omega)
       (Or.inl (by omega)) ?_ ?_
     · intro b hb _; have := hle7 b hb; omega
     · intro b hb _; left; have := hle7 b hb; omega
@@ -6306,7 +6306,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
             2 * (L.filter fun a => 3 ≤ a.card).card +
               ∑ a ∈ L.filter (fun a => 3 ≤ a.card ∧ v ∈ a), (a.card - 1) ≤ 12 - b.card + 1)
     · obtain ⟨K, hK1, hK, hC1, hC2⟩ := hThmC
-      exact E19Agent9.color_of_theorem_c 12 L hsize hlin hcov (by omega) K hK1 hK hC1 hC2
+      exact E19Agent9.color_of_theorem_c_local 12 L hsize hlin hcov (by omega) K hK1 hK hC1 hC2
     · have hMpack : ∃ S' ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S') ∧
           (∀ a ∈ S', 12 ≤ ((S'.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
           ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k),

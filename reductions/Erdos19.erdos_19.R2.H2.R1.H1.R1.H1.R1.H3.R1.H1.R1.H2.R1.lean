@@ -7,12 +7,12 @@ import Mathlib.Logic.Relation
 # Reduction `Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1` (`n = 13`, `55 ≤ |L|`, `|⋃ L₃| ≤ 11`)
 
 Analytically closes inside `main`:
-1. All `|L₃| = 4` spaces with `max|b| ≤ 4` via `OptMCVC.hypergraph_efl_of_card_large_half` (`2*4 + 4 + 1 = 13`).
+1. All `|L₃| = 4` spaces with `max|b| ≤ 4` via `OptMCVCPort.hypergraph_efl_of_card_large_half` (`2*4 + 4 + 1 = 13`).
 2. All `|L₃| ≤ 5` spaces containing a block `B₀` with `|L₃| + 1 ≤ |B₀|` (closing ALL `|L₃| = 4, max|b| ∈ {5, 6}`
    and ALL `max|b| = 6`, since a `6`-block with `|L₃| ≥ 6` exceeds pair budget `23`) via `E19H2Analytic.color_of_large_block_cone`.
 3. All `2`-colorable `L₃` spaces via `E19H2Analytic.color_of_two_coloring_cone` (uniform alternating path matching on `Cone`).
 4. All spaces admitting a maximal peeled critical core `M ⊆ L` and a Peeled Match-Absorb-Fournier witness
-   (`E19H4Core.color_of_match_absorb_fournier`).
+   (`E19H4CorePort.color_of_match_absorb_fournier`).
 
 Splits the remaining `55 ≤ |L|`, `5 ≤ |L₃| ≤ 11`, `max|b| ≤ 5`, `¬ 2-colorable`, `NoMAF` core into four clean disjoint sub-leaves:
 - `H1`: `|⋃ L₃| ≤ 9`;
@@ -21,7 +21,7 @@ Splits the remaining `55 ≤ |L|`, `5 ≤ |L₃| ≤ 11`, `max|b| ≤ 5`, `¬ 2-
 - `H4`: `|⋃ L₃| = 11` and `∀ b ∈ L, b.card ≤ 4`.
 -/
 
-namespace OptMCVC
+namespace OptMCVCPort
 
 open Finset
 open scoped Classical
@@ -3668,9 +3668,9 @@ theorem hypergraph_efl_of_card_large_half {n : ℕ}
 
 end
 
-end OptMCVC
+end OptMCVCPort
 
-namespace E19Fournier
+namespace E19FournierPort
 
 open Finset Classical
 
@@ -4784,10 +4784,10 @@ theorem exists_matching_covering_of_deg_ge_card {n : ℕ}
           · obtain ⟨e, heM', hve⟩ := hM'cov v (Finset.mem_erase.mpr ⟨hvu, hv⟩)
             exact ⟨e, Finset.mem_insert_of_mem heM', hve⟩
 
-end E19Fournier
+end E19FournierPort
 
 
-namespace E19H4Core
+namespace E19H4CorePort
 
 open Finset
 open scoped Classical
@@ -4924,7 +4924,7 @@ theorem color_of_match_absorb_fournier
     rw [hG_inc v] at hve
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩
   obtain ⟨colR, hcolR⟩ :=
-    E19Fournier.fournier_edge_coloring G_rem (13 - k) hG2 hGdeg hGforest
+    E19FournierPort.fournier_edge_coloring G_rem (13 - k) hG2 hGdeg hGforest
   let col : M → Fin 13 := fun e =>
     if h3 : 3 ≤ e.1.card then
       ⟨(c3 ⟨e.1, Finset.mem_filter.mpr ⟨hML e.2, h3⟩⟩).1, by
@@ -5008,7 +5008,7 @@ theorem color_of_match_absorb_fournier
             fun h => hne_val (congrArg (fun z : G_rem => z.1) h)
           exact hcolR ⟨A.1, hAG⟩ ⟨B.1, hBG⟩ hneG ⟨v, hvAB⟩ hceq
 
-end E19H4Core
+end E19H4CorePort
 
 namespace E19H2Analytic
 
@@ -5364,7 +5364,7 @@ theorem color_of_two_coloring_cone (L : Finset (Finset (Fin 13)))
     obtain ⟨u, v, huv, rfl⟩ := Finset.card_eq_two.mp hc.1
     have huC : u ∈ Cone := hc.2 (Finset.mem_insert_self u {v})
     exact pair_mem_L2_of_cone L hsize hcov huv (Finset.mem_sdiff.mp huC).2
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 2 colL N hcolL ?_ ?_ ?_ ?_
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 2 colL N hcolL ?_ ?_ ?_ ?_
   · intro c e₁ h₁ e₂ h₂ hne
     dsimp only [N] at h₁ h₂; split_ifs at h₁ h₂
     · exact hN0m e₁ h₁ e₂ h₂ hne
@@ -5548,7 +5548,7 @@ lemma exists_adaptive_matchings (E0 : Finset (Finset (Fin 13)))
       change T.card ≤ (Erem.filter fun e => v ∈ e ∧ e ⊆ Finset.univ \ Fl).card
       omega
     obtain ⟨Ml, hMlE, hMlU, hMlmatch, hMlcov⟩ :=
-      E19Fournier.exists_matching_covering_of_deg_ge_card Erem hErem2 T.card U T rfl hTU hTdeg
+      E19FournierPort.exists_matching_covering_of_deg_ge_card Erem hErem2 T.card U T rfl hTU hTdeg
     let M : Fin (t + 1) → Finset (Finset (Fin 13)) := fun j =>
       if h : j.1 < t then M' ⟨j.1, h⟩ else Ml
     have hM_cast : ∀ j : Fin t, M j.castSucc = M' j := fun j => by
@@ -5805,7 +5805,7 @@ theorem color_of_large_block_cone (L : Finset (Finset (Fin 13)))
         omega
     exact ⟨hUcase, hCcase, hall⟩
   -- Step 4: Finish by color_of_match_absorb_fournier!
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize m colL N hcolL ?_ ?_ ?_ ?_
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize m colL N hcolL ?_ ?_ ?_ ?_
   · intro c e₁ h₁ e₂ h₂ hne
     dsimp only [N] at h₁ h₂; split_ifs at h₁ h₂ with hc
     · exact hMr_match ⟨c.1, hc⟩ e₁ h₁ e₂ h₂ hne
@@ -5979,7 +5979,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
       exact E19H2Analytic.color_of_large_block_cone L hsize hlin hcov (by omega)
         ⟨B0, Finset.mem_filter.mpr ⟨hB0L, by omega⟩, by omega⟩
     · push Not at hbig5
-      refine OptMCVC.hypergraph_efl_of_card_large_half L hsize hlin
+      refine OptMCVCPort.hypergraph_efl_of_card_large_half L hsize hlin
         (by change 2 ≤ (L.filter fun b => 3 ≤ b.card).card; omega) ?_
       intro B hB
       have hB4 : B.card ≤ 4 := by have := hbig5 B (Finset.mem_filter.mp hB).1; omega
@@ -6005,7 +6005,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
     exact E19H2Analytic.color_of_two_coloring_cone L hsize hlin hcov hW11 c3 hc3
   -- Step 4: Extract maximal peeled critical core M and close Peeled Match-Absorb-Fournier cases
   obtain ⟨S, hSL, hSL3, hSdeg, _, _, _⟩ := hcore
-  obtain ⟨M, hML, hSM, hMdeg, hMext⟩ := E19H4Core.exists_maximal_peeled_core L S hSL hSdeg
+  obtain ⟨M, hML, hSM, hMdeg, hMext⟩ := E19H4CorePort.exists_maximal_peeled_core L S hSL hSdeg
   have hML3 : ∀ a ∈ L, 3 ≤ a.card → a ∈ M := fun a ha h3 => hSM (hSL3 a ha h3)
   by_cases hMAF : ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)
       (N : Fin k → Finset (Finset (Fin 13))),
@@ -6022,7 +6022,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
         ∃ x ∈ B, (((M.filter fun e => e.card = 2) \ Finset.univ.biUnion N).filter
           fun e => x ∈ e ∧ e ⊆ B).card ≤ 1
   · obtain ⟨k, c3, N, hc3, hNmatch, hNL3, hdeg, hforest⟩ := hMAF
-    exact hMext (E19H4Core.color_of_match_absorb_fournier L M hML hsize k c3 N hc3 hNmatch hNL3 hdeg hforest)
+    exact hMext (E19H4CorePort.color_of_match_absorb_fournier L M hML hsize k c3 N hc3 hNmatch hNL3 hdeg hforest)
   have hMpack : ∃ M' ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ M') ∧
       (∀ a ∈ M', 13 ≤ ((M'.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
       ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)

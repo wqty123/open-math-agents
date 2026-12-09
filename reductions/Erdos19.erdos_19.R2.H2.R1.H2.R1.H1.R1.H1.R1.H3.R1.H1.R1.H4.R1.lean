@@ -10,7 +10,7 @@ Analytically closes inside `main`:
 1. All `3`-colorable (hence also `1`- and `2`-colorable) `L₃` spaces on `12 ≤ |⋃ L₃|` unconditionally
    (`E19H4Analytic.color_of_three_coloring_w12` via optimal matching absorption, block-splitting, and Fournier's theorem).
 2. All spaces admitting a maximal peeled critical core `M ⊆ L` and a Peeled Match-Absorb-Fournier witness
-   (`E19H4Core.color_of_match_absorb_fournier`).
+   (`E19H4CorePort.color_of_match_absorb_fournier`).
 
 Splits the remaining `55 ≤ |L|`, `6 ≤ |L₃| ≤ 11`, `max|b| ≤ 5`, `12 ≤ |⋃ L₃|`, `¬ 3-colorable`, `NoMAF` core into four clean disjoint sub-leaves:
 - `H1`: `L₃` is `4`-colorable (`χ'(L₃) = 4`);
@@ -19,7 +19,7 @@ Splits the remaining `55 ≤ |L|`, `6 ≤ |L₃| ≤ 11`, `max|b| ≤ 5`, `12 �
 - `H4`: `L₃` is not `5`-colorable (`χ'(L₃) ≥ 6`) and `|⋃ L₃| = 13`.
 -/
 
-namespace OptMCVC
+namespace OptMCVCPort
 
 open Finset
 open scoped Classical
@@ -3666,9 +3666,9 @@ theorem hypergraph_efl_of_card_large_half {n : ℕ}
 
 end
 
-end OptMCVC
+end OptMCVCPort
 
-namespace E19Fournier
+namespace E19FournierPort
 
 open Finset Classical
 
@@ -4782,10 +4782,10 @@ theorem exists_matching_covering_of_deg_ge_card {n : ℕ}
           · obtain ⟨e, heM', hve⟩ := hM'cov v (Finset.mem_erase.mpr ⟨hvu, hv⟩)
             exact ⟨e, Finset.mem_insert_of_mem heM', hve⟩
 
-end E19Fournier
+end E19FournierPort
 
 
-namespace E19H4Core
+namespace E19H4CorePort
 
 open Finset
 open scoped Classical
@@ -4922,7 +4922,7 @@ theorem color_of_match_absorb_fournier
     rw [hG_inc v] at hve
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩
   obtain ⟨colR, hcolR⟩ :=
-    E19Fournier.fournier_edge_coloring G_rem (13 - k) hG2 hGdeg hGforest
+    E19FournierPort.fournier_edge_coloring G_rem (13 - k) hG2 hGdeg hGforest
   let col : M → Fin 13 := fun e =>
     if h3 : 3 ≤ e.1.card then
       ⟨(c3 ⟨e.1, Finset.mem_filter.mpr ⟨hML e.2, h3⟩⟩).1, by
@@ -5006,7 +5006,7 @@ theorem color_of_match_absorb_fournier
             fun h => hne_val (congrArg (fun z : G_rem => z.1) h)
           exact hcolR ⟨A.1, hAG⟩ ⟨B.1, hBG⟩ hneG ⟨v, hvAB⟩ hceq
 
-end E19H4Core
+end E19H4CorePort
 
 namespace E19H4Analytic
 
@@ -5646,7 +5646,7 @@ private lemma color_of_three_max_matching (L : Finset (Finset (Fin 13)))
       · exact hx_unm c a ha hza
       · exact hy_unm c a ha hza
     exact hno_add c {x, y} heL (Finset.card_pair hxy) hdisjV heNotU hdisjM
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 3 c3 N
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 3 c3 N
     hc3 hNmatch hNL3 ?_ ?_
   · intro v
     by_cases hvu : v = u
@@ -5880,7 +5880,7 @@ private lemma color_of_three_Ia (L : Finset (Finset (Fin 13)))
         exact ⟨{u, ws j}, Finset.mem_singleton_self _, Finset.mem_insert_self _ _⟩
       rw [this, Finset.card_univ, Fintype.card_fin]
     omega
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 6 c6 N
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 6 c6 N
     hc6 hNmatch hNL3 ?_ ?_
   · intro v
     by_cases hvu : v = u
@@ -6171,7 +6171,7 @@ private lemma color_of_three_Ib (L : Finset (Finset (Fin 13)))
       have h3 : 3 ≤ (Finset.univ.filter fun c : Fin 5 => ∃ e ∈ N c, a ∈ e).card :=
         (by decide : ({(0 : Fin 5), 3, 4} : Finset (Fin 5)).card = 3) ▸ Finset.card_le_card hsub
       omega
-    refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 5 c5 N
+    refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 5 c5 N
       hc5 hNmatch hNL3 ?_ ?_
     · intro v
       by_cases hvu : v = u
@@ -6297,7 +6297,7 @@ private lemma color_of_three_Ib (L : Finset (Finset (Fin 13)))
       have h1 : 1 ≤ (Finset.univ.filter fun c : Fin 5 => ∃ e ∈ N c, a ∈ e).card :=
         Finset.card_pos.mpr ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, {u, a}, by simp [N], Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩⟩
       omega
-    refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 5 c5 N
+    refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 5 c5 N
       hc5 hNmatch hNL3 ?_ ?_
     · intro v
       by_cases hvu : v = u
@@ -6585,7 +6585,7 @@ private lemma color_of_three_Ic (L : Finset (Finset (Fin 13)))
         Finset.card_pos.mpr ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, {u, w0}, by simp [N],
           hveq ▸ Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩⟩
       omega
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 5 c5 N
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 5 c5 N
     hc5 hNmatch hNL3 ?_ ?_
   · intro v
     by_cases hvu : v = u
@@ -6925,7 +6925,7 @@ private lemma color_of_three_IIa (L : Finset (Finset (Fin 13)))
       · have hv0 : v ∈ P 0 := by by_contra h; exact hva (hall0 v hvW h)
         have hv1 : v ∈ P 1 := by by_contra h; exact hvb (hall1 v hvW h)
         exact (card_sdiff_le_self _ _).trans (hdeg8_of 0 1 (by decide) v hv0 hv1)
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 4 c4 N
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 4 c4 N
     hc4 hNmatch hNL3 ?_ ?_
   · intro v; by_cases hvu : v = u
     · subst hvu; omega
@@ -7263,7 +7263,7 @@ private lemma color_of_three_IIb (L : Finset (Finset (Fin 13)))
             (by decide : ({(2 : Fin 4), 3} : Finset (Fin 4)).card = 2) ▸ Finset.card_le_card hsub
           omega
       · exact (card_sdiff_le_self _ _).trans (by omega)
-  refine E19H4Core.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 4 c4 N
+  refine E19H4CorePort.color_of_match_absorb_fournier L L (Finset.Subset.refl L) hsize 4 c4 N
     hc4 hNmatch hNL3 ?_ ?_
   · intro v; by_cases hvu : v = u
     · subst hvu; omega
@@ -7528,7 +7528,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H2_R1
     exact E19H4Analytic.color_of_three_coloring_w12 L hsize hlin hcov hle5 hW12 c3 hc3
   -- Step 2: Extract maximal peeled critical core M and close Peeled Match-Absorb-Fournier cases
   obtain ⟨S, hSL, hSL3, hSdeg, _, _, _⟩ := hcore
-  obtain ⟨M, hML, hSM, hMdeg, hMext⟩ := E19H4Core.exists_maximal_peeled_core L S hSL hSdeg
+  obtain ⟨M, hML, hSM, hMdeg, hMext⟩ := E19H4CorePort.exists_maximal_peeled_core L S hSL hSdeg
   have hML3 : ∀ a ∈ L, 3 ≤ a.card → a ∈ M := fun a ha h3 => hSM (hSL3 a ha h3)
   by_cases hMAF : ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)
       (N : Fin k → Finset (Finset (Fin 13))),
@@ -7545,7 +7545,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H2_R1
         ∃ x ∈ B, (((M.filter fun e => e.card = 2) \ Finset.univ.biUnion N).filter
           fun e => x ∈ e ∧ e ⊆ B).card ≤ 1
   · obtain ⟨k, c3, N, hc3, hNmatch, hNL3, hdeg, hforest⟩ := hMAF
-    exact hMext (E19H4Core.color_of_match_absorb_fournier L M hML hsize k c3 N hc3 hNmatch hNL3 hdeg hforest)
+    exact hMext (E19H4CorePort.color_of_match_absorb_fournier L M hML hsize k c3 N hc3 hNmatch hNL3 hdeg hforest)
   have hMpack : ∃ M' ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ M') ∧
       (∀ a ∈ M', 13 ≤ ((M'.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
       ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)

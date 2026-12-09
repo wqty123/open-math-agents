@@ -20,12 +20,12 @@ unconditionally inside `main`:
    - Closes all `L.card ≤ 19` and all maximal 13-cores `M` with `M.card ≤ 19` (`r = 2` linear-fraction bound);
    - Closes all maximal 13-cores `M` containing no 2-blocks (`r = 3, n = 13 ≤ 14` cutoff);
    - Supplies a `13`-coloring of `L_{≥3}` unconditionally on `Fin 13`, closing all `Δ(G_2) ≤ 3`
-     spaces via Full Theorem A (`E19Agent9.extend_of_deg2_le_three`).
+     spaces via Full Theorem A (`E19Agent9.extend_of_deg2_le_three_local`).
 3. **Universal Pair-Coloring Cone Lift (`E19H1Analytic.cone_lift_of_pair_coloring`)**: via
    Hall's Marriage Theorem, closes every space with a cone vertex `v₀ ∉ ⋃ L_{≥3}` whenever
    `L.card ≤ 30` or `∀ a ∈ L, v₀ ∉ a → 3 ≤ a.card`.
 4. **Peeled-Core Vizing (`E19H2Core.color_of_vizing_on_core`) & Theorem C-Sharp-2
-   (`E19Agent9.color_of_theorem_c`)**: closes all spaces with `χ'(L_{≥3}) + Δ(G_2(M)) + 1 ≤ 13`,
+   (`E19Agent9.color_of_theorem_c_local`)**: closes all spaces with `χ'(L_{≥3}) + Δ(G_2(M)) + 1 ≤ 13`,
    all `55 ≤ L.card` spaces with `|L_{≥3}| = 3`, and the full Theorem C-Sharp-2 region on `Fin 13`.
 
 Splits the remaining pruned core into four clean sub-hypotheses:
@@ -3290,7 +3290,7 @@ private lemma kempe_unique_free_endpoint {n C : ℕ}
 
 /-- **Vizing's edge-coloring theorem**: any simple graph `E` on `Fin n` (represented as a finset
 of 2-element finsets) with maximum degree `≤ D` admits a proper `(D + 1)`-edge-coloring. -/
-private theorem vizing_edge_coloring {n : ℕ} (E : Finset (Finset (Fin n))) (D : ℕ)
+private theorem vizing_edge_coloring_local {n : ℕ} (E : Finset (Finset (Fin n))) (D : ℕ)
     (h2 : ∀ e ∈ E, e.card = 2)
     (hdeg : ∀ v : Fin n, (E.filter (fun e => v ∈ e)).card ≤ D) :
     ∃ c : E → Fin (D + 1), ∀ e₁ e₂ : E, e₁ ≠ e₂ → (e₁.1 ∩ e₂.1).Nonempty → c e₁ ≠ c e₂ := by
@@ -3712,7 +3712,7 @@ private lemma card_oddComp_parity {W : Type*} [Fintype W] (G : SimpleGraph W) (U
 If for every `S : Finset V`, the number of odd connected components of `G - S` whose vertices
 all lie in `T` is at most `S.card + d`, then `G` has a matching leaving at most `d` vertices
 of `T` uncovered. -/
-private theorem tutte_cover_with_deficiency {V : Type*} [Fintype V] [DecidableEq V]
+private theorem tutte_cover_with_deficiency_local {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (T : Finset V) (d : ℕ)
     (htutte : ∀ S : Finset V,
       let GS := ((⊤ : G.Subgraph).deleteVerts (S : Set V)).coe
@@ -4146,7 +4146,7 @@ private lemma tutte_quad_bound {V : Type*} [Fintype V] [DecidableEq V]
 /-- **Mendelsohn-Dulmage combination (deficiency ≤ 1)**:
 Given `T ⊆ A` and matchings `M1` covering all of `T` and `M2` leaving at most 1 vertex of `A`
 uncovered, there exists a matching `M` covering all of `T` and leaving at most 1 vertex of `A` uncovered. -/
-private theorem mendelsohn_dulmage_one {V : Type*} [Fintype V] [DecidableEq V]
+private theorem mendelsohn_dulmage_one_local {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) (T A : Finset V) (hTA : T ⊆ A)
     (M1 M2 : G.Subgraph) (hM1 : M1.IsMatching) (hM2 : M2.IsMatching)
     (hcov1 : ∀ v ∈ T, v ∈ M1.verts)
@@ -4575,7 +4575,7 @@ For any 2-graph `E` on `Fin n` with `Δ(E) ≤ 3` and list assignment `avail` sa
 `2 + deg_E(u) + deg_E(v) ≤ 2 * |avail {u, v}|` for every edge `{u, v} ∈ E`,
 `E` admits a proper edge-coloring from `avail` (using Vizing's theorem on 3-regular constant-list
 components / bridgeless leaf-blocks, and reverse-BFS greedy on non-constant-list components). -/
-private theorem list_color_subcubic_edges {n : ℕ} (hn : 0 < n)
+private theorem list_color_subcubic_edges_local {n : ℕ} (hn : 0 < n)
     (hvizing3 : ∀ (E₀ : Finset (Finset (Fin n))),
       (∀ e ∈ E₀, e.card = 2) → (∀ v : Fin n, (E₀.filter (fun e => v ∈ e)).card ≤ 3) →
       ∃ c : E₀ → Fin 4, ∀ e₁ e₂ : E₀, e₁ ≠ e₂ → (e₁.val ∩ e₂.val).Nonempty → c e₁ ≠ c e₂) :
@@ -5289,7 +5289,7 @@ private lemma pair_unique_block {n : ℕ} {L : Finset (Finset (Fin n))}
   have h1 := hlin a ha b hb hne
   omega
 
-private lemma deg_partition {n : ℕ} {L : Finset (Finset (Fin n))}
+private lemma deg_partition_local {n : ℕ} {L : Finset (Finset (Fin n))}
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
     (v : Fin n) :
@@ -5319,7 +5319,7 @@ private lemma deg_partition {n : ℕ} {L : Finset (Finset (Fin n))}
   refine Finset.sum_congr rfl fun e he => ?_
   exact (Finset.card_erase_of_mem (Finset.mem_filter.mp he).2).symm
 
-private lemma deg2_add_large {n : ℕ} {L : Finset (Finset (Fin n))}
+private lemma deg2_add_large_local {n : ℕ} {L : Finset (Finset (Fin n))}
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
@@ -5345,7 +5345,7 @@ private lemma deg2_add_large {n : ℕ} {L : Finset (Finset (Fin n))}
       by_cases h2 : a.card = 2
       · exact Or.inl ⟨⟨haL, h2⟩, hva⟩
       · exact Or.inr ⟨⟨haL, by omega⟩, hva⟩
-  have hpart := deg_partition hlin hcov v
+  have hpart := deg_partition_local hlin hcov v
   change ∑ e ∈ S, (e.card - 1) = n - 1 at hpart
   rw [← hunion, Finset.sum_union hdisj] at hpart
   have hS2 : ∑ e ∈ S2, (e.card - 1) = S2.card := by
@@ -5364,7 +5364,7 @@ private lemma deg2_add_two_t_le {n : ℕ} {L : Finset (Finset (Fin n))}
     (v : Fin n) :
     ((L.filter (fun a => a.card = 2)).filter (fun e => v ∈ e)).card +
       2 * ((L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a)).card ≤ n - 1 := by
-  have hpart := deg2_add_large hsize hlin hcov v
+  have hpart := deg2_add_large_local hsize hlin hcov v
   have hge : 2 * ((L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a)).card ≤
       ∑ a ∈ (L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a), (a.card - 1) := by
     calc 2 * ((L.filter (fun a => 3 ≤ a.card)).filter (fun a => v ∈ a)).card
@@ -5550,7 +5550,7 @@ and slack threshold `K ≥ 1` (`|L3| ≤ K * (2 * K + 1)` or `Δ(L3) ≤ K`), if
    every `bmax ≥ 3`!),
    OR `∀ v ∉ b, 2 * |L3| + ∑_{a ∈ L3, v ∈ a} (|a| - 1) ≤ n - |b| + 1`,
 then `L` admits a proper `n`-coloring (extending 1-block-per-color on `L3`). -/
-private theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
+private theorem color_of_theorem_c_local (n : ℕ) (L : Finset (Finset (Fin n)))
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
@@ -5805,7 +5805,7 @@ private theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
         have hrel := hG_deg_rel u
         have hd0 := hd0_le u.1
         dsimp only [L2] at hd0
-        have hpart := deg2_add_large hsize hlin hcov u.1
+        have hpart := deg2_add_large_local hsize hlin hcov u.1
         have hsum_eq : ∑ a ∈ (L.filter (fun a => 3 ≤ a.card)).filter (fun a => u.1 ∈ a), (a.card - 1) =
             ∑ a ∈ L.filter (fun a => 3 ≤ a.card ∧ u.1 ∈ a), (a.card - 1) := by
           congr 1; ext a; simp [and_assoc]
@@ -5815,12 +5815,12 @@ private theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
         rw [hV_card]; have := hC1 Bk hBkL hBk3; omega
       -- Step 1: Matching M2 leaving ≤ 1 vertex of A uncovered
       have hM2_ex : ∃ M2 : G.Subgraph, M2.IsMatching ∧ (A.filter (fun u => u ∉ M2.verts)).card ≤ 1 := by
-        refine E19Agent9Tutte.tutte_cover_with_deficiency G A 1 fun S => ?_
+        refine E19Agent9Tutte.tutte_cover_with_deficiency_local G A 1 fun S => ?_
         exact (E19Agent9Tutte.tutte_quad_bound G A (m + K) S (fun u hu => by convert hdeg_A u hu)).1 hC1_Bk
       obtain ⟨M2, hM2, hcovA2⟩ := hM2_ex
       -- Step 2: Matching M1 covering ALL of T (d = 0)
       have hM1_ex : ∃ M1 : G.Subgraph, M1.IsMatching ∧ (T.filter (fun u => u ∉ M1.verts)).card ≤ 0 := by
-        refine E19Agent9Tutte.tutte_cover_with_deficiency G T 0 fun S => ?_
+        refine E19Agent9Tutte.tutte_cover_with_deficiency_local G T 0 fun S => ?_
         by_cases hSne : S.Nonempty
         · have h2m : 2 * m ≤ Fintype.card V := by omega
           exact (E19Agent9Tutte.tutte_quad_bound G T m S (fun u hu => by convert hdeg_T u hu)).2 hSne h2m
@@ -6150,7 +6150,7 @@ private theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
           Finset.card_pos.mpr ⟨u, Finset.mem_filter.mpr ⟨hu, hnot⟩⟩
         omega
       -- Step 3: Combine M1 and M2 via Mendelsohn-Dulmage!
-      obtain ⟨M, hM, hM_T, hM_A⟩ := E19Agent9Tutte.mendelsohn_dulmage_one G T A hTA M1 M2 hM1 hM2 hcovT1' hcovA2
+      obtain ⟨M, hM, hM_T, hM_A⟩ := E19Agent9Tutte.mendelsohn_dulmage_one_local G T A hTA M1 M2 hM1 hM2 hcovT1' hcovA2
       -- Step 4: Extract matching edge set Nk ⊆ E and update E' = E \ Nk
       let Nk : Finset (Finset (Fin n)) := E.filter (fun e => ∃ (u w : V), M.Adj u w ∧ e = {u.1, w.1})
       have hNk_sub_E : Nk ⊆ E := Finset.filter_subset _ _
@@ -6327,7 +6327,7 @@ private theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
   have h2E : ∀ e ∈ E, e.card = 2 := fun e he => hL2_2 e (hEL2 he)
   have hdegE : ∀ v : Fin n, (E.filter (fun e => v ∈ e)).card ≤ D := by
     intro v; have := hPhi v; rw [hrm v, add_zero] at this; exact this
-  obtain ⟨cE, hcE⟩ := vizing_edge_coloring E D h2E hdegE
+  obtain ⟨cE, hcE⟩ := vizing_edge_coloring_local E D h2E hdegE
   have hL_split : ∀ a ∈ L, a ∈ L3 ∨ a ∈ L2 := by
     intro a ha
     have hge := hsize a ha
@@ -6430,9 +6430,9 @@ private theorem color_of_theorem_c (n : ℕ) (L : Finset (Finset (Fin n)))
 
 /-- **Full Theorem A (Universal `Δ(G_2) ≤ 3` Extension)**:
 If the large blocks `L3` admit a proper `n`-coloring and every vertex has at most 3 incident
-2-edges (`Δ(G_2) ≤ 3`), then the coloring extends to all of `L` via `list_color_subcubic_edges`
+2-edges (`Δ(G_2) ≤ 3`), then the coloring extends to all of `L` via `list_color_subcubic_edges_local`
 and Vizing's theorem (requiring zero List-Brooks). -/
-private theorem extend_of_deg2_le_three (n : ℕ) (L : Finset (Finset (Fin n)))
+private theorem extend_of_deg2_le_three_local (n : ℕ) (L : Finset (Finset (Fin n)))
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
     (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
@@ -6497,8 +6497,8 @@ private theorem extend_of_deg2_le_three (n : ℕ) (L : Finset (Finset (Fin n)))
     dsimp only [L2, L3] at *
     omega
   obtain ⟨c2, hc2_mem, hc2⟩ :=
-    E19Agent9Subcubic.list_color_subcubic_edges hn_pos
-      (fun E₀ h2E hdeg => vizing_edge_coloring E₀ 3 h2E hdeg)
+    E19Agent9Subcubic.list_color_subcubic_edges_local hn_pos
+      (fun E₀ h2E hdeg => vizing_edge_coloring_local E₀ 3 h2E hdeg)
       L2.card L2 avail rfl h2L2 hdeg3' hlist
   have hc23 : ∀ e ∈ L2, ∀ a ∈ L3, (e ∩ a).Nonempty → c2 e ≠ c3 a := by
     intro e he a ha hmeet hceq
@@ -6650,7 +6650,7 @@ theorem color_of_vizing_on_core {n k : ℕ} (hn : 0 < n) (L M : Finset (Finset (
     have := hviz v
     dsimp only [D]
     omega
-  obtain ⟨c2, hc2⟩ := E19Agent9.vizing_edge_coloring E2 D hE2_2 hE2_deg
+  obtain ⟨c2, hc2⟩ := E19Agent9.vizing_edge_coloring_local E2 D hE2_2 hE2_deg
   let L3 := L.filter fun b => 3 ≤ b.card
   refine ⟨fun A =>
     if h3 : 3 ≤ A.1.card then
@@ -8582,7 +8582,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
       have hb : b ∈ L3 := Finset.mem_filter.mpr ⟨hbL, hb3⟩
       simp only [dif_pos ha, dif_pos hb]
       exact hc ⟨a, ha⟩ ⟨b, hb⟩ (fun h => hne (Subtype.mk.inj h)) hmeet
-    exact E19Agent9.extend_of_deg2_le_three 13 L hsize hlin hcov hdeg3 hcol3
+    exact E19Agent9.extend_of_deg2_le_three_local 13 L hsize hlin hcov hdeg3 hcol3
   have hdeg4 : ∃ v : Fin 13, 4 ≤ (L.filter fun a => a.card = 2 ∧ v ∈ a).card := by
     push Not at hdeg3; obtain ⟨v, hv⟩ := hdeg3; exact ⟨v, by omega⟩
   have hMpack : ∃ S' ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S') ∧
@@ -8620,7 +8620,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
             2 * (L.filter fun a => 3 ≤ a.card).card +
               ∑ a ∈ L.filter (fun a => 3 ≤ a.card ∧ v ∈ a), (a.card - 1) ≤ 13 - b.card + 1)
     · obtain ⟨K, bmax, hK1, hbmax3, hbmax, hK, hC1, hC2⟩ := hThmC
-      exact E19Agent9.color_of_theorem_c 13 L hsize hlin hcov (by omega) K bmax hK1 hbmax3 hbmax hK hC1 hC2
+      exact E19Agent9.color_of_theorem_c_local 13 L hsize hlin hcov (by omega) K bmax hK1 hbmax3 hbmax hK hC1 hC2
     · have hm4 : 4 ≤ (L.filter fun b => 3 ≤ b.card).card := by
         by_contra hlt4
         have hm3 : (L.filter fun b => 3 ≤ b.card).card = 3 := by omega

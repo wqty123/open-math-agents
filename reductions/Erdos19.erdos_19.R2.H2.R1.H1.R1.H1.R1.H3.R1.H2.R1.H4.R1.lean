@@ -8,10 +8,10 @@ import Mathlib.Logic.Relation
 
 Analytically closes inside `main`:
 1. All `|L₃| = 3` spaces (for `max|b| ≤ 5`) and all `|L₃| = 4` spaces (for `max|b| ≤ 4`)
-   unconditionally via Optimal Matching-Completion + Vizing (`OptMCVC.hypergraph_efl_of_card_large_half`).
+   unconditionally via Optimal Matching-Completion + Vizing (`OptMCVCPort.hypergraph_efl_of_card_large_half`).
 2. All spaces admitting a maximal peeled critical core `M ⊆ L` and a **Peeled Match-Absorb-Fournier**
-   witness (`E19H4Core.color_of_match_absorb_fournier`, powered by Fournier's 1973 edge-coloring theorem
-   `E19Fournier.fournier_edge_coloring`): a proper `k`-coloring of `L₃` together with `k`
+   witness (`E19H4CorePort.color_of_match_absorb_fournier`, powered by Fournier's 1973 edge-coloring theorem
+   `E19FournierPort.fournier_edge_coloring`): a proper `k`-coloring of `L₃` together with `k`
    2-edge matchings `N c ⊆ M` (each disjoint from color class `c`) leaving residual 2-edge graph
    `G_rem = G₂(M) \ ⋃ N` with `Δ(G_rem) ≤ 13 - k` and `{v : deg_{G_rem}(v) = 13 - k}` acyclic.
 
@@ -22,7 +22,7 @@ Splits the remaining residual core into four disjoint sub-leaves:
 - `H4`: `max|b| ≤ 3`, `5 ≤ |L₃|`, outside Peeled Match-Absorb-Fournier.
 -/
 
-namespace OptMCVC
+namespace OptMCVCPort
 
 open Finset
 open scoped Classical
@@ -3669,9 +3669,9 @@ theorem hypergraph_efl_of_card_large_half {n : ℕ}
 
 end
 
-end OptMCVC
+end OptMCVCPort
 
-namespace E19Fournier
+namespace E19FournierPort
 
 open Finset Classical
 
@@ -4785,10 +4785,10 @@ theorem exists_matching_covering_of_deg_ge_card {n : ℕ}
           · obtain ⟨e, heM', hve⟩ := hM'cov v (Finset.mem_erase.mpr ⟨hvu, hv⟩)
             exact ⟨e, Finset.mem_insert_of_mem heM', hve⟩
 
-end E19Fournier
+end E19FournierPort
 
 
-namespace E19H4Core
+namespace E19H4CorePort
 
 open Finset
 open scoped Classical
@@ -4925,7 +4925,7 @@ theorem color_of_match_absorb_fournier
     rw [hG_inc v] at hve
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by omega⟩
   obtain ⟨colR, hcolR⟩ :=
-    E19Fournier.fournier_edge_coloring G_rem (13 - k) hG2 hGdeg hGforest
+    E19FournierPort.fournier_edge_coloring G_rem (13 - k) hG2 hGdeg hGforest
   let col : M → Fin 13 := fun e =>
     if h3 : 3 ≤ e.1.card then
       ⟨(c3 ⟨e.1, Finset.mem_filter.mpr ⟨hML e.2, h3⟩⟩).1, by
@@ -5009,7 +5009,7 @@ theorem color_of_match_absorb_fournier
             fun h => hne_val (congrArg (fun z : G_rem => z.1) h)
           exact hcolR ⟨A.1, hAG⟩ ⟨B.1, hBG⟩ hneG ⟨v, hvAB⟩ hceq
 
-end E19H4Core
+end E19H4CorePort
 
 namespace OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1_H1_R1_H3_R1_H2_R1_H4_R1
 
@@ -5130,7 +5130,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
   intro h1 h2 h3 h4 L hsize hlin hcov hcore h14 hL3 hle5 _h3meet hw11
   -- Step 1: Close |L₃| = 3 unconditionally via Opt-MCVC (2 * 3 + 5 + 1 = 12 ≤ 13)
   by_cases hm3 : (L.filter fun b => 3 ≤ b.card).card = 3
-  · refine OptMCVC.hypergraph_efl_of_card_large_half L hsize hlin
+  · refine OptMCVCPort.hypergraph_efl_of_card_large_half L hsize hlin
       (by change 2 ≤ (L.filter fun b => 3 ≤ b.card).card; omega) ?_
     intro B hB
     have hB5 := hle5 B (Finset.mem_filter.mp hB).1
@@ -5139,7 +5139,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
   have hL3_4 : 4 ≤ (L.filter fun b => 3 ≤ b.card).card := by omega
   -- Step 2: Extract maximal peeled critical core M and close Peeled Match-Absorb-Fournier cases
   obtain ⟨S, hSL, hSL3, hSdeg⟩ := hcore
-  obtain ⟨M, hML, hSM, hMdeg, hMext⟩ := E19H4Core.exists_maximal_peeled_core L S hSL hSdeg
+  obtain ⟨M, hML, hSM, hMdeg, hMext⟩ := E19H4CorePort.exists_maximal_peeled_core L S hSL hSdeg
   have hML3 : ∀ a ∈ L, 3 ≤ a.card → a ∈ M := fun a ha h3 => hSM (hSL3 a ha h3)
   by_cases hMAF : ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)
       (N : Fin k → Finset (Finset (Fin 13))),
@@ -5156,7 +5156,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
         ∃ x ∈ B, (((M.filter fun e => e.card = 2) \ Finset.univ.biUnion N).filter
           fun e => x ∈ e ∧ e ⊆ B).card ≤ 1
   · obtain ⟨k, c3, N, hc3, hNmatch, hNL3, hdeg, hforest⟩ := hMAF
-    exact hMext (E19H4Core.color_of_match_absorb_fournier L M hML hsize k c3 N hc3 hNmatch hNL3 hdeg hforest)
+    exact hMext (E19H4CorePort.color_of_match_absorb_fournier L M hML hsize k c3 N hc3 hNmatch hNL3 hdeg hforest)
   have hMpack : ∃ M' ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ M') ∧
       (∀ a ∈ M', 13 ≤ ((M'.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
       ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)
@@ -5184,7 +5184,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
     by_contra hgt
     exact h5 ⟨b, hb, by omega⟩
   by_cases hm4 : (L.filter fun b => 3 ≤ b.card).card = 4
-  · refine OptMCVC.hypergraph_efl_of_card_large_half L hsize hlin
+  · refine OptMCVCPort.hypergraph_efl_of_card_large_half L hsize hlin
       (by change 2 ≤ (L.filter fun b => 3 ≤ b.card).card; omega) ?_
     intro B hB
     have hB4 := hle4 B (Finset.mem_filter.mp hB).1
