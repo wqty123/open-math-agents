@@ -87,3 +87,28 @@ Batch topology rule confirmed by the main-session audit: a `[batch]` may combine
 
 `reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R2.lean` is now locally official-checker accepted (32.6s, peak RSS 7.73GB, audit `OMA_AUDIT_7659d315a7398a8fac70589fd0c92ed9`). It is a dense port of stalled PR #228401 and gives an alternative three-way split of the same non-uniform deficiency-1 leaf already split by the larger `...H1.R1` artifact. Treat it as a backup/alternate frontier rather than part of the minimal tree until the main session decides which split is more promising.
 
+
+## Kahn/bounded-rank applicability check
+
+The upstream Kahn machinery is stronger than initially assumed: `proofs/Erdos19.erdos_19.variants.kahn.R1.H1.lean` and `...H2.lean` are already present in the merged upstream tree, and `proofs/Erdos19.erdos_19.variants.kahn.lean` closes the asymptotic `(1+eps)n` variant by combining them. The useful general statement is:
+
+- for each fixed `q`, every linear hypergraph with edge sizes in `[2,2q]`, maximum degree at most `D`, and lists of size at least `D+D/q` is list-edge-colorable once `D` exceeds a constant depending on `q`;
+- the reduction also contains reusable rank-stratification machinery: large edges greedily, medium edges via bounded-rank coloring, small edges via list coloring with blocked colors removed.
+
+However this is not a direct black-box closure of dense structural H2 (`forall A, A.card < 2r`):
+
+1. `r` is variable and can grow like `sqrt n`; choosing `q=r` makes the Kahn threshold depend on `r`.
+2. In the formal proof the threshold is explicit but enormous: the `uniform_list_coloring` witness contains a term proportional to `(c_exp * gamma_C)^(-6)` with `gamma_C = exp(-24 r^3)`, so it is exponential in `r^3`. Since the leaf only gives roughly `n >= 2r^2-r`, large `r` is not controlled by that threshold.
+3. Fixed `q` only handles edges of uniformly bounded size. Large-but-sublinear edges remain, and crude greedy bounds are too weak by about a factor of two: for edge size `s`, vertex degree in the large-edge subhypergraph is at most about `n/s`, while maximum edge size can still be about `2r`, giving line-graph degree up to roughly `2rn/s`; this exceeds `n` unless `s` is comparable to `r`, reintroducing variable-rank Kahn.
+
+Thus Kahn is highly valuable as a compression/proof component, but it does not bypass the exact structural obstruction. A plausible use is inside a larger exact argument: fixed small-rank buckets or the small-edge part after large/medium edges have been handled, not as a standalone leaf closer.
+
+The original EFL paper (`arXiv:2101.04698v3`) confirms the shape of the remaining difficulty. Its bounded-edge case uses reservoir + nearly perfect coverage + absorption + Vizing/overfull machinery, not Kahn alone. Sections 2.1 and 11 are the relevant mathematical map; the exact `n`-versus-`n+1` improvement is precisely the hard structural part mirrored by our leaves.
+
+## H1.R2 backup-leaf mathematical shape
+
+The three validated backup leaves from `...H1.R2` are strict group-packing improvement obligations. The baseline clusters `insert (L i) (R i)` give saving exactly `sum |R i|`; each leaf asks for one extra saving:
+
+`(sum_i |R i|) < |biUnion G'| - |G'|`.
+
+A merge/split is nontrivial because cross-cluster `Disjoint` in the hypotheses is only disjointness as finsets of blocks, not vertex-disjointness of the blocks themselves. The star hypotheses provide some vertex-disjoint large leaders (`Disjoint (L i0) (L j)`), but do not directly imply that entire clusters can be merged. This is the precise mathematical bottleneck; it is not merely a missing Lean glue proof.
