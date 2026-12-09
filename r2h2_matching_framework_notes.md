@@ -881,3 +881,37 @@ Preliminary witness analysis warns against overcommitting to the simple Galvin/B
 The obstruction is fundamental, not just numerical. Since r1 demand at k8 is6, any edge incident to a degree6 r1 vertex must have list size at least6 for direct Galvin/BKW use. An r1-r3 edge has list size at most5 even with maximal ownership overlap, so it is categorically excluded. Thus strict Galvin would force all r1 hits into r1-r1 or specially color-aligned r1-r2 edges, which is unrealistic for low-q categories. The correct interpretation is narrower: bipartite/Galvin may help a subproblem, but cannot be the whole universal construction.
 
 A useful equivalent formulation is residual edge-coloring: color enough uncovered pair edges with color-compatible matchings so every vertex has at most `13-k` uncolored pair degree. This avoids predetermining exact hit degrees and naturally allows extra hits.
+
+### k8 singleton-backbone decomposition (current strongest structural route)
+
+A new computational/structural decomposition substantially reduces the m11 problem.
+
+Use a proper8 coloring with profile `(2,2,2,1,1,1,1,1)`: three paired colors and five singleton colors. Such refinements are free in principle because splitting independent color classes preserves properness; the structural choice is which three disjoint pairs of triples form the paired colors.
+
+The proposed **singleton backbone lemma** is:
+
+> It is possible to choose the refinement and edge-disjoint pair-edge matchings in the five singleton colors so that:
+>
+> - every replication2 vertex receives at least4 hits;
+> - every replication3 vertex receives at least2 hits;
+> - every replication1 vertex is hit in every singleton color not incident to it.
+
+If this holds, all r2/r3 demand for k8 zero-saturation is already satisfied. An r1 vertex needs6 hits total. It receives5 singleton hits if its unique incident triple is in a paired color, and4 if that triple is singleton. Hence the entire remaining problem is only:
+
+> use the three paired colors to give each r1 vertex one or two additional hits, while avoiding backbone edges.
+
+Thus the large colored b-matching problem reduces to a tiny residual patching problem of at most about `q` to `2q` hit incidences, `q<=6`.
+
+Computational status of the exact backbone CP model:
+
+- 100/100 random depth11 rows feasible;
+- 6139/6139 high-zero-demand rows feasible;
+- backbone size typically16–22 edges;
+- endpoint types are dominated by r2-r3, r2-r2, r1-r3, and r1-r2; r1-r1 is rare, so r2/r3 vertices act as the main reservoir.
+
+This is not yet a proof, but it is a much more structured target than direct k5/k8 MAF. The two natural proof layers are:
+
+1. **Backbone matching-packing lemma** in five dense outside-triple graphs;
+2. **Paired finish lemma**, a small list/matching problem involving only r1 vertices and three size2 color classes.
+
+Important caveat: singleton-only coverage is not enough. In stress rows the demand-capped deficit is typically4–7 incidences, but this is expected and aligns with the unavoidable paired-color demand of r1 vertices. The exact backbone model above already accounts for that split.
