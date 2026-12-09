@@ -1130,3 +1130,9 @@ The all-geometry enumerator and round-robin certificate route only cover the **r
 R1 reports that deterministic library `rr10000-v1` covers all corrected exact5 canonical rows: **2,371,480/2,371,480**, independently validated. Maximum first-hit index is7807, so a fixed13-bit template index suffices. Fixed-width payload is estimated34–45 bits/row depending on `m`, about12.99MB bitpacked for exact5 terminals. The same library covers all300,477 allgeom reduced low-m depth6–8 rows and all but2 of28,679 χ≥6 terminals.
 
 This eliminates terminal coloring/certificate semantics as the exact5 fallback bottleneck. It is not a structural proof or necessary normal form; remaining proof burden is canonical completeness and the reduced-leaf enumeration certificate, plus the upstream reductions that justify the finite leaf scope.
+
+### Independent round-robin certificate spot audit
+
+I independently reimplemented the binary certificate semantics in Python and audited1000 random exact5/m11 records from `rr_exact5_d11.bin`: all1000 valid. Checks included row linearity/support/cost, permutation validity, injective block colors, explicit uncovered-pair scan, vertex properness, and block-incidence avoidance.
+
+One notation detail: the scanner uses `col(uv)=(p(u)+p(v)) mod13` rather than half-sum `(p(u)+p(v))/2`. These are the same round-robin factorization up to multiplication of color labels by2, so this is not a flaw.
