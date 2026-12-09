@@ -415,3 +415,22 @@ Let `D` be total minimum hit demand and `Z` the number of positive-demand vertic
 ### MILP hit-transport prototype
 
 `prototypes/hit_transport_milp.py` is an exact scipy-MILP analyzer for a proposed large-block coloring. It computes vertex excesses, pair degrees, minimum hit demands, support capacities, then maximizes the number of positive-demand vertices receiving an extra hit. On the unique low-degree chi6 example with the computed 6-coloring, it confirms total demand=9, positive-demand vertices=5, transport feasible, but `max_unsat=0` and `saturated_count=5`, exactly the rigid obstruction described above.
+
+## Corrected saturation semantics and stratified exact5 hit statistics
+
+A key semantic correction: the saturated count in `color_of_hit_schedule` includes every vertex whose final pair degree equals `13-k`, including vertices with initial pair degree exactly `13-k` and zero minimum hit demand. Such boundary vertices can avoid saturation only by receiving an otherwise unnecessary hit. Both `prototypes/hit_transport_milp.py` and the new exact joint prototype `prototypes/joint_hit_milp.py` model this correctly.
+
+The joint prototype is a pure scipy MILP for simultaneous large-block coloring and hit assignment. On R1's stratified canonical exact5 sample it reproduces the CP-SAT lower-bound rates closely in only seconds:
+
+| m | valid | rate |
+|---|---:|---:|
+| 6 | 171/195 | 87.7% |
+| 7 | 182/200 | 91.0% |
+| 8 | 186/200 | 93.0% |
+| 9 | 159/200 | 79.5% |
+
+Failure is strongly associated with low overlap/low cost and many private vertices. Average cost is lower for failures in every layer; failures have more degree-1 private vertices and fewer degree-2 vertices. This supports the proposed inverse relation: high chromatic number forces intersection core density, but density consumes incidences and reduces private/low-overlap vertices, lowering hit demand. Low-cost star-like exact5 configurations are the rigid exceptions.
+
+A simple naive slack inequality `(40-W)-D >= Z-2` separates all failures in the sample (every invalid violates it), but some valid configurations also violate it because the inequality ignores the ability to sacrifice colors with empty hit sets. Thus it is a useful rigidity statistic, not a necessary condition. Here `W` is total large-block volume, `D` total minimum demand, and `Z` the number of vertices with pair degree at least 8.
+
+The exact5 failure families are small enough to classify layer-by-layer: in this sample, 24/18/14/41 failures for m=6/7/8/9 respectively. They should not be treated as evidence against the general hit route; rather they are the concrete exception classes for a strict-slack theorem plus finite rigid-case analysis.

@@ -35,7 +35,7 @@ def analyze(blocks, colors, k, n=13):
         forbid.append(bad)
         for c in range(k):
             if c not in bad: vars_.append((v,c))
-    zpos={v:len(vars_)+q for q,v in enumerate([v for v in range(n) if need[v]>0])}
+    zpos={v:len(vars_)+q for q,v in enumerate([v for v in range(n) if deg[v]>=13-k])}
     N=len(vars_)+len(zpos)
     idx={x:i for i,x in enumerate(vars_)}
     A=lil_matrix((len(vars_)+len(zpos)+len(vars_)+len(zpos),N)) if False else None
@@ -61,15 +61,15 @@ def analyze(blocks, colors, k, n=13):
     res=milp(cobj,constraints=LinearConstraint(A,lbs,ubs),bounds=bounds,integrality=integrality)
     if not res.success:
         return dict(feasible=False, xs=xs, deg=deg, need=need, supports=supp, capacities=caps,
-                    total_demand=sum(need), positive_demand=sum(x>0 for x in need))
+                    total_demand=sum(need), positive_demand=sum(x>0 for x in need),saturation_risk=sum(x>=13-k for x in deg))
     y={}
     for (v,c),ii in idx.items():
         if res.x[ii]>.5: y.setdefault(v,[]).append(c)
-    pos=[v for v in range(n) if need[v]>0]
+    pos=[v for v in range(n) if deg[v]>=13-k]
     unsat=[v for v in pos if len(y.get(v,[]))>need[v]]
     sat=[v for v in pos if v not in unsat]
     return dict(feasible=True,xs=xs,deg=deg,need=need,supports=supp,capacities=caps,
-                total_demand=sum(need),positive_demand=len(pos),hits={str(kk):vv for kk,vv in y.items()},
+                total_demand=sum(need),positive_demand=sum(x>0 for x in need),saturation_risk=len(pos),hits={str(kk):vv for kk,vv in y.items()},
                 unsaturated=unsat,saturated=sat,saturated_count=len(sat),max_unsat=len(unsat))
 
 if __name__=='__main__':
