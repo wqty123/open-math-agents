@@ -452,20 +452,28 @@
     "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.lean": {
       "audit": "OMA_AUDIT_213f30e9edb9db22ddb6cdf73e1c0ea3",
       "lean_seconds": 224.3
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean": {
+      "audit": "OMA_AUDIT_e37dd5d6980d93b264c74603a9013905",
+      "time": "6m49.24s",
+      "peak_kb": 8621496
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean": {
+      "audit": "OMA_AUDIT_38b52e8dd8ebbef04919eeb085b71a0f",
+      "time": "6m46.87s",
+      "peak_kb": 8647624
     }
   },
   "counts": {
-    "checker_accepted": 115,
-    "lint_only_or_failed": 3,
+    "checker_accepted": 117,
+    "lint_only_or_failed": 1,
     "proofs": 67,
     "reductions": 51,
     "submitted_parent_excluded": 1
   },
-  "generated_utc": "2026-12-09T19:13:17Z",
+  "generated_utc": "2026-12-09T19:20:31.209554Z",
   "lint_only_or_failed": [
-    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
-    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
-    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean"
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean"
   ],
   "minimal_closure_tree": {
     "artifact_count": 77,
