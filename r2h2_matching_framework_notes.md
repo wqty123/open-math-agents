@@ -967,3 +967,32 @@ For support12 there is an especially rigid reformulation. The replication-zero v
 No direct literature theorem was found that applies verbatim. Vertex/edge-dependent forbidden colors make the problem list-edge-coloring-like, so a generic Vizing+2 theorem is false/unsupported. The relevant literature is on restricted/precolored edge colorings of complete graphs, but the present result needs the specific complement-of-linear-space structure.
 
 This is now the highest-value structural target. If proved, it subsumes the singleton-backbone route for low-m and removes the need for exact5 terminal enumeration in the affected leaves.
+
+### BKW bipartite-cut decomposition (current best proof route)
+
+A promising alternative to a direct forbidden-Vizing fan is to split the pair graph by a vertex cut, color crossing edges with the Borodin--Kostochka--Woodall local list-edge theorem for bipartite graphs, then finish the two small internal parts.
+
+For triple-only full pair graphs, if `q(v)` denotes same-side degree and `a,b` are endpoint replications, BKW's local condition for a crossing edge is automatically satisfied at the higher-replication endpoint and requires at the lower-replication endpoint:
+
+```text
+q(lower-replication endpoint) >= |a-b|.
+```
+
+Computational status:
+
+- In 150/150 random m11 exact5 rows, a balanced 6/7 cut satisfying every crossing-edge BKW inequality exists; moreover a two-stage CP test coloring first crossing edges and then internal edges succeeds in all 150 rows.
+- The same two-stage test succeeds in 100/100 randomly generated linear 11-triple systems not selected for exact5/chromaticity.
+- In targeted support12 exact5 samples, all 50/50 rows had many balanced valid cuts (thousands), but this conflicts with an independent report of 69/100 and needs semantic reconciliation (full pair graph vs core graph/cut balance).
+- For rows with highest random-cut expected badness, exhaustive counts still show roughly1500/1716 balanced cuts are valid; bad cuts cluster because the same low-side vertex concentration makes several edges bad together.
+- Simple replication-parity cuts already satisfy the condition in 43/50 random rows, suggesting a small repair/alteration lemma may suffice.
+
+Important warning: the naive general forbidden-Vizing theorem is false. Counterexamples exist even when `d(v)+#forbidden(v)<k`, edge lists are nonempty, and every forbidden color class is independent. Any proof must use the dense linear-packing geometry or the exact `ld=2l-2` identity, not just vertex slack.
+
+Current proof decomposition:
+
+1. **Cut lemma.** Every relevant triple-only packing has a balanced cut satisfying the local BKW inequalities.
+2. **Crossing lemma.** Apply/port BKW local list-edge-coloring for the bipartite crossing graph.
+3. **Internal completion lemma.** Finish internal edges on the two sides of at most7 vertices using colors still absent at endpoints; smallness may permit a finite extension lemma or custom recoloring.
+4. **Reverse-SDR/fixed-label bridge.** Convert the coloring into MAF input as specified in `reverse_sdr_bridge_spec.md`.
+
+The fixed-label formulation is equivalent up to color permutation. For m<11 the extra `11-m` colors are unrestricted absorber colors and only make these lemmas easier.
