@@ -451,3 +451,9 @@ Minimum achievable saturated-count distribution over the sample is:
 - minimum 12: m6 2.
 
 Most exceptions are near-misses (minimum 3–4). Severe exceptions occur mainly at m6 and have star-like low-cost structure. This suggests a natural hierarchy: generic theorem for minimum <=2; near-misses perhaps handled by relaxing saturated-count to a forest condition; severe star cases classified directly.
+
+### m6 exception structure
+
+All 24 exhaustive m6 hit exceptions have maximum vertex replication 4 or 5. Most are visibly near-star configurations: four or five triples/short blocks share a center, producing the exact chromatic-5 obstruction while forcing many outer vertices to be private. The two worst cases (`minsat=12`) are especially rigid: five triples share a center and the sixth triple is disjoint, with replication distribution either `(r1,r2,r5)=(9,2,1)` or `(11,1,1)` and cost only 12. Thus severe saturation failure is not a diffuse phenomenon; it is concentrated in low-cost near-star critical configurations.
+
+This gives a practical classification principle: high maximum replication creates the chromatic obstruction but also creates many private outer vertices; high overlap among outer vertices reduces demand but requires additional cost/incidence. The borderline cases (`minsat=3/4`) are near-stars with one or two extra overlaps or larger blocks. A finite lemma can likely enumerate these replication patterns once `m` is fixed, without canonical enumeration of all configurations.
