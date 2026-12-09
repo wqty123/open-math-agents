@@ -210,3 +210,16 @@ Thus positive demand for the strict target `pairdeg_residual(v) <= 7` has only f
 | two triples or one 5-block | 8 | 1 | 3 or 4 |
 
 Every two positive-demand vertices have at least one common available color in the worst TT/TT case. Vertices lying in the same large block are nonadjacent in the pair graph, so the demand graph is dense complete-multipartite-like rather than complete. This suggests a finite list-edge-coloring lemma on demand vertices: choose a small number of pair edges with endpoint-compatible colors so every demand is met, after which `5 + residual <= 12` and the Fournier saturated-forest condition is vacuous. The strict 600/600 CP-SAT positives are heuristic evidence for this lemma, but still require independent witness export/checking and are not nonexistence proofs.
+
+## Round-robin factorization MAF route
+
+The proposed K13 round-robin construction is structurally compatible with `E19H4Core.color_of_match_absorb_fournier`, provided “pair edge” means an actual uncovered pair of the completed linear space and each selected edge's endpoints avoid the support of the corresponding large color class:
+
+- K13 has a standard near-1-factorization into 13 rounds; each round is a matching, so any subset assigned to one large color satisfies `hNmatch`.
+- Injecting distinct large colors into distinct rounds makes cross-color matching conflicts irrelevant.
+- Avoiding the color support exactly proves the `hNL3` disjointness condition.
+- The remaining obligations are only the residual-degree bound and the saturated-forest condition.
+
+This is a much smaller existence problem than arbitrary CP-SAT MAF search: for fixed color-support/replication data there are only `13*12*11*10*9 = 154440` color-to-round injections. The reported high yield of valid injections is therefore credible as a structural phenomenon rather than a numerical accident. It also explains the inverse degree/availability tradeoff: vertices in no large block have maximum pair degree but all five colors available; vertices in larger/more numerous large blocks need fewer matching edges but have fewer available colors.
+
+Independent-audit caveat: the exact factorization-search script was not included in the attachments available here, so edge filtering, round-robin indexing, and forest validation could not yet be line-checked. Before treating even positive results as witnesses, export one `(color -> round, selected edges)` witness per configuration and recheck actual-pair membership, support avoidance, residual degrees, and acyclicity independently. If the uniform existence theorem can be proved over replication patterns rather than configurations, this is currently the most promising finite n=13 route.
