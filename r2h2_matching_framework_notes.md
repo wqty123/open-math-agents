@@ -1079,3 +1079,16 @@ support12:  E <= (4/429)*(21/4) = 7/143 < 1.
 ```
 
 Thus the cut lemma becomes substantially easier in the natural k13 residual-empty formulation. Empirically many rows have every balanced cut valid; where they do not, valid cuts still number in the hundreds or thousands. The best valid cuts typically leave only13–15 internal edges with internal maximum degree4–5.
+
+### Internal-completion leads
+
+Two small-graph list-edge-coloring results are potentially useful for the internal sides (each at most7 vertices):
+
+- Häggkvist–Janssen: `chi'_l(K_n) <= n`; in particular `K7` is 7-edge-choosable, so every subgraph of a 7-vertex side is 7-edge-choosable.
+- Juvan–Mohar–Skrekovski: simple subcubic graphs are `10/3`-edge-choosable; in particular edges with lists of size4 outside a max-degree-2 part are colorable.
+
+Computational cut refinement: in 100/100 random m11 exact5 rows there exists a balanced cut satisfying the k13 BKW crossing inequalities **and** such that every internal edge has initial list size at least7. Thus the K7 theorem is a plausible completion tool if cross/internal color-use coupling can be controlled.
+
+A second useful observation: one or two unrestricted spare-color matchings can strip many internal edges before the difficult coloring step. In random samples, after two disjoint maximum matchings the leftover internal graph usually has only4–6 edges and maximum degree2–3, bringing it into the subcubic regime. After one matching the leftover is usually max degree3. This stripping does not improve intrinsic slack, but it reduces the finite completion problem.
+
+The coupling issue is now the main obstruction: coloring internal edges first can consume colors needed for the tight BKW inequality on crossing edges, and coloring crossing first can consume colors needed by K7/subcubic completion. A rigid palette split (crossing10 colors/internal3) is usually infeasible, so the proof needs either a coupled list theorem, localized recoloring/fan argument, or a finite structural lemma exploiting the dense block-generated forbidden patterns.
