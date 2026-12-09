@@ -292,3 +292,7 @@ The relevant exact theorem signatures are:
 - `eventually_edgeColorable_of_many_missing_pairs`
 - `eventually_edgeColorable_of_large_minimum_size`
 - `eventually_large_medium_dichotomy`
+
+## Fundamental completeness barrier for the chi>=6 finite route
+
+The small reverse ancestor closure (50,771 nodes) is encouraging but is not by itself a completeness certificate. The monotonicity direction is unfavorable: adding edges can turn a 5-colorable prefix into a chi>=6 extension, so one cannot prune a prefix merely because it is currently 5-colorable if the goal is to find all chi>=6 terminals. For every canonical node outside the positive ancestor closure, a certificate must prove the universal statement that **no** admissible depth<=11 extension becomes non-5-colorable. This is much stronger than exhibiting the positive branches and may dominate the certificate size/runtime. Therefore the reverse-closure count should be treated as a lower/positive-core estimate, not evidence that the full dead frontier is small. Quantifying distinct canonical children/dead frontier remains essential before investing in a kernel certificate.
