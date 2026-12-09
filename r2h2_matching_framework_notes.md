@@ -378,3 +378,18 @@ For a fixed large-block `k`-coloring, the hit-schedule degree requirement can be
 - exact6 (`k=6`): need `(5,3,2,1,0)` for `x=(0,2,3,4,>=5)`.
 
 Because `x=1` is impossible, for exact5 there is an exact identity `sum_v need_5(v)=52-sum_v min(x(v),4)`. Thus high-overlap configurations are easier, not harder: if every vertex has `x(v)>=4`, no hits are needed at all for the degree bound. The difficult cases are configurations with several low-excess vertices (`x=0,2,3`). This converts strict/MAF existence into a finite excess-distribution plus transport problem. Crude global capacity is not sufficient by itself, but the m=6..11/high-support constraints force substantial overlap; a small enumeration of excess multisets and color-support intersections may be realistic.
+
+## Exact5 hit transport: corrected counting and a plausible coloring-existence route
+
+A counting correction is important: if `x(v)=sum_{B containing v}(|B|-1)`, then `sum_v x(v)=sum_B |B|(|B|-1)`, not `sum_B(|B|-1)`. Thus high-overlap configurations can have very low total hit demand even when total block volume is large. The exact5 positive-demand vertices are still only `x=0,2,3`, so each lies in at most one large block and hence at most one color class. This is exactly the zero-diagonal forbidden-color structure needed by `exists_offdiag_transport`.
+
+For a fixed proper 5-coloring with support sizes `s_i`, the per-color hit capacity is approximately `max(0,8-s_i)`. If all supports are below 8, total capacity is `40-sum_i s_i`, and because same-color blocks are disjoint, `sum_i s_i=sum_B |B|` is coloring-independent. However imbalance can still increase effective capacity once some support exceeds 8: sacrificing one very large support color truncates its capacity at zero while increasing capacity in the other colors. For example five balanced size-6 supports give capacity `5*2=10`; a distribution with one support above 8 can have larger positive total capacity. Thus recoloring toward imbalance is a meaningful optimization, not a contradiction of volume invariance.
+
+This suggests a concrete theorem/proof program:
+
+1. Choose a proper 5-coloring of the large-block intersection graph maximizing a weighted capacity objective such as `sum_i max(0,8-s_i)`, perhaps lexicographically.
+2. Use the fact that every positive-demand vertex is forbidden in at most one color to formulate a small zero-diagonal integral transportation problem. Demand types are only `(x=0)->4`, `(x=2)->2`, `(x=3)->1`.
+3. If the transport problem is solvable, `exists_offdiag_transport` plus `color_of_hit_schedule` finishes without terminal coloring enumeration.
+4. If every proper 5-coloring leaves the transport problem unsolvable, the obstruction should be a rigid/balanced color-critical configuration. Because exact5 means not 4-colorable and `m` is only 6–11, these exceptions may be classifiable using the criticality/matching-complement machinery rather than full canonical enumeration.
+
+The immediate mathematical target is therefore not “show every fixed coloring works” but “show some capacity-maximizing proper coloring works, or classify the rigid exceptions.” A max-flow/Hall theorem may be enough once total/effective capacity is positive because each demand vertex is forbidden in at most one color.
