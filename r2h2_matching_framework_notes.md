@@ -915,3 +915,22 @@ This is not yet a proof, but it is a much more structured target than direct k5/
 2. **Paired finish lemma**, a small list/matching problem involving only r1 vertices and three size2 color classes.
 
 Important caveat: singleton-only coverage is not enough. In stress rows the demand-capped deficit is typically4–7 incidences, but this is expected and aligns with the unavoidable paired-color demand of r1 vertices. The exact backbone model above already accounts for that split.
+
+### Two-stage backbone/finish validation
+
+The backbone decomposition is not merely independently feasible: after fixing the singleton backbone witness, a second small CP model using only the three paired colors was able to finish every residual r1 demand while avoiding all backbone edges.
+
+Current validation:
+
+- 100/100 random depth11 rows: backbone + paired finish feasible;
+- 500/500 high-zero-demand rows: backbone + paired finish feasible;
+- in minimized refinements, at most one r1 vertex owns a singleton triple in all500 high rows; hence residual paired demand is at most about `q+1<=7` incidences there.
+
+This makes the paired finish lemma genuinely small. Its structure is especially simple: for each paired color the allowable edges are just the uncovered pairs inside the seven vertices outside the two disjoint triples. An r1 vertex belongs to at most one paired triple, so at least two of the three paired colors are available to it. In each available paired color it has at least4 uncovered potential partners before backbone avoidance. Backbone edges remove at most5 incident edges total, spread over at least2 available colors.
+
+A plausible proof split is therefore:
+
+1. prove the backbone packing lemma in dense singleton outside graphs;
+2. prove a tiny two/three-color deficiency matching lemma for the remaining r1 vertices.
+
+For the backbone, sequential density is promising: in a singleton color the outside graph has10 vertices, and r1/r2/r3 vertices have initial uncovered degrees at least7/5/3 within it. Even after as many as4 earlier color matchings, an r1 vertex retains at least3 potential partners. The obstruction is matching/Hall structure, not raw degree.
