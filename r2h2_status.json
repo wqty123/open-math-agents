@@ -429,16 +429,26 @@
       "audit": "OMA_AUDIT_646ef1253f0b090d12af718f9b9877d5",
       "lean_seconds": 16.93,
       "peak_rss_bytes": 7480320000
+    },
+    "proofs/Erdos19.erdos_19.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3.lean": {
+      "audit": "OMA_AUDIT_bdc4218117a29f41501cab487f5acc2a",
+      "lean_seconds": 11.43,
+      "peak_rss_bytes": 7403851776
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3.lean": {
+      "audit": "OMA_AUDIT_d1f7b76e080e7160d1cbce071c45bff4",
+      "lean_seconds": 11.1,
+      "peak_rss_bytes": 7421677568
     }
   },
   "counts": {
-    "checker_accepted": 110,
+    "checker_accepted": 112,
     "lint_only_or_failed": 6,
-    "proofs": 65,
+    "proofs": 67,
     "reductions": 51,
     "submitted_parent_excluded": 1
   },
-  "generated_utc": "2026-12-09T18:59:58Z",
+  "generated_utc": "2026-12-09T19:08:10Z",
   "lint_only_or_failed": [
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
@@ -567,7 +577,8 @@
     "2026-12-10: validated backup alternative reduction H1.R1.H1.R2 (ported from stalled PR #228401), 32.6s, peak RSS 7.73GB; it is not yet folded into the minimal tree because H1.R1 already provides the selected split.",
     "2026-12-10: added sparse/dense near-block memory-split chains; dense exact chain independently validated here (max finite H4 11.46GB), sparse chain reported accepted by parent session (max finite H4 about 11.33GB); these replace the >19GB monolithic near-block proofs for submission planning.",
     "Sparse near-block split artifacts are included from the parent session branch; except finite H4, their peak RSS fields are intentionally blank because exact per-file measurements were not independently recorded here.",
-    "Added validated Faber-Harris medium-edge and Brooks-critical structural splits for the R1 exact H2 coloring leaf plus dense twins; Brooks H1 is now proved in both lines using an attributed port of the external pure-kernel Brooks theorem."
+    "Added validated Faber-Harris medium-edge and Brooks-critical structural splits for the R1 exact H2 coloring leaf plus dense twins; Brooks H1 is now proved in both lines using an attributed port of the external pure-kernel Brooks theorem.",
+    "Brooks-critical large-clique branch R2.H3 is now proved vacuous in both R1 exact and dense lines using a formalized nonuniform Fisher/de Bruijn-Erdos incidence-vector bound; only the high-degree branch R2.H2 remains open in that split."
   ],
   "parent_pr": 238721,
   "submission_order": [
@@ -1619,6 +1630,26 @@
       "checker_accepted": true,
       "lean_seconds": 16.93,
       "peak_rss_bytes": 7480320000,
+      "batch_memory_risk": "single_file_gt6g"
+    },
+    {
+      "file": "proofs/Erdos19.erdos_19.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3.lean",
+      "kind": "proof",
+      "depth": 5,
+      "size_bytes": 6548,
+      "checker_accepted": true,
+      "lean_seconds": 11.43,
+      "peak_rss_bytes": 7403851776,
+      "batch_memory_risk": "single_file_gt6g"
+    },
+    {
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3.lean",
+      "kind": "proof",
+      "depth": 7,
+      "size_bytes": 6612,
+      "checker_accepted": true,
+      "lean_seconds": 11.1,
+      "peak_rss_bytes": 7421677568,
       "batch_memory_risk": "single_file_gt6g"
     }
   ],

@@ -162,3 +162,24 @@ The external repo's low-`n` min-rank theorem (`n <= r^2+r-2`) does **not** apply
 ## Canonical-augmentation enumeration note
 
 R1 finite-certificate session reports canonical depth counts `1,2,5,16,54,250,1419,9768,71311,482568` for depths 1--10, with its canonical-augmentation accept rule agreeing with full canonical deduplication at low depth. Conclusion: naive exhaustive matrix certificates are too large unless combined with chromatic/structural pruning or replaced by an argument avoiding per-configuration certificates. Source archives are in this session's attachments; they are useful for finite leaves but not yet a general structural closure.
+
+## Fisher/de Bruijn--Erdos eliminates the Brooks large-clique branch
+
+A direct formal proof of the nonuniform Fisher inequality is now kernel-clean in both Brooks split lines:
+
+- `proofs/Erdos19.erdos_19.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3.lean`, audit `OMA_AUDIT_bdc4218117a29f41501cab487f5acc2a`, 11.4s, peak RSS 7.23GB;
+- dense twin `proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3.lean`, audit `OMA_AUDIT_d1f7b76e080e7160d1cbce071c45bff4`, 11.1s, peak RSS 7.25GB.
+
+The proof is self-contained linear algebra. Incidence vectors of a pairwise-intersecting family in a linear hypergraph are linearly independent over `ℝ`: if a combination vanishes, dotting with each incidence vector and summing the resulting coefficient equations forces all coefficients to vanish. Since the ambient vector space has dimension `n`, any such clique has at most `n` edges. Therefore the `(n+1)`-clique hypothesis in Brooks `R2.H3` is impossible and the branch is vacuous.
+
+This removes the projective-plane-like clique obstruction entirely. In the Brooks-critical decomposition the only remaining unproved branch is `R2.H2`: a critical hypergraph containing at least one strictly high-line-degree block (`degree > n`).
+
+## MAF checker audit forwarded from finite-certificate lane
+
+The independent audit of `check_maf.py` is broadly positive for *finding* MAF witnesses but not for proving their absence:
+
+- the 13-core extraction direction is correct for choosing a critical core containing all large blocks;
+- large-coloring, matching, disjointness, saturation, and saturated-residual-forest constraints align with `E19H4Core.color_of_match_absorb_fournier`;
+- random brute-force checks found no mismatch in the cycle finder.
+
+Caveats: the script is missing `filter_critical.py` in the distributed bundle; `N c` in the Lean theorem is not explicitly restricted to actual pair edges or even syntactically to `M`, so the CP-SAT search is a sound restriction but UNSAT/timeout is not a NoMAF proof; timeout and UNSAT are not distinguished; positive witnesses should be exported and checked by an independent simple checker rather than the same incremental cycle finder. Thus 450/450 positives are strong heuristic evidence that exact-5 high-support candidates usually admit MAF, but not yet a theorem or certificate set.
