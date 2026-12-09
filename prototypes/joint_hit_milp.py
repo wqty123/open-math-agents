@@ -24,7 +24,7 @@ def pairdeg(blocks):
    if (i,j) not in cov:pd[i]+=1;pd[j]+=1
  return pd
 
-def solve_joint(blocks,k=5,time_limit=10):
+def solve_joint(blocks,k=5,time_limit=10,enforce_sat=True,sat_bound=2):
  n=13;m=len(blocks);C=13-k;pd=pairdeg(blocks);need=[max(0,x-C) for x in pd];risk=[x>=C for x in pd];Z=sum(risk)
  # vars x_ac, s_vc, t_vc, ne_c, u_v
  ix={};nn=0
@@ -87,11 +87,11 @@ def solve_joint(blocks,k=5,time_limit=10):
    row(r,need[v],np.inf) # hits >= need+u; for pd=C this means hits >= u
   else: row(r,need[v],np.inf)
  # at most 2 saturated among positive-demand vertices
- if Z>2:
+ if enforce_sat and Z>2:
   r=rowcoef()
   for v in range(n):
    if risk[v]:r[ix[('u',v)]]=1
-  row(r,Z-2,np.inf)
+  row(r,Z-sat_bound,np.inf)
  A=np.array(rows)
  c=np.zeros(nn)
  res=milp(c,constraints=LinearConstraint(A,lo,hi),bounds=Bounds(np.zeros(nn),np.ones(nn)),integrality=np.ones(nn),options={'time_limit':time_limit})

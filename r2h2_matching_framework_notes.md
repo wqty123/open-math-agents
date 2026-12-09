@@ -434,3 +434,20 @@ Failure is strongly associated with low overlap/low cost and many private vertic
 A simple naive slack inequality `(40-W)-D >= Z-2` separates all failures in the sample (every invalid violates it), but some valid configurations also violate it because the inequality ignores the ability to sacrifice colors with empty hit sets. Thus it is a useful rigidity statistic, not a necessary condition. Here `W` is total large-block volume, `D` total minimum demand, and `Z` the number of vertices with pair degree at least 8.
 
 The exact5 failure families are small enough to classify layer-by-layer: in this sample, 24/18/14/41 failures for m=6/7/8/9 respectively. They should not be treated as evidence against the general hit route; rather they are the concrete exception classes for a strict-slack theorem plus finite rigid-case analysis.
+
+### Transport is universal in the stratified sample; only saturation fails
+
+Disabling the `<=2` saturated constraint in the exact joint MILP makes every one of the 97 exact5 sample failures feasible. Thus, within the 795-line stratified sample, there are **zero transport failures**: some proper 5-coloring always admits enough off-diagonal hits. The unresolved mathematical problem is therefore narrower than originally stated: prove/ classify saturation control, not transport existence.
+
+Minimum achievable saturated-count distribution over the sample is:
+
+- exactly valid at <=2: m6 171, m7 182, m8 186, m9 159;
+- minimum 3: m6 6, m7 11, m8 10, m9 13;
+- minimum 4: m6 9, m7 4, m8 4, m9 15;
+- minimum 5: m6 1, m9 11;
+- minimum 6: m7 2, m9 1;
+- minimum 7: m6 2, m9 1;
+- minimum 8: m6 4, m7 1;
+- minimum 12: m6 2.
+
+Most exceptions are near-misses (minimum 3–4). Severe exceptions occur mainly at m6 and have star-like low-cost structure. This suggests a natural hierarchy: generic theorem for minimum <=2; near-misses perhaps handled by relaxing saturated-count to a forest condition; severe star cases classified directly.
