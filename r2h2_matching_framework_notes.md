@@ -1092,3 +1092,21 @@ Computational cut refinement: in 100/100 random m11 exact5 rows there exists a b
 A second useful observation: one or two unrestricted spare-color matchings can strip many internal edges before the difficult coloring step. In random samples, after two disjoint maximum matchings the leftover internal graph usually has only4–6 edges and maximum degree2–3, bringing it into the subcubic regime. After one matching the leftover is usually max degree3. This stripping does not improve intrinsic slack, but it reduces the finite completion problem.
 
 The coupling issue is now the main obstruction: coloring internal edges first can consume colors needed for the tight BKW inequality on crossing edges, and coloring crossing first can consume colors needed by K7/subcubic completion. A rigid palette split (crossing10 colors/internal3) is usually infeasible, so the proof needs either a coupled list theorem, localized recoloring/fan argument, or a finite structural lemma exploiting the dense block-generated forbidden patterns.
+
+### Precolouring-extension perspective
+
+Edwards–Girão–van den Heuvel–Kang–Puleo–Sereni, *Extension from Precoloured Sets of Edges*, gives two highly relevant quantitatives:
+
+- Theorem15: in a bipartite multigraph of maximum degree Δ, any proper precolouring with precoloured degree at most k extends using palette Δ+k.
+- Theorem16: in a general multigraph, palette floor(3Δ/2+k/2) suffices.
+- Theorem18 (BKW general local theorem): arbitrary multigraphs are f-edge-choosable for `f(uv)=max(d(u),d(v))+floor(min(d(u),d(v))/2)`.
+
+Direct application of Theorem18 to the full core pair graph is insufficient: for support13 triple-only, r1/r1 edges have degree10 and list11, while f=15. Even stripping universal matchings does not improve the relevant tradeoff because every stripped color covering a vertex is also removed from later lists.
+
+However Theorem15 explains why the crossing/internal decomposition is quantitatively close. In random valid cuts, `(max crossing degree, max internal degree)` is typically `(6,4)` or `(7,5)`, so their sum is only9–12, leaving1–4 slack within palette13. The missing ingredient is not raw palette count but forbidden-color/list coupling: internal colors are necessarily allowed at their endpoints and therefore can consume colors needed in crossing-edge lists.
+
+Useful extra measurements/observations:
+
+- Best achievable minimum BKW slack over balanced valid cuts is 3 or4 in all tested exact5 and random non-exact5 rows. Thus a stronger structural cut theorem with slack3 may be true, although simple expectation counting only proves slack1 and fails for slack2/3.
+- If internal edges on both sides can be colored using the *same small color set* of size s, then a crossing edge loses at most s colors rather than q_u+q_v. If s=3–4 and cut slack is at least that, internal-first followed by BKW crossing becomes rigorous. This is currently the most promising uncoupling idea.
+- After stripping universal spare matchings, residual internal graphs are often subcubic; Juvan–Mohar–Skrekovski gives a strong list theorem in the subcubic regime. The remaining question is whether the internal color palette can be globally compressed to3–4 colors while respecting block-generated forbidden lists.
