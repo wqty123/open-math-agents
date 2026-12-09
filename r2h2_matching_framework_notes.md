@@ -399,3 +399,11 @@ The immediate mathematical target is therefore not “show every fixed coloring 
 R1's improved packed-Nat checker (`decide +kernel`, round inverse nibble pack, 13-bit supports, 169-bit adjacency, leaf-pruning forest test) achieves about 0.06–0.075s per terminal leaf at 100 leaves per batch, with 1.66GB peak. Extrapolated serial cost for all 28,679 chi>=6 terminals is 30–36 minutes; chunked parallel validation could be minutes-scale. This removes the immediate kernel-runtime impossibility for H3/H4, though chunking/build design remains significant.
 
 Soundness caveat: the benchmark uses full pair completion for residual degree/forest, not peeled critical core `M`. Only 3 of the 28,679 candidates reportedly have pair edges outside the core; those must be handled separately or the checker must model `M` explicitly.
+
+## Unique low-degree chi6 example is an extremal hit-transport exception
+
+The unique low-degree/no-clique6 chi>=6 example is instructive. Its vertex excesses `x(v)` are high: most vertices have `x=6` or more, four vertices have `x=4`, and the outside pure-pair vertex has `x=0`. For `k=6` the hit demands are therefore only `1` at the four `x=4` vertices and `5` at the pure-pair vertex, total demand `9`. In the computed 6-coloring, five color supports have size 6 and one has size 3, so the hit capacities are `(1,1,1,1,1,4)`, also total `9`. Thus the transportation problem is exactly tight.
+
+The transport problem is solvable (there are four symmetric solutions), but every solution gives each positive-demand vertex exactly the minimum number of hits. Consequently all five such vertices have residual degree exactly `13-6=7`, so the saturated-vertex count is 5, violating `color_of_hit_schedule`'s requirement of at most 2 saturated vertices. This is a concrete rigid exception: total capacity equality forces saturation even when transport exists.
+
+This example should be treated as the prototype boundary case for any hit-schedule generalization. A successful theorem likely needs either (a) a strict capacity/demand slack inequality excluding equality, with equality cases classified separately, or (b) a strengthened hit-schedule theorem replacing the at-most-2-saturated condition by a forest/acyclic condition closer to Fournier.
