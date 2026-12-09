@@ -321,3 +321,14 @@ A more plausible structural proof is a Kempe-chain/local-recoloring argument: st
 Support12 and support13 should be treated separately. In support12 there is a pure-pair vertex outside the large-block union; its 12 incident pair edges use 12 distinct colors, making the boundary coloring rigid but potentially enabling reduction/transfer arguments. In support13 every vertex may carry large-block incidence, so there is more flexibility but no forced star boundary.
 
 Even if unproved, the heuristic is valuable as a witness-discovery mechanism. It can directly produce a full completion coloring; terminal validation is then just a properness check. It can also be converted toward MAF data by taking the colors used on large blocks and assigning all pair edges of those colors to the corresponding `N c`. Residual degree then drops by the number of large colors, although the Fournier forest side condition is not automatic. Thus it is a useful search/witness compressor, but not yet a replacement for the MAF theorem or canonical enumeration completeness.
+
+## Strict factorization-MAF as a finite demand-covering problem
+
+The strict `k=5`, residual<=7 objective can be reduced to a very small demand-covering problem. In a complete n=13 linear space, write `x(v)=sum_{B large containing v}(|B|-1)`. Then pair degree is `p(v)=12-x(v)`, and strict residual<=7 requires covering at least `need(v)=max(0,5-x(v))` pair edges incident to `v` by the five large-color matchings. Because only blocks of size <=5 occur in the hard finite range, positive-demand vertices have just a few types:
+
+- `x=0` (no large block): need 5, and all 5 colors are vertex-compatible;
+- one triple (`x=2`): need 3, with 4 compatible colors;
+- one 4-block (`x=3`): need 2, with 4 compatible colors;
+- one 5-block or two triples (`x=4`): need 1, with 4 or 3 compatible colors.
+
+Thus only vertices outside all large blocks must be covered in every color; all other demand types have slack. In the round-robin factorization model, injectivity of color-to-round assignment makes cross-color disjointness automatic. For color c whose large-block union is `U_c`, a round edge is usable exactly when both endpoints lie outside `U_c`; a vertex can be covered by c only if it is outside `U_c`. The inverse demand/availability relation is exact: vertices inside more/larger blocks have lower pair degree and hence lower demand, but fewer compatible colors. This is a finite degree-constrained subgraph / f-factor problem in a union of five near-perfect matchings, and may be amenable to a Hall/max-flow-min-cut proof or a much smaller enumeration over color-support/replication patterns rather than configurations.
