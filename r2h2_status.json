@@ -77,6 +77,35 @@
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.lean": {
       "audit": "OMA_AUDIT_6a69f3828ac9212cf24b36077aada4f6"
     },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H1.lean": {
+      "peak_rss_bytes": 7945689497,
+      "total_check_time": "0:22",
+      "validation": "reported_by_parent_session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H2.lean": {
+      "peak_rss_bytes": 11005853696,
+      "validation": "reported_by_parent_session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H1.lean": {
+      "peak_rss_bytes": 7924214661,
+      "total_check_time": "0:16",
+      "validation": "reported_by_parent_session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H2.lean": {
+      "peak_rss_bytes": 10404558274,
+      "total_check_time": "0:26",
+      "validation": "reported_by_parent_session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H3.lean": {
+      "peak_rss_bytes": 10307921510,
+      "total_check_time": "0:28",
+      "validation": "reported_by_parent_session"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H4.lean": {
+      "peak_rss_bytes": 12165494865,
+      "total_check_time": "6:26",
+      "validation": "reported_by_parent_session"
+    },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.lean": {
       "audit": "OMA_AUDIT_cb831e6425974816a99fe36941e617f0",
       "basis": "accepted earlier in this session"
@@ -157,6 +186,42 @@
     "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.lean": {
       "audit": "OMA_AUDIT_09a3ca0f387987d6843744df679225b7"
     },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H1.lean": {
+      "audit": "OMA_AUDIT_d021b06801382fda1dd50b94cd547ccf",
+      "peak_rss_bytes": 7770075136,
+      "total_check_time": "0:22.65",
+      "validation": "independent_official_checker"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean": {
+      "audit": "OMA_AUDIT_d938ad52ae7acde05d6641689beda48e",
+      "peak_rss_bytes": 10536464384,
+      "total_check_time": "1:07.83",
+      "validation": "independent_official_checker"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.lean": {
+      "audit": "OMA_AUDIT_dedae013fe105a7ccd3ea5a7289f0992",
+      "peak_rss_bytes": 7745437696,
+      "total_check_time": "0:17.97",
+      "validation": "independent_official_checker"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H2.lean": {
+      "audit": "OMA_AUDIT_ca9c9f2582b32ea81f7afe3bcfdb2381",
+      "peak_rss_bytes": 10124574720,
+      "total_check_time": "0:30.24",
+      "validation": "independent_official_checker"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H3.lean": {
+      "audit": "OMA_AUDIT_32d4d37b83716371e33b1bf8741b9239",
+      "peak_rss_bytes": 10125103104,
+      "total_check_time": "0:28.87",
+      "validation": "independent_official_checker"
+    },
+    "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H4.lean": {
+      "audit": "OMA_AUDIT_1db14b7081e2e5022042967ffb4b2f04",
+      "peak_rss_bytes": 11736002560,
+      "total_check_time": "7:12.77",
+      "validation": "independent_official_checker"
+    },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.lean": {
       "audit": "OMA_AUDIT_9878f15be027a4b1cf336d8449d3e272",
       "basis": "accepted earlier in this session"
@@ -207,6 +272,16 @@
       "audit": "OMA_AUDIT_9b59af6b231316335df5feba6d68dab8",
       "lean_seconds": 19.57,
       "total_check_seconds": 26.18
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.lean": {
+      "peak_rss_bytes": 7516192768,
+      "total_check_time": "0:10",
+      "validation": "reported_by_parent_session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.lean": {
+      "peak_rss_bytes": 7516192768,
+      "total_check_time": "0:10",
+      "validation": "reported_by_parent_session"
     },
     "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.H1.R1.lean": {
       "audit": "OMA_AUDIT_38df20c786c56aa48ce7e7a75d4118b9",
@@ -274,6 +349,18 @@
       "audit": "OMA_AUDIT_f1be26a7b8b887a2fb0121db556b74a0",
       "basis": "accepted earlier in this session"
     },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean": {
+      "audit": "OMA_AUDIT_cc8a86228dbef4cdb35265e51175f0db",
+      "peak_rss_bytes": 7361839104,
+      "total_check_time": "0:11.47",
+      "validation": "independent_official_checker"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.lean": {
+      "audit": "OMA_AUDIT_57e31c5c26528dbffd1e26339bf916d9",
+      "peak_rss_bytes": 7367278592,
+      "total_check_time": "0:10.95",
+      "validation": "independent_official_checker"
+    },
     "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean": {
       "audit": "OMA_AUDIT_a3c62ecffdfeeea6885a5cbf01c20bb1",
       "lean_seconds": 32.56,
@@ -303,6 +390,9 @@
       "audit": "OMA_AUDIT_4c15b8e93557331c2b667309f22539fb",
       "basis": "accepted earlier in this session"
     },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R2.lean": {
+      "audit": "OMA_AUDIT_7659d315a7398a8fac70589fd0c92ed9"
+    },
     "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R2.lean": {
       "audit": "OMA_AUDIT_ac2547c301403fb9124c9438d8a67747",
       "basis": "accepted earlier in this session"
@@ -322,19 +412,16 @@
     "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.lean": {
       "audit": "OMA_AUDIT_222fb0253c941001592755fe2dce0c75",
       "basis": "accepted earlier in this session"
-    },
-    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R2.lean": {
-      "audit": "OMA_AUDIT_7659d315a7398a8fac70589fd0c92ed9"
     }
   },
   "counts": {
-    "checker_accepted": 88,
+    "checker_accepted": 104,
     "lint_only_or_failed": 6,
-    "proofs": 51,
-    "reductions": 43,
+    "proofs": 63,
+    "reductions": 47,
     "submitted_parent_excluded": 1
   },
-  "generated_utc": "2026-12-09T18:19:40.104656Z",
+  "generated_utc": "2026-12-09T18:30:11.267660Z",
   "lint_only_or_failed": [
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
@@ -460,7 +547,8 @@
     "lint_only entries are mechanical ports awaiting official checker validation; do not submit them as proofs until individually accepted",
     "submission order must wait for prerequisite parent reductions to merge",
     "batch packaging: [batch] may combine a proof with its direct reduction, but not chained multi-level reductions; files with unknown/high memory risk should be single-file PRs until peak RSS is measured below the 6G batch cap",
-    "2026-12-10: validated backup alternative reduction H1.R1.H1.R2 (ported from stalled PR #228401), 32.6s, peak RSS 7.73GB; it is not yet folded into the minimal tree because H1.R1 already provides the selected split."
+    "2026-12-10: validated backup alternative reduction H1.R1.H1.R2 (ported from stalled PR #228401), 32.6s, peak RSS 7.73GB; it is not yet folded into the minimal tree because H1.R1 already provides the selected split.",
+    "2026-12-10: added sparse/dense near-block memory-split chains; dense exact chain independently validated here (max finite H4 11.46GB), sparse chain reported accepted by parent session (max finite H4 about 11.33GB); these replace the >19GB monolithic near-block proofs for submission planning."
   ],
   "parent_pr": 238721,
   "submission_order": [
@@ -501,6 +589,15 @@
       "size_bytes": 125717
     },
     {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 8,
+      "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.lean",
+      "kind": "reduction",
+      "peak_rss_bytes": 7516192768,
+      "size_bytes": 4413
+    },
+    {
       "batch_memory_risk": "unknown_needs_peak_rss",
       "checker_accepted": true,
       "depth": 8,
@@ -526,6 +623,24 @@
       "kind": "reduction",
       "peak_rss_bytes": null,
       "size_bytes": 20599
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 9,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H1.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 7945689497,
+      "size_bytes": 75557
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 9,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H2.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 11005853696,
+      "size_bytes": 451044
     },
     {
       "batch_memory_risk": "high_file_over_400k",
@@ -573,6 +688,15 @@
       "size_bytes": 6660
     },
     {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 10,
+      "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.lean",
+      "kind": "reduction",
+      "peak_rss_bytes": 7516192768,
+      "size_bytes": 3150
+    },
+    {
       "batch_memory_risk": "unknown_needs_peak_rss",
       "checker_accepted": true,
       "depth": 10,
@@ -607,6 +731,15 @@
       "kind": "reduction",
       "peak_rss_bytes": null,
       "size_bytes": 125753
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 10,
+      "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.lean",
+      "kind": "reduction",
+      "peak_rss_bytes": 7367278592,
+      "size_bytes": 4443
     },
     {
       "batch_memory_risk": "unknown_needs_peak_rss",
@@ -690,6 +823,60 @@
       "size_bytes": 457926
     },
     {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 11,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H1.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 7924214661,
+      "size_bytes": 24917
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 11,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H2.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 10404558274,
+      "size_bytes": 30490
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 11,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H3.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 10307921510,
+      "size_bytes": 30452
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 11,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H4.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 12165494865,
+      "size_bytes": 73971
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 11,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 7770075136,
+      "size_bytes": 75575
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 11,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 10536464384,
+      "size_bytes": 451062
+    },
+    {
       "batch_memory_risk": "unknown_needs_peak_rss",
       "checker_accepted": true,
       "depth": 12,
@@ -751,6 +938,15 @@
       "kind": "reduction",
       "peak_rss_bytes": null,
       "size_bytes": 6696
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 12,
+      "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.lean",
+      "kind": "reduction",
+      "peak_rss_bytes": 7361839104,
+      "size_bytes": 3180
     },
     {
       "batch_memory_risk": "unknown_needs_peak_rss",
@@ -976,6 +1172,42 @@
       "kind": "proof",
       "peak_rss_bytes": null,
       "size_bytes": 457944
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 13,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 7745437696,
+      "size_bytes": 24935
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 13,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H2.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 10124574720,
+      "size_bytes": 30508
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 13,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H3.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 10125103104,
+      "size_bytes": 30470
+    },
+    {
+      "batch_memory_risk": "single_file_over_6g",
+      "checker_accepted": true,
+      "depth": 13,
+      "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H1.R1.H2.R1.H3.R1.H4.lean",
+      "kind": "proof",
+      "peak_rss_bytes": 11736002560,
+      "size_bytes": 73989
     },
     {
       "batch_memory_risk": "unknown_needs_peak_rss",
