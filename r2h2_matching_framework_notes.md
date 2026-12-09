@@ -457,3 +457,19 @@ Most exceptions are near-misses (minimum 3–4). Severe exceptions occur mainly 
 All 24 exhaustive m6 hit exceptions have maximum vertex replication 4 or 5. Most are visibly near-star configurations: four or five triples/short blocks share a center, producing the exact chromatic-5 obstruction while forcing many outer vertices to be private. The two worst cases (`minsat=12`) are especially rigid: five triples share a center and the sixth triple is disjoint, with replication distribution either `(r1,r2,r5)=(9,2,1)` or `(11,1,1)` and cost only 12. Thus severe saturation failure is not a diffuse phenomenon; it is concentrated in low-cost near-star critical configurations.
 
 This gives a practical classification principle: high maximum replication creates the chromatic obstruction but also creates many private outer vertices; high overlap among outer vertices reduces demand but requires additional cost/incidence. The borderline cases (`minsat=3/4`) are near-stars with one or two extra overlaps or larger blocks. A finite lemma can likely enumerate these replication patterns once `m` is fixed, without canonical enumeration of all configurations.
+
+## Factorization-MAF structural assessment
+
+The round-robin formulation is more promising than hit-transport as a universal structural theorem because of a exact incidence tradeoff. In a near-1-factorization of `K13`, the partners of each vertex across the non-idle rounds are precisely all other vertices. Thus, for a fixed vertex `v` and a color/round assignment, a hit in color `i` occurs exactly when the partner of `v` in the assigned round lies outside the color support `S_i` and the corresponding pair is uncovered. Vertices with high large-block replication have few uncovered incident pairs but also low demand; low-replication/private vertices have high demand but many potential partners. This is the desired inverse relation.
+
+A technical correction to keep the model precise: pairs already covered inside large blocks are not completion edges and cannot themselves be colored. Their role is to lower the uncovered pair-degree demand, not to be embedded as colorable pair edges. The actual selectable edges in a large color `i` are uncovered factor edges disjoint from the color support `S_i`.
+
+Useful simplification: because each round/factor is already a matching, one can select **all** valid factor edges in each assigned round; there is no additional within-color matching conflict. Therefore the MAF existence problem is purely the simultaneous round/color assignment problem of maximizing incident valid-edge counts, not a separate matching-search problem. For a pure-pair vertex in the support12 case, the individual existence question even becomes a small system-of-distinct-representatives problem: the other twelve vertices are in one-to-one correspondence with the twelve non-idle rounds, and each color `i` may use exactly the rounds whose partner lies outside `S_i`.
+
+Main obstacle to a universal proof: hit requirements at different vertices are correlated through the same round assignment, and the final saturated-induced subgraph must be acyclic. Nevertheless the severe hit-schedule exceptions (near-star low-cost configurations) are exactly the cases to test first; if factorization-MAF handles them robustly, that is strong evidence for a small Hall/SDR plus replication-pattern proof. A plausible proof skeleton is:
+
+1. classify low-replication demand vertices by replication `(r=0,1,2)`;
+2. use support/cost inequalities to bound their number and incidence arrangement;
+3. prove a round-system SDR lemma for each demand type;
+4. handle the few near-star critical obstruction patterns separately;
+5. verify acyclicity directly or strengthen the degree slack so saturated vertices are rare/structured.
