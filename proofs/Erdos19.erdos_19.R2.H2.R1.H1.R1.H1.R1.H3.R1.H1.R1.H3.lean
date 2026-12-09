@@ -5,7 +5,7 @@ import Mathlib.Logic.Relation
 # Complete Analytic Proof of `Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3`
 
 Closes the `n = 13`, `55 ≤ L.card`, `4 ≤ |L_{≥3}| ≤ 5`, `b_max ≤ 6`, `12 ≤ |⋃ L_{≥3}|` leaf
-completely using Fournier's edge-coloring theorem (`E19Fournier`), a 15-line matching-covering
+completely using Fournier's edge-coloring theorem (`E19FournierProofLocal`), a 15-line matching-covering
 lemma, the universal zero-diagonal transport lemma (`exists_offdiag_transport`), and explicit
 canonical matching tables for the 7 rigid sunflower / `K_5` configurations:
 
@@ -22,7 +22,7 @@ canonical matching tables for the 7 rigid sunflower / `K_5` configurations:
 
 section
 
-namespace E19Fournier
+namespace E19FournierProofLocal
 
 open Finset
 open scoped Classical
@@ -1137,7 +1137,7 @@ theorem exists_matching_covering_of_deg_ge_card {n : ℕ}
           · obtain ⟨e, heM', hve⟩ := hM'cov v (Finset.mem_erase.mpr ⟨hvu, hv⟩)
             exact ⟨e, Finset.mem_insert_of_mem heM', hve⟩
 
-end E19Fournier
+end E19FournierProofLocal
 
 end
 
@@ -1493,7 +1493,7 @@ lemma combine_matchings_fournier (L : Finset (Finset (Fin 13)))
 Given a proper `k`-coloring `colL : L_3 → Fin k` (`1 ≤ k ≤ 12`, supports `S_i`) and target
 subsets `T : Fin k → Finset (Fin 13)` with `Disjoint (T i) (S i)` and `(T i).card + (S i).card ≤ 13 - k`,
 if every `v : Fin 13` satisfies `deg_{L_2}(v) - hits(v) ≤ 13 - k` AND at most `2` vertices achieve
-equality `13 - k`, then `L` is `13`-colorable via `E19Fournier`! -/
+equality `13 - k`, then `L` is `13`-colorable via `E19FournierProofLocal`! -/
 theorem color_of_hit_schedule (L : Finset (Finset (Fin 13)))
     (hsize : ∀ a ∈ L, 2 ≤ a.card)
     {k : ℕ} (hk : k ≤ 12)
@@ -1563,7 +1563,7 @@ theorem color_of_hit_schedule (L : Finset (Finset (Fin 13)))
         change (Ecur.filter fun e => v ∈ e).card ≤ (Ecur.filter fun e => v ∈ e ∧ e ⊆ U0).card + (S i0).card at hind
         omega
       obtain ⟨Mi0, hMi0_E, hMi0_U, hMi0_disj, hMi0_cov⟩ :=
-        E19Fournier.exists_matching_covering_of_deg_ge_card Ecur h2cur T0.card U0 T0 rfl hT0_sub hT0_deg
+        E19FournierProofLocal.exists_matching_covering_of_deg_ge_card Ecur h2cur T0.card U0 T0 rfl hT0_sub hT0_deg
       let M' : Fin k → Finset (Finset (Fin 13)) := fun i => if i = i0 then Mi0 else M i
       have hMi0_disj_prev : ∀ j : Fin k, j ≠ i0 → Disjoint Mi0 (M j) := by
         intro j hne
@@ -1680,7 +1680,7 @@ theorem color_of_hit_schedule (L : Finset (Finset (Fin 13)))
       exact Finset.mem_image.mpr ⟨y, Finset.mem_erase.mpr ⟨hyx, heB hye⟩, heeq.symm⟩
     have hle := (Finset.card_le_card hsub_img).trans Finset.card_image_le
     rw [Finset.card_erase_of_mem hxB] at hle; omega
-  have hrem_col := E19Fournier.fournier_edge_coloring Erem C h2rem hdeg_leC hforest
+  have hrem_col := E19FournierProofLocal.fournier_edge_coloring Erem C h2rem hdeg_leC hforest
   refine combine_matchings_fournier L hsize (by omega) colL hcolL M hML2 ?_ hMdisj hMpair hrem_col
   intro i e heM A hcolA
   have heU := hMsub i e heM
@@ -4430,7 +4430,7 @@ private lemma fournier_of_deg_lt (Erem : Finset (Finset (Fin 13))) (C : ℕ)
     (hC : 1 ≤ C)
     (hdeg_le : ∀ v : Fin 13, (Erem.filter fun e => v ∈ e).card ≤ C - 1) :
     ∃ cR : ↑Erem → Fin C, ∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → cR A ≠ cR B := by
-  refine E19Fournier.fournier_edge_coloring Erem C h2rem (fun v => by have := hdeg_le v; omega) ?_
+  refine E19FournierProofLocal.fournier_edge_coloring Erem C h2rem (fun v => by have := hdeg_le v; omega) ?_
   intro B hBsub ⟨x, hxB⟩
   exfalso
   have hxC := (Finset.mem_filter.mp (hBsub hxB)).2

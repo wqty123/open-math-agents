@@ -2,7 +2,7 @@ import OMAReductions.R_Erdos19_erdos_19_R2_H2_R1_H1_R1
 import Mathlib.Logic.Relation
 
 /-!
-# Reduction of `Erdos19.erdos_19.R1.H1.R1.H3` (large-block asymptotic closure & regime split)
+# Reduction of `Erdos19.erdos_19.R2.H2.R1.H1.R1.H3` (large-block asymptotic closure & regime split)
 
 For any complete linear space `(Fin n, L)` with `n ≥ 13`, all blocks of size `≤ n - 7`, and a
 critical core `S ⊆ L` containing all blocks of size `≥ 3` with intersection degree `≥ n` in `S`,
