@@ -846,3 +846,38 @@ Important limitation: 10/6/4 are only outside-size upper capacities. They do **n
 ### k>5 absorber-color observation
 
 The MAF existential permits `k>5`. With `k=6`, one color is completely free of large-block avoidance. Zero-residual targets become `(r0,r1,r2)=(5,4,2)`. A single free-color hit on every low vertex reduces the constrained-color residual demand exactly to the k=5 targets `(4,3,1)` for support12 hubs, or `(r1,r2)=(3,1)` on support13. More generally extra free colors can absorb difficult vertices/edges before the constrained five colors are used. This makes free colors structurally valuable even though total demand increases. Any structural theorem should quantify over `k` rather than fixing k=5.
+
+### k-refinement tradeoff and Galvin calibration
+
+For triple-only m11, full pair degree is `12-2r`. If `k` colors are used and zero-saturation means residual `<=12-k`, the exact hit demand at replication `r` is
+
+```text
+max(0, k-2r).
+```
+
+Thus increasing `k` does not only increase r1/r2 demand; from `k>=7` it also activates replication3 vertices, and from `k>=9` replication4 vertices. Full-scan total-demand distributions are:
+
+```text
+k5: max18, mean10.74
+k6: max24, mean17.15
+k7: max32, mean27.94
+k8: values38/40/42 only, mean38.73
+k9: values51/52/53
+k10: constant64
+k11: constant77
+```
+
+So k8 is not a small-hit regime; its advantage is purely geometric/list slack. A k8 zero-saturated solution typically needs at least19 edges.
+
+Refinement itself is free: any independent color class can be split, so one may use eight color classes of sizes `(2,2,2,1,1,1,1,1)` after a proper5 coloring. The choice of which disjoint triples are paired is an important structural degree of freedom.
+
+Preliminary witness analysis warns against overcommitting to the simple Galvin/BKW route. In 20 random k8 zero-saturated CP witnesses:
+
+- none of the optimized hit graphs was bipartite;
+- most edges violated the local BKW list-size condition;
+- endpoint degrees often reached7–8 because extra hits are beneficial;
+- color profiles were not always the ideal `(2,2,2,1,1,1,1,1)`.
+
+The obstruction is fundamental, not just numerical. Since r1 demand at k8 is6, any edge incident to a degree6 r1 vertex must have list size at least6 for direct Galvin/BKW use. An r1-r3 edge has list size at most5 even with maximal ownership overlap, so it is categorically excluded. Thus strict Galvin would force all r1 hits into r1-r1 or specially color-aligned r1-r2 edges, which is unrealistic for low-q categories. The correct interpretation is narrower: bipartite/Galvin may help a subproblem, but cannot be the whole universal construction.
+
+A useful equivalent formulation is residual edge-coloring: color enough uncovered pair edges with color-compatible matchings so every vertex has at most `13-k` uncolored pair degree. This avoids predetermining exact hit degrees and naturally allows extra hits.
