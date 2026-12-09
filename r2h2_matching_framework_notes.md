@@ -510,3 +510,12 @@ This gives a much simpler theorem to attempt first. For m11 triple-only support1
 Thus one only needs a small color-compatible subgraph `H` of core pair edges with lower degrees `(3 for r=1, 1 for r=2, 0 otherwise)`, then color its edges with five colors so that each color class is a matching and avoids the corresponding large-block support. Since low-replication vertices are forbidden in at most one or two colors, most candidate edges have several permissible colors. This is a dense-graph/list-edge-coloring problem rather than a transport/capacity problem or a global factorization problem.
 
 The same argument applies to support12 after including the unique replication-zero vertex with requirement 5 hits (pair degree 12), but support13 is the cleanest first case.
+
+### Low-low candidate restriction sharply separates support13/support12
+
+A further experiment restricted selectable MAF edges to pairs whose endpoints both have replication <=2. Correctly, the degree baseline still uses all core pair edges; only candidates are restricted. On 1000 random full depth11 rows:
+
+- support13: 783/790 solve zero-saturation using only low-low candidate edges;
+- support12: 110/210 solve under the same restriction.
+
+This is structurally natural. Support12 has a replication-zero vertex requiring five hits, so low-replication partners alone are often insufficient; support13 usually has enough degree1/2 vertices to serve as partners for each other. The rare support13 low-low failures have very few degree1/2 vertices (for example replication distributions `(r1,r2,r3)=(2,2,9)` or `(3,1,8)`). Thus the first proof target can be sharpened further: support13 plus enough low vertices may admit a purely low-low dense-graph argument; support12 and low-deficient support13 need controlled use of higher-replication partners.
