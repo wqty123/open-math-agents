@@ -411,3 +411,7 @@ This example should be treated as the prototype boundary case for any hit-schedu
 ### Simple slack criterion
 
 Let `D` be total minimum hit demand and `Z` the number of positive-demand vertices. Even when a transport solution exists, every vertex receiving exactly its minimum demand remains saturated. Thus a practical sufficient condition for the `<=2` saturated requirement is total excess capacity `E=C-D` large enough to give extra hits to all but at most two positive-demand vertices, roughly `Z-2 <= E` (plus compatibility constraints). The unique chi6 example has `E=0` and `Z=5`, so it is maximally rigid. This gives a clean split for a future theorem: prove transport with positive slack in generic cases, and classify the finite equality/near-equality cases separately.
+
+### MILP hit-transport prototype
+
+`prototypes/hit_transport_milp.py` is an exact scipy-MILP analyzer for a proposed large-block coloring. It computes vertex excesses, pair degrees, minimum hit demands, support capacities, then maximizes the number of positive-demand vertices receiving an extra hit. On the unique low-degree chi6 example with the computed 6-coloring, it confirms total demand=9, positive-demand vertices=5, transport feasible, but `max_unsat=0` and `saturated_count=5`, exactly the rigid obstruction described above.
