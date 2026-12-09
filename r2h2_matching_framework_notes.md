@@ -626,3 +626,24 @@ r2-r2: at least1
 ```
 
 However, once non-exempt r1 degree becomes3, naive greedy list-coloring is no longer automatic. This is now the core remaining combinatorial problem. Joint choice/recoloring of the proper large-block coloring is essential and should be part of the lemma, not an afterthought.
+
+### Sharp empirical low-count threshold for low-low-only constructions
+
+A stratified sample over all 56 observed `(support, q, r2)` replication categories (30 rows/category where available, 1557 rows total) gives a very clean threshold for corrected `<=2sat` CP using only low-low candidates:
+
+- support12: if `q+r2<=3`, 0/180 solve; if `q+r2>=4`, all sampled rows solve.
+- support13: `(q,r2)=(3,0)` (`low=3`) gives0/30; `low=4` gives86/90; `low>=5` gives all sampled rows (hundreds/hundreds).
+
+This threshold has a simple degree explanation. Counting the replication-zero vertex as low in support12:
+
+- support12 has total low count `1+q+r2`. An r0 vertex needs at least4 hits even if it is one of the exempt saturated vertices. Within a low-low graph on `1+q+r2` vertices it can have at most `q+r2` incident low-low edges, so `q+r2>=4` is necessary. The sample says this necessary condition is also essentially sufficient.
+- support13 has no r0. With only three low vertices, a non-exempt r1 cannot receive three distinct low-low hits because its maximum low-low degree is2. With four low vertices this becomes barely possible, and with five or more the dense low-low construction appears robust.
+
+Thus the proof can split sharply:
+
+```text
+high-low-count cases: pure low-low small b-matching;
+low-deficient cases: very small demand, use replication3/medium partners.
+```
+
+For support13 and low count at least6, the crude degree bounds already give every r1 at least3 low-low neighbors and every r2 at least1 low-low neighbor. The remaining problem is not coverage but selecting/coloring the edges without creating high-degree list-coloring obstructions. For low count5 or borderline4, a deficiency argument is needed. For support12 the r0 star requirement is the dominant constraint.
