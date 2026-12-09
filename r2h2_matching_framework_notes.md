@@ -741,3 +741,19 @@ balanced coloring -> rainbow 4-star hub -> residual low-low/safe matching with a
 ```
 
 The Hall argument above is short enough to be directly formalizable once balanced coloring and the core-hub-edge lemma are available.
+
+### Proof of the balanced-coloring lemma for m11 triple-only systems
+
+The equitable-coloring fact does not need computational enumeration; it has a short proof.
+
+Let the 11 triples be properly colored with five colors. Because same-color triples are pairwise disjoint and there are only13 vertices, no color class can contain5 or more triples: five disjoint triples would require15 vertices. Hence the largest color class has size at most4. If all classes have size at most3, the coloring is already balanced.
+
+Otherwise choose a color class `A` of size4. The remaining7 triples are distributed among the other four nonempty color classes, so at least one of those classes is a singleton `{Y}`. The four triples in `A` are pairwise disjoint. Since `Y` has only three vertices, it can meet at most three of those four disjoint triples. Therefore some `X in A` is disjoint from `Y`. Move `X` from color `A` to the singleton color of `Y`. The coloring remains proper, the size of `A` drops to3, and the singleton class becomes size2. Repeating this operation removes every size4 class.
+
+Thus every m11 triple-only exact5 configuration has a proper 5-coloring with color class sizes at most3. Exactness forces all five colors to be used, so the only possible class-size partitions are
+
+```text
+(3,2,2,2,2), (3,3,2,2,1), (3,3,3,1,1).
+```
+
+Consequently the support sizes are exactly multiples of3 as previously used: size1/2/3 classes have support3/6/9 and outside-set sizes10/7/4. This removes the largest unproved coloring assumption from both the support13 low-low framework and the support12 rainbow-hub framework.
