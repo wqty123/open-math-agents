@@ -193,3 +193,20 @@ The canonical-enumeration lane found a serious `gen_biglines_par.cpp` filtering 
 The external pure-kernel file does contain unified theorems `threeUniform_colorable_11_to_14` and `threeUniform_colorable_le_14` for a `LinearHypergraph` whose **every edge has cardinality exactly 3**. Local source inspection finds no `sorry`/`admit`/`native_decide` tokens outside comments, matching the main session's independent build report. Mathematically useful components include maximal pair-matchings, matching-complement critical-graph obstructions, Max-Cut halving, Brooks dispatch, and a self-contained STS(13) coloring argument.
 
 Portability caveat: this is **not** a theorem about completed linear spaces or mixed-rank hypergraphs. It colors only the 3-uniform edges themselves. The n=13 high-support leaves in OMA have large blocks of sizes 3--5 plus the pair-completion edges; coloring only the triples with 13 colors does not automatically extend to the pair edges, because pair edges may meet many triple color classes. Thus the file cannot be black-box-applied to those leaves. The reusable part is the machinery: `critical_compl_matching_setup`/`no_critical_delta_le_k_small` are exact finite critical-core obstruction lemmas, and `MatchingCapacity.lean`'s matrix checker is the correct interface for certifying a completed-space coloring once a large-block coloring and pair-edge matrix are known. A viable finite route is therefore external obstruction machinery + MAF/strict-slack witness generation + matrix-style kernel certificates, not direct application of `threeUniform_colorable_11_to_14`.
+
+## Strict-slack MAF structural lemma observation
+
+For a completed linear space on 13 vertices, pair coverage gives the exact identity
+
+`pairdeg(v) = 12 - sum_{B large, v in B} (|B|-1)`.
+
+Thus positive demand for the strict target `pairdeg_residual(v) <= 7` has only four types:
+
+| incident large excess | pairdeg | demand | available large colors |
+| --- | ---: | ---: | ---: |
+| none | 12 | 5 | 5 |
+| one triple | 10 | 3 | 4 |
+| one 4-block | 9 | 2 | 4 |
+| two triples or one 5-block | 8 | 1 | 3 or 4 |
+
+Every two positive-demand vertices have at least one common available color in the worst TT/TT case. Vertices lying in the same large block are nonadjacent in the pair graph, so the demand graph is dense complete-multipartite-like rather than complete. This suggests a finite list-edge-coloring lemma on demand vertices: choose a small number of pair edges with endpoint-compatible colors so every demand is met, after which `5 + residual <= 12` and the Fournier saturated-forest condition is vacuous. The strict 600/600 CP-SAT positives are heuristic evidence for this lemma, but still require independent witness export/checking and are not nonexistence proofs.
