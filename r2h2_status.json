@@ -78,31 +78,28 @@
       "audit": "OMA_AUDIT_6a69f3828ac9212cf24b36077aada4f6"
     },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H1.lean": {
-      "peak_rss_bytes": 7945689497,
-      "total_check_time": "0:22",
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H2.lean": {
-      "peak_rss_bytes": 11005853696,
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H1.lean": {
-      "peak_rss_bytes": 7924214661,
-      "total_check_time": "0:16",
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H2.lean": {
-      "peak_rss_bytes": 10404558274,
-      "total_check_time": "0:26",
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H3.lean": {
-      "peak_rss_bytes": 10307921510,
-      "total_check_time": "0:28",
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H4.lean": {
       "peak_rss_bytes": 12165494865,
+      "peak_rss_note": "parent reported about 11.33GB and 6m26s",
       "total_check_time": "6:26",
       "validation": "reported_by_parent_session"
     },
@@ -274,13 +271,11 @@
       "total_check_seconds": 26.18
     },
     "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.lean": {
-      "peak_rss_bytes": 7516192768,
-      "total_check_time": "0:10",
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.lean": {
-      "peak_rss_bytes": 7516192768,
-      "total_check_time": "0:10",
+      "peak_rss_note": "not independently measured; parent reported accepted",
       "validation": "reported_by_parent_session"
     },
     "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H3.R1.H1.R1.lean": {
@@ -548,7 +543,8 @@
     "submission order must wait for prerequisite parent reductions to merge",
     "batch packaging: [batch] may combine a proof with its direct reduction, but not chained multi-level reductions; files with unknown/high memory risk should be single-file PRs until peak RSS is measured below the 6G batch cap",
     "2026-12-10: validated backup alternative reduction H1.R1.H1.R2 (ported from stalled PR #228401), 32.6s, peak RSS 7.73GB; it is not yet folded into the minimal tree because H1.R1 already provides the selected split.",
-    "2026-12-10: added sparse/dense near-block memory-split chains; dense exact chain independently validated here (max finite H4 11.46GB), sparse chain reported accepted by parent session (max finite H4 about 11.33GB); these replace the >19GB monolithic near-block proofs for submission planning."
+    "2026-12-10: added sparse/dense near-block memory-split chains; dense exact chain independently validated here (max finite H4 11.46GB), sparse chain reported accepted by parent session (max finite H4 about 11.33GB); these replace the >19GB monolithic near-block proofs for submission planning.",
+    "Sparse near-block split artifacts are included from the parent session branch; except finite H4, their peak RSS fields are intentionally blank because exact per-file measurements were not independently recorded here."
   ],
   "parent_pr": 238721,
   "submission_order": [
@@ -589,12 +585,12 @@
       "size_bytes": 125717
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 8,
       "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.lean",
       "kind": "reduction",
-      "peak_rss_bytes": 7516192768,
+      "peak_rss_bytes": null,
       "size_bytes": 4413
     },
     {
@@ -625,21 +621,21 @@
       "size_bytes": 20599
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 9,
       "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H1.lean",
       "kind": "proof",
-      "peak_rss_bytes": 7945689497,
+      "peak_rss_bytes": null,
       "size_bytes": 75557
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 9,
       "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H2.lean",
       "kind": "proof",
-      "peak_rss_bytes": 11005853696,
+      "peak_rss_bytes": null,
       "size_bytes": 451044
     },
     {
@@ -688,12 +684,12 @@
       "size_bytes": 6660
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 10,
       "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.lean",
       "kind": "reduction",
-      "peak_rss_bytes": 7516192768,
+      "peak_rss_bytes": null,
       "size_bytes": 3150
     },
     {
@@ -823,30 +819,30 @@
       "size_bytes": 457926
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 11,
       "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H1.lean",
       "kind": "proof",
-      "peak_rss_bytes": 7924214661,
+      "peak_rss_bytes": null,
       "size_bytes": 24917
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 11,
       "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H2.lean",
       "kind": "proof",
-      "peak_rss_bytes": 10404558274,
+      "peak_rss_bytes": null,
       "size_bytes": 30490
     },
     {
-      "batch_memory_risk": "single_file_over_6g",
+      "batch_memory_risk": "unknown_parent_reported_accepted",
       "checker_accepted": true,
       "depth": 11,
       "file": "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H2.R1.H3.R1.H3.lean",
       "kind": "proof",
-      "peak_rss_bytes": 10307921510,
+      "peak_rss_bytes": null,
       "size_bytes": 30452
     },
     {
