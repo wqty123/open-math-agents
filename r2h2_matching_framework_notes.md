@@ -1055,3 +1055,27 @@ E <= (74/429)*(21/4) = 259/286 < 1.
 Therefore in both cases some balanced cut has **zero** potentially bad edges. Along that cut every crossing edge satisfies the local degree-list inequality required by Borodin--Kostochka--Woodall.
 
 This reduces the first structural leg of the k12/k13 program to a proved finite hypergeometric estimate. The remaining hard parts are the BKW crossing theorem itself and the internal completion lemma on the two sides of size at most7.
+
+### k=13 strengthening of the cut lemma
+
+Residual-empty MAF permits `k=13`, not just12. With 11 distinct large-block colors there are two unrestricted spare colors. For fixed block-distinct lists, an edge of endpoint replications `(a,b)` then has list size `13-a-b` instead of `12-a-b`. The BKW inequality at the lower-replication endpoint becomes
+
+```text
+q >= b-a-1
+```
+
+rather than `q >= b-a`. Recomputing the same hypergeometric table leaves only two nonzero potentially-bad types:
+
+```text
+(2,5): 2/429
+(3,5): 7/1716
+```
+
+Every such edge can be charged to its replication5 endpoint. A replication5 vertex has pair degree2, so its contribution is at most `2*(2/429)=4/429`. The support constraints give `4x5+3x4<=20` for support13 and `<=21` for support12, hence
+
+```text
+support13:  E <= (4/429)*(20/4) = 20/429 < 1
+support12:  E <= (4/429)*(21/4) = 7/143 < 1.
+```
+
+Thus the cut lemma becomes substantially easier in the natural k13 residual-empty formulation. Empirically many rows have every balanced cut valid; where they do not, valid cuts still number in the hundreds or thousands. The best valid cuts typically leave only13–15 internal edges with internal maximum degree4–5.
