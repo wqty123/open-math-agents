@@ -675,3 +675,35 @@ then the existing matching-covering theorem realizes the color-c matching.
 ```
 
 This refined form preserves the main advantage of the adaptive engine (no separate list edge coloring) while allowing one edge to cover two low target vertices. The compatible-degree scan reported by the main session is evidence for exactly this refinement. Raw capacity exceptions and high-demand rows should not be treated as exceptional MAF cases; they are motivation for the stronger degree-based allocation lemma.
+
+### Edge-incidence capacity is a much better allocation model than vertex-charged adaptive capacity
+
+Balanced exact5 colorings of 11 triples have only three possible class-size partitions:
+
+```text
+(3,2,2,2,2), (3,3,2,2,1), (3,3,3,1,1)
+```
+
+Because same-color triples are disjoint, support sizes are exactly `3t`, so outside-set sizes are fixed:
+
+```text
+t=1 -> 10 outside vertices -> at most5 matching edges / 10 hit incidences
+t=2 -> 7 outside vertices  -> at most3 matching edges / 6 hit incidences
+t=3 -> 4 outside vertices  -> at most2 matching edges / 4 hit incidences
+```
+
+This gives a cleaner edge-incidence transportation model: assign each needed hit `(v,c)` to a color not incident at `v`, with color capacity 10/6/4 according to its class size. Unlike raw adaptive capacity, this model credits the fact that one edge can hit two target vertices.
+
+Using this model with joint balanced coloring and the corrected `<=2sat` demand (non-exempt residual<=7, exempt residual<=8), CP feasibility is:
+
+- random full depth11 rows: 1000/1000;
+- high-zero-demand rows (`D0>=15`): 6139/6139.
+
+Thus incidence-capacity allocation is a plausible universal intermediate theorem, whereas raw adaptive vertex-capacity is not. The remaining proof splits into two distinct parts:
+
+1. prove existence of a balanced coloring and a feasible incidence-capacity allocation (a Hall/max-flow problem driven by the replication/color-availability tradeoff); and
+2. realize each color's assigned hit incidences by an actual matching in its outside-support pair graph, adaptively avoiding previously used pair edges.
+
+The first part is now much more credible because total small-color capacity is large: case `(3,2,2,2,2)` already gives24 incidences from the four size2 colors alone, while maximum corrected demand is about16. The second part is where low-low density and safe partners remain essential.
+
+A further useful exact-density observation: in a size2 color class, the outside set has7 vertices. An outside replication1 vertex has at most2 covered neighbors total, hence at least4 uncovered partners among the other6 outside vertices; a replication2 vertex has at least2. Thus small color classes have dense color-specific candidate graphs. Size1 classes are even denser. Size3 classes have only4 outside vertices and can often be treated as spare/exceptional capacity rather than primary capacity.
