@@ -519,3 +519,52 @@ A further experiment restricted selectable MAF edges to pairs whose endpoints bo
 - support12: 110/210 solve under the same restriction.
 
 This is structurally natural. Support12 has a replication-zero vertex requiring five hits, so low-replication partners alone are often insufficient; support13 usually has enough degree1/2 vertices to serve as partners for each other. The rare support13 low-low failures have very few degree1/2 vertices (for example replication distributions `(r1,r2,r3)=(2,2,9)` or `(3,1,8)`). Thus the first proof target can be sharpened further: support13 plus enough low vertices may admit a purely low-low dense-graph argument; support12 and low-deficient support13 need controlled use of higher-replication partners.
+
+### Zero-saturation mass stress tests and balanced coloring discovery
+
+The direct zero-saturation CP test now has much stronger support:
+
+- 10,000/10,000 random full depth11 canonical rows solve with zero saturated vertices (`residual<=7`); and
+- all 6,139 rows with replication-based zero-demand `D0>=15` solve, including all three rows at the maximum observed `D0=18`.
+
+Here `D0=5n0+3n1+n2` is the strict zero-saturation hit demand for triple-only rows: replication 0/1/2 vertices respectively need 5/3/1 hits. This is different from the weaker exact/forest (`residual<=8`) demand `4n0+2n1` quoted in the modular-factor scan. Full depth11 distribution of `D0` is:
+
+```text
+D0 6..18 counts:
+6:554 7:6257 8:48296 9:163080 10:284568 11:297021
+12:202237 13:90707 14:28476 15:5372 16:724 17:40 18:3
+```
+
+A crucial additional fact: every one of the 1,127,335 full depth11 rows has a proper exact5 coloring with color-class size at most3. Since `ceil(11/5)=3`, these are perfectly equitable colorings. If this can be proved structurally, every color support has size at most9, so every color has at least4 outside vertices. This gives positive candidate lower bounds: a replication-zero vertex has at least3 possible partners in every color, and a replication-one vertex has at least1 possible partner in every non-owned color even after excluding its two covered neighbors.
+
+There is also a clean global slack identity. For low vertices (`r<=2`), available colors number `5-r`, while zero-saturation demand is `5-2r`; hence spare colors per vertex equal `r`. Summed over low vertices,
+
+```text
+sum_low (available colors) - sum_low (hit demand) = n1 + 2*n2.
+```
+
+Thus nonzero low-demand cases always have positive aggregate color slack. Separately, across all vertices the total number of vertex/color incidences outside the color supports is always `5*13-33=32` for support13 triple-only systems.
+
+### Low-low edges are essential exactly in high-demand cases
+
+Restricting candidates to low-low edges (both endpoints replication<=2) solves 783/790 support13 rows in a 1000-row random sample, but only 110/210 support12 rows. Support12 is special because the replication-zero vertex needs five hits, hence one in every color, and needs five distinct partners because pair edges cannot be duplicated. Its color-partner choice is literally an SDR/Hall problem for the five outside-support sets.
+
+Conversely, disallowing all low-low edges solves only 504/1000 random rows and **0/6139** high-demand (`D0>=15`) rows. Therefore high-replication vertices cannot serve as universal passive partners. High-demand cases are precisely cases with many low vertices, and the proof must exploit the dense low-low candidate graph. This is the central density/deficiency tradeoff:
+
+```text
+many low vertices => large demand but dense low-low graph;
+few low vertices => small demand and more high-replication partner capacity.
+```
+
+### Hall/deficiency formulation
+
+Zero-saturation can be formulated exactly as a capacitated b-matching/f-factor problem in a color-split auxiliary graph. For each vertex `v` and color `c` such that `v` is outside the color-`c` large-block support, create a copy `(v,c)` with capacity1. Connect `(u,c)-(v,c)` when `uv` is an uncovered core pair edge. Choosing edges in this auxiliary graph automatically makes each color class a matching. The remaining requirement is aggregate degree at least `5-2r(v)` at copies of each low original vertex `v`; high vertices have no lower demand. Extra hits are harmless because they only reduce residual degree.
+
+This is a standard degree-constrained subgraph shape, so a proof can use Hall/Tutte deficiency rather than explicitly constructing factorization. The key analytic task is to rule out deficient cuts using:
+
+1. equitable color classes (`support<=9`);
+2. the low-low density tradeoff;
+3. distinct-partner/SDR constraints for replication-zero vertices; and
+4. the aggregate slack identity `n1+2n2`.
+
+This is currently the clearest route to a uniform m11 zero-saturation theorem. If proved, the forest condition is vacuous and no modular/factorization structure is needed.
