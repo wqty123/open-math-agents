@@ -393,3 +393,9 @@ This suggests a concrete theorem/proof program:
 4. If every proper 5-coloring leaves the transport problem unsolvable, the obstruction should be a rigid/balanced color-critical configuration. Because exact5 means not 4-colorable and `m` is only 6–11, these exceptions may be classifiable using the criticality/matching-complement machinery rather than full canonical enumeration.
 
 The immediate mathematical target is therefore not “show every fixed coloring works” but “show some capacity-maximizing proper coloring works, or classify the rigid exceptions.” A max-flow/Hall theorem may be enough once total/effective capacity is positive because each demand vertex is forbidden in at most one color.
+
+## Bitpacked factor-MAF kernel benchmark
+
+R1's improved packed-Nat checker (`decide +kernel`, round inverse nibble pack, 13-bit supports, 169-bit adjacency, leaf-pruning forest test) achieves about 0.06–0.075s per terminal leaf at 100 leaves per batch, with 1.66GB peak. Extrapolated serial cost for all 28,679 chi>=6 terminals is 30–36 minutes; chunked parallel validation could be minutes-scale. This removes the immediate kernel-runtime impossibility for H3/H4, though chunking/build design remains significant.
+
+Soundness caveat: the benchmark uses full pair completion for residual degree/forest, not peeled critical core `M`. Only 3 of the 28,679 candidates reportedly have pair edges outside the core; those must be handled separately or the checker must model `M` explicitly.
