@@ -1120,3 +1120,7 @@ Important structural reformulation: in a 13-color 1-factorization of odd `K13`, 
 Independent random-permutation measurements on exact5/m11 rows: success probabilities are positive but small, typically about0.5–3% per random permutation; over1000 random permutations even tested harder rows had about7–15 successes. Thus the empirical 100/100 row coverage is plausible, but a simple independent-events or naive LLL proof is unlikely. A proof would need exploit strong overlap/geometry or use a finite algebraic/combinatorial enumeration argument.
 
 This route is extremely attractive as a compressed certificate format even if no structural proof emerges: one permutation plus the induced color assignment/SDR witness is tiny and mechanically checkable.
+
+### Enumeration/round-robin scope warning
+
+The all-geometry enumerator and round-robin certificate route only cover the **reduced finite leaf** satisfying `55≤L.card` (equivalently cost≤23), `6≤k≤11`, support≥12. They do not by themselves cover raw `R2.H2`, which lacks the `55≤L.card` hypothesis. A simple outside-scope shape is one6-block plus five linear triples: cost24, pair completion size54, k6/support13. Therefore any certificate architecture must explicitly depend on the upstream reduction that introduces `55≤L.card`; do not cite these terminal witnesses as a standalone raw-root proof.
