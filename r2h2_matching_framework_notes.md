@@ -568,3 +568,61 @@ This is a standard degree-constrained subgraph shape, so a proof can use Hall/Tu
 4. the aggregate slack identity `n1+2n2`.
 
 This is currently the clearest route to a uniform m11 zero-saturation theorem. If proved, the forest condition is vacuous and no modular/factorization structure is needed.
+
+### Correction to the proposed two-matching decomposition: r1 saturation
+
+The two-stage matching idea is the right direction, but two stages alone are insufficient for the stated `<=2 saturated` target. In triple-only m11 rows:
+
+- replication1 vertices have pair degree10. Two hits reduce residual only to8, so they are still saturated;
+- replication2 vertices have pair degree8. One hit is needed to become non-saturated;
+- replication0 vertices have pair degree12. Four hits reach residual8 but remain saturated; five are needed for non-saturation.
+
+Thus the correct small b-matching target for support13 is not “two hits for every r1”. Choose at most two exempt saturated vertices. Then target degrees are:
+
+```text
+non-exempt r1: 3 hits; exempt r1: 2 hits
+non-exempt r2: 1 hit;  exempt r2: 0 hits
+```
+
+For support12, non-exempt/exempt r0 would be 5/4 hits, but r0 is best treated separately. This is exactly zero-saturation with a deficiency of at most two hit incidences. Actual optimized witnesses confirm the pattern: in a q=3 example, two r1 vertices receive3 hits, one r1 receives2 and is saturated, and one r2 is uncovered and saturated.
+
+Optimized direct witnesses are very small: in a 200-row random sample they use3–7 edges total, usually5. Their underlying graphs are typically trees or small unicyclic components, and selected endpoints are overwhelmingly low-low. This strongly supports a small b-matching plus list-edge-coloring lemma, but the lemma must use the corrected degree targets above.
+
+### Corrected candidate-restriction experiments
+
+An initial low-low restriction experiment was invalid because filtering candidate edges also incorrectly lowered the degree baseline. After correcting this (all core pair edges determine `pd`; only low-low edges are selectable), low-low candidates still solve:
+
+- random full depth11 rows: 789/790 support13 and 194/210 support12;
+- all 6,139 high-zero-demand rows (`D0>=15`): 6,139/6,139.
+
+Failures are concentrated in low-demand support12 rows with only about three low vertices, where high-replication partners are naturally needed. This is the expected density/demand tradeoff rather than a contradiction.
+
+If candidates are widened to allow endpoints of replication at most3, then corrected joint CP solves:
+
+- random full depth11 rows: 1000/1000;
+- high-zero-demand rows: 6139/6139.
+
+So replication4/5 vertices appear unnecessary as partners in all tested cases. This is valuable for list coloring because replication3 vertices still have two initially available colors, while replication4/5 vertices are tightly constrained or useless.
+
+### Refined first structural lemma
+
+A promising precise target for support13/m11 is:
+
+```text
+In the uncovered low/safe pair graph, find a small subgraph H such that
+ deg_H(v) >= 3 for all but at most two replication1 vertices,
+ deg_H(v) >= 2 for the exempt replication1 vertices,
+ deg_H(v) >= 1 for all non-exempt replication2 vertices,
+and H admits a proper edge-coloring in five colors where color c may be used
+on uv only if neither endpoint owns a large block of color c.
+```
+
+It may be necessary to allow replication3 partners in low-deficient cases. The list sizes for low-low edges are favorable independent of the large coloring support sizes:
+
+```text
+r1-r1: at least3 available colors
+r1-r2: at least2
+r2-r2: at least1
+```
+
+However, once non-exempt r1 degree becomes3, naive greedy list-coloring is no longer automatic. This is now the core remaining combinatorial problem. Joint choice/recoloring of the proper large-block coloring is essential and should be part of the lemma, not an afterthought.
