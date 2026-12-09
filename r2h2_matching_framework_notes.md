@@ -126,3 +126,39 @@ This is directly relevant to the structural H2 leaf (`r <= |A| < 2r`). If `n` is
 - near-projective regime: `n = O(r^2)`, where the criticality degree inequalities are tight and the problem becomes the hard projective-plane-like structural core.
 
 The second ingredient is the missing formal theorem. The first ingredient alone is insufficient because fixed-rank Kahn thresholds are exponential in the rank, while `r` can grow with `n`.
+
+## Faber-Harris universal-constant refinement
+
+A key refinement of the medium-edge route is to apply Faber-Harris with fixed `i=3`, not with `i=r`. Since the structural H2 leaf has `r >= 3`, minimum rank at least `r` also implies minimum rank at least `3`. With `epsilon=1`, the theorem gives list chromatic index at most `2n/(3-1)=n` whenever maximum edge size `<2r` is at most the universal constant times `sqrt n`. Consequently there is a single universal `M` such that `M*r^2 <= n` should close the medium-edge regime for every `r`. The near-projective residual is then genuinely `2r^2-r <= n < M*r^2`, a constant-factor projective-plane-like window rather than an `r`-dependent artifact of the reduction.
+
+This exact interface is now formalized and kernel-clean in:
+
+- `reductions/Erdos19.erdos_19.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean` (audit `OMA_AUDIT_0082953eed5c63842fd1376c157bf581`);
+- dense twin `reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean` (audit `OMA_AUDIT_ce6671128cc7e8b09b4f69f654ecdf14`).
+
+Both split into: H1 the universal Faber-Harris medium-edge theorem; H2 the near-projective residual with all blocks close to minimum rank (`2|A| < 3r`); H3 the same residual with a significantly larger block (`3r <= 2|A|`).
+
+## Brooks-critical structural split and externally ported Brooks proof
+
+The external `mathdiscoveries/erdos-faber-lovasz-small-n` repository is not directly importable into OMA (Mathlib v4.35.0 versus v4.33.1), but its finite-graph Brooks theorem was mechanically useful. The graph part of `Brooks.lean` was ported with attribution; only a minor coercion adaptation was needed.
+
+Validated artifacts:
+
+- Brooks-critical reduction `reductions/Erdos19.erdos_19.R1.H2.R1.H1.R1.H1.R1.H2.R2.lean`, audit `OMA_AUDIT_4a348ddfa77b9b6d529748ab6eb43cf2`;
+- dense twin `reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R2.lean`, audit `OMA_AUDIT_0f284c8c0541690cf82bd843521dcb52`;
+- direct proof of the Brooks branch `proofs/Erdos19.erdos_19.R1.H2.R1.H1.R1.H1.R1.H2.R2.H1.lean`, audit `OMA_AUDIT_a8b4357ae23e6ad45105d96507f447c5`, 13.1s, peak RSS 7.28GB;
+- dense twin direct proof `proofs/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R2.H1.lean`, audit `OMA_AUDIT_646ef1253f0b090d12af718f9b9877d5`, 16.9s, peak RSS 7.31GB.
+
+The Brooks split is structurally sharp:
+
+1. H1, now proved, handles the bounded-degree/no-large-clique line-graph case by Brooks' theorem;
+2. H2 retains the original critical hypergraph plus a strictly high-degree block (line-degree `> n`);
+3. H3 retains the case of a pairwise-intersecting family of size `> n` while all line-degrees are at most `n`.
+
+H3 is the projective-plane-like obstruction. It cannot be ruled out by elementary disjointness counting: projective planes show that cross-class intersections outside a fixed block can overlap heavily. The relevant theorem is a de Bruijn--Erdos-type bound for pairwise-intersecting linear hypergraphs; in the non-star case clique size is controlled by the number of vertices/edge-size parameters, but the regime `n ~= C r^2` remains genuinely hard.
+
+The external repo's low-`n` min-rank theorem (`n <= r^2+r-2`) does **not** apply to this leaf because the leaf has the opposite inequality `2r^2-r <= n`. Its matching-matrix certificates are finite/configuration-specific and not a general asymptotic closure. Brooks is the immediately reusable general component.
+
+## Canonical-augmentation enumeration note
+
+R1 finite-certificate session reports canonical depth counts `1,2,5,16,54,250,1419,9768,71311,482568` for depths 1--10, with its canonical-augmentation accept rule agreeing with full canonical deduplication at low depth. Conclusion: naive exhaustive matrix certificates are too large unless combined with chromatic/structural pruning or replaced by an argument avoiding per-configuration certificates. Source archives are in this session's attachments; they are useful for finite leaves but not yet a general structural closure.
