@@ -497,3 +497,16 @@ A second possible finite route is to compress the structural theorem to replicat
 The cycle-blocking cut is directionally sound as a necessary cut, not merely a heuristic overconstraint: if a current saturated residual cycle has all its edges unselected and all its vertices saturated, any future solution with those same properties necessarily retains that cycle. Therefore a valid future solution must either select at least one cycle edge or desaturate at least one cycle vertex, exactly the disjunction added. It is not sufficient for global acyclicity, but iterating detected cycles is a standard valid cutting-plane loop. Thus failures mean timeout/search incompleteness, not proof of nonexistence.
 
 This prototype is therefore good evidence for the structural tractability of modular-factor MAF. The observed rare fixed-factor failure should be interpreted as evidence that a universal fixed ordered factor set cannot be assumed without proof; it does not undermine the stronger five-subset theorem.
+
+## Zero-saturation direct MAF for m11 triple-only
+
+A stronger structural target emerged from direct CP experiments: for m11 triple-only candidates, it appears possible not merely to satisfy Fournier's equality-forest condition but to eliminate saturated vertices entirely. In `prototypes/test_zero_sat.py`, the direct MAF model was tightened from `5+residual<=13` to strict `5+residual<13`. The first 200 sample depth11 rows all solve quickly (200/200), using only 5–9 selected pair edges in total. The resulting witnesses pass the existing strict core validator; the equality/forest condition is vacuous.
+
+This gives a much simpler theorem to attempt first. For m11 triple-only support13, `cdeg(v)=2r(v)` where `r(v)` is the number of incident triples. To make residual degree at most 7 it suffices to hit:
+- degree-1/private triple vertices at least 3 times (pair degree 10);
+- degree-2 vertices at least once (pair degree 8);
+- no vertex of replication >=3.
+
+Thus one only needs a small color-compatible subgraph `H` of core pair edges with lower degrees `(3 for r=1, 1 for r=2, 0 otherwise)`, then color its edges with five colors so that each color class is a matching and avoids the corresponding large-block support. Since low-replication vertices are forbidden in at most one or two colors, most candidate edges have several permissible colors. This is a dense-graph/list-edge-coloring problem rather than a transport/capacity problem or a global factorization problem.
+
+The same argument applies to support12 after including the unique replication-zero vertex with requirement 5 hits (pair degree 12), but support13 is the cleanest first case.
