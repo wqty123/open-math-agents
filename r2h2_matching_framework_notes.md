@@ -707,3 +707,37 @@ Thus incidence-capacity allocation is a plausible universal intermediate theorem
 The first part is now much more credible because total small-color capacity is large: case `(3,2,2,2,2)` already gives24 incidences from the four size2 colors alone, while maximum corrected demand is about16. The second part is where low-low density and safe partners remain essential.
 
 A further useful exact-density observation: in a size2 color class, the outside set has7 vertices. An outside replication1 vertex has at most2 covered neighbors total, hence at least4 uncovered partners among the other6 outside vertices; a replication2 vertex has at least2. Thus small color classes have dense color-specific candidate graphs. Size1 classes are even denser. Size3 classes have only4 outside vertices and can often be treated as spare/exceptional capacity rather than primary capacity.
+
+### A proof-quality support12 hub lemma: rainbow 4-star is unconditional modulo balanced coloring
+
+There is now a simple Hall argument for the dominant support12 obstruction. Assume a balanced proper coloring of the 11 triples, so every color class has at most3 triples. Since same-color triples are disjoint, a class with `t` triples has support size exactly `3t<=9`. Let `z` be the replication-zero vertex.
+
+For each color `c`, define the possible hub partners `P_c` as the vertices other than `z` outside the color-`c` support. Then
+
+```text
+|P_c| = 13 - 3t_c - 1 >= 3.
+```
+
+Every edge `zu` with `u in P_c` is valid in color `c`: `z` is outside every support because its replication is0. Moreover, because `z` is in no triple, every `zu` is an uncovered pair edge. Empirically all such hub edges are core edges in tested support12 rows; this should be a separate easy core lemma.
+
+Hall holds for any choice of four colors:
+
+- for up to3 colors, the union of partner sets has size at least3 because each individual set does;
+- for4 colors, if the union had size at most3, all four sets would have to equal the same3 vertices. The other `12-3=9` support vertices would then lie in the support of all four colors, hence have replication at least4. That alone would contribute at least `9*4=36` large-block vertex incidences, contradicting the total `11*3=33`.
+
+Therefore the partner sets have an SDR for some/every choice of four colors. This gives four distinct partners `u_c` and four valid hub edges `z u_c` in four distinct colors. Consequently:
+
+```text
+support12 hub lemma: after balanced coloring, z can always receive4 hits
+using a rainbow 4-star with distinct partners.
+```
+
+This is exactly enough for residual degree `12-4=8`; `z` becomes the one allowed saturated vertex. No transport capacity or list-coloring is needed for this step. A fifth hit would make z non-saturated, but the corresponding 5-color Hall statement is not unconditional and can be treated as a stronger optional case.
+
+The residual problem after the hub star is much smaller. Each chosen partner receives one hit; if partners can be chosen among r1/r2 vertices this covers substantial residual demand. Low-deficient cases have fewer low vertices but also less residual demand, so high-replication partners are acceptable. This is now the preferred support12 proof architecture:
+
+```text
+balanced coloring -> rainbow 4-star hub -> residual low-low/safe matching with at most one further saturated vertex.
+```
+
+The Hall argument above is short enough to be directly formalizable once balanced coloring and the core-hub-edge lemma are available.
