@@ -1136,3 +1136,7 @@ This eliminates terminal coloring/certificate semantics as the exact5 fallback b
 I independently reimplemented the binary certificate semantics in Python and audited1000 random exact5/m11 records from `rr_exact5_d11.bin`: all1000 valid. Checks included row linearity/support/cost, permutation validity, injective block colors, explicit uncovered-pair scan, vertex properness, and block-incidence avoidance.
 
 One notation detail: the scanner uses `col(uv)=(p(u)+p(v)) mod13` rather than half-sum `(p(u)+p(v))/2`. These are the same round-robin factorization up to multiplication of color labels by2, so this is not a flaw.
+
+### Platform scale barrier for certificates
+
+Even the compressed round-robin terminal payload is far above the OMA single-file/PR scale: exact5 is estimated13MB and reduced-allgeom39MB before canonical completeness. Thus certificate bitpacking alone cannot close the prize target under the ~512KiB lint constraint. The viable architectures are either (a) proof-generating/procedural kernel verification of the enumeration with concise pruning invariants, possibly split across a carefully designed reduction tree, or (b) structural graph-theoretic proof that avoids full canonical enumeration. Terminal compression remains useful, but canonical completeness and platform scale are now the dominant bottlenecks.
