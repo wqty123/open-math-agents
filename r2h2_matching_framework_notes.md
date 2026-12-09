@@ -371,10 +371,10 @@ Immediate recommendation: reuse/copy `color_of_hit_schedule` and `exists_offdiag
 
 ### Exact demand identity for generalized hit schedules
 
-For a fixed large-block `k`-coloring, the hit-schedule degree requirement can be written entirely in terms of `x(v)=sum_{B containing v}(|B|-1)`. Since `deg_L2(v)=12-x(v)` and the residual budget is `13-k`, the required number of hits is `need_k(v)=max(0, k+1-x(v))` for the hard finite cases with n=13. In particular:
+For a fixed large-block `k`-coloring, the hit-schedule degree requirement can be written entirely in terms of `x(v)=sum_{B containing v}(|B|-1)`. Since `deg_L2(v)=12-x(v)` and the residual budget is `13-k`, the required number of hits is `need_k(v)=max(0, k-1-x(v))` for the hard finite cases with n=13. In particular:
 
-- exact4 (`k=4`): need `(4,1,0,0,0)` for `x=(0,2,3,>=4)`;
+- exact4 (`k=4`): need `(3,1,0,0)` for `x=(0,2,3,>=4)`;
 - exact5 (`k=5`): need `(4,2,1,0)`;
-- exact6 (`k=6`): need `(5,3,2,1,0)` for `x=(0,2,3,4,>=5)` conceptually, though `x` can also be 4.
+- exact6 (`k=6`): need `(5,3,2,1,0)` for `x=(0,2,3,4,>=5)`.
 
 Because `x=1` is impossible, for exact5 there is an exact identity `sum_v need_5(v)=52-sum_v min(x(v),4)`. Thus high-overlap configurations are easier, not harder: if every vertex has `x(v)>=4`, no hits are needed at all for the degree bound. The difficult cases are configurations with several low-excess vertices (`x=0,2,3`). This converts strict/MAF existence into a finite excess-distribution plus transport problem. Crude global capacity is not sufficient by itself, but the m=6..11/high-support constraints force substantial overlap; a small enumeration of excess multisets and color-support intersections may be realistic.
