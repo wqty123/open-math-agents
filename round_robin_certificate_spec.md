@@ -54,3 +54,9 @@ This is much smaller than storing colors for all 40–45 uncovered pair edges (r
 - Random arbitrary vertex permutations work with positive but small probability (about0.5–3% in exact5/m11 support13 samples; support12 appears easier).
 - Affine permutations `p(v)=av+b mod13` are not sufficient in random tests.
 - Thus this is currently an excellent certificate-compression route, not yet a structural proof.
+
+## Relation to arbitrary 1-factorizations
+
+Any proper 13-coloring of the completed linear hypergraph induces a proper edge-coloring of `K13`: color each vertex pair by the unique hyperedge containing it. Properness of the hypergraph coloring is exactly what makes this a proper edge-coloring at every vertex. Conversely, a proper edge-coloring of `K13` in which all pairs inside each large block receive one common color induces a hypergraph coloring.
+
+The round-robin template is therefore a **sufficient but stronger normal form**, not an equivalent reformulation of arbitrary EFL colorings. It requires the pair-edge colors to come from one cyclic/affine-base 1-factorization under vertex relabelling. There are many non-isomorphic 1-factorizations of `K13`, so failure of this restricted template on a row would not disprove colorability. Its small positive random success probability is unsurprising. The template should be treated as a compressed witness family that happens to cover the finite rows empirically, not as a necessary structural form.
