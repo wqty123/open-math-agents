@@ -351,3 +351,20 @@ But it does not directly solve the OMA mixed completion leaves:
 4. Edge-size mixing itself is not the blocker; the blocker is the critical color parameter and the fact that dense completion cores require groups larger than pairs. The framework is therefore promising for analyzing large-block chromatic-critical structure, but not a direct replacement for MAF/pair-completion or group-packing.
 
 Recommended use: port/adapt `critical_compl_matching_setup` as a general finite lemma, then develop a `k=6` exceptional-endgame classification rather than attempting to instantiate `no_critical_delta_le_k_small` directly. For full completion leaves, generalize the same complement counting from pair-matchings to disjoint groups of size 3+.
+
+## Reusability of the merged analytic H3 proof for high-support exact4/exact5 leaves
+
+The newly merged 364KB analytic proof is not directly applicable to the `6<=m<=11`, max-block<=5 leaves: its main theorem assumes `4<=m<=5`, and its volume arithmetic often uses `m<=5` or `sum |B|<=19`. In particular `color_of_large_block`, `color_of_three_coloring`, `color_of_four_coloring_k4`, and the seven canonical matching-table exceptions are narrow branch artifacts, not immediate general theorems for `m=6..11`.
+
+The highly reusable parts are the universal engines:
+
+1. `E19Fournier`: general simple-graph edge coloring with degree/forest control.
+2. `color_of_hit_schedule`: fully general in `k` and the large-block family. Given a proper large-block `k`-coloring, supports `S_i`, and target sets `T_i` disjoint from `S_i` with `(T i).card+(S i).card<=13-k`, it constructively finds color-compatible matchings whenever `deg_L2(v)-hits(v)<=13-k` and at most two vertices are saturated. This is essentially a generalized, non-round-robin strict-MAF engine.
+3. `exists_offdiag_transport`: fully general zero-diagonal transportation lemma. It is exactly the right tool for allocating hit demand among colors while respecting the rule that a vertex in support `S_i` cannot be hit by color `i`.
+4. The canonical matching tables are not broadly reusable; they close seven rigid `m<=5` exceptions and would not scale to the large `m=6..11` configuration space.
+
+Key quantitative caveat: summing the hit-schedule capacities gives total hit capacity at most `k(13-k)-sum_i |S_i|`. Because same-color large blocks are pairwise disjoint, `sum_i |S_i| = sum_B |B| = W`. For `k=5` this is `40-W`. In high-`m` all-triple cases `W` can approach 33, leaving only about 7 target-hit incidences, while empirical strict-MAF witnesses often need 8–18 endpoint incidences. Thus the existing hit-schedule capacity is too restrictive to cover the hardest high-`m` exact5 regimes universally. It is much more promising for exact4 (`k=4`, capacity `52-W`) and lower-volume exact5 cases.
+
+The right generalization is therefore not to transplant the branch proofs wholesale, but to prove a new hit-existence theorem for `k=4/5`, `m=6..11`, max block<=5, high support, and bounded weight. Such a theorem can depend only on coarse color-support sizes and vertex replication types, so it may admit a much smaller finite pattern enumeration than full canonical configurations. Support12 should again be easier than support13 because the pure-pair cone vertex can be placed in several target sets; support13 has no such universal high-availability vertex.
+
+Immediate recommendation: reuse/copy `color_of_hit_schedule` and `exists_offdiag_transport` as the core machinery, but treat `color_of_three_coloring`/`color_of_four_coloring_k4` as templates rather than direct solutions. Prioritize deriving coarse necessary/sufficient transport inequalities for exact4 first, then test whether any high-volume exact5 cases are outside hit-schedule capacity and require genuine Fournier/forest or factorization-MAF reasoning.
