@@ -647,3 +647,31 @@ low-deficient cases: very small demand, use replication3/medium partners.
 ```
 
 For support13 and low count at least6, the crude degree bounds already give every r1 at least3 low-low neighbors and every r2 at least1 low-low neighbor. The remaining problem is not coverage but selecting/coloring the edges without creating high-degree list-coloring obstructions. For low count5 or borderline4, a deficiency argument is needed. For support12 the r0 star requirement is the dominant constraint.
+
+### Adaptive matching engine: useful backend, but raw capacity form misses high-demand cases
+
+The upstream Lean lemma `exists_adaptive_matchings` is potentially a major backend. If colors are used as the five steps and `F c` is the color-`c` support, it constructs edge-disjoint color matchings directly; no separate list-edge-coloring theorem is needed. However, its capacity hypothesis
+
+```text
+|A_c| + |S_c| <= C
+```
+
+is only a sufficient transport condition. It charges every target vertex separately, whereas one selected pair edge can hit two target vertices. Consequently the raw capacitated allocation model misses exactly the high-demand low-low cases.
+
+I implemented a joint proper-coloring + allocation CP model. With balanced coloring enforced and `C=9` (matching residual cap8):
+
+- ordinary base degree allocation (`residual<=8`, ignoring saturation) is feasible in 999/1000 random depth11 rows;
+- strengthened `<=2sat` allocation is feasible in 991/1000 random rows;
+- the same strengthened allocation is feasible in **0/6139** high-zero-demand rows (`D0>=15`).
+
+The last point is not a MAF obstruction—direct low-low CP solves all those rows. It is a boundary of the crude adaptive-capacity sufficient condition. Aggregate capacity explains it: balanced disjoint triple supports have total support size near33, so total vertex-charged allocation capacity is only about `45-33=12`, while corrected `<=2sat` hit incidence demand can approach16.
+
+Therefore the best use of `exists_adaptive_matchings` is not the raw capacity corollary. The right structural target is a refined sequential degree/deficiency allocation:
+
+```text
+choose target sets A_c outside S_c so that, in the remaining compatible
+pair graph at step c, every v in A_c has outside-support degree at least |A_c|;
+then the existing matching-covering theorem realizes the color-c matching.
+```
+
+This refined form preserves the main advantage of the adaptive engine (no separate list edge coloring) while allowing one edge to cover two low target vertices. The compatible-degree scan reported by the main session is evidence for exactly this refinement. Raw capacity exceptions and high-demand rows should not be treated as exceptional MAF cases; they are motivation for the stronger degree-based allocation lemma.
