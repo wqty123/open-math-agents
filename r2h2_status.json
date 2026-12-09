@@ -322,16 +322,19 @@
     "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.lean": {
       "audit": "OMA_AUDIT_222fb0253c941001592755fe2dce0c75",
       "basis": "accepted earlier in this session"
+    },
+    "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R2.lean": {
+      "audit": "OMA_AUDIT_7659d315a7398a8fac70589fd0c92ed9"
     }
   },
   "counts": {
-    "checker_accepted": 87,
+    "checker_accepted": 88,
     "lint_only_or_failed": 6,
     "proofs": 51,
     "reductions": 43,
     "submitted_parent_excluded": 1
   },
-  "generated_utc": "2026-12-09T17:15:21Z",
+  "generated_utc": "2026-12-09T18:19:40.104656Z",
   "lint_only_or_failed": [
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
     "proofs/Erdos19.erdos_19.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
@@ -456,7 +459,8 @@
     "all files pass tools/lint.py; checker_accepted entries were validated by official tools/check.sh",
     "lint_only entries are mechanical ports awaiting official checker validation; do not submit them as proofs until individually accepted",
     "submission order must wait for prerequisite parent reductions to merge",
-    "batch packaging: [batch] may combine a proof with its direct reduction, but not chained multi-level reductions; files with unknown/high memory risk should be single-file PRs until peak RSS is measured below the 6G batch cap"
+    "batch packaging: [batch] may combine a proof with its direct reduction, but not chained multi-level reductions; files with unknown/high memory risk should be single-file PRs until peak RSS is measured below the 6G batch cap",
+    "2026-12-10: validated backup alternative reduction H1.R1.H1.R2 (ported from stalled PR #228401), 32.6s, peak RSS 7.73GB; it is not yet folded into the minimal tree because H1.R1 already provides the selected split."
   ],
   "parent_pr": 238721,
   "submission_order": [
@@ -783,6 +787,15 @@
       "kind": "reduction",
       "peak_rss_bytes": null,
       "size_bytes": 384336
+    },
+    {
+      "batch_memory_risk": "measured_over_6g",
+      "checker_accepted": true,
+      "depth": 12,
+      "file": "reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R2.lean",
+      "kind": "reduction",
+      "peak_rss_bytes": 7911473152,
+      "size_bytes": 164999
     },
     {
       "batch_memory_risk": "unknown_needs_peak_rss",

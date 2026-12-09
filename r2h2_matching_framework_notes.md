@@ -42,6 +42,18 @@ This leaf has large-block count `m <= n`, a critical core, pair-degree/high-slac
 
 For dense `n < k`, the same interface cannot start with injective coloring. It first needs a separate theorem coloring/merging the large-block intersection graph into fewer than `n` color classes. The disjoint-pair/disjoint-triple frontier under the large-core branch is therefore more relevant than K4/K5 fixed-count machinery.
 
+## Additional finite-high-support observation
+
+The n=13 high-support leaves are closer to the matching framework than their path names suggest. In the `H4.R1` reduction:
+
+- H1 assumes `chi'(L3)=4` and `6 <= |L3| <= 11`;
+- H2 assumes `chi'(L3)=5` and `6 <= |L3| <= 11`;
+- both have maximum block size at most 5 and support at least 12 of 13 vertices.
+
+Thus the `m` in `color_of_matchFamily` can be the chromatic number 4 or 5, not the number of large blocks. Exact K4/K5 dispatch still does not apply because color classes may contain multiple mutually disjoint large blocks, but the general interface is highly relevant. Since the outside set has cardinality at most 1, `circleZFamily` is not the bottleneck; the bottleneck is an internal matching family across a union of disjoint blocks in each color class.
+
+H3/H4 assume `chi'(L3)>=6` with support exactly 12 or 13. Those are less aligned with the k=4/k=5 machinery.
+
 ## Frontier categories in `r2h2_minimal.json`
 
 The exact 26 open leaves split into three categories:
@@ -71,3 +83,7 @@ Low-value scan targets:
 Measured example: the two small-H2 `H3` proofs are only about 485 KiB but their Lean processes reached VmHWM about 9.0 GB sparse / 8.8 GB dense and each took about 13.6 minutes. They must not be put in a 6G-capped batch lane. Treat all files over about 400 KiB as high-risk single-file PRs unless a direct peak measurement says otherwise; 300-400 KiB files still need measurement.
 
 Batch topology rule confirmed by the main-session audit: a `[batch]` may combine a proof with its direct reduction because proofs are checked after accepted reductions, but it cannot carry chained multi-level reductions because all reductions in a batch are checked against the same phase-start TIP.
+## Validated backup split for non-uniform structural leaf
+
+`reductions/Erdos19.erdos_19.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R2.lean` is now locally official-checker accepted (32.6s, peak RSS 7.73GB, audit `OMA_AUDIT_7659d315a7398a8fac70589fd0c92ed9`). It is a dense port of stalled PR #228401 and gives an alternative three-way split of the same non-uniform deficiency-1 leaf already split by the larger `...H1.R1` artifact. Treat it as a backup/alternate frontier rather than part of the minimal tree until the main session decides which split is more promising.
+
