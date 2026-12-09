@@ -235,3 +235,7 @@ The high-line-degree residual is in the large-edge regime of the published EFL p
 These connect directly to the formalized Fisher bound: unmatched vertices of a maximal complement matching are pairwise intersecting in the hypergraph, hence form a clique bounded by the Fisher/de Bruijn--Erdos theorem. Fisher alone gives only about half the required matching size, so the useful-pair/common-neighborhood structure is the missing step.
 
 Lemma 5.1 itself is not directly applicable without a constants audit. It requires every edge size at least `(1-delta)*sqrt n` with `delta` in a small hierarchy. Our structural leaf has `r <= |A| < 2r` and `n ~= 2r^2`, so the lower ratio is only about `1/sqrt 2` (`delta ~= 0.293`), likely far larger than the hierarchy permits. The exact propositions 5.2--5.4 are nevertheless constant-free and should be ported/ compared against the existing `E19TutteBerge`/group-packing machinery before attempting the asymptotic lemma.
+
+## Terminology warning: two different matchings
+
+Do not conflate a hypergraph matching (a set of pairwise vertex-disjoint hyperedges) with a matching in the complement of the line graph. In the latter, each matched pair consists of two disjoint hyperedges and no hyperedge is reused, but hyperedges from different pairs may intersect. Observation 5.2 and the useful-pair arguments use the latter. Consequently vertex-capacity bounds such as `matching_size <= n/r` do **not** bound complement-line-graph matchings, and Fisher's bound does not trivially make dense high-minrank leaves vacuous.
