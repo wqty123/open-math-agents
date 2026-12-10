@@ -348,4 +348,57 @@ theorem coverProperColoring_of_highclique_terminal_states
 #print axioms E19HighcliqueAbstractStates.exists_represented_large_family_of_highclique_abstract
 #print axioms E19HighcliqueAbstractStates.coverProperColoring_of_highclique_terminal_states
 
+
+/-- Terminal-only enumeration interface.  Unlike the original proofcert interface, this does
+not ask the enumeration to be saturated under one-block extensions.  It only has to cover
+terminal abstract states up to vertex permutation; reachability is already proved abstractly. -/
+def TerminalEnumerationComplete (T : ℕ) {ι : Type*}
+    (terminalStates : ι → Finset (Finset (Fin 13))) : Prop :=
+  ∀ s : AbstractHighcliqueState T,
+    ((abstractStates T s).biUnion id).card = T →
+    ∃ j : ι, ∃ e : Fin 13 ≃ Fin 13,
+      terminalStates j = (abstractStates T s).image (Finset.map e.toEmbedding)
+
+theorem terminal_coloring_of_terminal_enumeration
+    (T : ℕ) {ι : Type*}
+    (terminalStates : ι → Finset (Finset (Fin 13)))
+    (hcomplete : TerminalEnumerationComplete T terminalStates)
+    (hcert : ∀ j : ι, TerminalCertificateColoring (terminalStates j))
+    (s : AbstractHighcliqueState T)
+    (hs : ((abstractStates T s).biUnion id).card = T) :
+    TerminalCertificateColoring (abstractStates T s) := by
+  classical
+  obtain ⟨j,e,hrep⟩ := hcomplete s hs
+  have himage : TerminalCertificateColoring
+      ((abstractStates T s).image (Finset.map e.toEmbedding)) := by
+    rw [← hrep]
+    exact hcert j
+  exact terminalCertificateColoring_of_image (abstractStates T s) e himage
+
+/-- Convenience form of the highclique interface in which the sole remaining certificate is a
+terminal-only finite enumeration with a colouring certificate for each enumerated state. -/
+theorem coverProperColoring_of_highclique_terminal_enumeration
+    (T : ℕ) {ι : Type*}
+    (terminalStates : ι → Finset (Finset (Fin 13)))
+    (hcomplete : TerminalEnumerationComplete T terminalStates)
+    (hcert : ∀ j : ι, TerminalCertificateColoring (terminalStates j))
+    (L C : Finset (Finset (Fin 13))) (hC : C.card = 6)
+    (hsub : C ⊆ L.filter (fun b => 3 ≤ b.card))
+    (hsizeL : ∀ a ∈ L, 2 ≤ a.card)
+    (hlinL : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hsize : ∀ a ∈ L.filter (fun b => 3 ≤ b.card), 3 ≤ a.card ∧ a.card ≤ 5)
+    (hcost : familyCost (L.filter fun b => 3 ≤ b.card) ≤ 23)
+    (hsupport : (familySupport (L.filter fun b => 3 ≤ b.card)).card = T)
+    (hT12 : 12 ≤ T)
+    (hlinC : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).card ≤ 1)
+    (hpairC : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty) :
+    CoverProperColoring L := by
+  apply coverProperColoring_of_highclique_terminal_states T
+      ?_ L C hC hsub hsizeL hlinL hsize hcost hsupport hT12 hlinC hpairC
+  intro s hs
+  exact terminal_coloring_of_terminal_enumeration T terminalStates hcomplete hcert s hs
+
+#print axioms E19HighcliqueAbstractStates.terminal_coloring_of_terminal_enumeration
+#print axioms E19HighcliqueAbstractStates.coverProperColoring_of_highclique_terminal_enumeration
+
 end E19HighcliqueAbstractStates

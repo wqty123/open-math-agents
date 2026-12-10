@@ -67,6 +67,27 @@ theorem terminalCertificateColoring_abstract_of_certificate
   apply terminalCertificateColoring_abstract_of_canonical T _ i hsupport
   exact terminalCertificateColoring_canonical_of_coverage certStates certCoreOf T hcover hrows
 
+
+/-- Canonical coverage implies the terminal-only enumeration-completeness interface.  The
+permutation needed for an arbitrary abstract terminal state is exactly the inverse of its
+anchor permutation. -/
+theorem terminalEnumerationComplete_of_canonicalCoverage
+    {ι : Type*} (certStates : ι → Finset (Finset (Fin 13)))
+    (certCoreOf : ι → Fin 15) (T : ℕ)
+    (hcover : CanonicalTerminalCoverage certStates certCoreOf T) :
+    TerminalEnumerationComplete T certStates := by
+  intro s hs
+  let W0 := abstractStates T s
+  have hfeas : FeasibleHighcliqueFamily T W0 := s.2.1
+  obtain ⟨ci,f,hanchor⟩ := s.2.2
+  have hready := terminal_anchor_canonical_enumeration_ready W0 T hfeas hs ci f hanchor
+  let Wc := W0.image (Finset.map f.symm.toEmbedding)
+  obtain ⟨j,hjc,hstate⟩ := hcover ci Wc hready.2.2.1 hready.1 hready.2.1
+  refine ⟨j,f.symm,?_⟩
+  rw [hstate]
+
+#print axioms terminalEnumerationComplete_of_canonicalCoverage
+
 #print axioms terminalCertificateColoring_abstract_of_certificate
 #print axioms terminalCertificateColoring_canonical_of_coverage
 

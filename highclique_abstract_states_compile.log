@@ -6,3 +6,9 @@
 'E19HighcliqueAbstractStates.coverProperColoring_of_highclique_terminal_states' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'E19HighcliqueAbstractStates.terminal_coloring_of_terminal_enumeration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19HighcliqueAbstractStates.coverProperColoring_of_highclique_terminal_enumeration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
