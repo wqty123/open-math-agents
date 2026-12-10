@@ -1,0 +1,54 @@
+# Independent structural analysis: high-pair lane as missing-color transversal (2026-12-11)
+
+This note is semantic analysis, not yet a Lean artifact.
+
+## Exact edge-coloring reformulation
+
+Let `P` be the pair graph consisting of uncovered pairs. A proper edge-coloring of `P` with 13 colors extends the large-block coloring precisely when each large block `B` can receive a color missing at **every** vertex of `B` in the pair-edge coloring. Indeed a color used on an edge incident with a vertex of `B` is forbidden for `B`, while colors missing at all its vertices are safe.
+
+At a vertex `x`, exact linear-space accounting gives
+
+`pairDeg(x) + sum_{B large, x in B}(|B|-1) = 12`.
+
+Thus, in any proper 13-edge-coloring of the pair graph, the number of missing colors at `x` is
+
+`13 - pairDeg(x) = 1 + sum_{B large, x in B}(|B|-1)`.
+
+So vertices incident with large blocks have several missing colors. The constructive task is not merely to edge-color the pair graph; it is to choose/control the missing-color system so that every large block has a common missing color, and intersecting large blocks receive distinct common missing colors.
+
+## Cyclic round-robin algebra
+
+Label vertices by positions in `Z_13` and color a pair edge `{x,y}` by `x+y`. For a fixed color `c`, the partner involution is
+
+`tau_c(x) = c - x`.
+
+At vertex `x`, color `c` is absent exactly when either `tau_c(x)=x` (the natural round-robin defect) or the pair `{x,tau_c(x)}` is covered inside some large block. Consequently, a large block `B` may use color `c` if, for every `x in B`, `tau_c(x)` is either `x` itself or shares a large block with `x`.
+
+A clean sufficient special case is that `B` itself is invariant under `tau_c`. For a triple this means its positions have the form `{a,c-a,c/2}`. The actual witnesses are more general: the partner may lie in a different selected large block. This explains why simple affine/vertex-order symmetries are insufficient and why arbitrary-looking permutations occur.
+
+For fixed `x`, as `c` ranges over all 13 colors, `tau_c(x)` ranges over all vertices exactly once. Hence the number of potentially forbidden colors at `x` is exactly `pairDeg(x)`: one for each pair neighbor. This is the precise Hall/SDR counting object.
+
+## The `r=0,p=12` case is a one-point extension problem
+
+In the refined local trichotomy, `r=0` implies `pairDeg(v)=12`, so `v` lies outside the large-block support. Since exact H4 support is at least 12 and there are only 13 vertices, support is exactly 12 and `v` is the unique outside vertex.
+
+Deleting `v` therefore leaves a complete linear space on the 12 support vertices (large blocks plus pair edges). If that 12-point space has a proper 12-edge-coloring with a system of distinct missing colors at the 12 vertices, then assigning those missing colors to the twelve star edges `v-x` gives a 13-coloring of the full 13-point space. This is exactly a one-point extension / missing-color-SDR problem. Round-robin witnesses are one way to manufacture the transversal.
+
+This explains why the lane resists small finite terminal enumeration even though the local large-block count is small: the hard object is the colorable extension pattern on a 12-point linear space, not the handful of large blocks alone.
+
+## Relation to list-edge-coloring
+
+A five-coloring of large blocks implies every pair edge has at least eight colors not forbidden by incident large blocks. However the numerical inequality in `pair_edge_five_color_slack_arithmetic` is not by itself the correct greedy line-graph slack condition. Greedy coloring would require, at edge `uv`, roughly
+
+`13 - min(5,r_u+r_v) >= pairDeg(u)+pairDeg(v)-1`,
+
+and this stronger inequality is not implied by the proved arithmetic. Any list-edge-coloring route therefore needs a stronger theorem exploiting the exact linear-space structure, not just the numerical inequality.
+
+## Useful distinction
+
+There are two different chromatic uses of five colors:
+
+1. five-colorability of the large-block intersection graph (the master-split lane condition), and
+2. existence of a five-coloring whose induced endpoint forbidden lists admit a pair-edge extension.
+
+The first is necessary for the high-pair lane but not sufficient. The second is the actual constructive target.
