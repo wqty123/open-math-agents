@@ -1,6 +1,6 @@
 # Order8 lowclique kernel certificate report
 
-Artifact: `Order8LowcliqueKernelCert.lean` (457 lines, 42,974 bytes), standalone except for Mathlib.
+Artifact: `Order8LowcliqueKernelCert.lean` (530 lines, 45,829 bytes), standalone core-Lean file with no imports.
 
 ## Kernel result
 
@@ -15,8 +15,8 @@ Result:
 
 ```text
 rc: 0
-TIME 27.26 seconds
-RSS 7,956,772 KiB (about 7.95 GiB)
+TIME 19.54 seconds
+RSS 1,198,624 KiB (about 1.20 GiB)
 ```
 
 Axiom output:
@@ -24,6 +24,8 @@ Axiom output:
 ```text
 'Order8BitDFS.candidate_clique_table_valid' depends on axioms: [propext]
 'Order8BitDFS.aggregate_certificate_data' depends on axioms: [propext]
+'Order8BitDFS.edge_candidate_lists_valid' depends on axioms: [propext]
+'Order8BitDFS.TreeScan.exception_tree_node_counts' does not depend on any axioms
 'Order8BitDFS.TreeScan.order8_exception_tree_scans_valid' depends on axioms: [propext]
 ```
 
@@ -35,7 +37,10 @@ No `sorry`, no `native_decide`, no added axioms.
    - enumerates all 256 vertex masks of the order-8 graph;
    - confirms exactly 79 cliques of sizes 2..5;
    - confirms the candidate edge-mask table is exactly that set;
-   - confirms every row's incidence and aggregate-shape payload is consistent with its vertex mask.
+   - confirms every row's incidence and aggregate-shape payload is consistent with its vertex mask;
+   - confirms every shape row has the correct `(AA,BB,AB)` internal-edge contribution;
+   - `edge_candidate_lists_valid` confirms the per-edge candidate lists are duplicate-free and exactly match the edge bits of the 79 candidate rows;
+   - `adjacency_table_is_C5_join_K3` confirms the adjacency table is the intended join graph.
 
 2. `aggregate_certificate_data`
    - replays the bounded integer enumeration of aggregate shape-count vectors;
@@ -45,9 +50,9 @@ No `sorry`, no `native_decide`, no added axioms.
 
    The arithmetic filter is a sound relaxation: exact split A/B incidence implies the combined incidence filter. Its cost analysis uses the fact that cost≤23 permits only `(n4,n5) = (0,0),(1,0),(2,0),(0,1)` for incidence-4/5 counts. This relaxation still leaves exactly the same six cases as the sharper split calculation.
 
-3. `order8_exception_tree_scans_valid`
+3. `order8_exception_tree_scans_valid` / `exception_tree_node_counts`
    - validates six explicit first-uncovered-edge exact-cover search trees;
-   - external generation node counts are exactly `112, 53, 98, 326, 245, 72`, total `906`;
+   - kernel-checked tree node counts are exactly `112, 53, 98, 326, 245, 72`, total `906`;
    - each tree has zero exact-target-shape solutions;
    - the validator recomputes the first uncovered edge, candidate options, incidence pruning, cost pruning, and shape-count pruning rather than trusting the tree structure.
 
@@ -75,4 +80,8 @@ This is a kernel certificate for the finite computation, not yet a fully integra
 
 ## Cost comparison
 
-The earlier direct bit-DFS replay of the unseparated scan did not finish within 120 seconds and exceeded 17 GiB RSS before timeout. The aggregate/tree certificate completes all six exceptional scans and the arithmetic layer in 27.26 seconds with about 7.95 GiB RSS.
+The artifact uses no imports at all: every type is core `Nat`/lists. Replacing the original full `import Mathlib` cut total memory from about 7.9 GiB to about 1.2 GiB. The full-mathlib baseline alone was 8.69 seconds/6.78 GiB before any certificate evaluation.
+
+## Cost comparison
+
+The earlier direct bit-DFS replay of the unseparated scan did not finish within 120 seconds and exceeded 17 GiB RSS before timeout. The aggregate/tree certificate completes all six exceptional scans and the arithmetic layer in 19.54 seconds with about 1.20 GiB RSS.

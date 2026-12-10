@@ -1,3 +1,6 @@
+'Order8BitDFS.adjacency_table_is_C5_join_K3' depends on axioms: [propext]
 'Order8BitDFS.candidate_clique_table_valid' depends on axioms: [propext]
+'Order8BitDFS.edge_candidate_lists_valid' depends on axioms: [propext]
 'Order8BitDFS.aggregate_certificate_data' depends on axioms: [propext]
+'Order8BitDFS.TreeScan.exception_tree_node_counts' does not depend on any axioms
 'Order8BitDFS.TreeScan.order8_exception_tree_scans_valid' depends on axioms: [propext]
