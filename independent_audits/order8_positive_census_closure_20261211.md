@@ -27,6 +27,7 @@ All final modules below compiled locally with `lake env lean` and printed only t
 
 - `Order8CriticalCoreExtraction.lean` (strongest upstream integration endpoint)
 - `CriticalSubgraphIsoTransport.lean`
+- `CriticalSmallOrder.lean` (order-6 critical core is complete/high-clique)
 - `Order8PositiveVertexCriticalScanInterface.lean`
 - `Order8PositiveComplementScanCompositionInterface.lean`
 - `Order8GraphMaskRepresentation.lean`
@@ -62,7 +63,9 @@ certificate theorems print only `[propext]`.
 9. Therefore the final positive theorem no longer takes `full` or `hmask` as inputs.
 10. Vertex-criticality supplies both non-5-colorability and complement degree at most 2 through the
     already compiled critical-graph bridge.
-11. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
+11. `CriticalSmallOrder.lean` proves that an order-6 5-vertex-critical core is complete, hence exactly
+    the high-clique case rather than a lowclique case.
+12. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
     core of the ambient indexed intersection graph to the `Fin 8` core intersection graph. It also
     combines generic finite critical-subgraph extraction with a cardinality-eight critical-core
     side condition. The remaining upstream burden is therefore only the order/cost case analysis
