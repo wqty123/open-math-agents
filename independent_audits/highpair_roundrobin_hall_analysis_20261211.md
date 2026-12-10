@@ -906,3 +906,31 @@ The exact cyclic-construction hypothesis is negative.  If every pair line is for
 are feasible in any residual rotation.  Thus static greedy is only a round-robin-backbone-plus-perturbation
 phenomenon.  Future structural work should target direct span-layer induction/invariants, not reflection closure
 alone.
+
+## ExactFive degree/list inverse experiment
+
+The high-color escape count is corrected: pair colors are `0..12`, large colors are `0..4`, hence only
+**eight** colors `5..12` are universally mixed-safe.  A direct high-color-first greedy performs poorly.
+
+Independent list-edge experiments on exactFive sample100, fixing the certificate's large colors and ignoring
+all geometric split constraints (which exactFive does not have):
+
+- input pair order + minimum available color: 73/100;
+- endpoint degree-sum descending + minimum color: 95/100;
+- more constrained endpoint-availability-sum first + minimum color: **99/100**;
+- same ordering + low-max color: 98/100;
+- an eight-ordering/five-priority static portfolio: **100/100**.
+
+This strongly supports the degree/list inverse as the right structural direction.  High-degree vertices have
+few incident large blocks, hence few forbidden low colors; low-degree vertices have smaller palettes but also
+smaller demand.  The sign of the greedy heuristic is important: high-first is bad (best 50/100), while
+minimum/low-max is strong.  Thus the mechanism is not merely spending universally safe colors; it is using
+locally available low colors early and preserving high colors as global slack.
+
+Caveat: with large colors recomputed by a simple input-order large greedy rather than taken from the certificate,
+the same slack/min pair greedy succeeded on 96/100 rows (large greedy itself 98/100).  The interaction of large
+color choice with downstream list-edge feasibility is still open.
+
+The strict cyclic closure route is therefore retired.  The best structural target is now a list-edge-coloring
+lemma driven by the inverse relation, probably with a small amount of local recoloring rather than a single
+fixed greedy rule.
