@@ -1140,3 +1140,17 @@ One notation detail: the scanner uses `col(uv)=(p(u)+p(v)) mod13` rather than ha
 ### Platform scale barrier for certificates
 
 Even the compressed round-robin terminal payload is far above the OMA single-file/PR scale: exact5 is estimated13MB and reduced-allgeom39MB before canonical completeness. Thus certificate bitpacking alone cannot close the prize target under the ~512KiB lint constraint. The viable architectures are either (a) proof-generating/procedural kernel verification of the enumeration with concise pruning invariants, possibly split across a carefully designed reduction tree, or (b) structural graph-theoretic proof that avoids full canonical enumeration. Terminal compression remains useful, but canonical completeness and platform scale are now the dominant bottlenecks.
+
+### Finite PBD classification route for clique cores
+
+A pairwise-intersecting family of6 linear blocks has a dual exact-cover structure: regard each original block as a point `0..5`; every original vertex of replication `r≥2` corresponds to a block of size `r` on these6 labels. Because every pair of original blocks intersects exactly once, these dual blocks cover every one of the15 pairs exactly once. Thus the intersection pattern is exactly a pairwise-balanced design (PBD) on6 points.
+
+I enumerated these PBDs by exact cover: 353 labeled solutions but only **10 isomorphism types**. This is small enough for an independently kernel-checkable finite lemma. After adding replication-1/private vertices to satisfy original block sizes3–5, cost≤23, union≤13, most PBD types are impossible purely by arithmetic. The observed core taxonomy fits this framework:
+
+- pure 6-star is the one dual block of size6 (type J), with two private vertices per row;
+- the dominant Fano-minus-line family is the unique regular type I (`4` dual triples + `3` dual pairs, dual degree3 everywhere), with private vertices accounting for extended blocks;
+- near-star core10/core14 are type E;
+- rare exceptional cores3/4/11/12 fall in types F/H;
+- types A–D/G have no feasible private-vertex completions under the arithmetic constraints.
+
+This reduces the desired “15 core classification” from hypergraph canonical enumeration to a much smaller finite exact-cover lemma plus a finite private-vertex extension analysis. Remaining technical detail: private positions must be quotiented simultaneously by the automorphism group of each PBD type; raw replication-vector comparison is insufficient because row labels are arbitrary.
