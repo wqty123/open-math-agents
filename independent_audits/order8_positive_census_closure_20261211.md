@@ -84,7 +84,11 @@ certificate theorems print only `[propext]`.
     `not_isVertexCritical_five_fin7` in `CriticalSmallOrder` (pure graph-theoretic proof, rc0/clean
     axioms), replacing the previous external-enumeration-only status. `Order8LowcliqueH4Bridge`
     now transports this to finset-level card-seven block cores and refines the cost/order split to
-    card6/8/9/10/11 via `critical_core_card_cases_of_largeCost23_no7`. R1's
+    card6/8/9/10/11 via `critical_core_card_cases_of_largeCost23_no7`. A card-six
+    core also forces every large block to size at most five by pure cost arithmetic;
+    `Order6HighcliqueH4Interface` packages this into the exact highclique finite endpoint shape
+    (rc0/clean axioms, with the highclique enumeration endpoint passed as an explicit hypothesis).
+    R1's
     corrected existential order-eight interface is merged into the handoff: upstream should use
     `color_of_largeFamily_order8_existsCriticalCore_of_exactH4`, not the stronger legacy
     `∀ critical C, C.card=8` shape.

@@ -399,4 +399,52 @@ theorem critical_core_card_cases_of_largeCost23_no7
 
 #print axioms critical_core_card_cases_of_largeCost23_no7
 
+
+lemma cost_ge_14_of_card6 {n : Nat} {a : Finset (Fin n)} (ha : 6 ≤ a.card) :
+    14 ≤ a.card * (a.card - 1) / 2 - 1 := by
+  have hchoose : 15 ≤ a.card.choose 2 := by
+    have hbase : (6 : ℕ).choose 2 = 15 := by decide
+    rw [← hbase]
+    exact Nat.choose_le_choose 2 ha
+  rw [← Nat.choose_two_right a.card]
+  omega
+
+/-- A card-six large critical core consumes so much of the cost-23 budget that no large block
+inside or outside the core can have size six or more.  Thus all large blocks have size at most
+five, the size window required by the highclique exact-support artifact. -/
+theorem largeBlock_card_le_five_of_card6_core_cost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 6)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23)
+    {a : Finset (Fin n)} (ha : a ∈ largeBlocks L) :
+    a.card ≤ 5 := by
+  classical
+  by_contra hgt
+  have hge6 : 6 ≤ a.card := by omega
+  let cost : Finset (Fin n) → Nat := fun x => x.card * (x.card - 1) / 2 - 1
+  have hca : 14 ≤ cost a := cost_ge_14_of_card6 hge6
+  have hsuberase : C.erase a ⊆ (largeBlocks L).erase a := by
+    intro x hx
+    rw [Finset.mem_erase] at hx ⊢
+    exact ⟨hx.1, hsub hx.2⟩
+  have hsumCge : 2 * (C.erase a).card ≤ ∑ x ∈ C.erase a, cost x := by
+    have hs : (∑ x ∈ C.erase a, (2 : Nat)) = 2 * (C.erase a).card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub (Finset.mem_erase.mp hx).2)).2
+  have hcarderase : 5 ≤ (C.erase a).card := by
+    rw [Finset.card_erase_eq_ite, hcard]
+    split_ifs <;> omega
+  have hsumsub : (∑ x ∈ C.erase a, cost x) ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsuberase (fun x _ _ => Nat.zero_le _)
+  have hersum : 10 ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by omega
+  have hsplit := Finset.add_sum_erase (largeBlocks L) cost ha
+  have htot : 24 ≤ ∑ x ∈ largeBlocks L, cost x := by omega
+  have hcost' : (∑ x ∈ largeBlocks L, cost x) ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+#print axioms largeBlock_card_le_five_of_card6_core_cost23
+
 end Order8LowcliqueH4Bridge
