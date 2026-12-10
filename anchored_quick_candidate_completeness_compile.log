@@ -1,0 +1,6 @@
+'E19AnchoredQuickCandidateCompleteness.mem_candidateBlocks_of_quickLegalHighclique_of_core_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19AnchoredQuickCandidateCompleteness.isCandidateBlock_of_quickLegalHighclique_of_core_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
