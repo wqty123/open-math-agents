@@ -19,4 +19,6 @@ These are terminal certificates for the catalogued order9/order10 large-block re
 Unlike order11, cost slack can permit limited extra large blocks outside the critical core, so upstream use
 still requires both canonical classification and an extra-block/extension analysis. Arithmetic now formalized in
 `Order8LowcliqueH4Bridge`: no size5+ blocks for core order≥9; order10 has at most one extra large block;
-order9 at most two.
+order9 at most two. Post-classification transport is closed by
+`Order9Order10RoundRobinH4Interface` (rc0/clean axioms): row membership plus exact vertex-relabelled
+large-family equality yields the upstream full-family proper 13-coloring.
