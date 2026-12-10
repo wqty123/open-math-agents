@@ -1,0 +1,15 @@
+{'core': 0, 'stats': Counter({'type0': 11294, 'sdr_ok': 11294, 'type1': 4, 'type1_ok': 4}), 'bad': [], 'nbad': 0, 'supportvalid': 11298}
+{'core': 1, 'stats': Counter({'type0': 76, 'sdr_ok': 76}), 'bad': [], 'nbad': 0, 'supportvalid': 76}
+{'core': 2, 'stats': Counter({'type0': 137, 'sdr_ok': 137}), 'bad': [], 'nbad': 0, 'supportvalid': 137}
+{'core': 3, 'stats': Counter({'type0': 1, 'sdr_ok': 1}), 'bad': [], 'nbad': 0, 'supportvalid': 1}
+{'core': 4, 'stats': Counter({'type0': 50, 'sdr_ok': 50}), 'bad': [], 'nbad': 0, 'supportvalid': 50}
+{'core': 5, 'stats': Counter({'type0': 5, 'sdr_ok': 5}), 'bad': [], 'nbad': 0, 'supportvalid': 5}
+{'core': 6, 'stats': Counter({'type0': 5, 'sdr_ok': 5}), 'bad': [], 'nbad': 0, 'supportvalid': 5}
+{'core': 7, 'stats': Counter({'type0': 8, 'sdr_ok': 8}), 'bad': [], 'nbad': 0, 'supportvalid': 8}
+{'core': 8, 'stats': Counter({'type0': 74, 'sdr_ok': 74}), 'bad': [], 'nbad': 0, 'supportvalid': 74}
+{'core': 9, 'stats': Counter({'type0': 11494, 'sdr_ok': 11494}), 'bad': [], 'nbad': 0, 'supportvalid': 11494}
+{'core': 10, 'stats': Counter({'type0': 1, 'sdr_ok': 1}), 'bad': [], 'nbad': 0, 'supportvalid': 1}
+{'core': 11, 'stats': Counter({'type0': 5, 'sdr_ok': 5}), 'bad': [], 'nbad': 0, 'supportvalid': 5}
+{'core': 12, 'stats': Counter({'type0': 7, 'sdr_ok': 7}), 'bad': [], 'nbad': 0, 'supportvalid': 7}
+{'core': 13, 'stats': Counter({'type0': 6375, 'sdr_ok': 6375}), 'bad': [], 'nbad': 0, 'supportvalid': 6375}
+{'core': 14, 'stats': Counter({'type0': 60, 'sdr_ok': 60}), 'bad': [], 'nbad': 0, 'supportvalid': 60}
