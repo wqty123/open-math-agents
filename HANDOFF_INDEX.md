@@ -50,3 +50,7 @@ Properness should be checked as “every color class is a matching”; splitness
 ## Highclique kernel lane
 
 The kernel/proofcert session reports the highclique lane locally closed with rooted classification and v9 candidate-wise witnesses, but that work is not fully re-audited here. Treat it as upstream integration input, not as independently verified by this handoff unless separately compiled.
+
+## Highclique status update
+
+The packaged `highclique_proofcert_full.tar.gz` evidence indicates the highclique exact-support lane is closed: final endpoint rc0, axioms clean, no circularity found in the included structural audit. Treat highclique as solved pending parent acceptance/recompilation, not as a remaining mathematical endpoint.

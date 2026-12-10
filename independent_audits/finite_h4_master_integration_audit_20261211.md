@@ -72,3 +72,19 @@ This is not merely cosmetic: 215 of the 355 lowclique witness rows have support 
 have support 13, and support-12 high-pair instances are automatically r0.  If the Hindman endpoint
 is closed, upstream enumeration/constructive work can ignore the entire support-12 part of the other
 two lanes.
+
+## Packaged highclique closure evidence
+
+The local attachment `highclique_proofcert_full.tar.gz` (sha256
+`a2c4b201c9d2f6a2566f411320ef6b160e604f995f88be9e8257b34f78524096`) contains 1213 Lean files,
+including `E19m/HighcliqueTerminalEnumerationCertified.lean` and `E19m/HighcliqueOMAAdapter.lean`.
+Its validation log reports rc0 for the exact-support endpoint and axioms only
+`propext`, `Classical.choice`, `Quot.sound`.  I independently rechecked the packaged source scan:
+1213 Lean files total, zero occurrences of `sorry`, explicit axioms/constants, unsafe/extern/implemented_by,
+`native_decide`; 1273 uses of `decide +kernel`.
+
+The exported theorem `coverProperColoring_highclique_exact_support` already has the exact endpoint
+shape needed by master integration.  Therefore the highclique lane should no longer be treated as an
+open mathematical endpoint, subject only to the parent session completing/accepting independent
+recompilation of the packaged import closure.  The support-thirteen adapter is now trivial and is
+recorded in `independent_audits/HighcliqueEndpointAdapter.lean.draft`.
