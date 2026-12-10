@@ -81,6 +81,39 @@ types have one articulation point.  This is an important semantic check: closed 
 optional in the general factor-critical ear decomposition.  After allowing triangle-free closed
 ears of length≥5, reproduction is exact.
 
+## Recursive small-factor consequence of Stehlík
+
+The same color-class-size argument applies to smaller indecomposable critical join factors.  If
+`G` is exact`k`-critical and its complement `H` is connected, then every `(k−1)`-coloring class in
+a suitable coloring of `G−v` has size at least2.  Equality/parity gives:
+
+```text
+order5 exact3:   H−v has 2+2 cover                  ⇒ H factor-critical
+order7 exact4:   H−v has 2+2+2 cover                ⇒ H factor-critical
+order9 exact5:   H−v has 2+2+2+2 cover              ⇒ H factor-critical
+order11 exact6:  H−v has 2+2+2+2+2 cover            ⇒ H factor-critical
+order8 exact4:   H−v has 3+2+2 cover                ⇒ one triangle + perfect matching
+order10 exact5:  H−v has 3+2+2+2 cover              ⇒ one triangle + perfect matching
+```
+
+Independent brute-force checks on the local catalogs strengthen the positive-row observation:
+
+```text
+order9 connected exactcritical complements:
+  124/124 rows connected in local catalog
+  1,116/1,116 vertex-deleted graphs have perfect matchings
+
+order10 connected exactcritical complements:
+  2,707/2,707 rows connected in local catalog
+  27,070/27,070 vertex-deleted graphs have triangle+perfect-matching covers
+  0/27,070 have pure perfect matchings
+```
+
+Thus general graph-coloring witnesses in small factors can be replaced by matching or
+triangle+matching clique-cover witnesses.  The order9 branch enters the same odd-ear framework as
+order11; order10 becomes a distinct “every deletion has triangle+perfect matching” structural
+classification problem.
+
 ## Edge-count correction and Mathlib checkpoint
 
 Do not describe edge counts11–26 as merely geometric.  They are the distribution of the abstract
