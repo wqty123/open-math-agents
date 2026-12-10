@@ -138,4 +138,48 @@ theorem not_two_mem_same_petal_of_linear
   have hcap := hlin T hTE e heE hTe
   exact hne (Finset.card_le_one.mp hcap u huI v hvI)
 
+/-- Non-center edges: in the universal-star decomposition these are the transversal blocks. -/
+def noncenterEdges (E : Finset (Finset V)) (x : V) : Finset (Finset V) :=
+  E.filter fun T => x ∉ T
+
+/-- Two non-center vertices belong to the same star petal. -/
+def samePetal (E : Finset (Finset V)) (x u v : V) : Prop :=
+  ∃ e ∈ starEdges E x, u ∈ e.erase x ∧ v ∈ e.erase x
+
+/-- Same-petal pairs are never covered by a non-center transversal edge. -/
+theorem no_noncenter_edge_of_same_petal
+    {E : Finset (Finset V)}
+    (hlin : ∀ e ∈ E, ∀ f ∈ E, e ≠ f → (e ∩ f).card ≤ 1)
+    {x u v : V} (hne : u ≠ v)
+    (hsame : samePetal E x u v)
+    {T : Finset V} (hT : T ∈ noncenterEdges E x) :
+    ¬ (u ∈ T ∧ v ∈ T) := by
+  rintro ⟨huT, hvT⟩
+  rcases hsame with ⟨e, he, huP, hvP⟩
+  exact not_two_mem_same_petal_of_linear hlin
+    (Finset.mem_filter.mp hT).1 he (Finset.mem_filter.mp hT).2 hne huT hvT huP hvP
+
+/-- Cross-petal GDD coverage: if every ambient pair is covered uniquely, then every pair from
+distinct star petals is covered uniquely by a non-center transversal edge.  This is the exact
+pair-existence part of the type-`2^z` 3-GDD reformulation. -/
+theorem cross_petal_pair_unique
+    {E : Finset (Finset V)}
+    (hcov : ∀ u v : V, u ≠ v → ∃! T : Finset V, T ∈ E ∧ u ∈ T ∧ v ∈ T)
+    (x u v : V) (huv : u ≠ v) (hux : u ≠ x) (hvx : v ≠ x)
+    (hdiff : ¬ samePetal E x u v) :
+    ∃! T : Finset V, T ∈ noncenterEdges E x ∧ u ∈ T ∧ v ∈ T := by
+  obtain ⟨T0, hT0, huniq⟩ := hcov u v huv
+  have hxT0 : x ∉ T0 := by
+    intro hx
+    apply hdiff
+    refine ⟨T0, ?_, ?_, ?_⟩
+    · exact Finset.mem_filter.mpr ⟨hT0.1, hx⟩
+    · exact Finset.mem_erase.mpr ⟨hux, hT0.2.1⟩
+    · exact Finset.mem_erase.mpr ⟨hvx, hT0.2.2⟩
+  refine ⟨T0, ?_, ?_⟩
+  · exact ⟨Finset.mem_filter.mpr ⟨hT0.1, hxT0⟩, hT0.2⟩
+  · intro T hT
+    apply huniq T
+    exact ⟨(Finset.mem_filter.mp hT.1).1, hT.2⟩
+
 end E19UniversalStarGeometry
