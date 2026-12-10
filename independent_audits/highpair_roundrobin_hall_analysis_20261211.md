@@ -172,3 +172,11 @@ Important boundary: this theorem does **not** produce the initial split coloring
 reduced space.  Thus the Hindman route's entire remaining trusted gap is now exactly existence or
 certification of split colorings for the relevant residual 12-point spaces.  No large-block coloring,
 recoloring, or missing-color transversal is needed after such an initial split coloring is supplied.
+
+## Retracted minimal-subcover monotonicity
+
+A proposed reduction to inclusion-minimal spanning large-block subcovers is unsound and is recorded
+here only as a warning.  If `H0 ⊆ H`, it is false that `completion(H) ⊆ completion(H0)`: extra large
+blocks of `H` are not lines of `completion(H0)`; only their internal pair edges appear there.  Thus a
+split/proper coloring of `completion(H0)` does not restrict to colors for the extra large blocks.
+Any salvage would require a genuine merge/recolor lemma, not monotonicity.
