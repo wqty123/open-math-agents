@@ -1,0 +1,13 @@
+'E19Order8CoverProfileGlue.permitsArithmetic_shapeVector_of_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8CoverProfileGlue.incidenceList_sum_eq_sum_clique_cards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8CoverProfileGlue.aggregateQ_shapeVector_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverProfileGlue.aggregateXA_add_XB_shapeVector_eq_incidence_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8CoverProfileGlue.pointCliqueCover_permitsArithmetic_of_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

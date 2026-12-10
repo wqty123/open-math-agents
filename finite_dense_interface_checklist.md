@@ -72,7 +72,7 @@ Status after independent audits in this session.
    layer now exist, but executable-tree recursion reflection is still open.
 3. Order8: finish recursive executable-tree reflection and viability soundness for the six
    exceptional search trees.  Pure incidence/cost/support arithmetic glue is now kernelized in
-   `Order8ArithmeticGlue.lean`, but geometric/profile instantiation remains open.
+   `Order8ArithmeticGlue.lean`; shape-count↔incidence-profile bookkeeping is now also kernelized in `Order8CoverProfileGlue.lean`, leaving only the geometric derivation of incidence cap/cost/support inputs.
 4. Order8/dense lowclique: package the final contradiction into the completeness reduction.
 
 ## Independent verification status
