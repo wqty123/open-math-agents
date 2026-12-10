@@ -1,0 +1,8 @@
+results(countsol,countsupport12-13,origpresent) Counter({(1, 1, True): 70, (2, 2, True): 58, (2, 0, True): 20, (4, 4, True): 15, (1, 0, True): 4, (6, 6, True): 4, (4, 2, True): 1, (8, 8, True): 1}) missing [] examples [(0, 2, 2, Counter({12: 2})), (1, 2, 0, Counter({11: 2})), (2, 2, 0, Counter({11: 2})), (3, 4, 2, Counter({13: 2, 14: 2})), (4, 2, 2, Counter({12: 1, 13: 1}))]
+
+Corrected support12..13 filtering summary:
+valid cover count distribution: 0:24, 1:70, 2:59, 4:15, 6:4, 8:1
+total valid covers: 280
+rows with valid covers: 149
+valid=0 rows are exactly support10/11 rows: 24
+valid>0 rows are exactly support12/13 rows: 149
