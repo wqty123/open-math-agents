@@ -1,0 +1,60 @@
+# Independent audit: order-8 critical graph census and certificate design
+
+Date: 2026-12-11
+
+## Verified existing artifacts
+
+`Order8CriticalGraphBridge.lean` and `Order8CriticalGraphCensus.lean` compile independently with rc0. Printed axioms are clean (`propext`, `Classical.choice`, `Quot.sound`; the purely computational profile theorem uses only `propext`).
+
+No arithmetic hole was found in `raw_component_census_unique`: for connected max-degree-two components, the path/cycle clique-cover and independence formulas are correct, and total size 8 + clique-cover sum 6 + independence sum at most 5 indeed leaves only `C5 + 3K1`.
+
+## Important correction to an earlier suggestion
+
+The complement-matching shortcut using exactly 23 primal edges is conditional on already knowing that edge count. In the natural critical-core interface, 23 edges are part of the desired canonical conclusion, not an available input. Therefore that shortcut must not replace the broader critical-graph census unless edge count 23 is independently established upstream.
+
+## Independent finite census
+
+Externally enumerated all complement graphs on 8 vertices with maximum degree at most 2:
+
+| complement edges | labeled maxdeg≤2 graphs |
+|---:|---:|
+| 0 | 1 |
+| 1 | 28 |
+| 2 | 378 |
+| 3 | 2,996 |
+| 4 | 14,315 |
+| 5 | 39,732 |
+| 6 | 57,526 |
+| 7 | 33,736 |
+| 8 | 3,507 |
+| total | 152,219 |
+
+Using exact component formulas for clique cover and independence number:
+
+- canonical `C5+3K1` labelings: 672
+- noncanonical graphs always have at least one explicit obstruction witness
+- graphs with independence number at least 6: 9,073
+- graphs with clique cover number at most 5: 142,474
+- overlap of those two classes: 0
+- noncanonical graphs with neither witness: 0
+
+Thus the finite critical-graph scan can be only 152,219 cases, far below a full coloring/criticality census.
+
+## Recommended certificate shape
+
+The scan does not need to formalize connected-component decomposition or additive clique-cover/independence numbers in Mathlib. It can instead verify a witness dichotomy:
+
+For every max-degree-two complement graph `H`, either `H` is canonical `C5+3K1`, or at least one of the following explicit witnesses exists:
+
+1. a six-vertex independent-set bitmask in `H`, which semantically reflects to a primal `K6`; or
+2. five clique bitmasks in `H` covering all eight vertices, which semantically reflect to a primal 5-coloring.
+
+The upstream critical-core assumptions exclude both witness types (no primal `K6`, and not primal 5-colorable), leaving canonical `C5+3K1`. This avoids the difficult graph-to-raw-component bridge entirely. The remaining certificate-specific semantic obligations are small:
+
+- reflect a complement independent 6-set as a primal clique;
+- reflect a complement 5-clique-cover as a primal coloring;
+- extract a permutation isomorphism from the canonical labeled mask outcome.
+
+## Obsolete scalar artifacts
+
+The separately circulated `Order8ScalarTreeReflection.lean`, `Order8ScalarGeometricBridge.lean`, and `Order8ScalarGeometricContradiction.lean` are an obsolete packed-state branch. Independent compilation fails because `Order8ScalarExecutableReflection` is missing and `scalarOrder8Problem` is unknown in the bridge; `completion_candidateCover_empty` prints `sorryAx`. They must not be used as evidence. The correct scalar baseline is the scalar-only rowIndexed chain already audited in `order8_scalar_route_audit_20261211.md`.
