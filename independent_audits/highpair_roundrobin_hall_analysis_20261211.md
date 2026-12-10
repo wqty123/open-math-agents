@@ -529,3 +529,17 @@ New `HindmanFin13ImageTransport.lean` compiles rc0/three axioms.  Its main theor
 Hindman coloring back along any injective embedding of `Fin 13` into naturals, producing exactly the
 subtype proper coloring required by the finite endpoint.  The remaining transport obligations are now
 only the concrete permutation/residual-equality/star-pair hypotheses on the embedded image family.
+
+## Concrete missing-vertex/star-pair transport
+
+`HindmanStarPairTransport.lean` sha256
+`b65a24868e3994f693ff8e8a63468c253d8ca49e41c2d6d02637f49b8721bca0` compiles rc0 with the three
+standard axioms.  It constructs the positive-natural embedding from a `Fin 13` permutation, proves
+that a vertex absent from every large block produces exactly Hindman star pairs, defines canonical
+star colors, and packages everything in
+`exists_fin13SubtypeColoring_of_certificate_of_missing_large_vertex`.
+
+Consequently the only remaining row-transport hypothesis is the residual completion-family equality
+`hres`: after permutation, the blocks avoiding the missing vertex must equal the certificate's
+positive-position completion family.  This is exactly where packed-permutation rowIdentity and the
+linear-space pair-completion argument must connect.
