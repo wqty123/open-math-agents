@@ -280,3 +280,36 @@ R1's experimental results are consistent with our independent support12 experime
 color0 split CSP solved 1165/1165 sampled rows, while exact-five r2 pair-edge MRV solved
 35,214/35,214 scanned canonical rows.  These remain computational evidence, not kernel/completeness
 certificates.
+
+## Audit of R1 exact-five r2 solver
+
+File reviewed: R1 `scan_r2_exact5_flexible.cpp`, with log counts d8 35/0, d9 1145/5,
+d10 121073/6254, d11 231606/28955, total r2-only scan 353859, exact-five 35214, solved 35214,
+first-coloring-solved 35214.
+
+Semantic audit of the constructive test:
+
+- exact-five filtering is correct: accept only rows 5-colorable and not 4-colorable.
+- r2-only filtering is correct for canonical large-block systems: `rep` counts incident large
+  blocks, rows with any r1 high-pair vertex are skipped, and rows require at least one r2 vertex.
+- large-block coloring validity is ordinary proper intersection coloring.
+- pair-edge coloring is the correct missing-edge model: an uncovered pair receives a color absent
+  from all incident large blocks at either endpoint; pair-pair compatibility is enforced by distinct
+  colors at their common endpoint.  Thus a successful result is enough data, in principle, for a full
+  constructive coloring.
+- the reported `firstsolved=35214` means the first enumerated five-coloring of the large-block graph
+  already admits a pair-edge coloring in every exact-five scanned row.
+
+Important limitations:
+
+1. The program emits only booleans/counts, not the actual large-block color vector or pair-edge
+   assignment, so there is currently no certificate to kernel-check.
+2. Backtracking has a 100000-node cap.  Because all exact-five rows solved, this does not affect the
+   positive rows, but future certificate generation should expose node counts rather than treat cap
+   exhaustion as UNSAT.
+3. The scan assumes the input `allrows_K5_d*.txt` files are exactly the canonical support13 rows and
+   completeness-pruned census; that completeness assumption is external to this experiment.
+4. This is evidence for a low-friction certificate generator, not yet a trusted finite theorem.
+
+Conclusion: the constructive logic is sound; the next blocker is certificate emission and a verified
+checker, not more search power.
