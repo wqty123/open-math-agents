@@ -2,8 +2,11 @@
 
 ## Result
 
-The previously missing order9 exact5 abstract catalog has been independently regenerated using the
-factor-critical/odd-ear route:
+The order9 exact5 abstract catalog has been independently regenerated using the
+factor-critical/odd-ear route.  (The file `exactcrit_n9_r5.graph6` was already present in the
+artifact handoff branch, although absent from some peer VMs.  The new odd-ear output matches it
+228/228 up to exact graph isomorphism, so this is an independent structural validation rather
+than merely restoration of a missing file.)
 
 ```text
 factor-critical maxdeg4 order9 exact-iso types: 4,717
@@ -18,7 +21,8 @@ edge-count distribution:
   9:1, 10:5, 11:23, 12:55, 13:70, 14:50, 15:18, 16:4, 17:2
 ```
 
-This exactly matches the previously reported but unsourced `228` census and triangle distribution.
+This exactly matches the handoff census `exactcrit_n9_r5.graph6` row-for-row up to isomorphism;
+the triangle distribution also matches the previously reported census.
 Artifacts:
 
 ```text
@@ -70,7 +74,7 @@ For a factor-critical order9 graph `H`, a perfect matching of `H−v` is a four-
 
 - The graph6 rows are representative labelings, not nauty canonical forms; uniqueness was
   established by exact graph-isomorphism deduplication.
-- This supplies the missing order9 catalog source, but its completeness still depends on the odd
-  ear theorem and on correctness of the skeleton+chord separation argument.
+- This independently validates the existing order9 catalog source, but completeness still depends
+  on the odd ear theorem and on correctness of the skeleton+chord separation argument.
 - Chord closure is much smaller than the order11 problem but still not a kernel-sized proof by
   itself.  The structural theorem chain is the important compression.
