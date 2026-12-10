@@ -137,3 +137,48 @@ completion colorings and avoids Hindman extension/labeling machinery entirely.
 4. The result does not yet prove the strong absorption lemma.  It identifies a
    much sharper and more plausible lemma than the earlier fixed round-robin or
    split-labeling routes.
+
+
+## Proof-oriented witness stream prototype
+
+The scan has now been converted into an exact binary witness stream plus an
+independent decoder/verifier.
+
+Files in this handoff:
+
+- `strong_maf_witnesses_sma2.bin` — compact witness stream, **468,684 bytes** raw;
+- `export_strong_maf_witnesses.py` — CP-SAT exporter/prototype generator;
+- `repack_verify_strong_sma2.py` — SMA1→SMA2 repacker and independent verifier.
+
+Verifier result:
+
+```text
+rows 28679 count 28679 bad 0
+bitpos 3749403 totalbits 3749408 trailing 5
+edges 298773
+```
+
+The verifier independently checks, for every row:
+
+1. large-block colors form a proper intersection coloring;
+2. every stored pair edge is an uncovered completion pair;
+3. every pair edge avoids the support of all large blocks of its color;
+4. each color class is a matching;
+5. no pair edge repeats across colors;
+6. final uncovered degree is at most `12-k`, hence the saturated set is empty.
+
+SMA2 format is uncompressed and proof-oriented:
+
+```text
+header: bytes "SMA2" + uint32le row count
+per row, LSB-first bitstream:
+  kcode: 1 bit       (0 means k=6, 1 means k=7)
+  colors: depth*3 bits
+  edge_count: 5 bits
+  per edge: residual_edge_index 6 bits + color 3 bits
+```
+
+Residual edges are ordered lexicographically among pairs not covered by any
+large block.  The format depends on the canonical row list/order as input; it
+is not a self-contained enumeration proof.  zstd-19 size is only a compression
+benchmark, not a kernel encoding: **441,727 bytes**.
