@@ -979,3 +979,41 @@ However the C++ full scan computes large colors with a backtracking MRV solver, 
 specification uses deterministic large greedy.  Therefore the reported static-pair success rate is not yet a
 joint large-greedy+static-pair rate.  A joint census is required to determine whether the54,150 large-fallback
 rows need explicit packedLarge patches or exact reproduction of the backtracking solver.
+
+## Fixed-large r2 list-edge certificates: full finite coverage
+
+Using the main session's exact `r2exact5_rows.txt` (35,214 canonical exact-five r2 rows, each with one exact-five
+large-block coloring), the fixed-large list-edge static portfolio was independently scanned.  In canonical coordinates
+35,210/35,214 rows succeed.  The four failures (rows26, 2117, 21610, 30765) are all rescued already by rotation1,
+so cyclic rotation gives full35,214/35,214 coverage.  No second large coloring or explicit exceptional color patch
+is needed.
+
+The exact no-edge8 example occurs at file line16717 rather than16716.  Its peeled-core statement is confirmed:
+all56 completion lines have conflict degree at least15.  However it is not an overfull-converse counterexample:
+the q=11 subset `{2,...,12}` contains41 residual pair edges, exceeding the8-color capacity40.  It is a direct
+overfull obstruction.  The sorted degree vector `2,2,6,8×10` characterizes132 such negative all-triple rows in the
+scan.  Nevertheless its fixed-large list-edge coloring succeeds immediately under ordering0/mode0.
+
+A full explicit bitstream certificate table was generated with fields
+`row nblocks packedBlocks packedLarge4 packedPair4 rot om cm`.  Python bitwise validation passed all35,214 rows;
+pair-edge counts are45 for35,088 rows and48 for126 rows.  The first100 rows, including rotation-rescued row26,
+pass the Lean direct shared-accumulator checker by `rfl` in5.68s total, about47ms/row after subtracting the
+approximately0.97s import baseline.
+
+The raw explicit bitstream sizes are about1.66MiB including packed blocks, or0.94MiB for only large+pair colors if
+canonical row regeneration supplies blocks.  Therefore for this35k finite r2 lane, explicit pair colors are preferable
+to static pair regeneration: static replay saves less than1MiB but adds kernel reduction cost.  Compression efforts
+should focus on canonical row identity/catalog completeness and conditional color-only checkers, not on eliminating
+pair-color nibbles.
+
+## Shared-accumulator bitstream simplification
+
+The separate large/pair accumulators plus mixed-avoidance test can be replaced exactly by one shared13-segment
+color-class accumulator.  Since large colors are0–4 and pair colors range0–12, cross-type disjointness in the
+shared accumulator is exactly mixed avoidance; high pair colors5–12 have no large lines.  A local prototype using
+this simplification passed100 unique explicit rows in about45–47ms/row.  It also needs the block range check
+`m < 8192`; otherwise high lane bits13–15 can bypass popcount/coverage but enter properness masks.
+
+For production integration, input size/linearity need not be reverified when row identity matches a target family
+whose endpoint hypotheses already supply those properties.  A conditional color-only checker still needs coverage
+grid union to identify uncovered pairs, but can omit popcount, range, collision rejection, and duplicate validation.
