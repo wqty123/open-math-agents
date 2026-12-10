@@ -1,3 +1,6 @@
+'E19UniversalStar.deg_le_half_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19UniversalStar.deg_le_even_card_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19UniversalStar.slackVertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19UniversalStar.petalUnion_eq_erase_of_zero_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19UniversalStar.exists_star_petal_of_mem_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19UniversalStar.transversal_at_most_one_per_petal' depends on axioms: [propext, Classical.choice, Quot.sound]

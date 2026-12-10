@@ -1,6 +1,7 @@
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.Parity
 
 namespace E19UniversalStar
 
@@ -82,6 +83,69 @@ lemma petalUnion_subset_erase {V : Finset α} {F : Finset (Finset α)} {x : α}
   have hyne : y ≠ x := (Finset.mem_erase.mp hyB).1
   have hyBfull : y ∈ B := (Finset.mem_erase.mp hyB).2
   exact Finset.mem_erase.mpr ⟨hyne, blocks_subset B hBF hyBfull⟩
+
+/-- Outside vertices not accounted for by the maximum-star petals. -/
+def slackVertices (V : Finset α) (F : Finset (Finset α)) (x : α) : Finset α :=
+  V.erase x \ petalUnion F x
+
+lemma two_mul_deg_le_card_erase {V : Finset α} {F : Finset (Finset α)}
+    (rank3 : ∀ E ∈ F, E.card = 3)
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (x : α) :
+    2 * deg F x ≤ (V.erase x).card := by
+  rw [← petalUnion_card rank3 linear x]
+  exact Finset.card_le_card (petalUnion_subset_erase blocks_subset)
+
+/-- General maximum-star degree bound: `deg x ≤ (|V|-1)/2`. -/
+theorem deg_le_half_outside {V : Finset α} {F : Finset (Finset α)}
+    (rank3 : ∀ E ∈ F, E.card = 3)
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (x : α) :
+    deg F x ≤ ((V.erase x).card) / 2 := by
+  rw [Nat.le_div_iff_mul_le (by omega : 0 < 2)]
+  have h := two_mul_deg_le_card_erase rank3 linear blocks_subset x
+  omega
+
+/-- In particular, when `x ∈ V`, `deg x ≤ (|V|-1)/2`. -/
+theorem deg_le_half_card_sub_one {V : Finset α} {F : Finset (Finset α)}
+    (rank3 : ∀ E ∈ F, E.card = 3)
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (hxV : x ∈ V) :
+    deg F x ≤ (V.card - 1) / 2 := by
+  have h := deg_le_half_outside rank3 linear blocks_subset x
+  rwa [Finset.card_erase_of_mem hxV] at h
+
+/-- Even-order sharpening: if `|V|` is even and `x ∈ V`, then `deg x ≤ (|V|-2)/2`. -/
+theorem deg_le_even_card_case {V : Finset α} {F : Finset (Finset α)}
+    (rank3 : ∀ E ∈ F, E.card = 3)
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (hxV : x ∈ V)
+    (h_even : Even V.card) :
+    deg F x ≤ (V.card - 2) / 2 := by
+  have h2 := two_mul_deg_le_card_erase rank3 linear blocks_subset x
+  rw [Finset.card_erase_of_mem hxV] at h2
+  obtain ⟨m,hm⟩ := h_even
+  have hxcard : 0 < V.card := Finset.card_pos.mpr ⟨x,hxV⟩
+  omega
+
+/-- Exact cardinality of the vertices left outside the universal-star petals. -/
+theorem slackVertices_card {V : Finset α} {F : Finset (Finset α)}
+    (rank3 : ∀ E ∈ F, E.card = 3)
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (hxV : x ∈ V) :
+    (slackVertices V F x).card = (V.card - 1) - 2 * deg F x := by
+  unfold slackVertices
+  rw [Finset.card_sdiff_of_subset (petalUnion_subset_erase blocks_subset),
+    Finset.card_erase_of_mem hxV, petalUnion_card rank3 linear x]
+
+#print axioms deg_le_half_card_sub_one
+#print axioms deg_le_even_card_case
+#print axioms slackVertices_card
 
 /-- Zero-slack universal-star decomposition.  If the petals around `x` already account for
 all `V.card-1` outside vertices, then they exactly partition `V.erase x`. -/
