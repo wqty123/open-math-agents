@@ -55,3 +55,20 @@ catalog is meant to enumerate full lowclique large-block systems: 241 full verte
 the endpoint would be unsoundly strong.  Thus the completeness proof must preserve the distinction
 between “critical core” and “full large-block family”; the master integration itself does not check
 that catalog semantics.
+
+## Support-split sharpening
+
+`FiniteH4SupportSplitIntegration.lean` has been added and independently compiles rc0 with axioms
+`propext`, `Classical.choice`, and `Quot.sound`, sha256
+`cc057aed8a1b8719780d1ce38ce2728db38f19f14f7306e9b78c46ddac016040`.
+
+It sharpens the master architecture using the exact support alternative:
+
+- support 12: isolated as `HindmanSupport12Endpoint`;
+- support 13: lowclique forward completeness and high-pair constructive endpoints are restricted to
+  support 13.
+
+This is not merely cosmetic: 215 of the 355 lowclique witness rows have support 12 and only 140
+have support 13, and support-12 high-pair instances are automatically r0.  If the Hindman endpoint
+is closed, upstream enumeration/constructive work can ignore the entire support-12 part of the other
+two lanes.
