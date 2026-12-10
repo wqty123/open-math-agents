@@ -709,3 +709,21 @@ and row-completeness interface now carry it explicitly.  This is not expected to
 `allrows` generation already enforces cost ≤ 23, but it removes another semantic overapproximation from the
 formal obligation.  All four affected integration/interface files compile rc0 with only the three standard
 axioms.
+
+## Canonical exact-five permutation transport
+
+The allrows generator canonicalizes each depth with nauty and therefore emits isomorphism-class
+representatives, not all labeled rows.  The original exact-five row-completeness proposition was too
+strong/literal: it required decoded canonical masks to equal the target large blocks exactly.  This is now
+corrected.  `HighPairSupport13ExactFiveRowCompleteness` instead supplies an explicit `σ : Fin 13 ≃ Fin 13`
+and requires the decoded row masks to equal the image of the target large blocks under `σ`.
+
+Two new rc0/three-standard-axiom files close the semantic transport:
+
+- `Fin13ImageColoringTransport.lean`: pulls a proper subtype coloring back along a finite vertex embedding;
+- `ExactFiveIsomorphicRowTransport.lean`: proves completion/representation commutation across the permutation
+  and transports the canonical exact-five certificate coloring back to the labeled target family.
+
+Thus exact-five compressed witnesses may indeed be canonical row + permutation + rotation/color-regeneration
+data.  This is a correctness prerequisite for using the nauty-canonical census; it does not itself solve
+canonical row no-omission or kernel cost.

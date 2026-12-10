@@ -1,6 +1,6 @@
 import FiniteH4SupportSplitSharpened
 import PackedPermSemantics
-import ExactFiveCompletionRepresentation
+import ExactFiveIsomorphicRowTransport
 
 /-!
 # Constructive row-endpoint interfaces
@@ -59,19 +59,20 @@ def HighPairSupport13ExactFiveRowCompleteness : Prop :=
     (largeBlocks L).card ≤ 11 →
     (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 →
     (∃ v : Fin 13, 8 ≤ (S.filter fun e => e.card = 2 ∧ v ∈ e).card) →
-    ∃ (blocks : List Nat) (packedLarge packedPair : Nat),
+    ∃ (σ : Fin 13 ≃ Fin 13) (blocks : List Nat) (packedLarge packedPair : Nat),
       exactFivePackedKernelCertificateOK blocks packedLarge packedPair = true ∧
-      blocks.toFinset.image (decode 13) = largeBlocks L
+      blocks.toFinset.image (decode 13) =
+        (largeBlocks L).image (Finset.map σ.toEmbedding)
 
 /-- Packed exact-five row completeness implies the sharpened support-thirteen highpair endpoint. -/
 theorem highPairSupport13ColorableEndpoint_of_exactFiveRowCompleteness
     (hcomplete : HighPairSupport13ExactFiveRowCompleteness) :
     HighPairColorableSupport13ColorableEndpoint := by
   intro L S hpeeled hsize hmax5 hlin hcov hcard55 hsupport13 hm6 hm11 hcolor hhigh
-  obtain ⟨blocks,packedLarge,packedPair,hrowcert,htarget⟩ :=
+  obtain ⟨σ,blocks,packedLarge,packedPair,hrowcert,htarget⟩ :=
     hcomplete L S hpeeled hsize hmax5 hlin hcov hcard55 hsupport13 hm6 hm11 hcolor hhigh
-  exact ExactFiveCompletionRepresentation.exists_subtype_coloring_of_packedExactFiveRowCertificate
-    L blocks packedLarge packedPair hrowcert htarget hsize hlin hcov
+  exact ExactFiveIsomorphicRowTransport.exists_subtype_coloring_of_isomorphicPackedExactFiveRowCertificate
+    L σ blocks packedLarge packedPair hrowcert htarget hsize hlin hcov
 
 #print axioms hindmanSupport12Endpoint_of_packedRowCompleteness
 #print axioms highPairSupport13ColorableEndpoint_of_exactFiveRowCompleteness
