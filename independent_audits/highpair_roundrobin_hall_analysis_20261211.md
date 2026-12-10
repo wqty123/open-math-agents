@@ -1036,3 +1036,27 @@ bitstream checker would cost about25–28 minutes for35k rows before catalog/no-
 kernel evaluation is at the edge of feasibility.  Batching or structural regeneration is still necessary, but the
 colorable4 lane's pair data is too large to store explicitly; rotation+static/dynamic regeneration hints are the
 appropriate compression there.
+
+## Line-layout bitstream lower bound
+
+A lower-bound kernel-cost prototype removes all coverage convolution and78-position control flow: packed large-line
+masks, packed pair-line masks, and packed colors are supplied directly, so the checker only enforces palette bounds
+and shared-color-class properness.  With tight13-bit lanes for both input lines and the shared accumulator, the
+first100 unique r2 exact-five rows compile by independent `rfl` examples in1.88–1.89s total, or about9ms/row after
+subtracting the approximately0.97s import baseline.  Thirteen-bit input lanes cost the same as sixteen-bit lanes and
+are preferable because they save data.
+
+Negative comparisons: replacing the sequential shared union by union+popcount-count validation costs4.12s/100;
+using bitwise OR instead of addition in the accumulator costs2.33s/100; a wide per-vertex count-lane accumulator is
+much worse.  A nested-list batch100 test costs3.06s because tuple/list projection overhead exceeds any sharing benefit,
+so independent row examples or a flatter batching representation remain preferable.
+
+Extrapolated color-validation cost for35,214 exact-five rows is therefore about5.3 minutes rather than25–28 minutes.
+The dominant unresolved kernel costs are now row identity, canonical-layout generation, and no-omission.  A catalog
+that constructively supplies each row's uncovered-pair layout is the correct architecture; attempting to recompute
+coverage by convolution in every row wastes roughly4× kernel time.
+
+All318,416 labeled colorable4 pair graphs in the witness file are distinct as labeled graphs, so direct labeled-layout
+deduplication is impossible.  Isomorphism-class sharing may still compress data, and if coloring transport is proved
+propositionally through the row isomorphism rather than recomputed rowwise, it could also reduce kernel cost.  This
+needs a canonical pair-graph census and does not solve row completeness by itself.
