@@ -24,7 +24,8 @@ theorem exists_fullColoring_of_splitCertificateOK
     (hcstar : ∀ x : ℕ, 1 ≤ x → x ≤ 12 → cstar {x, 13} = x - 1) :
     ∃ c : Finset ℕ → ℕ,
       (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b) ∧
-      ∀ A ∈ L, Split A (c A) := by
+      (∀ A ∈ L, Split A (c A)) ∧
+      ∀ A ∈ L, c A < 13 := by
   classical
   obtain ⟨f,hpal,hspl,hprop⟩ :=
     exists_natPositive_splitColoring_of_splitCertificateOK blocks colors hcert

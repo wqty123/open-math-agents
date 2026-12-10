@@ -137,6 +137,22 @@ theorem shiftColor_ne_pred_of_mem
       · exact False.elim (hlow hlow')
 
 
+
+/-- The shifted color stays inside the extended palette `0,...,n` when the input color is below `n`. -/
+theorem shiftColor_lt_succ_of_lt {n c : ℕ} {A : Finset ℕ} (hc : c < n) :
+    shiftColor n A c < n + 1 := by
+  classical
+  rw [shiftColor]
+  by_cases hlow : Low A c
+  · rw [if_pos hlow]
+    omega
+  · rw [if_neg hlow]
+    by_cases hz : c = 0
+    · rw [if_pos hz]
+      omega
+    · rw [if_neg hz]
+      omega
+
 /-- Full abstract Hindman one-point extension, packaged in the same style as the finite
 one-point interfaces.  Residual blocks are exactly those avoiding the new point `n+1`; every
 block through `n+1` is assumed to be a star pair.  The construction keeps low lines, moves
@@ -154,7 +170,8 @@ theorem exists_hindman_onePointExtension
     (hpoints : ∀ A ∈ L, n + 1 ∉ A → ∀ x ∈ A, x ≤ n) :
     ∃ c : Finset ℕ → ℕ,
       (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b) ∧
-      ∀ A ∈ L, Split A (c A) := by
+      (∀ A ∈ L, Split A (c A)) ∧
+      ∀ A ∈ L, c A < n + 1 := by
   classical
   use fun A => if n + 1 ∈ A then cstar A else shiftColor n A (f A)
   constructor
@@ -212,6 +229,7 @@ theorem exists_hindman_onePointExtension
           (hpalette a ha hna) (hpalette b hb hnb)
           (hproper0 a ha b hb hna hnb hne ⟨z, hz⟩)
           (hsplit0 a ha hna) (hsplit0 b hb hnb) hza hzb
+  constructor
   · intro A hA
     by_cases hnA : n + 1 ∈ A
     · rw [if_pos hnA]
@@ -225,6 +243,15 @@ theorem exists_hindman_onePointExtension
       rcases zval with rfl | rfl <;> omega
     · rw [if_neg hnA]
       exact split_shiftColor (hpoints A hA hnA) (hsplit0 A hA hnA)
+  · intro A hA
+    by_cases hnA : n + 1 ∈ A
+    · rw [if_pos hnA]
+      rcases hstar A hA hnA with ⟨x, hxpos, hxn, rx⟩
+      subst A
+      rw [hcstar x hxpos hxn]
+      omega
+    · rw [if_neg hnA]
+      exact shiftColor_lt_succ_of_lt (hpalette A hA hnA)
 
 #print axioms exists_hindman_onePointExtension
 

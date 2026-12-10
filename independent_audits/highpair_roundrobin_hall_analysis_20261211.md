@@ -516,3 +516,16 @@ splitness, and properness: **9319/9319 valid, 0 bad**.
 R1's kernel-performance warning is important: `by decide` on nested tuple/list chunks is currently too
 expensive.  These payloads should be treated as validated certificate data until a bitstream/nat-indexed
 kernel checker or per-row reflection architecture is chosen.
+
+## Fin13 image transport and palette strengthening
+
+`HindmanSplitColoring.exists_hindman_onePointExtension` has been strengthened to expose the full
+extended palette bound `c A < n+1`; the construction already had this bound but did not state it.
+`HindmanSupport12CertificateGlue` now propagates `c A < 13`.  Both compile rc0 with the three
+standard axioms.
+
+New `HindmanFin13ImageTransport.lean` compiles rc0/three axioms.  Its main theorem
+`exists_fin13SubtypeColoring_of_natImageCertificate` pulls a certificate-generated natural-coordinate
+Hindman coloring back along any injective embedding of `Fin 13` into naturals, producing exactly the
+subtype proper coloring required by the finite endpoint.  The remaining transport obligations are now
+only the concrete permutation/residual-equality/star-pair hypotheses on the embedded image family.
