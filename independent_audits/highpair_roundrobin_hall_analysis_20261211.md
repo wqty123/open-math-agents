@@ -476,3 +476,8 @@ This closes the abstract chain `splitCertificateOK → NatTransport → Hindman 
 It does not by itself close `HindmanSupport12Endpoint`: remaining work is the geometric/semantic
 transport from a Fin13 exact-H4 support12 family, through the stored row order, to this natural-position
 family and the exact residual equality `L.filter(13∉A)=natCompletionFamily blocks`.
+
+
+Additional endpoint bridge: `exists_certificateOfKernelPayload` now converts the combined checker
+soundness theorem into the exact `∃ cert : ExactFivePairCertificate ..., True` shape required by the
+r2 case architecture.  It also compiles rc0 with the three standard axioms.

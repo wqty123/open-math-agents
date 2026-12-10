@@ -266,7 +266,17 @@ theorem certificateOfKernelPayload
     hlargepalette hpairpalette hproperlarge hproperpair hmixed
     hblockbound hpairbound hcountlarge hcountpair⟩
 
+
+/-- Existential certificate form used directly by the r2 endpoint architecture. -/
+theorem exists_certificateOfKernelPayload
+    (blocks largeColors pairColors : List Nat)
+    (h : exactFiveKernelCertificateOK blocks largeColors pairColors = true) :
+    ∃ _cert : ExactFivePairCertificate (exactFiveFamily 13 blocks), True := by
+  obtain ⟨cert⟩ := certificateOfKernelPayload blocks largeColors pairColors h
+  exact ⟨cert, trivial⟩
+
 #print axioms certificateOfPayload
 #print axioms certificateOfKernelPayload
+#print axioms exists_certificateOfKernelPayload
 
 end ExactFiveCertSoundness
