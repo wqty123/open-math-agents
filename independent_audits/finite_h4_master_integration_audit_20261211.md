@@ -65,8 +65,8 @@ that catalog semantics.
 It sharpens the master architecture using the exact support alternative:
 
 - support 12: isolated as `HindmanSupport12Endpoint`;
-- support 13: lowclique forward completeness and high-pair constructive endpoints are restricted to
-  support 13.
+- support 13: highclique exact support, lowclique forward completeness, and high-pair
+  constructive endpoints are all restricted to support 13.
 
 This is not merely cosmetic: 215 of the 355 lowclique witness rows have support 12 and only 140
 have support 13, and support-12 high-pair instances are automatically r0.  If the Hindman endpoint

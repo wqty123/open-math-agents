@@ -23,6 +23,50 @@ open Lowclique355IsomorphismCertificates
 open Lowclique355GeneratorRowH4Interface
 open FiniteH4MasterIntegration
 
+/-- Highclique exact-support endpoint restricted to support thirteen.  Support-twelve instances
+are discharged by the Hindman branch before any clique case analysis. -/
+def HighcliqueExactSupport13Endpoint : Prop :=
+  ∀ (T : ℕ) (L C : Finset (Finset (Fin 13))), C.card = 6 →
+    (C ⊆ L.filter fun b => 3 ≤ b.card) →
+    (∀ a ∈ L, 2 ≤ a.card) →
+    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →
+    (∀ a ∈ L.filter (fun b => 3 ≤ b.card), 3 ≤ a.card ∧ a.card ≤ 5) →
+    ((∑ a ∈ L.filter (fun b => 3 ≤ b.card), (a.card.choose 2 - 1)) ≤ 23) →
+    (((L.filter fun b => 3 ≤ b.card).biUnion id).card = T) →
+    T = 13 →
+    (∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).card ≤ 1) →
+    (∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty) →
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B
+
+/-- Support-thirteen version of the pairwise-six-core reduction to the highclique endpoint. -/
+theorem color_of_pairwiseSixCore_of_highcliqueSupport13Endpoint
+    (hendpoint : HighcliqueExactSupport13Endpoint)
+    (L C : Finset (Finset (Fin 13)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 6)
+    (hpair : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty)
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hmax5 : ∀ a ∈ L, a.card ≤ 5)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (hcard55 : 55 ≤ L.card)
+    (hsupport13 : ((largeBlocks L).biUnion id).card = 13) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  classical
+  have hcostdiv := largeBlock_cost_le_23_of_card55 L hsize hlin hcov hcard55
+  have hcostchoose : (∑ a ∈ largeBlocks L, (a.card.choose 2 - 1)) ≤ 23 := by
+    rw [← largeBlock_cost_eq_choose_sum L]
+    exact hcostdiv
+  have hsize35 : ∀ a ∈ largeBlocks L, 3 ≤ a.card ∧ a.card ≤ 5 := by
+    intro a ha
+    exact ⟨(Finset.mem_filter.mp ha).2, hmax5 a (Finset.mem_filter.mp ha).1⟩
+  have hlinC : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).card ≤ 1 := by
+    intro a ha b hb hne
+    exact hlin a ((Finset.mem_filter.mp (hsub ha)).1)
+      b ((Finset.mem_filter.mp (hsub hb)).1) hne
+  let T := ((largeBlocks L).biUnion id).card
+  have hT13 : T = 13 := hsupport13
+  exact hendpoint T L C hcard hsub hsize hlin hsize35 hcostchoose rfl hT13 hlinC hpair
+
 /-- Constructive endpoint for the support-twelve lane.  The Hindman color-shifting theorem reduces
 this obligation to initial split colorings of the residual twelve-point spaces. -/
 def HindmanSupport12Endpoint : Prop :=
@@ -73,7 +117,7 @@ theorem largeSupport_card_le_13 (L : Finset (Finset (Fin 13))) :
 this sharpens the remaining non-highclique obligations to support thirteen and isolates the
 support-twelve Hindman constructive endpoint. -/
 theorem color_of_exactH4Input_of_supportSplitEndpoints
-    (hhighclique : HighcliqueExactSupportEndpoint)
+    (hhighclique : HighcliqueExactSupport13Endpoint)
     (hforward : LowcliqueForwardCompletenessSupport13Endpoint)
     (hhighpair : HighPairColorableSupport13Endpoint)
     (hhindman : HindmanSupport12Endpoint)
@@ -90,8 +134,8 @@ theorem color_of_exactH4Input_of_supportSplitEndpoints
       · exact hs
     by_cases h6 : HasPairwiseSixCore L
     · obtain ⟨C,hsub,hcard,hpair⟩ := h6
-      exact color_of_pairwiseSixCore_of_highcliqueEndpoint
-        hhighclique L C hsub hcard hpair h.hsize h.hmax5 h.hlin h.hcov h.hcard55 h.hsupport12
+      exact color_of_pairwiseSixCore_of_highcliqueSupport13Endpoint
+        hhighclique L C hsub hcard hpair h.hsize h.hmax5 h.hlin h.hcov h.hcard55 hs13
     · have hdich := criticalCardCases_or_h4PeeledHighPair_of_exactH4
         L h.hsize h.hlin h.hcov h.hmax5 h.hcard55 h.hm6 h.hm11 h.hsupport12 h.hcore h.hpairdeg4
       rcases hdich with hcritlane | hhighlane
