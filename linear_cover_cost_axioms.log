@@ -1,0 +1,2 @@
+'E19LinearCoverCost.sum_choose_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearCoverCost.sum_excess_le_23' depends on axioms: [propext, Classical.choice, Quot.sound]
