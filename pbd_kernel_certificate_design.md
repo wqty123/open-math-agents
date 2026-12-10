@@ -11,16 +11,17 @@ PBD(6), intersection clique sizes2..6:
   labeled complete designs: 353
   unlabeled design types:    10
 
-PBD(7), intersection clique sizes2..5 plus incidence≤5:
+PBD(7), intersection clique sizes2..7 plus incidence≤5:
   search nodes:      33,328
   labeled complete designs: 6,436
   unlabeled arithmetic types after filler: 7
 ```
 
-The PBD(7) incidence≤5 prune is sound because incidence in intersection-point cliques cannot
-exceed the original block size, and all large blocks have size at most5.  For PBD(6), allowing
-sextuple intersection points is necessary because the selected six blocks themselves may share one
-point.
+The PBD(7) incidence≤5 prune is sound because incidence in distinct intersection-point cliques
+cannot exceed the original block size, and all large blocks have size at most5.  High-order
+intersection cliques themselves are not forbidden: for PBD(6), allowing sextuple intersection
+points is necessary because the selected six blocks themselves may share one point, and PBD(7)
+likewise retains subset sizes2..7.
 
 ## Certificate shape
 

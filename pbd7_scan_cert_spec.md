@@ -66,7 +66,7 @@ leaves:       6,436
 dead:         1,176
 pruned:           0
 raw size:   334,331 bytes
-xz size:     41,892 bytes
+xz size:     22,572 bytes
 raw sha256: 66b30d77f859ba95b37b29fb0194ad57315494e228193a1a43cb263452e16b02
 xz sha256:  fcb748c0c9032ee7fa04216683f7e774ceb4ea058ba47469fc2ba30e727d0037
 ```
