@@ -1,6 +1,13 @@
 'E19UniversalStar.petalUnion_eq_erase_of_zero_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19UniversalStar.exists_star_petal_of_mem_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19UniversalStar.transversal_at_most_one_per_petal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19UniversalStar.unique_cover_block_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19UniversalStar.exists_unique_centerless_cover_of_cross_petal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19UniversalStar.exists_centerless_cover_of_cross_petal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'E19UniversalStar.distinct_petals_of_distinct_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19UniversalStar.exists_three_distinct_petals_of_centerless_triple' depends on axioms: [propext,
  Classical.choice,

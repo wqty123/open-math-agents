@@ -229,6 +229,86 @@ theorem exists_three_distinct_petals_of_centerless_triple {V : Finset α} {F : F
   · exact distinct_petals_of_distinct_vertices linear hE hxE hzE hwE hzw
       hCz.1 hDw.1 hCz.2 hDw.2
 
+/-- Pairwise completeness of the family on `V`: every pair is covered by at least one block. -/
+def PairCover (V : Finset α) (F : Finset (Finset α)) : Prop :=
+  ∀ a ∈ V, ∀ b ∈ V, a ≠ b → ∃ E ∈ F, a ∈ E ∧ b ∈ E
+
+/-- In the zero-slack universal-star decomposition, a pair from two distinct petals is covered
+by a center-avoiding block. This is the existence half of the transversal/GDD interface. -/
+theorem exists_centerless_cover_of_cross_petal_pair {V : Finset α} {F : Finset (Finset α)}
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (paircover : PairCover V F)
+    {y z : α} {B C : Finset α}
+    (hB : B ∈ starBlocks F x) (hC : C ∈ starBlocks F x) (hBC : B ≠ C)
+    (hyB : y ∈ petal B x) (hzC : z ∈ petal C x) :
+    ∃ E ∈ F, x ∉ E ∧ y ∈ E ∧ z ∈ E := by
+  have hyne_x : y ≠ x := (Finset.mem_erase.mp hyB).1
+  have hzne_x : z ≠ x := (Finset.mem_erase.mp hzC).1
+  have hyBfull : y ∈ B := (Finset.mem_erase.mp hyB).2
+  have hzCfull : z ∈ C := (Finset.mem_erase.mp hzC).2
+  have hBF : B ∈ F := (mem_starBlocks.mp hB).1
+  have hCF : C ∈ F := (mem_starBlocks.mp hC).1
+  have hyV : y ∈ V := blocks_subset B hBF hyBfull
+  have hzV : z ∈ V := blocks_subset C hCF hzCfull
+  have hyz : y ≠ z := by
+    intro h
+    subst z
+    have hd := disjoint_petals_of_linear linear hB hC hBC
+    exact (Finset.disjoint_left.mp hd hyB) hzC
+  obtain ⟨E,hEF,hyE,hzE⟩ := paircover y hyV z hzV hyz
+  refine ⟨E,hEF,?_,hyE,hzE⟩
+  intro hxE
+  have hEstar : E ∈ starBlocks F x := by
+    simp [starBlocks, hEF, hxE]
+  have hyEpetal : y ∈ petal E x := Finset.mem_erase.mpr ⟨hyne_x, hyE⟩
+  have hEB : E = B :=
+    petal_unique_of_linear linear hEstar hB hyEpetal hyB
+  have hzBfull : z ∈ B := hEB ▸ hzE
+  have hzBpetal : z ∈ petal B x := Finset.mem_erase.mpr ⟨hzne_x, hzBfull⟩
+  have hd := disjoint_petals_of_linear linear hB hC hBC
+  exact (Finset.disjoint_left.mp hd hzBpetal) hzC
+
+/-- Linear families cover any pair in at most one block. -/
+theorem unique_cover_block_of_pair {F : Finset (Finset α)}
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    {a b : α} {B C : Finset α}
+    (hB : B ∈ F) (hC : C ∈ F)
+    (haB : a ∈ B) (hbB : b ∈ B) (haC : a ∈ C) (hbC : b ∈ C)
+    (hab : a ≠ b) :
+    B = C := by
+  by_contra hne
+  have haI : a ∈ B ∩ C := Finset.mem_inter.mpr ⟨haB, haC⟩
+  have hbI : b ∈ B ∩ C := Finset.mem_inter.mpr ⟨hbB, hbC⟩
+  have hle := linear B hB C hC hne
+  have hlt : 1 < (B ∩ C).card := Finset.one_lt_card.mpr ⟨a, haI, b, hbI, hab⟩
+  exact (not_lt_of_ge hle) hlt
+
+/-- Exact transversal/GDD interface: a cross-petal pair is covered by a unique center-avoiding block. -/
+theorem exists_unique_centerless_cover_of_cross_petal_pair {V : Finset α} {F : Finset (Finset α)}
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (blocks_subset : ∀ B ∈ F, B ⊆ V)
+    (paircover : PairCover V F)
+    {y z : α} {B C : Finset α}
+    (hB : B ∈ starBlocks F x) (hC : C ∈ starBlocks F x) (hBC : B ≠ C)
+    (hyB : y ∈ petal B x) (hzC : z ∈ petal C x) :
+    ∃! E, E ∈ F ∧ x ∉ E ∧ y ∈ E ∧ z ∈ E := by
+  obtain ⟨E,hEF,hxE,hyE,hzE⟩ := exists_centerless_cover_of_cross_petal_pair
+    linear blocks_subset paircover hB hC hBC hyB hzC
+  have hyz : y ≠ z := by
+    intro h
+    subst z
+    have hd := disjoint_petals_of_linear linear hB hC hBC
+    exact (Finset.disjoint_left.mp hd hyB) hzC
+  refine ⟨E,⟨hEF,hxE,hyE,hzE⟩,?_⟩
+  intro E' hE'
+  exact unique_cover_block_of_pair linear hE'.1 hEF hE'.2.2.1 hE'.2.2.2 hyE hzE hyz
+
+#print axioms unique_cover_block_of_pair
+#print axioms exists_unique_centerless_cover_of_cross_petal_pair
+
+#print axioms exists_centerless_cover_of_cross_petal_pair
+
 #print axioms distinct_petals_of_distinct_vertices
 #print axioms exists_three_distinct_petals_of_centerless_triple
 
