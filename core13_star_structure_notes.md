@@ -261,3 +261,48 @@ The following are explicitly unproved:
 The immediate best attack is the five-triple/k6 case: prove the incidence
 allocation layer by max-flow, then prove realization by adaptive matchings using
 the dense outside-support graphs.
+
+
+## 9. A sharper adaptive-matching interface
+
+The upstream `exists_adaptive_matchings` theorem uses the crude capacity
+hypothesis `|A_j| + |F_j| <= C`.  Its proof only needs enough residual degree
+outside `F_j` to cover the target set `A_j`.  For core13 this crude bound is
+much too weak because the center belongs to every core-block support but has no
+uncovered pair edges; it consumes capacity without affecting the pair graph.
+
+A sharper and still very Lean-amenable theorem should be:
+
+```text
+If, for every color j and every target vertex v in A_j,
+the initial E0-degree of v into vertices outside F_j is at least
+`|A_j| + t`, then t disjoint adaptive matchings exist.
+```
+
+Reason: each previously extracted matching is a matching, so it removes at most
+one edge incident to `v`.  Before step `j`, at most `j-1 < t` such incident
+edges can have disappeared.  Hence the degree needed by the existing
+`exists_matching_covering_of_deg_ge_card` lemma is still available.  This turns
+the crude cardinality capacity into a density/coverage condition on the
+uncovered pair graph.
+
+For core13 this is exactly the right shape:
+
+- an `e=0` vertex initially has ten uncovered cross-petal neighbors;
+- an `e=1` vertex initially has eight;
+- forbidden supports remove only vertices in a small number of transversals;
+- target sets are small because total demand is at most16 in the dominant
+  census.
+
+The proof plan therefore becomes:
+
+1. allocate hit incidences to colors so that each color target set is small
+   and every target lies outside that color support;
+2. verify the static density threshold `|A_j|+6`;
+3. apply the sharpened adaptive-matching theorem;
+4. handle the Fournier forest condition separately, preferably by choosing one
+   additional hit or a leaf-ordering repair on saturated vertices.
+
+This is a substantially better interface than trying to modify round-robin
+list edge-coloring: it uses the high density of the cocktail-party residual
+rather than exact cyclic alignment.
