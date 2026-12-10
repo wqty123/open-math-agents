@@ -1,0 +1,7 @@
+'E19HighcliqueCandidates.mem_candidateBlocks_of_large_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19HighcliqueCandidates.mem_candidateBlocks_of_size_cost_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19HighcliqueCandidates.pairwiseCompatible_insert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
