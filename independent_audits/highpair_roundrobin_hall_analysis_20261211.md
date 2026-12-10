@@ -60,3 +60,9 @@ R1's artifact sha256 `b48b1d6d182a4d250961f864f084358082ba49aee1f095dd0bd5a6eef9
 Audit conclusion: the interface is semantically sound for families whose blocks all have size at least two. If a block is not large (`¬3≤card`) it is exactly a pair block, so the three-way case split covers large-large, pair-pair, and both mixed orientations. `missingColors` intentionally tracks only colors used by incident pair blocks; incident large-large conflicts are already controlled by the large assignment. This is not a hidden omission.
 
 The remaining mathematical burden is exactly the construction of a proper pair-edge coloring together with a common-missing-color assignment for large blocks.
+
+## Lean interface audit: `LowcliqueOnePointExtension.lean`
+
+R1's artifact sha256 `0323ef4e02bdde05ed3dceed4d59ca3a1c36a0d752234beeb1a8fc11bf4d64f1` independently compiled rc0/clean. The support argument is correct: `largeRep=0` implies `v` is outside the large support, while support at least twelve inside a thirteen-point universe forces equality with the other twelve vertices.
+
+Boundary caveat: this file proves only the support package. It does not yet construct or even define the residual complete linear space on those twelve points, nor the missing-color transversal. Those remain the constructive content of the r0 lane.
