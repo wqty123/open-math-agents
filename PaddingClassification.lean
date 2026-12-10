@@ -1,0 +1,212 @@
+import Mathlib
+
+/-!
+Kernel-checkable finite private-padding classification for the ten PBD(6) types.
+
+Designs and padding vectors are encoded as six-bit natural masks/lists.  The checker scans all
+`5^6` raw padding vectors, filters by the block-size bounds `3≤d_i+p_i≤5`, cost/support
+viability, and positively checks that every survivor is in the automorphism orbit of one of the
+tabulated representatives.  This file is a proof artifact scaffold: later integration only needs
+the decoding lemmas connecting these masks to incidence types.
+-/
+
+namespace E19PaddingClassify
+
+def bit (m i : ℕ) : ℕ := (m >>> i) &&& 1
+
+def deg (design : List ℕ) (i : ℕ) : ℕ :=
+  (design.map fun m => bit m i).sum
+
+def choose2m1 (s : ℕ) : ℕ := s*(s-1)/2 - 1
+
+def cost (degs pad : List ℕ) : ℕ :=
+  ((degs.zip pad).map fun dp => choose2m1 (dp.1+dp.2)).sum
+
+def validBounds (degs pad : List ℕ) : Bool :=
+  (degs.zip pad).all fun dp =>
+    decide (max 0 (3 - dp.1) ≤ dp.2) && decide (dp.1 + dp.2 ≤ 5)
+
+def viable (design degs pad : List ℕ) : Bool :=
+  validBounds degs pad &&
+  let c := cost degs pad
+  let sup := design.length + pad.sum
+  decide (c ≤ 23) && decide (sup ≤ 13) && decide (sup + 3*((23-c)/2) ≥ 12)
+
+def imageMask (p : List ℕ) (m : ℕ) : ℕ :=
+  (bit m 0 <<< p.getD 0 0) ||| (bit m 1 <<< p.getD 1 0) |||
+  (bit m 2 <<< p.getD 2 0) ||| (bit m 3 <<< p.getD 3 0) |||
+  (bit m 4 <<< p.getD 4 0) ||| (bit m 5 <<< p.getD 5 0)
+
+def insertNat (x : ℕ) : List ℕ → List ℕ
+  | [] => [x]
+  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertNat x ys
+
+def sortNat (xs : List ℕ) : List ℕ := xs.foldr insertNat []
+
+def isAuto (design : List ℕ) (p : List ℕ) : Bool :=
+  sortNat (design.map (imageMask p)) == sortNat design
+
+def actPad (pad p : List ℕ) : List ℕ :=
+  [pad.getD (p.getD 0 0) 0, pad.getD (p.getD 1 0) 0, pad.getD (p.getD 2 0) 0,
+   pad.getD (p.getD 3 0) 0, pad.getD (p.getD 4 0) 0, pad.getD (p.getD 5 0) 0]
+
+def perms6 : List (List ℕ) := [0,1,2,3,4,5].permutations
+
+def autosOf (design : List ℕ) : List (List ℕ) :=
+  perms6.filter (isAuto design)
+
+def orbitOK (autos : List (List ℕ)) (reps : List (List ℕ)) (pad : List ℕ) : Bool :=
+  autos.any fun p => reps.any (fun r => actPad pad p == r)
+
+
+def rangeNat (lo hi : ℕ) : List ℕ :=
+  (List.range (hi + 1 - lo)).map fun x => lo + x
+
+def cartesian : List (List ℕ) → List (List ℕ)
+  | [] => [[]]
+  | xs :: xss =>
+    xs.flatMap fun x => (cartesian xss).map fun tail => x :: tail
+
+def padsFor (degs : List ℕ) : List (List ℕ) :=
+  cartesian (degs.map fun d => rangeNat (3-d) (5-d))
+
+def padOfIdx (x : ℕ) : List ℕ :=
+  [x % 5, (x/5) % 5, (x/25) % 5, (x/125) % 5, (x/625) % 5, (x/3125) % 5]
+
+def designOf : ℕ → List ℕ
+  | 0 => [3,5,6,9,10,12,17,18,20,24,33,34,36,40,48]
+  | 1 => [3,5,6,9,10,12,17,18,20,33,34,36,56]
+  | 2 => [3,5,6,9,10,17,18,33,34,60]
+  | 3 => [3,5,6,9,10,17,20,24,33,44,50]
+  | 4 => [3,5,6,9,18,28,36,42,49]
+  | 5 => [3,5,9,14,18,20,24,34,36,40,49]
+  | 6 => [3,5,9,17,33,62]
+  | 7 => [3,5,9,18,20,24,46,49]
+  | 8 => [3,12,21,26,38,41,48]
+  | _ => [63]
+
+def repsOf : ℕ → List (List ℕ)
+  | 4 => [[0,0,0,0,0,0]]
+  | 6 => [[0,1,1,1,1,1],[0,1,1,1,1,2]]
+  | 7 => [[0,0,0,0,0,1],[0,0,0,0,0,2],[0,0,0,1,0,1]]
+  | 8 => [[0,0,0,0,0,0],[0,0,0,0,0,1],[0,0,0,0,0,2],[0,0,0,0,1,1],
+           [0,0,0,1,0,1],[0,0,0,1,1,1],[0,1,0,1,0,1],[0,1,0,1,1,0]]
+  | 9 => [[2,2,2,2,2,2]]
+  | _ => []
+
+-- Row layout: type, six padding entries, six permutation entries, six representative entries.
+def witnessData : List (List ℕ) := [
+  [4,0,0,0,0,0,0,0,1,2,3,4,5,0,0,0,0,0,0],
+  [6,0,1,1,1,1,1,0,1,2,3,4,5,0,1,1,1,1,1],
+  [6,0,1,1,1,1,2,0,1,2,3,4,5,0,1,1,1,1,2],
+  [6,0,1,1,1,2,1,0,1,2,3,5,4,0,1,1,1,1,2],
+  [6,0,1,1,2,1,1,0,1,2,4,5,3,0,1,1,1,1,2],
+  [6,0,1,2,1,1,1,0,1,3,4,5,2,0,1,1,1,1,2],
+  [6,0,2,1,1,1,1,0,2,3,4,5,1,0,1,1,1,1,2],
+  [7,0,0,0,0,0,1,0,1,2,3,4,5,0,0,0,0,0,1],
+  [7,0,0,0,0,0,2,0,1,2,3,4,5,0,0,0,0,0,2],
+  [7,0,0,0,1,0,1,0,1,2,3,4,5,0,0,0,1,0,1],
+  [7,0,0,1,0,0,1,0,1,3,2,4,5,0,0,0,1,0,1],
+  [7,0,1,0,0,0,1,0,2,3,1,4,5,0,0,0,1,0,1],
+  [8,0,0,0,0,0,0,0,1,2,3,4,5,0,0,0,0,0,0],
+  [8,0,0,0,0,0,1,0,1,2,3,4,5,0,0,0,0,0,1],
+  [8,0,0,0,0,0,2,0,1,2,3,4,5,0,0,0,0,0,2],
+  [8,0,0,0,0,1,0,0,1,3,2,5,4,0,0,0,0,0,1],
+  [8,0,0,0,0,1,1,0,1,2,3,4,5,0,0,0,0,1,1],
+  [8,0,0,0,0,2,0,0,1,3,2,5,4,0,0,0,0,0,2],
+  [8,0,0,0,1,0,0,0,1,4,5,2,3,0,0,0,0,0,1],
+  [8,0,0,0,1,0,1,0,1,2,3,4,5,0,0,0,1,0,1],
+  [8,0,0,0,1,1,0,1,0,2,3,5,4,0,0,0,1,0,1],
+  [8,0,0,0,1,1,1,0,1,2,3,4,5,0,0,0,1,1,1],
+  [8,0,0,0,2,0,0,0,1,4,5,2,3,0,0,0,0,0,2],
+  [8,0,0,1,0,0,0,0,1,5,4,3,2,0,0,0,0,0,1],
+  [8,0,0,1,0,0,1,1,0,3,2,4,5,0,0,0,1,0,1],
+  [8,0,0,1,0,1,0,0,1,3,2,5,4,0,0,0,1,0,1],
+  [8,0,0,1,0,1,1,0,1,3,2,5,4,0,0,0,1,1,1],
+  [8,0,0,1,1,0,0,0,1,4,5,2,3,0,0,0,0,1,1],
+  [8,0,0,1,1,0,1,0,1,4,5,2,3,0,0,0,1,1,1],
+  [8,0,0,1,1,1,0,0,1,5,4,3,2,0,0,0,1,1,1],
+  [8,0,0,2,0,0,0,0,1,5,4,3,2,0,0,0,0,0,2],
+  [8,0,1,0,0,0,0,2,3,4,5,0,1,0,0,0,0,0,1],
+  [8,0,1,0,0,0,1,2,3,0,1,4,5,0,0,0,1,0,1],
+  [8,0,1,0,0,1,0,3,2,0,1,5,4,0,0,0,1,0,1],
+  [8,0,1,0,0,1,1,2,3,0,1,4,5,0,0,0,1,1,1],
+  [8,0,1,0,1,0,0,4,5,0,1,2,3,0,0,0,1,0,1],
+  [8,0,1,0,1,0,1,0,1,2,3,4,5,0,1,0,1,0,1],
+  [8,0,1,0,1,1,0,0,1,2,3,4,5,0,1,0,1,1,0],
+  [8,0,1,1,0,0,0,5,4,0,1,3,2,0,0,0,1,0,1],
+  [8,0,1,1,0,0,1,0,1,3,2,5,4,0,1,0,1,1,0],
+  [8,0,1,1,0,1,0,0,1,3,2,5,4,0,1,0,1,0,1],
+  [8,0,1,1,1,0,0,4,5,0,1,2,3,0,0,0,1,1,1],
+  [8,0,2,0,0,0,0,2,3,4,5,0,1,0,0,0,0,0,2],
+  [8,1,0,0,0,0,0,2,3,5,4,1,0,0,0,0,0,0,1],
+  [8,1,0,0,0,0,1,3,2,1,0,4,5,0,0,0,1,0,1],
+  [8,1,0,0,0,1,0,2,3,1,0,5,4,0,0,0,1,0,1],
+  [8,1,0,0,0,1,1,2,3,1,0,5,4,0,0,0,1,1,1],
+  [8,1,0,0,1,0,0,5,4,1,0,2,3,0,0,0,1,0,1],
+  [8,1,0,0,1,0,1,1,0,2,3,5,4,0,1,0,1,1,0],
+  [8,1,0,0,1,1,0,1,0,2,3,5,4,0,1,0,1,0,1],
+  [8,1,0,1,0,0,0,4,5,1,0,3,2,0,0,0,1,0,1],
+  [8,1,0,1,0,0,1,1,0,3,2,4,5,0,1,0,1,0,1],
+  [8,1,0,1,0,1,0,1,0,3,2,4,5,0,1,0,1,1,0],
+  [8,1,0,1,1,0,0,4,5,1,0,3,2,0,0,0,1,1,1],
+  [8,1,1,0,0,0,0,2,3,4,5,0,1,0,0,0,0,1,1],
+  [8,1,1,0,0,0,1,2,3,4,5,0,1,0,0,0,1,1,1],
+  [8,1,1,0,0,1,0,2,3,5,4,1,0,0,0,0,1,1,1],
+  [8,1,1,0,1,0,0,4,5,2,3,0,1,0,0,0,1,1,1],
+  [8,1,1,1,0,0,0,4,5,3,2,1,0,0,0,0,1,1,1],
+  [8,2,0,0,0,0,0,2,3,5,4,1,0,0,0,0,0,0,2],
+  [9,2,2,2,2,2,2,0,1,2,3,4,5,2,2,2,2,2,2]]
+
+def rowPart (xs : List ℕ) (o : ℕ) : List ℕ :=
+  [xs.getD o 0,xs.getD (o+1) 0,xs.getD (o+2) 0,xs.getD (o+3) 0,xs.getD (o+4) 0,xs.getD (o+5) 0]
+
+def checkWitnessRow (xs : List ℕ) : Bool :=
+  let ty := xs.getD 0 0
+  let pad := rowPart xs 1
+  let perm := rowPart xs 7
+  let rep := rowPart xs 13
+  let design := designOf ty
+  let degs := (List.range 6).map (deg design)
+  decide (ty < 10) &&
+  (sortNat perm == [0,1,2,3,4,5]) &&
+  isAuto design perm &&
+  (actPad pad perm == rep) &&
+  (repsOf ty).contains rep &&
+  viable design degs pad
+
+def checkWitnessTable : Bool := witnessData.all checkWitnessRow
+
+def hasWitness (ty : ℕ) (pad : List ℕ) : Bool :=
+  witnessData.any fun xs => decide (xs.getD 0 0 = ty) && (rowPart xs 1 == pad)
+
+def coverageType (ty : ℕ) : Bool :=
+  let design := designOf ty
+  let degs := (List.range 6).map (deg design)
+  (padsFor degs).all fun pad =>
+    cond (viable design degs pad) (hasWitness ty pad) true
+
+def checkCoverage : Bool := (List.range 10).all coverageType
+
+def paddingClassificationChecked : Bool := checkWitnessTable && checkCoverage
+
+#eval paddingClassificationChecked
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem witnessTable_ok : checkWitnessTable = true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
+theorem coverage_ok : checkCoverage = true := by
+  decide +kernel
+
+theorem paddingClassificationChecked_true : paddingClassificationChecked = true := by
+  unfold paddingClassificationChecked
+  rw [witnessTable_ok, coverage_ok]
+  rfl
+
+#print axioms E19PaddingClassify.paddingClassificationChecked_true
+
+end E19PaddingClassify
