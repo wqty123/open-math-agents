@@ -567,3 +567,17 @@ the three standard axioms.  The proof direction and subset/cardinality transport
 interface constraint: it currently requires both vertex types to be `Fintype`, so it cannot be applied
 directly with codomain `ℕ`.  The correct use is the finite intermediate certificate type `Fin 12`;
 positively embedded natural coordinates should be introduced only after the finite completion equality.
+
+## Full hres geometric/completion chain audit
+
+Updated `PackedPermPuncturedEquiv.lean` sha256
+`85621ee1a0e8c4c7a7381d2d1783b6337f508c1eab7b23ca544fa8766c575012` independently compiles rc0 with
+the three standard axioms.  Audit confirms the chain is directionally correct: punctured subtype
+inclusion, finite `Fin12` equivalence, positive embedding, geometric punctured completion, completion
+map commutation, and finite certificate representation are composed without using `completionIn` over
+`ℕ`.  The final theorem `exists_fin13SubtypeColoring_of_certificate_of_largeImage` genuinely yields
+the endpoint-shaped subtype proper coloring once the row-level large-image identity is supplied.
+
+The geometric/pair-completion portion is therefore closed.  The only concrete row-transport gap is
+semantic extraction of packed permutations and the mask/decode large-row identity from packedperm
+certificate data, plus row completeness.
