@@ -45,3 +45,13 @@ the minimal adapter should simply reorder arguments and unfold `CoverProperColor
 `HighcliqueEndpointAdapter.lean.draft` in this directory contains the exact intended one-theorem
 adapter.  It is deliberately a draft because the local E19m modules are stale; compile it only
 against the main session's corrected 1209-module closure.
+
+## Additional endpoint-shape note
+
+`LowcliqueForwardCompletenessEndpoint` compares raw rows with **all** large blocks of the ambient
+family, not merely with the extracted critical core.  This is intentional only because the 355-row
+catalog is meant to enumerate full lowclique large-block systems: 241 full vertex-critical rows plus
+114 one-triple extension rows.  If any catalog row were instead only a critical proper subfamily,
+the endpoint would be unsoundly strong.  Thus the completeness proof must preserve the distinction
+between “critical core” and “full large-block family”; the master integration itself does not check
+that catalog semantics.
