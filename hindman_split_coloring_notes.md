@@ -169,11 +169,27 @@ has size:
 ```text
 raw bitstream:       597,949 bytes
 zstd -19 size:       518,082 bytes
+
+A better sequential-rank encoding is much smaller.  Encode big lines first,
+then completion pairs in descending maximum-position order.  For each line,
+store the rank of its color among colors still available after excluding colors
+of intersecting previously encoded lines.  This makes 659,122 of the about 1.49
+million line color entries forced (zero bits).  The resulting independently
+decoded stream is:
+
+```text
+raw bitstream:       190,987 bytes
+zstd -19 size:       155,197 bytes
+decode/compare:      28,679/28,679 exact, 0 bad
+final stream bits:   1,527,894 of 1,527,896 (2 padding bits)
+```
 ```
 
 Thus a naive explicit full-completion witness layer is already at/above the
-512 KiB scale before enumeration completeness evidence.  It is not acceptable
-as the final terminal layer in this form.
+512 KiB scale before enumeration completeness evidence.  The sequential-rank
+version is much better (about 155 KiB compressed) and is a viable alternative
+to the round-robin terminal stream, but it is still a per-row witness layer
+rather than a structural completeness proof.
 
 ### Big-line colors alone are not sufficient
 
