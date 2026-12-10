@@ -699,3 +699,13 @@ Independent sample100 results:
 Engineering caution: these are List-based semantic prototypes.  The measured 11.73s/1.63GB per support12 row
 means they are specifications, not kernel-production implementations.  Production must use packed-Nat
 bitstream/nat-indexed tables and chunked validation.
+
+## Exact input boundary: hcard55
+
+`ExactH4Input.hcard55` is the line-count lower bound `55 ≤ L.card`, not a weighted cardinality sum.
+For a full 13-point cover it is equivalent to the usual large-block cost bound `cost ≤ 23`.  The sharpened
+highpair endpoint previously omitted this input fact even though every actual invocation has it.  The endpoint
+and row-completeness interface now carry it explicitly.  This is not expected to change R1's census if the
+`allrows` generation already enforces cost ≤ 23, but it removes another semantic overapproximation from the
+formal obligation.  All four affected integration/interface files compile rc0 with only the three standard
+axioms.

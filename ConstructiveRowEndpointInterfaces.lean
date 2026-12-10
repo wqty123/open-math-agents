@@ -53,6 +53,7 @@ def HighPairSupport13ExactFiveRowCompleteness : Prop :=
     (∀ a ∈ L, a.card ≤ 5) →
     (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →
     (∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →
+    55 ≤ L.card →
     ((largeBlocks L).biUnion id).card = 13 →
     6 ≤ (largeBlocks L).card →
     (largeBlocks L).card ≤ 11 →
@@ -66,9 +67,9 @@ def HighPairSupport13ExactFiveRowCompleteness : Prop :=
 theorem highPairSupport13ColorableEndpoint_of_exactFiveRowCompleteness
     (hcomplete : HighPairSupport13ExactFiveRowCompleteness) :
     HighPairColorableSupport13ColorableEndpoint := by
-  intro L S hpeeled hsize hmax5 hlin hcov hsupport13 hm6 hm11 hcolor hhigh
+  intro L S hpeeled hsize hmax5 hlin hcov hcard55 hsupport13 hm6 hm11 hcolor hhigh
   obtain ⟨blocks,packedLarge,packedPair,hrowcert,htarget⟩ :=
-    hcomplete L S hpeeled hsize hmax5 hlin hcov hsupport13 hm6 hm11 hcolor hhigh
+    hcomplete L S hpeeled hsize hmax5 hlin hcov hcard55 hsupport13 hm6 hm11 hcolor hhigh
   exact ExactFiveCompletionRepresentation.exists_subtype_coloring_of_packedExactFiveRowCertificate
     L blocks packedLarge packedPair hrowcert htarget hsize hlin hcov
 
