@@ -1,0 +1,28 @@
+triples 160
+total 179680320 degree keys 26
+333222 : 267797 per ordered5? raw32135680
+333321 : 179712 per ordered5? raw21565440
+333330 : 6201 per ordered5? raw744192
+432222 : 178944 per ordered5? raw21473280
+433221 : 465024 per ordered5? raw55802880
+433311 : 65024 per ordered5? raw7802880
+433320 : 48960 per ordered5? raw5875200
+442221 : 61824 per ordered5? raw7418880
+443211 : 75456 per ordered5? raw9054720
+443220 : 27168 per ordered5? raw3260160
+443310 : 10560 per ordered5? raw1267200
+444111 : 1218 per ordered5? raw146240
+444210 : 2496 per ordered5? raw299520
+444300 : 152 per ordered5? raw18240
+522222 : 6310 per ordered5? raw757248
+532221 : 47616 per ordered5? raw5713920
+533211 : 26496 per ordered5? raw3179520
+533220 : 8928 per ordered5? raw1071360
+533310 : 2112 per ordered5? raw253440
+542211 : 7680 per ordered5? raw921600
+542220 : 1632 per ordered5? raw195840
+543111 : 1920 per ordered5? raw230400
+543210 : 3840 per ordered5? raw460800
+543300 : 120 per ordered5? raw14400
+544110 : 120 per ordered5? raw14400
+544200 : 24 per ordered5? raw2880
