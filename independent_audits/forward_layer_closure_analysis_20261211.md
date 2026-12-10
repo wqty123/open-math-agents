@@ -1,0 +1,44 @@
+# Forward generator layer-closure proof shape (2026-12-11)
+
+This note sharpens the remaining completeness obligation after the consolidated invariant theorem.
+
+## Induction statement
+
+For each depth `k`, prove:
+
+> For every family `P` of `k` large blocks that occurs as a proper prefix of some target-depth vertex-critical core satisfying the exact-H4/cost/lowclique hypotheses, the depth-`k` layer contains a representative `Q` vertex-isomorphic to `P`.
+
+The final depth case is the same statement with `P` equal to the whole critical core.
+
+## Induction step
+
+Assume `P` is such a prefix and `Q` in the layer is isomorphic to `P` through a vertex permutation `σ`. Let `x` be the next block of the target core in any chosen enumeration order. Consider the candidate addition `σ(x)` to `Q` (or `σ^{-1}(x)`, depending on the orientation chosen in the implementation).
+
+The extension loop enumerates **every** vertex subset of the relevant size, so `σ(x)` is tested. It survives every local prune because all prunes are invariant under vertex relabeling:
+
+- pair disjointness/linearity: intersections and their cardinalities are preserved by a permutation;
+- cost: block sizes are preserved;
+- cost slack: depends only on total cost and target depth;
+- degree potential: intersection degrees of corresponding blocks are preserved;
+- replication: the number of blocks through a vertex is preserved after applying the permutation;
+- `K6`-freeness: intersection cliques are preserved;
+- prefix colorability: the block-intersection graph is unchanged up to isomorphism.
+
+Therefore the layer either stores `Q+σ(x)` itself or merges it with another representative. Exact isomorphism-based merging is safe in either case: the stored representative is still isomorphic to `P+x`. This proves the induction step.
+
+## Why no ordering lemma is needed
+
+`forwardPrefixInvariant_of_proper_subset_critical` now proves that **every** proper subfamily of a vertex-critical core satisfies colorability, degree-potential, replication, cost, linearity, and composition constraints simultaneously. Hence any ordering of the final core can be used in the induction. There is no hidden dependency on choosing a favorable deletion ordering.
+
+## What remains implementation-specific
+
+The mathematical content above reduces generator completeness to two mechanized facts:
+
+1. exact-incidence-isomorphism merge soundness: merged representatives really are vertex/block-incidence isomorphic;
+2. implementation completeness of the extension loop: every legal vertex subset of the target sizes is tested.
+
+Once those are kernelized or otherwise certified, the abstract layer-closure induction above is routine invariant transport. The expensive part is not combinatorial search logic but proving the relabeling invariance lemmas in Lean.
+
+## Caveat noticed in the exactiso prototype
+
+The prototype does not reject non-five-colorable intermediate states. That is not a completeness bug: such states are only extra work, because any true prefix of a critical core is five-colorable. It does mean the published layer sizes are upper bounds rather than the smallest possible search using all proven invariants.
