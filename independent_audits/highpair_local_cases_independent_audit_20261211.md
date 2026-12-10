@@ -23,3 +23,9 @@ These are semantic master-split interfaces only; they do not solve the high-pair
 - the same peeled core packaged as `IsH4PeeledCore`, together with a vertex of pair-degree at least eight.
 
 This is the clean master case split that upstream can instantiate before invoking highclique/lowclique355 catalog completeness or high-pair constructive coloring.
+
+## General-k chromatic refinement audit
+
+Updated `LowcliqueColorableMasterSplit.lean` sha256 `9a5e0288a0650a43db3bcd2d025ae0c3e4a9ed867eacb501c6a87a281acc52fe` independently compiled rc0/clean. It is backward compatible: all downstream refined local-case and master-dichotomy files still compile unchanged rc0/clean.
+
+The new implication is correct in the direction proved: for any fixed proper `k`-coloring, H4 negativity implies some vertex with `13≤k+pairDeg_S(v)`. Caution: this does **not** by itself prove the claimed equivalence “H4 negative iff χ+M≥13.” The negative existential is quantified over all `k` and all proper `k`-colorings, while `χ+M≥13` is only a scalar chromatic/maxdegree condition. It is a useful necessary filter, not yet a characterization.

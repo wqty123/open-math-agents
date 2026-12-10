@@ -24,6 +24,38 @@ def H4PackagedColoringExists
     (∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B) ∧
     ∀ v : Fin 13, k + (S.filter fun e => e.card = 2 ∧ v ∈ e).card + 1 ≤ 13
 
+/-- A proper `k`-coloring of large blocks plus the arithmetic pair-degree bound
+`k + pairDegree ≤ 12` everywhere gives the packaged-coloring witness forbidden by H4. -/
+theorem h4PackagedColoringExists_of_colorable_pairDegree_bound
+    (L S : Finset (Finset (Fin 13))) {k : ℕ}
+    (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)
+    (hc3 : ∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B)
+    (hdeg : ∀ v : Fin 13,
+      k + (S.filter fun e => e.card = 2 ∧ v ∈ e).card ≤ 12) :
+    H4PackagedColoringExists L S := by
+  refine ⟨k, c3, hc3, ?_⟩
+  intro v
+  have hv := hdeg v
+  omega
+
+/-- Contrapositive for a general `k`-coloring: some vertex must have color-plus-pair-degree
+at least thirteen.  For `k=5` this is the pair-degree-eight master split; for smaller `k`
+it is proportionally stronger. -/
+theorem exists_pairDegree_colorSum_ge_thirteen_of_colorable_of_not_h4Packaged
+    (L S : Finset (Finset (Fin 13))) {k : ℕ}
+    (hneg : ¬ H4PackagedColoringExists L S)
+    (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k)
+    (hc3 : ∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B) :
+    ∃ v : Fin 13, 13 ≤ k + (S.filter fun e => e.card = 2 ∧ v ∈ e).card := by
+  by_contra hnone
+  push Not at hnone
+  have hdeg : ∀ v : Fin 13,
+      k + (S.filter fun e => e.card = 2 ∧ v ∈ e).card ≤ 12 := by
+    intro v
+    have hv := hnone v
+    omega
+  exact hneg (h4PackagedColoringExists_of_colorable_pairDegree_bound L S c3 hc3 hdeg)
+
 /-- A proper five-coloring of large blocks plus the pair-degree cap `≤ 7` gives the
 packaged-coloring witness forbidden by H4. -/
 theorem h4PackagedColoringExists_of_fiveColorable_pairDegree_le_seven
@@ -185,6 +217,8 @@ theorem largeReplication_le_two_of_pairDegree_ge_eight
       _ ≤ ∑ B ∈ R, (B.card - 1) := Finset.sum_le_sum hterm
   omega
 
+#print axioms h4PackagedColoringExists_of_colorable_pairDegree_bound
+#print axioms exists_pairDegree_colorSum_ge_thirteen_of_colorable_of_not_h4Packaged
 #print axioms pairDegree_add_large_excess_eq_twelve
 #print axioms largeReplication_le_two_of_pairDegree_ge_eight
 
