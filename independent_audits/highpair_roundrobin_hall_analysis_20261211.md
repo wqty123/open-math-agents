@@ -142,3 +142,16 @@ show that safe colors exist.  In particular the correction stands: fixed cyclic 
 glue does not by itself solve large-block assignment or recoloring.
 
 The artifact compiles rc0 with axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+## Hindman arithmetic-core audit
+
+`HindmanSplitColoring.lean` sha256
+`398a08f70c8d5cf8712dd7d2160f71028219de7720b7b348b469c7964eda225c` independently compiles rc0 with
+axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+Audit verdict: the pointwise `Low/High` encoding is semantically faithful for nonempty lines and
+avoids min/max API without changing the mathematics.  `shiftColor` correctly implements Hindman's
+shift: low lines keep their color, high color-zero lines move to the new top color, and other high
+lines drop by one.  The three proved lemmas cover shifted splitness, old-old properness, and
+old-new-pair exclusion.  This is only the arithmetic core; the remaining family-level theorem must
+still construct the extended family, define colors of new star pairs, and close star-star cases.
