@@ -51,7 +51,7 @@ D4  5 pairs + one quintuple; incidence (5,2,2,2,2,2)
 D5  6 pairs + three triples; incidence (4,4,4,3,3,3)
 D6  9 pairs + two triples; incidence (4,4,4,4,4,4)
 D7  6 pairs + one triple + one quadruple; incidence (4,3,3,3,2,4)
-D8  2 pairs + five triples; incidence (3,3,3,3,3,3)
+D8  3 pairs + four triples; incidence (3,3,3,3,3,3)
 D9  one sextuple; incidence (1,1,1,1,1,1)
 ```
 
@@ -102,6 +102,22 @@ core14  D4 sizes 3,3,3,3,3,5      cost19 support11
 
 The detailed arithmetic filler table is in `clique6_pbd_solutions.txt`; the independently runnable
 proof-of-enumeration prototype is `enumerate_clique6_pbd.py`.
+
+## Exact solution-index/core map
+
+The filler solutions are indexed as in `clique6_pbd_solutions.txt`.  The reconstructed-core map is:
+
+```text
+core0→7   core1→12  core2→10  core3→2   core4→3
+core5→16  core6→15  core7→13  core8→9   core9→8
+core10→1  core11→5  core12→6  core13→17 core14→0
+```
+
+The three terminal-viability exclusions are exactly solutions `4,11,14`, all cost22/support10.
+Private positions matter up to the PBD automorphism group: solutions `10` and `12` have the same
+size multiset and the same raw private-count multiset, but are distinct non-isomorphic cores.
+Thus a formal certificate must canonize `(design, private vector)` jointly, not merely record
+size composition or sorted private multiplicities.
 
 ## Consequence for the rooted-classification bridge
 
