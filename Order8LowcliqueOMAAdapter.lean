@@ -284,4 +284,31 @@ theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8
 #print axioms exists_vertexCriticalBlockCore_of_largeNoncolorable
 #print axioms false_of_largeFamily_order8_noncolorable_of_criticalCard8
 
+
+/-- Cost written with `Nat.choose 2` equals the arithmetic cost used by the scan interface. -/
+theorem sum_choose_cost_eq_cost {n : Nat} (L : Finset (Finset (Fin n))) :
+    (∑ a ∈ largeBlocks L, (a.card.choose 2 - 1)) =
+      ∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1) := by
+  apply Finset.sum_congr rfl
+  intro a ha
+  rw [Nat.choose_two_right]
+
+/-- `choose`-cost form of the strongest order-eight lowclique endpoint. -/
+theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8_chooseCost
+    {n : Nat} (L : Finset (Finset (Fin n)))
+    (hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5)
+    (hcardcrit : ∀ C : Finset (Finset (Fin n)), C ⊆ largeBlocks L →
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 → C.card = 8)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card.choose 2 - 1)) ≤ 23)
+    (hsupport : ((largeBlocks L).biUnion id).card = 12 ∨ ((largeBlocks L).biUnion id).card = 13) :
+    False := by
+  have hcost' : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23 := by
+    rw [← sum_choose_cost_eq_cost L]
+    exact hcost
+  exact false_of_largeFamily_order8_noncolorable_of_criticalCard8
+    L hnot5 hcardcrit hlin hcost' hsupport
+
+#print axioms false_of_largeFamily_order8_noncolorable_of_criticalCard8_chooseCost
+
 end Order8LowcliqueOMAAdapter

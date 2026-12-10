@@ -74,7 +74,8 @@ certificate theorems print only `[propext]`.
     intersection graph; no indexed graph-side core input remains. Generic critical-core extraction is
     also internal in `false_of_largeFamily_order8_noncolorable_of_criticalCard8`: upstream only needs
     non-5-colorability of the large-block intersection graph plus the case-analysis fact that every
-    such critical core has order eight.
+    such critical core has order eight. A wrapper
+    `..._chooseCost` accepts the upstream `Nat.choose 2 - 1` cost shape directly.
 13. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
     core of the ambient indexed intersection graph to the `Fin 8` core intersection graph. It also
     combines generic finite critical-subgraph extraction with a cardinality-eight critical-core
