@@ -57,3 +57,30 @@ This removes the main semantic transport burden from layer-closure induction. Wh
 ## Clique-free transport update
 
 `GeneratorRelabelingInvariants.lean` now also proves generic clique-freeness pullback along graph embeddings, subset inheritance for block-intersection graphs, and `cliqueFree6_relabelBlocks`. Thus the explicit `K6`-free pruning used by the prototype is also vertex-relabeling invariant, in addition to the consolidated prefix invariant package.
+
+## Exact-isomorphism implementation audit
+
+The exactiso implementation is conceptually sound as a canonical merge oracle:
+
+1. Its invariant hash is not itself treated as equality.  It is only a bucket key; every pair in a
+   bucket is checked by explicit backtracking incidence isomorphism.  Hash collisions therefore
+   cannot create false positive merges.
+2. The invariant is isomorphism-invariant: it uses only vertex degrees, incident block sizes,
+   degrees of incident blocks, block degrees, and multiset counts of these data.  Hence genuinely
+   isomorphic states cannot be separated into different buckets, so there are no false negatives
+   from bucketing.
+3. The backtracker colors point-vertices and block-vertices differently and checks every adjacency
+   or non-adjacency to previously assigned vertices.  Since vertices are assigned in a fixed order,
+   by the final assignment every unordered pair has been checked.  Thus acceptance is exact graph
+   isomorphism of the colored incidence graphs, not merely invariant equality.
+4. Block order inside a stored state is irrelevant because block-vertices may be permuted freely by
+   the incidence-graph isomorphism.  This matches the intended finset semantics.
+5. The extension loop enumerates every vertex subset of sizes 3, 4, and 5 independently of the
+   order in which existing blocks were generated.  Therefore there is no hidden completeness
+   dependence on generation order.
+
+Consequently the remaining implementation-completeness burden is not the isomorphism test or the
+extension loop.  It is the certified/kernelized proof that the pruning rules are applied exactly as
+specified and that every canonical layer row witnessed in the output is produced by this process.
+The semantic soundness of the principal pruning rules is now separately formalized in
+`CriticalGeneratorInvariants.lean` and `GeneratorRelabelingInvariants.lean`.
