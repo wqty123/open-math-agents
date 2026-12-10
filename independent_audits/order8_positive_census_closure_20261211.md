@@ -25,7 +25,8 @@ No scalar exceptional-shape chain, no manual scan mask, no separate complement-d
 All final modules below compiled locally with `lake env lean` and printed only the official axioms
 `[propext, Classical.choice, Quot.sound]` unless noted otherwise:
 
-- `Order8CriticalCoreExtraction.lean` (strongest upstream integration endpoint)
+- `Order8LowcliqueOMAAdapter.lean` (finset-family/OMA-shaped large-block adapter)
+- `Order8CriticalCoreExtraction.lean`
 - `CriticalSubgraphIsoTransport.lean`
 - `CriticalSmallOrder.lean` (order-6 critical core is complete/high-clique)
 - `Order8PositiveVertexCriticalScanInterface.lean`
@@ -65,7 +66,11 @@ certificate theorems print only `[propext]`.
     already compiled critical-graph bridge.
 11. `CriticalSmallOrder.lean` proves that an order-6 5-vertex-critical core is complete, hence exactly
     the high-clique case rather than a lowclique case.
-12. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
+12. `Order8LowcliqueOMAAdapter.lean` canonically reindexes the upstream finset family's large
+    blocks, proving the cost-sum and support-union reindexing equations. Upstream may now state
+    linearity, cost and support directly over `L.filter (3≤card)`; only the order-8 indexed
+    critical-core existence input remains graph-side.
+13. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
     core of the ambient indexed intersection graph to the `Fin 8` core intersection graph. It also
     combines generic finite critical-subgraph extraction with a cardinality-eight critical-core
     side condition. The remaining upstream burden is therefore only the order/cost case analysis
