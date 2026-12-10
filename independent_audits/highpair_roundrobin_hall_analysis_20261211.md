@@ -850,3 +850,24 @@ the right endpoint often use a low-index high-side color determined by their min
 lines often use the low-side color just beyond their maximum endpoint.  This is the correct direction for a
 proof, but a naive universal boundary rule is already invalid because intersecting large blocks and missing
 pair lines create conflicts.
+
+## Static portfolio exact-rule audit
+
+The updated portfolio scanner exactly matches R1's stated five color priorities.  Independent Python
+replication on split sample100 gives:
+
+- success under the deterministic `(rot outer, mode inner)` search: **100/100**;
+- independent splitness/properness validation of the resulting assignments: **100/100**;
+- rotation histogram: rot0 89, rot1 3, rot2 5, rot3 2, rot5 1;
+- mode histogram: mode0 79, mode1 11, mode2 6, mode3 3, mode4 1.
+
+Mode4 is indeed only a global min/max available choice based on whether the line is closer to the left or
+right boundary; it is not a nearest-boundary color rule.
+
+Certificate-format consequence: mode need not be stored.  Since the search order is fixed, the Lean solver
+can replay modes for a supplied rotation and recover the same first successful mode.  Even rotation is a
+compute-saving hint rather than a semantic necessity: a fully deterministic solver could scan rotations
+itself.  Given kernel cost, storing rotation may still be worthwhile, but the certificate's mathematical
+content is approaching canonical row alone.
+
+This still does not address canonical row completeness.
