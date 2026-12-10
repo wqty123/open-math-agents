@@ -200,3 +200,11 @@ R1's `Order8ScalarLowerSizeAdapter.lean` and `Order8ScalarCriticalOutcomeLowerAd
 - The theorem closes the upstream bridge from 5-vertex-criticality to complement maximum degree at most two for the census scan.
 - `Order8CostSlackExtraBlocks.lean` closes the extra-large-block half of the cost-slack argument, rc0/axioms-three: core incidence cost at least 22 plus global true-pair-cost at most 23 leaves no slack for any ambient block outside the embedded core eight, since such a block costs at least 2. Consequently `m=8` exactly.
 - `Order8PositiveScanArithmetic.lean` now also includes candidate edge nonemptiness, vector/cost monotonicity for viability reflection, and a lower-size-only positive-leaf contradiction.
+
+## Positive scan geometric closure (2026-12-11)
+
+- `Order8PositiveScanReflection.lean` independently recompiled rc0; row-level semantic reflection audited with no soundness flaw found in full-cover emptiness, child-key extraction, or erase-step conservation.
+- `Order8PositiveRowMapping.lean` closes row/geometric reindexing: row incidence vector equals `incidenceList(pointCliqueCover B)` and row-indexed cover cardinality is preserved.
+- `Order8PositiveGeometricInstantiation.lean` closes the geometric root `RowCompletion` and the final positive exact-support obstruction. In particular `no_pointCliqueCover_of_exact_support_positive_scan_lower` proves false from canonical adjacency, linearity, lower block size at least three, true pair-cost at most 23, and exact core support 12/13.
+- All these capstones independently compile rc0 with axioms `[propext, Classical.choice, Quot.sound]`; no `sorry` or native-code axiom appears.
+- Consequence: the six-way scalar exceptional arithmetic route is now a backup, not the main order-8 lowclique route. Remaining lowclique work is canonical critical-core alignment/census scanning plus ambient/family packaging.
