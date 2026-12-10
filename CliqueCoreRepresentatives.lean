@@ -2,10 +2,10 @@ import Mathlib
 
 /-!
 Standalone exact alignment between the fifteen anchored high-clique cores and the padding
-representatives.  The permutation rows use the canonical-order convention of the alignment
-table: canonical coordinate `j` is the input block `perm[j]`.  Consequently incidence labels are
-relabeled by the position of an input label in `perm`, and private vectors satisfy
-`actPad privateCounts perm`.
+representatives.  The original table rows use canonical-order arrangements: canonical coordinate
+`j` is the input block `perm[j]`.  This file converts each row to the corresponding forward
+input→canonical permutation `coreForwardPerm`; both incidence relabeling and `actPad` below use
+that forward convention.
 -/
 
 namespace E19CliqueCoreRepresentatives
@@ -53,9 +53,11 @@ def imageMaskPos (perm : List ℕ) (m : ℕ) : ℕ :=
 def permuteTypesPos (perm : List ℕ) (A : Fin 6 → Finset (Fin 13)) : Finset (Finset (Fin 6)) :=
   (incTypes A).image fun q => maskToFinset6 (imageMaskPos perm (finsetMask6 q))
 
+/-- Forward action of a coordinate permutation on padding values.  If `perm` maps old
+block label `i` to new label `perm[i]`, the new padding at `perm[i]` is the old padding at `i`. -/
 def actPad (pad perm : List ℕ) : List ℕ :=
-  [pad.getD (perm.getD 0 0) 0, pad.getD (perm.getD 1 0) 0, pad.getD (perm.getD 2 0) 0,
-   pad.getD (perm.getD 3 0) 0, pad.getD (perm.getD 4 0) 0, pad.getD (perm.getD 5 0) 0]
+  [pad.getD (posIn 0 perm) 0, pad.getD (posIn 1 perm) 0, pad.getD (posIn 2 perm) 0,
+   pad.getD (posIn 3 perm) 0, pad.getD (posIn 4 perm) 0, pad.getD (posIn 5 perm) 0]
 
 def designOf : ℕ → List ℕ
   | 4 => [3,5,6,9,18,28,36,42,49]
@@ -400,7 +402,8 @@ theorem core_blocks_size (ci : Fin 15) :
     ∀ i : Fin 6, 3 ≤ (coreBlocks ci i).card ∧ (coreBlocks ci i).card ≤ 5 := by
   fin_cases ci <;> decide
 
-/-- Exact canonical incidence-type alignment for all fifteen cores. -/
+/-- Bit-level canonical-order-arrangement form of the incidence alignment, retained as a
+cross-check.  The downstream census interface is `core_incTypes_match_img` below. -/
 theorem core_incTypes_match (ci : Fin 15) :
     permuteTypesPos (corePerm ci.1) (coreBlocks ci) = designFinset (coreTy ci.1) := by
   fin_cases ci <;> decide
@@ -413,7 +416,7 @@ theorem core_incTypes_match_img (ci : Fin 15) :
 
 /-- Exact private-padding alignment for all fifteen cores. -/
 theorem core_private_padding_match (ci : Fin 15) :
-    actPad (privateCountList (coreBlocks ci)) (corePerm ci.1) = coreRepPad ci.1 := by
+    actPad (privateCountList (coreBlocks ci)) (coreForwardPerm ci.1) = coreRepPad ci.1 := by
   fin_cases ci <;> decide
 
 /-- Finite viability data for each representative core: support is within the 13-vertex core,
@@ -448,7 +451,7 @@ def CoreMatchesPaddingRep (ci : Fin 15) : Prop :=
   (∀ i j : Fin 6, i ≠ j → ((coreBlocks ci i) ∩ (coreBlocks ci j)).Nonempty) ∧
   (∀ i : Fin 6, 3 ≤ (coreBlocks ci i).card ∧ (coreBlocks ci i).card ≤ 5) ∧
   img (coreInputToCanonicalEquiv ci) (incTypes (coreBlocks ci)) = designFinset (coreTy ci.1) ∧
-  actPad (privateCountList (coreBlocks ci)) (corePerm ci.1) = coreRepPad ci.1 ∧
+  actPad (privateCountList (coreBlocks ci)) (coreForwardPerm ci.1) = coreRepPad ci.1 ∧
   (repsOf (coreTy ci.1)).getD (coreRepIndex ci.1) [] = coreRepPad ci.1 ∧
   coreRepPad ci.1 ∈ repsOf (coreTy ci.1)
 
