@@ -1199,3 +1199,18 @@ Thus reports that cost21 cores3/6/12 have tens of thousands of quotiented extens
 The pure star core13 has a useful exact normal form. Write the six core triples as `{z,a_i,b_i}`, with disjoint outer pairs. No additional block can contain z: if it also contains any outer vertex in petal i, it meets the i-th core triple in two vertices. Hence every extension block is a transversal choosing at most one outer vertex from each petal. The uncovered pair graph before accounting for extensions is exactly the complete 6-partite graph on the six outer pairs, while z is isolated.
 
 This suggests a non-enumerative construction. Arrange the six outer pairs as pairs of nonzero residues modulo13 whose pair-sums are distinct, e.g. `(1,2),(3,4),(5,6),(7,8),(9,10),(11,12)` with sums `3,7,11,2,6,10`. In the cyclic round-robin coloring, the covered intra-petal edge color is absent at both outer vertices, so the six core blocks can receive these six distinct colors. The center vertex imposes no further constraint because every edge incident to it is already covered. The unresolved part is the additional transversals: their internal covered edges create extra absent colors, but a fixed explicit pairing need not cover all transversals. This is now a narrow algebraic/combinatorial problem rather than general enumeration.
+
+### Gallai decomposition route for order-9 critical exceptions
+
+The two observed order9 critical-core graphs both have two universal vertices. This is probably not accidental. A classical Gallai decomposition theorem for color-critical graphs says that a `k`-critical graph on fewer than `2k` vertices is a nontrivial join of smaller critical graphs. Apply it twice:
+
+1. a6-critical graph on9 vertices (9<12) decomposes as a join of smaller critical graphs;
+2. if a5-critical factor on8 vertices occurs, it also decomposes (8<10).
+
+Since the only2-critical graph is `K2`, 3-critical graphs are odd cycles (whose order is odd), and order/chromaticity budgets are tight, the expected shape is
+
+`G = K2 join H`
+
+where `H` is a4-critical graph on7 vertices. The two universal vertices observed in both order9 cores are exactly the `K2` factor. Thus classification of order9 exception cores reduces to the much smaller classification/realizability analysis of4-critical graphs on7 vertices, plus a proof that hypergraph incidence constraints realize only the two observed types.
+
+This is a promising non-enumerative structural lemma. It also explains why order10/11 cores proliferate: the Gallai small-order join constraint becomes weaker as slack `2k-n` increases.
