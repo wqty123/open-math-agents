@@ -211,3 +211,56 @@ includes a choice of proper large-block coloring.  A different first/DSATUR
 coloring can make absorption infeasible.  Therefore the structural lemma must
 state **there exists a proper coloring together with absorbing matchings**, not
 that every proper coloring works.
+
+
+## Equitable strengthening
+
+A further scan shows that the coloring can simultaneously be chosen equitable:
+every large-block color class has at most two blocks.  Exact result:
+
+```text
+equitable proper coloring exists:      28679/28679
+strict absorption using that coloring: 28679/28679
+k=6: 28359 rows; k=7: 320 rows; failures: 0
+```
+
+Thus the structural target can be strengthened without losing any row:
+
+```text
+There exist a proper k-coloring of the large-block intersection graph with
+color classes of size at most two, and color-avoiding pair matchings lowering
+every residual degree to at most 12-k.
+```
+
+This is important because every color support is small.  In the triple-only
+case a color class contains either one or two disjoint triples, so its support
+has size at most six.  The crude upstream capacity theorem is still too weak,
+but the outside-support pair graph is dense enough that a specialized matching
+or list-edge-coloring theorem is plausible.
+
+A useful demand/availability table for triple-only k=6 rows is:
+
+```text
+replication r   initial residual degree   strict hits needed   forbidden colors   slack
+0               12                       6                    0                  0
+1               10                       4                    1                  1
+2                8                       2                    2                  2
+>=3             <=6                      0                    >=3                large
+```
+
+Most rows have no replication-zero vertex; then maximum hit demand is only4.
+Replication-zero vertices occur in support-12 rows, but they have all six
+colors available.  Hence high demand is correlated with high color
+availability.  This tradeoff is the main reason a structural proof may exist.
+
+Current proof-oriented reformulation:
+
+1. choose an equitable large-block coloring;
+2. choose a small subgraph `H` of the residual pair graph with degree at least
+   the hit demand at every vertex;
+3. edge-color `H` so that edge `uv` receives a color forbidden neither at `u`
+   nor at `v`.
+
+The second and third steps are coupled, but extra hits are harmless.  This
+slack may allow `H` to be chosen in a structurally simple way rather than as a
+minimum b-matching.
