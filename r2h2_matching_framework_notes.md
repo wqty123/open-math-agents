@@ -1154,3 +1154,20 @@ I enumerated these PBDs by exact cover: 353 labeled solutions but only **10 isom
 - types A–D/G have no feasible private-vertex completions under the arithmetic constraints.
 
 This reduces the desired “15 core classification” from hypergraph canonical enumeration to a much smaller finite exact-cover lemma plus a finite private-vertex extension analysis. Remaining technical detail: private positions must be quotiented simultaneously by the automorphism group of each PBD type; raw replication-vector comparison is insufficient because row labels are arbitrary.
+
+### Exact explanation of the fifteen 6-clique cores
+
+The PBD/private-extension analysis matches the observed 15-core taxonomy exactly.
+
+For each of the10 PBD6 types, let `b_i` be the number of non-private intersection vertices on original block `i`, and add `q_i` private replication-1 vertices. Final block size is `b_i+q_i`, cost is `Σ(C(b_i+q_i,2)-1)`, and union size is the number of PBD vertices plus `Σq_i`.
+
+Arithmetic consequences:
+
+- Types A–D/G: no feasible completions satisfying sizes3–5, cost≤23, union≤13.
+- Type I (Fano-minus-line skeleton) has10 automorphism-orbits of private placements. Two have cost22 and union10; they cannot occur in the reduced leaf: with no additional block support≤10<12, while any additional block costs at least2 and pushes total cost above23. The other8 are exactly cores0,1,2,5,6,7,8,9.
+- Type E has2 feasible placement orbits, exactly near-star cores10 and14.
+- Type F has1, exactly core3.
+- Type H has4 arithmetic placement orbits. The cost22/union10 orbit is impossible by the same support/cost argument; the other3 are exactly cores4,11,12.
+- Type J has1, exactly pure star core13.
+
+Thus `8+2+1+3+1=15`, precisely the reconstructed census. This is no longer just agreement with terminal rows: it is a small independent combinatorial derivation of why these are the only possible reduced-leaf 6-clique cores. The proof obligation is now the finite exact-cover enumeration of the10 PBD6 types plus the small private-placement orbit analysis, both suitable for kernel-checkable certificates or handwritten case analysis.
