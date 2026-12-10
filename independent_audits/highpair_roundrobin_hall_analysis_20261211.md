@@ -1124,3 +1124,11 @@ This motivates comparing a different catalog architecture: do not quotient gener
 ### Factor-subset dictionary compression
 
 Only74 distinct factor tuples occur in the corrected35,214-row witness table.  A frequency-ordered dictionary plus one byte per row therefore suffices: payload is about35,214 bytes for ids plus222 bytes for74 twenty-bit dictionary entries, roughly35KiB total before large colors and row identity.  The most frequent tuple `(0,1,2,3,4)` covers23,482 rows; the next two cover4,513 and3,161 rows.  Files `r2exact5_factor_subset_ids.txt.gz` and `r2exact5_factor_subset_dict.txt.gz` record this production-shape compression.  This makes terminal-witness payload essentially negligible; canonical generation/no-omission and kernel time are the only significant remaining costs.
+
+## Fixed-factor witnesses after color-label absorption
+
+The subset-search witness format was still unnecessarily pessimistic because it assigned sorted factors to the arbitrary input color labels.  Allowing all120 factor/color assignments shows that the fixed factors `(0,1,2,3,4)` suffice for every one of the35,214 r2 exact-five rows.  The successful assignment can be absorbed into a permutation of the large-block color labels: if input color `c` uses factor `perm[c]`, recoloring every such block to `perm[c]` makes new color `k` use fixed factor `k`.
+
+The resulting `r2exact5_recolored_large_fixedfactor.txt.gz` was independently validated for all35,214 rows.  The recolored large colorings are proper; fixed-factor selected edges are uncovered, endpoint-compatible and matchings; residual degree is at most8; and the critical induced residual graph is a forest.  Low-edge counts are min2, max11, average5.267; critical-set sizes are `0:3110, 1:8930, 2:14254, 3:8920`.
+
+Consequently the exact-five finite terminal payload needs no factor subset or permutation bits at all: only the large-block coloring must be represented, while factors0–4 are public constants.  Kernel checking scans only30 fixed factor-edge candidates per row and needs no dictionary lookup.  This supersedes both direct11 low records and subset-id compression, and is strong evidence for a purely structural fixed-factor theorem.
