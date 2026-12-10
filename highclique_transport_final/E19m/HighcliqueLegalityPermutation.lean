@@ -72,4 +72,16 @@ theorem legalStepProp_highclique_of_canonicalStepProp
 
 #print axioms legalStepProp_highclique_of_canonicalStepProp
 
+
+/-- Combined reduction: canonical saturation of the executable quick predicate is sufficient
+for the coordinate-independent highclique `legalStepProp`. -/
+theorem legalStepProp_highclique_of_canonicalQuick
+    {ι : Type*} (states : ι → Finset (Finset (Fin 13))) (T : ℕ)
+    (hquick : canonicalStepProp states E19AnchoredLegalityMonotonicity.QuickLegalHighclique) :
+    AnchoredInduction.legalStepProp states (LegalHighclique T) := by
+  apply legalStepProp_highclique_of_canonicalStepProp states T
+  exact E19AnchoredLegalityMonotonicity.canonicalStepProp_highclique_of_quick states T hquick
+
+#print axioms legalStepProp_highclique_of_canonicalQuick
+
 end E19HighcliqueLegalityPermutation

@@ -1,5 +1,6 @@
 import E19m.AnchoredReachability
 import E19m.HighcliqueLegality
+import E19m.AnchoredCoordinateLifting
 
 /-!
 Monotonicity interface for anchored legality: a saturation certificate checked for a weaker
@@ -49,5 +50,19 @@ theorem legalStepProp_highclique_of_quick
     (quickLegalHighclique_of_legalHighclique T) hquick
 
 #print axioms legalStepProp_highclique_of_quick
+
+
+open E19AnchoredCoordinateLifting
+
+/-- Canonical saturation checked for the executable quick predicate implies canonical saturation
+for the full semantic highclique predicate. -/
+theorem canonicalStepProp_highclique_of_quick
+    {ι : Type*} (states : ι → Finset (Finset (Fin 13))) (T : ℕ)
+    (hquick : canonicalStepProp states QuickLegalHighclique) :
+    canonicalStepProp states (LegalHighclique T) := by
+  intro i B hlegal hnot
+  exact hquick i B (quickLegalHighclique_of_legalHighclique T (states i) B hlegal) hnot
+
+
 
 end E19AnchoredLegalityMonotonicity

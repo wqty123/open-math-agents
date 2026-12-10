@@ -2,3 +2,6 @@
 'E19HighcliqueLegalityPermutation.legalStepProp_highclique_of_canonicalStepProp' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'E19HighcliqueLegalityPermutation.legalStepProp_highclique_of_canonicalQuick' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
