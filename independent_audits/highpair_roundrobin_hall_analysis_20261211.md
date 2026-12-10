@@ -675,3 +675,27 @@ Important qualification: this Lean solver is **not yet certified bit-for-bit ide
 scanner.  That is not a soundness problem, but rotation streams must ultimately be generated or rechecked
 against the exact Lean solver that will be kernelized.  The prototype nevertheless demonstrates the compressed
 certificate shape and exposes the correct reflection boundary.
+
+## Reflective prototype independent audit
+
+R1's `ExactFiveGreedyReflective.lean` and `Split12GreedyReflective.lean` both independently compile rc0.
+Their solver correctness model is soundly staged: reconstructed colors are untrusted and are accepted only
+after the existing certificate checker validates them.
+
+Independent sample100 results:
+
+- split12 R1 prototype: 90/100 reconstructed colorings pass the full packedperm row checker; 21/100 match
+  the original packed colors exactly.  The 69 valid-but-different rows are not a semantic problem because the
+  compressed format must define rotations relative to one fixed deterministic solver, but bit-for-bit C++
+  equivalence is not established by these samples.
+- exactFive R1 prototype at rotation0: 100/100 reconstructed pair-color payloads pass
+  `exactFivePackedCertificateOK`; only 3/100 match the original packed pairs exactly.  Again, validity is more
+  important than equality, but scanner-equivalence claims must be tested against the new rotation stream, not
+  old backtracking payload colors.
+- new `ExactFiveLargeGreedyReflective.lean`: 100/100 sample rows reconstruct the original packed large colors
+  exactly.  Combined with R1's full-census statistic that 99.10% of rows are large-greedy, this closes the
+  large-color compression interface at prototype level.
+
+Engineering caution: these are List-based semantic prototypes.  The measured 11.73s/1.63GB per support12 row
+means they are specifications, not kernel-production implementations.  Production must use packed-Nat
+bitstream/nat-indexed tables and chunked validation.
