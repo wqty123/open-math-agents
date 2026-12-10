@@ -600,3 +600,11 @@ The sharpened highpair endpoint now carries `6 ≤ largeBlocks.card ≤ 11`, bot
 inside exact-H4 input where those bounds are already assumed.  It removes the apparent need to enumerate
 support13 rows with large-count outside the d6--d11 range.  Updated sharpened integration, highpair case
 architecture, and highclique12 integration all compile rc0 with the three standard axioms.
+
+## Exact-five row representation transport completed
+
+`ExactFiveCompletionRepresentation.lean` compiles rc0 with only the three standard axioms.  It proves that
+every complete linear family is exactly its large blocks plus uncovered pair lines, and packages this as
+`exists_subtype_coloring_of_packedExactFiveRowCertificate`: packed exact-five kernel row certificate plus
+`blocks.toFinset.image(decode13)=largeBlocks L` directly yields the endpoint subtype coloring.  Thus support13
+semantic transport is closed modulo row completeness/census, matching the Hindman support12 situation.
