@@ -104,6 +104,58 @@ def finsetBlockIntersectionGraph {n : Nat} (C : Finset (Finset (Fin n))) :
     simpa [Finset.inter_comm] using h.2⟩
   loopless := ⟨fun x h => h.1 rfl⟩
 
+/-- Canonical equivalence between a finset of subtype vertices and its image after forgetting
+the subtype proof. -/
+noncomputable def subtypeMapValEquiv {α : Type*} [DecidableEq α] {p : α → Prop} [DecidablePred p]
+    (S : Finset {x // p x}) :
+    ↥S ≃ ↥(S.map (Function.Embedding.subtype _)) := by
+  let f : ↥S → ↥(S.map (Function.Embedding.subtype _)) := fun s =>
+    ⟨s.1.1, Finset.mem_map_of_mem _ s.2⟩
+  apply Equiv.ofBijective f
+  constructor
+  · intro a b hab
+    have hval0 : (f a).1 = (f b).1 := congrArg Subtype.val hab
+    exact Subtype.ext (Subtype.ext hval0)
+  · intro x
+    obtain ⟨s,hs,hseq⟩ := Finset.mem_map.mp x.2
+    refine ⟨⟨s,hs⟩,?_⟩
+    apply Subtype.ext
+    exact hseq
+
+theorem subtypeMapValEquiv_symm_val {α : Type*} [DecidableEq α] {p : α → Prop} [DecidablePred p]
+    (S : Finset {x // p x}) (x : ↥(S.map (Function.Embedding.subtype _))) :
+    (((subtypeMapValEquiv S).symm x).1).1 = x.1 := by
+  have h := (subtypeMapValEquiv S).right_inv x
+  have hv := congrArg Subtype.val h
+  exact hv
+
+/-- Isomorphism between the block graph of an extracted core and the corresponding induced
+subgraph of the ambient large-block graph. -/
+noncomputable def finsetBlockIsoInducedLargeSubset {n : Nat} (L : Finset (Finset (Fin n)))
+    (S : Finset (largeBlocks L)) :
+    finsetBlockIntersectionGraph (S.map (Function.Embedding.subtype _)) ≃g
+      (finsetBlockIntersectionGraph (largeBlocks L)).induce (↑S : Set (largeBlocks L)) where
+  toEquiv := (subtypeMapValEquiv S).symm
+  map_rel_iff' := by
+    intro x y
+    rw [SimpleGraph.induce_adj]
+    simp only [finsetBlockIntersectionGraph]
+    rw [subtypeMapValEquiv_symm_val S x, subtypeMapValEquiv_symm_val S y]
+    constructor
+    · intro h
+      constructor
+      · intro hxy
+        exact h.1 (congrArg Subtype.val (congrArg (subtypeMapValEquiv S).symm hxy))
+      · exact h.2
+    · intro h
+      constructor
+      · intro hxy
+        exact h.1 (by
+          apply Subtype.ext
+          rw [← subtypeMapValEquiv_symm_val S x, ← subtypeMapValEquiv_symm_val S y]
+          exact congrArg Subtype.val hxy)
+      · exact h.2
+
 /-- Canonical equivalence of a cardinality-eight core finset with `Fin 8`. -/
 noncomputable def coreFinsetEquivFin8 {n : Nat} (C : Finset (Finset (Fin n))) (hcard : C.card = 8) :
     C ≃ Fin 8 :=
@@ -190,5 +242,46 @@ theorem false_of_largeFamily_order8_vertexCriticalBlockCore
 #print axioms false_of_largeFamily_order8_vertexCriticalBlockCore
 
 #print axioms false_of_largeFamily_order8_indexedCriticalCore
+
+
+/-- Extract a vertex-critical core as an actual finset of large blocks from non-5-colorability of
+the ambient large-block intersection graph. -/
+theorem exists_vertexCriticalBlockCore_of_largeNoncolorable
+    {n : Nat} (L : Finset (Finset (Fin n)))
+    (hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5) :
+    ∃ C : Finset (Finset (Fin n)), C ⊆ largeBlocks L ∧
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 := by
+  obtain ⟨S,hcritS,_hdeg⟩ :=
+    E19CriticalSubgraph.exists_vertex_critical_induced_core
+      (finsetBlockIntersectionGraph (largeBlocks L)) 5 hnot5
+  let C : Finset (Finset (Fin n)) := S.map (Function.Embedding.subtype _)
+  have hsub : C ⊆ largeBlocks L := by
+    intro x hx
+    obtain ⟨s,hs,hseq⟩ := Finset.mem_map.mp hx
+    rw [← hseq]
+    exact s.2
+  have hcritC : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 := by
+    exact E19CriticalTransport.isVertexCritical_of_iso_forward
+      (finsetBlockIsoInducedLargeSubset L S) hcritS
+  exact ⟨C,hsub,hcritC⟩
+
+/-- Strongest lowclique order-eight endpoint at the OMA finset-family level.  Generic critical-core
+extraction is internal; upstream only needs non-5-colorability of the large-block intersection
+graph and the order/cost case-analysis fact that every such critical core has order eight. -/
+theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8
+    {n : Nat} (L : Finset (Finset (Fin n)))
+    (hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5)
+    (hcardcrit : ∀ C : Finset (Finset (Fin n)), C ⊆ largeBlocks L →
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 → C.card = 8)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23)
+    (hsupport : ((largeBlocks L).biUnion id).card = 12 ∨ ((largeBlocks L).biUnion id).card = 13) :
+    False := by
+  obtain ⟨C,hsub,hcrit⟩ := exists_vertexCriticalBlockCore_of_largeNoncolorable L hnot5
+  exact false_of_largeFamily_order8_vertexCriticalBlockCore
+    L C hsub (hcardcrit C hsub hcrit) hcrit hlin hcost hsupport
+
+#print axioms exists_vertexCriticalBlockCore_of_largeNoncolorable
+#print axioms false_of_largeFamily_order8_noncolorable_of_criticalCard8
 
 end Order8LowcliqueOMAAdapter
