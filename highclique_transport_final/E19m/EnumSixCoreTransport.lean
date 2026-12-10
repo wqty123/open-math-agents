@@ -68,4 +68,40 @@ theorem exists_highclique_core_transport_of_enumSix
 
 #print axioms exists_highclique_core_transport_of_enumSix
 
+/-- Vertex permutation action on a family of vertex blocks. -/
+def img13 (σ : Fin 13 ≃ Fin 13) (W : Finset (Finset (Fin 13))) : Finset (Finset (Fin 13)) :=
+  W.image (Finset.map σ.toEmbedding)
+
+/-- The unordered root family of a representative core.  Ordering is irrelevant at the compact
+endpoint, so this is the direct semantic object transported into the ambient large-block family. -/
+def coreRootFamily (ci : Fin 15) : Finset (Finset (Fin 13)) :=
+  (Finset.univ : Finset (Fin 6)).image (coreCanonicalBlocks ci)
+
+/-- Compact-endpoint-shaped output of highclique classification: the transported unordered
+representative root family is contained in the ambient family of large blocks.  This theorem keeps
+only the semantic finsets and does not depend on any particular mask-list encoding. -/
+theorem exists_highclique_root_family_transport_of_enumSix
+    (H C : Finset (Finset (Fin 13))) (T : ℕ) (hC : C.card = 6)
+    (hsub : C ⊆ H.filter (fun b => 3 ≤ b.card))
+    (hsize : ∀ a ∈ H.filter (fun b => 3 ≤ b.card), 3 ≤ a.card ∧ a.card ≤ 5)
+    (hcost : ∑ a ∈ H.filter (fun b => 3 ≤ b.card), (a.card.choose 2 - 1) ≤ 23)
+    (hsupport : ((H.filter (fun b => 3 ≤ b.card)).biUnion id).card = T)
+    (hT12 : 12 ≤ T)
+    (hlinC : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).card ≤ 1)
+    (hpairC : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty) :
+    ∃ ci : Fin 15, ∃ σ : Fin 13 ≃ Fin 13,
+      img13 σ (coreRootFamily ci) ⊆ H.filter (fun b => 3 ≤ b.card) := by
+  obtain ⟨ci, etot, σ, hσ⟩ := exists_highclique_core_transport_of_enumSix
+    H C T hC hsub hsize hcost hsupport hT12 hlinC hpairC
+  refine ⟨ci, σ, ?_⟩
+  intro X hX
+  rw [img13, Finset.mem_image] at hX
+  obtain ⟨B, hB, rfl⟩ := hX
+  rw [coreRootFamily, Finset.mem_image] at hB
+  obtain ⟨j, -, rfl⟩ := hB
+  rw [hσ j]
+  exact hsub (enumSix_mem C hC (etot.symm j))
+
+#print axioms exists_highclique_root_family_transport_of_enumSix
+
 end E19EnumSixCoreTransport

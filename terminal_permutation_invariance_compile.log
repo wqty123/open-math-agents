@@ -1,0 +1,6 @@
+'E19TerminalPermutationInvariance.terminalCertificateColoring_imgFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19TerminalPermutationInvariance.coverProperColoring_of_transported_terminalCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
