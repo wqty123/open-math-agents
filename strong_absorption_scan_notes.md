@@ -1,0 +1,139 @@
+# Strong absorption scan: all canonical terminal rows have vacuous-forest MAF witnesses
+
+Status: major computational/structural finding, 2026-12-10.
+
+## Exact scan result
+
+I scanned every canonical `chrom6_biglines_d*.txt` terminal row independently of
+split coloring, Hindman labeling, or round-robin templates.  For each row I:
+
+1. computed a minimum proper coloring of the large-block intersection graph;
+2. used CP-SAT to seek color-indexed pair-edge matchings `N_c`;
+3. required every pair edge in `N_c` to avoid the support of every large block
+   of color `c`;
+4. required each `N_c` to be a matching and all colors to use disjoint pair
+   edges;
+5. imposed the **strict** residual bound `deg_rem(v) <= 12-k`, where `k` is the
+   number of large-block colors.
+
+The strict bound is one stronger than the Fournier requirement
+`k+deg_rem(v) <= 13`.  Consequently no vertex can be saturated, so the forest
+condition is vacuous.
+
+Results:
+
+| depth | rows | k=6 | k=7 | failures |
+|---|---:|---:|---:|---:|
+| 6 | 2 | 2 | 0 | 0 |
+| 7 | 61 | 61 | 0 | 0 |
+| 8 | 606 | 602 | 4 | 0 |
+| 9 | 1,210 | 1,184 | 26 | 0 |
+| 10 | 14,853 | 14,662 | 191 | 0 |
+| 11 | 11,947 | 11,848 | 99 | 0 |
+| total | **28,679** | **28,359** | **320** | **0** |
+
+Thus every canonical terminal row in the finite leaf has a MAF witness with an
+empty saturated set.  In particular, the NoMAF hypothesis is incompatible with
+every enumerated terminal row even before considering split colorings.
+
+## Why this matters
+
+Previous split-coloring experiments already suggested that all rows violate
+NoMAF, but they involved labeling/extension semantics and sometimes nonempty
+residual saturated sets.  The present construction is semantically direct:
+
+- `c3` is just a proper coloring of the large-block intersection graph;
+- `N_c` is a pair-edge matching outside the support of color `c`;
+- the residual degree bound is strict, so the hereditary forest/1-degeneracy
+  condition is vacuous;
+- peeled-core restriction then preserves MAF by the general restriction lemma
+  already audited upstream.
+
+This removes all ambiguity about peeled pair edges: even if the peeled core `M`
+loses pair edges, restriction of these full-completion matchings remains valid.
+
+## Unified structural target
+
+The scan supports the following much stronger mathematical lemma.
+
+### Strong absorption lemma (conjectural structural target)
+
+Let `L` be one of the reduced finite-leaf configurations.  Suppose its large
+blocks admit a proper `k`-coloring `c3` of their intersection graph, with
+`k∈{6,7}` in the observed range.  Then there exist edge-disjoint pair matchings
+`N_c` such that:
+
+1. every edge of `N_c` is disjoint from every large block of color `c`;
+2. after deleting `⋃ N_c`, every vertex has uncovered pair degree at most
+   `12-k`.
+
+If proved in the appropriate generality, this lemma would close the finite leaf
+without terminal enumeration.  Even a version covering only triple-only depth11
+and one-quad depth10 would cover almost all rows.
+
+## Replication/color correlation: why the lemma is plausible
+
+For triple-only configurations, a vertex in `r` large triples has initial
+uncovered pair degree `12-2r`.  It is forbidden in at most `r` large-block
+colors, so it has at least `k-r` colors available.  High-demand vertices are
+therefore exactly the vertices with many available colors.  Conversely, a color
+whose support is large consumes many replication incidences and therefore
+removes demand.  This negative correlation is the central structural mechanism.
+
+For `k=6` the strict target is residual degree at most6.  In the triple-only
+case the hit demand is roughly:
+
+```text
+r=0 -> 6 hits
+r=1 -> 4 hits
+r=2 -> 2 hits
+r>=3 -> 0 hits
+```
+
+The numbers are smaller if the vertex lies in special cores with already-covered
+center/petal structure.  Yet total demand is still substantial, so this is not a
+trivial greedy Hall argument.  It is a genuine dense partial list-edge-coloring
+phenomenon.
+
+## Core13 confirmation
+
+For the dominant core13 subclass (six petal triples plus five transversal
+triples), the scan was especially clean:
+
+```text
+dominant rows:             4,613
+large-block 6-colorable:   4,611
+strict residual <=6:       4,611/4611
+remaining two rows:        proper 7-coloring + strict residual <=5 witness
+```
+
+Thus core13 is not a hard obstruction for MAF; it is actually a model case of
+the general absorption phenomenon.
+
+## Certificate implications
+
+Even without a full structural proof, these witnesses are much smaller and
+semantically cleaner than full round-robin colorings:
+
+- only a proper coloring of 10-11 large blocks is needed;
+- typically about 20-26 pair edges are colored;
+- no information is needed for the remaining pair edges;
+- the forest condition requires no certificate at all because the saturated set
+  is empty.
+
+A proof-oriented stream can store, per row: the large-block color assignment
+and the `(edge,color)` list.  This is probably smaller than explicit full
+completion colorings and avoids Hindman extension/labeling machinery entirely.
+
+## Caveats
+
+1. These are CP-SAT witnesses, not yet kernel-checkable streams.  They need an
+   exact exporter and independent verifier.
+2. The scan covers canonical terminal rows; it is not a replacement for
+   enumeration completeness.
+3. The proper `k`-coloring used is the minimum coloring found by backtracking.
+   Any proper `k` coloring is acceptable; minimality is not mathematically
+   necessary.
+4. The result does not yet prove the strong absorption lemma.  It identifies a
+   much sharper and more plausible lemma than the earlier fixed round-robin or
+   split-labeling routes.
