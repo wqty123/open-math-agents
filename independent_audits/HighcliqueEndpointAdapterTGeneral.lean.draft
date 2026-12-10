@@ -1,0 +1,27 @@
+-- Draft adapter, to be compiled against the complete packaged proofcert closure.
+import E19m.HighcliqueTerminalEnumerationCertified
+import Order6HighcliqueH4Interface
+import FiniteH4SupportSplitIntegration
+
+namespace HighcliqueEndpointAdapter
+
+open Order6HighcliqueH4Interface
+open FiniteH4SupportSplitIntegration
+
+theorem highcliqueExactSupportEndpoint_of_certifiedHighcliqueEnumeration :
+    HighcliqueExactSupportEndpoint := by
+  intro T L C hC hsub hsize hlin hsizeLarge hcost hsupport hT12 hlinC hpairC
+  exact E19HighcliqueTerminalEnumerationCertified.coverProperColoring_highclique_exact_support
+    T L C hC hsub hsize hlin hsizeLarge hcost hsupport hT12 hlinC hpairC
+
+theorem highcliqueExactSupport13Endpoint_of_certifiedHighcliqueEnumeration :
+    HighcliqueExactSupport13Endpoint := by
+  intro T L C hC hsub hsize hlin hsizeLarge hcost hsupport hT13 hlinC hpairC
+  have hT12 : 12 ≤ T := by omega
+  exact E19HighcliqueTerminalEnumerationCertified.coverProperColoring_highclique_exact_support
+    T L C hC hsub hsize hlin hsizeLarge hcost hsupport hT12 hlinC hpairC
+
+#print axioms highcliqueExactSupportEndpoint_of_certifiedHighcliqueEnumeration
+#print axioms highcliqueExactSupport13Endpoint_of_certifiedHighcliqueEnumeration
+
+end HighcliqueEndpointAdapter
