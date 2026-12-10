@@ -1,0 +1,28 @@
+import Order6HighcliqueH4Interface
+import E19m.ConcreteHighcliqueEndToEnd
+
+/-!
+Draft adapter, to compile against the main session's corrected 1209-module highclique closure.
+The local 57-module checkout is stale and is only used here to check the intended argument order.
+-/
+
+namespace HighcliqueEndpointAdapter
+
+open Order6HighcliqueH4Interface
+open E19ConcreteHighcliqueEndToEnd
+open E19TerminalColoringBridge
+
+theorem highcliqueExactSupportEndpoint_of_highcliqueEnumeration
+    {ι : Type*} (states : ι → Finset (Finset (Fin 13)))
+    (hstep : AnchoredInduction.legalStepProp states E19HighcliqueLegality.Legal)
+    (hanchors : ∀ ci : Fin 15, ∃ i0 : ι,
+      states i0 = E19HighcliqueCensusTransport.coreCanonicalFamily ci)
+    (hterm : ∀ i : ι,
+      12 ≤ ((states i).biUnion id).card → TerminalCertificateColoring (states i)) :
+    HighcliqueExactSupportEndpoint := by
+  intro T L C hC hsub hsize hlin hsizeLarge hcost hsupport hT12 hlinC hpairC
+  exact coverProperColoring_of_highclique_enumeration
+    states hstep hanchors hterm L C T hC hsub hsize hsizeLarge hlin hcost
+    hsupport hT12 hlinC hpairC
+
+end HighcliqueEndpointAdapter

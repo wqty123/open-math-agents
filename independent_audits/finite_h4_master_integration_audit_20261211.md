@@ -38,3 +38,10 @@ the minimal adapter should simply reorder arguments and unfold `CoverProperColor
 - The local checkout's current `E19m/ConcreteHighcliqueEndToEnd.lean` is stale/inconsistent (`E19HighcliqueLegality.Legal` unknown), so the adapter could not be compiled against the 57 local modules here. This does not affect the semantic fit with the corrected interface reported by the kernel session, but final instantiation must compile against the main session's 1209-module closure.
 - `LowcliqueForwardCompletenessEndpoint` is stronger than strictly necessary because it quantifies over every highclique-free non-five-colorable exact-H4 large family, not only those already known to contain order9/10/11 critical cores. Strength is safe for sufficiency but makes the endpoint harder to prove.
 - The master theorem does not reduce the constructive high-pair lane; it correctly leaves it as a named endpoint.
+
+
+## Draft adapter
+
+`HighcliqueEndpointAdapter.lean.draft` in this directory contains the exact intended one-theorem
+adapter.  It is deliberately a draft because the local E19m modules are stale; compile it only
+against the main session's corrected 1209-module closure.
