@@ -45,19 +45,24 @@ theorem six_clique_round_robin_sdr
 
 A weaker but still useful version allows `p` from a small parameterized family of cyclic templates rather than all permutations.
 
-## 3. Main simplification: zero-safe versus Hall failure
+## 3. Zero-safe blocks and Hall defects are both necessary
 
 For a fixed `(H,p)`, call a block **zero-safe** if `L_p(B)=empty`.
 
-Computational observation, not a proof: in 15,000 random row/template trials over anchored six-clique rows, every failure was caused by a zero-safe block. No example was observed where all `L_p(B)` were nonempty but Hall failed. In a smaller exact-check sample, maximum matching was full whenever no zero-safe block occurred.
+An early small-sample observation suggested that every failure might be caused by a zero-safe block. That observation was false at scale. In a full scan of 29,596 anchored rows against the first1000 library templates (29,596,000 trials), R1 found:
 
-This suggests the following key lemma.
+- 1,889,898 successes;
+- 15,478,539 failures with a zero-safe block;
+- **12,227,563 failures with no zero-safe block but a Hall defect**.
 
-**Uncertain Lemma H (Hall amplification).** For admissible high-support six-clique configurations and cyclic round-robin templates, if every block has nonempty `L_p(B)`, then the family automatically has an SDR.
+A concrete counterexample is row448 with template3, where all per-block safe-color lists are nonempty but blocks `(2,4,7,9)` have union `{3,5,10}`, a Hall deficiency `3<4`.
 
-Status: unproven. It may be false universally, but no computational counterexample is currently known. If false, replace it by a finite list of Hall-defect types or strengthen the permutation construction.
+Therefore there is **no universal Hall amplification lemma** of the form “no zero-safe block implies SDR”. The structural proof must control both phenomena:
 
-Why this lemma is important: it reduces the entire existence problem to finding one permutation with no zero-safe block.
+1. zero-safe blocks;
+2. small Hall defects, especially several blocks sharing a tiny common color pool.
+
+A revised lemma may still hold after restricting core type, support/cost regime, or template family, but it cannot be assumed without proof.
 
 ## 4. Algebraic meaning of zero-safety
 
@@ -170,7 +175,7 @@ theorem exists_roundRobin_sdr_of_sixClique
 
 1. PBD exact-cover classification for six/seven pairwise-intersecting blocks.
 2. Star/Fano normalization lemmas.
-3. Uncertain Hall amplification lemma.
+3. Restricted Hall-defect classification or amplification lemma (the universal version is false).
 4. Zero-free permutation lemma for each low-cost core type.
 5. Finite dense-core shallow extension lemma.
 
