@@ -26,7 +26,7 @@ For each block index `i`, define its incidence degree
 d_i = #{ x : i ∈ Q_x, |Q_x|≥2 }.
 ```
 
-The remaining points of `B_i` are private to that block.  If `p_i` is their number, then
+The remaining points of `B_i` are private **relative to these six clique blocks**: they do not lie in any other of the six blocks, although they may belong to external blocks of the ambient configuration.  If `p_i` is their number, then
 
 ```text
 |B_i| = d_i + p_i,    p_i ≥ 0,
@@ -35,7 +35,7 @@ support = q + Σ_i p_i,
 
 where `q` is the number of intersection points/design blocks.  Conversely, every pair `(PBD,p)`
 with `3≤d_i+p_i≤5` uniquely determines a linear pairwise-intersecting six-block configuration up
-to isomorphism.  Private points are indistinguishable, so no additional geometric choices remain.
+to isomorphism.  Core-relative private points are indistinguishable inside the isolated six-block core, so no additional geometric choices remain for the core isomorphism type.
 
 ## Exhaustive PBD(6) census
 
