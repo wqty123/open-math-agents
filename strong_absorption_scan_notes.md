@@ -182,3 +182,32 @@ Residual edges are ordered lexicographically among pairs not covered by any
 large block.  The format depends on the canonical row list/order as input; it
 is not a self-contained enumeration proof.  zstd-19 size is only a compression
 benchmark, not a kernel encoding: **441,727 bytes**.
+
+
+## Metadata binding and independent cross-verification
+
+Pinned hashes:
+
+```text
+SMA2 witness sha256:
+9d3939fbd130665e534a2144a21fa6be19a9c50e00cbd339fb3f1942f698485d
+
+concatenated row list sha256:
+6e47c5a8a5e40e99b8abe18bcf768ad1dd7edf7151c111c701e5d6181e0d42f3
+```
+
+`strong_maf_sma2_metadata.json` records the row order, decimal-mask convention,
+bit order, witness hash and row-list hash.  R1 also wrote a second independent
+verifier with matching output:
+
+```text
+rows28679 count28679 bad0 edges298773
+bitpos3749403 trailing5
+k6=28359 k7=320
+```
+
+Important interpretation caveat confirmed by row6311: the existential witness
+includes a choice of proper large-block coloring.  A different first/DSATUR
+coloring can make absorption infeasible.  Therefore the structural lemma must
+state **there exists a proper coloring together with absorbing matchings**, not
+that every proper coloring works.

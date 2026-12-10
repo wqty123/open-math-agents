@@ -1,0 +1,14 @@
+{
+  "format": "SMA2",
+  "rows": 28679,
+  "row_list_sha256": "6e47c5a8a5e40e99b8abe18bcf768ad1dd7edf7151c111c701e5d6181e0d42f3",
+  "row_list_file": "chrom6_biglines_canonical_rows.txt",
+  "row_order": "chrom6_biglines_d6.txt,d7,d8,d9,d10,d11 concatenated in exact line order",
+  "block_mask_encoding": "decimal integer bitmasks in source rows; bit i denotes vertex i (0-based)",
+  "bitstream_bit_order": "LSB-first within bytes",
+  "endianness": "uint32 count little-endian; all other fields bitstream",
+  "witness_file": "strong_maf_witnesses_sma2.bin",
+  "witness_sha256": "9d3939fbd130665e534a2144a21fa6be19a9c50e00cbd339fb3f1942f698485d",
+  "verifier": "repack_verify_strong_sma2.py",
+  "k_encoding": "1 bit: 0=>6 colors, 1=>7 colors"
+}

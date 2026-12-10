@@ -62,7 +62,10 @@ def verify_sma2(path='/tmp/strong_maf_witnesses_sma2.bin'):
    ei=br.get(6);c=br.get(3)
    ee.append((res[ei][0],res[ei][1],c) if ei<len(res) else (-1,-1,c))
   errs=[]
-  if any(c>=k for c in colors) or any(c>=k for a,b,c in ee):errs.append('colorrange')
+  if any(c>=k for c in colors) or any(c>=k for a,b,c in ee):
+   errs.append('colorrange')
+   bad.append((ri,sorted(set(errs))))
+   continue
   for i in range(len(ms)):
    for j in range(i+1,len(ms)):
     if ms[i]&ms[j] and colors[i]==colors[j]:errs.append('nonproper')
@@ -78,7 +81,7 @@ def verify_sma2(path='/tmp/strong_maf_witnesses_sma2.bin'):
     if (a,b) not in covered:adj[a].add(b);adj[b].add(a)
   used=set();inc=[0]*13;ends=[set() for _ in range(k)]
   for a,b,c in ee:
-   if not (0<=a<b<13):errs.append('badedge');continue
+   if not (0<=a<b<13) or c>=k:errs.append('badedge');continue
    if (a,b) in covered:errs.append('coverededge')
    if (a,b) in used:errs.append('repeatededge')
    used.add((a,b))
