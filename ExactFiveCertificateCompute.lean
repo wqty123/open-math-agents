@@ -38,4 +38,23 @@ def exactFiveCertificateOK (n : Nat) (blocks largeColors pairColors : List Nat) 
   properColoredMasks (ps.zip pairColors) &&
   mixedAvoidance blocks largeColors (ps.zip pairColors)
 
+/-- Little-endian fixed-width packing of small natural numbers. -/
+def packFixed (width : Nat) : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + (1 <<< width) * packFixed width xs
+
+/-- Little-endian fixed-width unpacking. -/
+def unpackFixed (width count packed : Nat) : List Nat :=
+  (List.range count).map fun i => (packed >>> (width * i)) % (1 <<< width)
+
+/-- Packed exact-five certificate: large colors use 3 bits each and pair colors 4 bits each,
+in the same deterministic orders as `exactFiveCertificateOK`. -/
+def exactFivePackedCertificateOK
+    (n : Nat) (blocks : List Nat) (packedLarge packedPair : Nat) : Bool :=
+  let ps := pairLines n blocks
+  exactFiveCertificateOK n blocks
+    (unpackFixed 3 blocks.length packedLarge)
+    (unpackFixed 4 ps.length packedPair)
+
+
 end ExactFiveCert

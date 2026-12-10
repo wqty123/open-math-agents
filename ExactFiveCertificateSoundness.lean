@@ -288,6 +288,45 @@ theorem exists_subtype_coloring_of_kernelPayload_of_family_eq
   obtain ⟨cert⟩ := certificateOfKernelPayload blocks largeColors pairColors h
   exact exists_subtype_certificateColor (exactFiveFamily 13 blocks) hsize cert
 
+/-- Packed form of the combined exact-five kernel checker.  Large colors are unpacked from
+3-bit fields and pair colors from 4-bit fields in exactly the deterministic order used by the
+unpacked checker. -/
+def exactFivePackedKernelCertificateOK
+    (blocks : List Nat) (packedLarge packedPair : Nat) : Bool :=
+  exactFivePackedCertificateOK 13 blocks packedLarge packedPair && exactFiveSideOK blocks
+
+theorem certificateOfPackedKernelPayload
+    (blocks : List Nat) (packedLarge packedPair : Nat)
+    (h : exactFivePackedKernelCertificateOK blocks packedLarge packedPair = true) :
+    Nonempty (ExactFivePairCertificate (exactFiveFamily 13 blocks)) := by
+  have h2 : exactFiveKernelCertificateOK blocks
+      (ExactFiveCert.unpackFixed 3 blocks.length packedLarge)
+      (ExactFiveCert.unpackFixed 4 (pairLines 13 blocks).length packedPair) = true := by
+    rw [exactFivePackedKernelCertificateOK, exactFivePackedCertificateOK] at h
+    exact h
+  exact certificateOfKernelPayload blocks
+    (ExactFiveCert.unpackFixed 3 blocks.length packedLarge)
+    (ExactFiveCert.unpackFixed 4 (pairLines 13 blocks).length packedPair) h2
+
+theorem exists_subtype_coloring_of_packedKernelPayload_of_family_eq
+    (L : Finset (Finset (Fin 13))) (blocks : List Nat) (packedLarge packedPair : Nat)
+    (hL : L = exactFiveFamily 13 blocks)
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (h : exactFivePackedKernelCertificateOK blocks packedLarge packedPair = true) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B →
+      (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  have h2 : exactFiveKernelCertificateOK blocks
+      (ExactFiveCert.unpackFixed 3 blocks.length packedLarge)
+      (ExactFiveCert.unpackFixed 4 (pairLines 13 blocks).length packedPair) = true := by
+    rw [exactFivePackedKernelCertificateOK, exactFivePackedCertificateOK] at h
+    exact h
+  exact exists_subtype_coloring_of_kernelPayload_of_family_eq L blocks
+    (ExactFiveCert.unpackFixed 3 blocks.length packedLarge)
+    (ExactFiveCert.unpackFixed 4 (pairLines 13 blocks).length packedPair) hL hsize h2
+
+#print axioms certificateOfPackedKernelPayload
+#print axioms exists_subtype_coloring_of_packedKernelPayload_of_family_eq
+
 #print axioms certificateOfPayload
 #print axioms certificateOfKernelPayload
 #print axioms exists_certificateOfKernelPayload
