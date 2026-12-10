@@ -463,3 +463,16 @@ bit-count/bound checks, and `certificateOfKernelPayload` proves `Nonempty` of th
 `ExactFivePairCertificate` directly from `checker=true`.  The first emitted full payload row evaluates
 `true` in Lean.  This removes the need for ad hoc manually separated side hypotheses; generated row
 certificates now only need kernel-check the combined Boolean plus row identity/completeness.
+
+## Hindman support12 certificate glue audit
+
+`HindmanSupport12CertificateGlue.lean` sha256
+`c644b52dd5bcecb06020fbde4a800a318e3c08a6c8247248840bc829387a1975` independently compiles rc0
+with the three standard axioms.  Semantic audit passes: point `13` is exactly Hindman's `n+1` for
+`n=12`; residual blocks are precisely those avoiding `13`; star-pair colors `x-1` match the Hindman
+construction; the output is a full proper and split coloring on the natural-position family.
+
+This closes the abstract chain `splitCertificateOK → NatTransport → Hindman one-point extension`.
+It does not by itself close `HindmanSupport12Endpoint`: remaining work is the geometric/semantic
+transport from a Fin13 exact-H4 support12 family, through the stored row order, to this natural-position
+family and the exact residual equality `L.filter(13∉A)=natCompletionFamily blocks`.

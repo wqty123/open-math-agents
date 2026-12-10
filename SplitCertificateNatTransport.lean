@@ -83,6 +83,16 @@ theorem exists_natPositive_splitColoring_of_splitCertificateOK
       exact ⟨i,hi⟩
     exact hprop A0 hA0 B0 hB0 hne0 hmeet0
 
+
+/-- Points in the transported completion family are exactly bounded positive positions. -/
+theorem mem_natCompletionFamily_pos_bound {blocks : List Nat} {A : Finset ℕ}
+    (hA : A ∈ natCompletionFamily blocks) {x : ℕ} (hx : x ∈ A) :
+    1 ≤ x ∧ x ≤ 12 := by
+  rw [natCompletionFamily] at hA
+  rcases Finset.mem_image.mp hA with ⟨A0,hA0,rfl⟩
+  rcases Finset.mem_map.mp hx with ⟨i,hi,rfl⟩
+  exact ⟨Nat.succ_pos i.val, Nat.succ_le_succ (Nat.le_of_lt_succ i.isLt)⟩
+
 #print axioms exists_natPositive_splitColoring_of_splitCertificateOK
 
 end SplitCertificateNatTransport
