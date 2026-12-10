@@ -135,3 +135,25 @@ d8 0, d9 2, d10 94, d11 149
 ```
 
 The319-key nosup catalog remains the correct museum/full-core catalog.
+
+## Unified smart generation: necessary correction to target-depth pruning
+
+The earlier target-depth11 forward-cost rule is valid only for order11 cores.  It must not be
+used as a unified generator for order8/9/10 cores, because it assumes every path eventually uses
+all11 blocks.  The corrected unified rule is terminal-leaf based:
+
+1. a non5colorable state is stored as a terminal leaf and never expanded;
+2. only5colorable states are expanded;
+3. `rmax=min(11-depth,floor((23-cost)/2))` is the actual largest possible number of further large
+   blocks under the global cost cap;
+4. degree feasibility uses `current_degree+rmax>=5`;
+5. chromatic horizon rejects a prefix colorable with `5-rmax` colors.
+
+The terminal-leaf rule is sound because every proper induced subgraph of an exact6-critical graph
+is5colorable.  Any exact-critical core containing the current blocks therefore cannot have a
+non5colorable proper prefix.  The `rmax` rules are sound upper bounds: they may count extension
+blocks that do not belong to the eventual core, but overestimating the remaining room cannot make
+a necessary-condition prune unsound.
+
+This unified generation reproduces the full319-key abstract critical-core catalog, unlike the
+terminal-relevant245 compression.  The two interfaces should remain distinct.
