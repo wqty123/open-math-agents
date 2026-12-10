@@ -30,8 +30,17 @@ color-hit cardinality counts against T:
 3 hits:0 colors
 ```
 
-Thus the total incidence count is exactly `20+2*11=42`, as required. Nevertheless, the same
-coloring had:
+Thus the total incidence count is exactly `20+2*11=42`, as required. In general, if
+`n1,n2,n3` are the hit-count color numbers and all31 colors hit `T`, then
+
+```text
+n1+n2+n3=31
+n1+2n2+3n3=42
+⇒ n1−n3=20.
+```
+
+So `(20,11,0)` is only the observed solution, but at least20 singleton-hit colors are forced.
+Nevertheless, the same coloring had:
 
 ```text
 one-move recoloring opportunities: 16
