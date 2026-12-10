@@ -1,0 +1,62 @@
+import Order8PointCliqueExtraction
+
+/-!
+# Pair-cost exclusion of oversized order-eight core blocks
+
+Actual pair-cost is quadratic in block size.  With eight core blocks of size at least three and
+total pair-cost at most 23, no block can have size six or more.
+-/
+
+namespace E19Order8LargeBlockCost
+
+open Finset
+
+def actualPairCost (n : Nat) : Nat := n * (n - 1) / 2 - 1
+
+theorem two_le_actualPairCost_of_three_le {n : Nat} (hn : 3 ≤ n) :
+    2 ≤ actualPairCost n := by
+  have hnm1 : 2 ≤ n - 1 := by omega
+  have hprod : 3 * 2 ≤ n * (n - 1) := Nat.mul_le_mul hn hnm1
+  have hdiv : 3 ≤ n * (n - 1) / 2 := by
+    rw [Nat.le_div_iff_mul_le (by decide : 0 < 2)]
+    exact hprod
+  unfold actualPairCost
+  omega
+
+theorem fourteen_le_actualPairCost_of_six_le {n : Nat} (hn : 6 ≤ n) :
+    14 ≤ actualPairCost n := by
+  have hnm1 : 5 ≤ n - 1 := by omega
+  have hprod : 6 * 5 ≤ n * (n - 1) := Nat.mul_le_mul hn hnm1
+  have hdiv : 15 ≤ n * (n - 1) / 2 := by
+    rw [Nat.le_div_iff_mul_le (by decide : 0 < 2)]
+    exact hprod
+  unfold actualPairCost
+  omega
+
+/-- Eight size-at-least-three blocks with total actual pair-cost at most 23 all have size at
+most five.  A size-six block would already force total cost at least `14+7*2=28`. -/
+theorem block_card_le_five_of_cost23
+    {α : Type*} [DecidableEq α] (B : Fin 8 → Finset α)
+    (hlarge : ∀ i : Fin 8, 3 ≤ (B i).card)
+    (hbudget : (∑ i : Fin 8, actualPairCost ((B i).card)) ≤ 23)
+    (k : Fin 8) : (B k).card ≤ 5 := by
+  by_contra hnot
+  have h6 : 6 ≤ (B k).card := by omega
+  have hkcost : 14 ≤ actualPairCost ((B k).card) :=
+    fourteen_le_actualPairCost_of_six_le h6
+  have herase_le : (∑ i ∈ (Finset.univ : Finset (Fin 8)).erase k, 2) ≤
+      ∑ i ∈ (Finset.univ : Finset (Fin 8)).erase k, actualPairCost ((B i).card) := by
+    apply Finset.sum_le_sum
+    intro i hi
+    exact two_le_actualPairCost_of_three_le (hlarge i)
+  have herase_card : ((Finset.univ : Finset (Fin 8)).erase k).card = 7 := by
+    simp
+  have hconst : (∑ i ∈ (Finset.univ : Finset (Fin 8)).erase k, 2) = 14 := by
+    simp [herase_card]
+  have hsplit := Finset.add_sum_erase (Finset.univ : Finset (Fin 8))
+    (fun i => actualPairCost ((B i).card)) (Finset.mem_univ k)
+  omega
+
+#print axioms block_card_le_five_of_cost23
+
+end E19Order8LargeBlockCost

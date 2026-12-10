@@ -170,3 +170,11 @@ When `H` is triangle-free, its cliques have size at most2. A 5-coloring of `G` i
 Classifying the nine possible component signatures of an 8-vertex, 5-edge, max-degree-2 graph shows that the unique triangle-free signature with matching number≤2 is `C5 + 3K1`. Therefore `H` is a 5-cycle plus three isolates, and `G` is canonically `complement(C5)` joined to `K3`, i.e. the target order-8 graph up to permutation. External enumeration confirms 672 labeled instances, matching `8!/60`.
 
 Consequence: canonical alignment may not need vertex-criticality, K6-freeness, or a general coloring certificate. It may suffice to formalize a small complement matching/component argument. The only required upstream graph properties are exactly23 edges, minimum degree≥5, and non-5-colorability.
+
+## Size-five interface caveat for geometric instantiation
+
+A newly circulated `false_of_pointCliqueCover_geometry` must not be treated as directly instantiated by the 355-case context. Its `hcost` uses the truncated executable `costOf` (`2,5,9` for sizes 3/4/5 and also 9 above 5), so it cannot by itself exclude block sizes 6 or 7. The explicit `hsize` upper bound is therefore a real interface obligation.
+
+The obligation is nevertheless purely arithmetic if the upstream budget is the true geometric pair-cost `n*(n-1)/2-1`: with eight core blocks each of size at least3 and total pair-cost at most23, no block can have size6 or more. A size6 block costs14 and the other seven cost at least2 each, forcing total cost at least28. This core implication is independently formalized in `Order8LargeBlockCost.lean` (`block_card_le_five_of_cost23`, rc0, clean axioms). The remaining translation is to use the derived size range to identify truncated `costOf` with true pair-cost.
+
+The same attached scalar-contradiction chain remains an obsolete packed-state branch and does not compile against the scalar-only framework; it must not be used as final evidence.
