@@ -1,0 +1,28 @@
+Order8ExactSupportBridge.lean:19:0: warning: automatically included section variable(s) unused in theorem `E19Order8GeometricProfile.sizeCountEq_sum_eq_eight`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'E19Order8GeometricProfile.sizeCountEq_sum_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Order8ExactSupportBridge.lean:34:0: warning: automatically included section variable(s) unused in theorem `E19Order8GeometricProfile.sum_filter_block_card_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'E19Order8GeometricProfile.weighted_sizeCountEq_eq_sum_block_cards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Order8ExactSupportBridge.lean:60:0: warning: automatically included section variable(s) unused in theorem `E19Order8GeometricProfile.sum_filter_costOf_block_card_eq`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'E19Order8GeometricProfile.weighted_sizeCountEq_cost_eq_sum_block_costs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.permitsExactSupportArithmetic_shapeVector_of_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,10 @@
+'E19Order8CoverCounting.Aggregate.exactsupport_certificate_data' depends on axioms: [propext]
+'E19Order8CoverCounting.Aggregate.exceptional_aggregate_complete_of_exactsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8CoverCounting.Aggregate.testSizeCount_eq_true_of_eqs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8CoverCounting.Aggregate.permitsExactSupportArithmetic_eq_true_of_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
