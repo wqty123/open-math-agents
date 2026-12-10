@@ -87,3 +87,20 @@ is a branch split only: those configurations belong to the high-clique branch.
 
 Use `extension_cert_aligned.jsonl`: its `extensions` are transported to canonical core
 coordinates.  The older realization-labeled coordinate mixing must not be used.
+
+## Sound chromatic-horizon and connectivity pruning
+
+Exact-critical graphs are connected.  Therefore every critical core has a spanning-tree block
+ordering for which every prefix intersection graph remains connected; requiring generated
+configurations to be connected loses nothing.  Connectivity is isomorphism-invariant, so arbitrary
+representative ordering does not affect the induction.
+
+There is also a sound chromatic-horizon rule.  At depth `t` with `r=maxd-t` blocks remaining, if
+the current intersection graph is `(5-r)`-colorable, then even after adding `r` further vertices
+its chromatic number is at most5: color the prefix with `5-r` colors and give each new vertex a
+distinct additional color.  Such a prefix cannot end in an exact6-critical core.  Hence it may be
+rejected.  R1 reports that this preserves the exact order11 terminal census while reducing the
+depth10 layer from164,212 to46,888 states and total exact-iso tests from3,877,045 to1,399,579.
+
+This is a mathematical prune, not a heuristic.  It should be included in the kernel generation
+specification.
