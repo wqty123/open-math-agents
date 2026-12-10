@@ -481,3 +481,9 @@ family and the exact residual equality `L.filter(13∉A)=natCompletionFamily blo
 Additional endpoint bridge: `exists_certificateOfKernelPayload` now converts the combined checker
 soundness theorem into the exact `∃ cert : ExactFivePairCertificate ..., True` shape required by the
 r2 case architecture.  It also compiles rc0 with the three standard axioms.
+
+
+Family-level integration: `exists_subtype_coloring_of_kernelPayload_of_family_eq` now proves the
+endpoint's subtype proper-coloring conclusion whenever the target family is propositionally equal to
+`exactFiveFamily 13 blocks`.  Thus exact-five r2 row integration is reduced to kernel-checking the
+combined Boolean certificate plus proving this family equality/row completeness.

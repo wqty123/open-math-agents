@@ -275,8 +275,22 @@ theorem exists_certificateOfKernelPayload
   obtain ⟨cert⟩ := certificateOfKernelPayload blocks largeColors pairColors h
   exact ⟨cert, trivial⟩
 
+
+/-- Direct coloring conclusion when a target finset family is exactly the payload completion family. -/
+theorem exists_subtype_coloring_of_kernelPayload_of_family_eq
+    (L : Finset (Finset (Fin 13))) (blocks largeColors pairColors : List Nat)
+    (hL : L = exactFiveFamily 13 blocks)
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (h : exactFiveKernelCertificateOK blocks largeColors pairColors = true) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B →
+      (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  subst L
+  obtain ⟨cert⟩ := certificateOfKernelPayload blocks largeColors pairColors h
+  exact exists_subtype_certificateColor (exactFiveFamily 13 blocks) hsize cert
+
 #print axioms certificateOfPayload
 #print axioms certificateOfKernelPayload
 #print axioms exists_certificateOfKernelPayload
+#print axioms exists_subtype_coloring_of_kernelPayload_of_family_eq
 
 end ExactFiveCertSoundness
