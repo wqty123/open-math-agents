@@ -6,6 +6,12 @@
     "rawOrbits": 18,
     "viableOrbits": 15
   },
+  "externalHypotheses": [
+    "reduced leaf large blocks have sizes 3,4,5",
+    "total cost cap is 23 with cost(binomial(size,2)-1)",
+    "support means big-block union and terminal support is at least 12",
+    "every additional large block has cost at least 2"
+  ],
   "fixedCoreMap": [
     {
       "canonicalPrivate": [
@@ -428,6 +434,174 @@
       "type": 6
     }
   ],
+  "fixedCoreSourceSha256": "a75b0cd31514192f29dc92f604987b8077ba9135cbad75453212db1ef6b1a845",
+  "fixedCores": {
+    "core0": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        42,
+        52,
+        97,
+        82
+      ]
+    },
+    "core1": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        42,
+        52,
+        1554,
+        2572
+      ]
+    },
+    "core10": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        385,
+        3585,
+        682
+      ]
+    },
+    "core11": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        3201,
+        170,
+        212
+      ]
+    },
+    "core12": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        554,
+        1100,
+        3585
+      ]
+    },
+    "core13": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        385,
+        1537,
+        6145
+      ]
+    },
+    "core14": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        385,
+        1537,
+        682
+      ]
+    },
+    "core2": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        42,
+        210,
+        332
+      ]
+    },
+    "core3": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        266,
+        1793,
+        2578,
+        3084
+      ]
+    },
+    "core4": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        385,
+        170,
+        338
+      ]
+    },
+    "core5": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        266,
+        1793,
+        2578,
+        4620
+      ]
+    },
+    "core6": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        97,
+        1066,
+        2130,
+        4172
+      ]
+    },
+    "core7": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        266,
+        788,
+        1313,
+        2098
+      ]
+    },
+    "core8": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        42,
+        52,
+        545,
+        3602
+      ]
+    },
+    "core9": {
+      "maskSerialization": "decimal bitmasks, bit v denotes vertex v",
+      "masks": [
+        7,
+        25,
+        42,
+        52,
+        97,
+        210
+      ]
+    }
+  },
   "format": "PBD6PRIV1",
   "labeledExactCoverCount": 353,
   "types": [

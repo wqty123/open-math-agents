@@ -1,4 +1,4 @@
-import json
+import json,hashlib
 from itertools import combinations,permutations,product
 P=range(6)
 def cost(s):return s*(s-1)//2-1
@@ -72,9 +72,14 @@ for line in open('/tmp/proofcert/reconstructed_clique6_cores.txt'):
  if not found:raise Exception(('orbit mismatch',name,ci,cpriv,ss))
  coremap.append({'core':name,'type':ci,'labelPermutationToCanonical':list(chosen),'canonicalPrivate':cpriv,'sizes':ss})
 # validate viable orbit count and all mapped
+fixedcores={}
+for line in open('/tmp/proofcert/reconstructed_clique6_cores.txt'):
+ p=line.split();fixedcores[p[0]]={'masks':list(map(int,p[2:])),'maskSerialization':'decimal bitmasks, bit v denotes vertex v'}
+coretext='\n'.join(open('/tmp/proofcert/reconstructed_clique6_cores.txt').read().splitlines())
+corehash=hashlib.sha256(open('/tmp/proofcert/reconstructed_clique6_cores.txt','rb').read()).hexdigest()
 viable=sum(1 for x in all_orbits if x[2]['viable'])
 mapped=sum(len(x[2]['cores']) for x in all_orbits)
-out={'format':'PBD6PRIV1','bitConvention':'label bit i is 1<<i; pair bit for i<j is 1<<(6*i+j)','cost':'binom(size,2)-1','labeledExactCoverCount':len(solutions),'types':classinfo,'viableOrbitCount':viable,'fixedCoreMap':coremap,'counts':{'rawOrbits':len(all_orbits),'viableOrbits':viable,'mappedCores':mapped}}
+out={'format':'PBD6PRIV1','bitConvention':'label bit i is 1<<i; pair bit for i<j is 1<<(6*i+j)','cost':'binom(size,2)-1','labeledExactCoverCount':len(solutions),'types':classinfo,'viableOrbitCount':viable,'fixedCoreMap':coremap,'fixedCores':fixedcores,'fixedCoreSourceSha256':corehash,'externalHypotheses':['reduced leaf large blocks have sizes 3,4,5','total cost cap is 23 with cost(binomial(size,2)-1)','support means big-block union and terminal support is at least 12','every additional large block has cost at least 2'],'counts':{'rawOrbits':len(all_orbits),'viableOrbits':viable,'mappedCores':mapped}}
 open('/tmp/r2h2handoff/pbd_private_certificate.json','w').write(json.dumps(out,indent=2,sort_keys=True))
 print('solutions',len(solutions),'types',len(classes),'orbits',len(all_orbits),'viable',viable,'mapped',mapped)
 print([(x['core'],x['type'],x['canonicalPrivate'],x['sizes']) for x in coremap])
