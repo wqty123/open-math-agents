@@ -25,7 +25,9 @@ No scalar exceptional-shape chain, no manual scan mask, no separate complement-d
 All final modules below compiled locally with `lake env lean` and printed only the official axioms
 `[propext, Classical.choice, Quot.sound]` unless noted otherwise:
 
-- `Order8PositiveVertexCriticalScanInterface.lean` (strongest final interface)
+- `Order8CriticalCoreExtraction.lean` (strongest upstream integration endpoint)
+- `CriticalSubgraphIsoTransport.lean`
+- `Order8PositiveVertexCriticalScanInterface.lean`
 - `Order8PositiveComplementScanCompositionInterface.lean`
 - `Order8GraphMaskRepresentation.lean`
 - `Order8PositiveComplementScanInterface.lean`
@@ -60,12 +62,19 @@ certificate theorems print only `[propext]`.
 9. Therefore the final positive theorem no longer takes `full` or `hmask` as inputs.
 10. Vertex-criticality supplies both non-5-colorability and complement degree at most 2 through the
     already compiled critical-graph bridge.
+11. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
+    core of the ambient indexed intersection graph to the `Fin 8` core intersection graph. It also
+    combines generic finite critical-subgraph extraction with a cardinality-eight critical-core
+    side condition. The remaining upstream burden is therefore only the order/cost case analysis
+    proving that the relevant critical core has order 8 (or supplying such a core directly), plus
+    ambient linearity, lower block size, budget and support inputs.
 
 ## Caveats
 
 - This is not yet the final upstream Erdos19 integration theorem: a caller still must construct the
-  order-8 critical core, prove its 5-vertex-critical fact, and provide the ambient geometric
-  linear/budget/support hypotheses. `CliqueFree 6` is derived internally from vertex-criticality.
+  order-8 vertex-critical core (or exclude other critical-core orders), and provide the ambient
+  geometric linear/budget/support hypotheses. Relabelling/embedding and `CliqueFree 6` are now
+  derived internally.
 - The handoff copy is a source artifact collection, not a Lake package; consume it by copying the
   files into the formal-conjectures source root or reproducing the import environment.
 - The highclique proofcert lane was structurally audited separately; no semantic flaw was found in
