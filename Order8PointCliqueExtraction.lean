@@ -486,6 +486,272 @@ theorem card_le_five_of_isOrder8Clique (C : Finset (Fin 8)) (h : IsOrder8Clique 
   revert C
   decide
 
+/-! Arithmetic aggregation layer shared with the order-8 kernel certificate. -/
+
+namespace Aggregate
+
+def range (n : Nat) : List Nat := List.range n
+
+/-- Bounded enumeration of aggregate shape-count vectors.  The loops cover the immediate
+linear bounds; `aabbb` is determined by the AA edge equation and `ab` by the AB edge equation. -/
+def enumAggregates : List (List Nat) :=
+  (range 6).flatMap fun aa =>
+  (range 6).flatMap fun aab =>
+  (range 4).flatMap fun aabb =>
+  (range 4).flatMap fun bb =>
+  (range 4).flatMap fun abb =>
+  (range 2).flatMap fun bbb =>
+  (range 2).flatMap fun abbb =>
+    let s := aa + aab + aabb
+    if s ≤ 5 then
+      let aabbb := 5 - s
+      let t := 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb
+      if t ≤ 15 then
+        let ab := 15 - t
+        if bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3 then
+          [[aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb]]
+        else []
+      else []
+    else []
+
+def aggregateData : List (List Nat) := [
+  [0, 1, 1, 3, 0, 0, 2, 0, 0],
+  [0, 1, 0, 4, 0, 0, 0, 0, 1],
+  [0, 1, 1, 4, 1, 0, 1, 0, 0],
+  [0, 3, 2, 4, 0, 0, 1, 0, 0],
+  [0, 2, 0, 5, 0, 0, 0, 1, 0],
+  [0, 5, 0, 5, 0, 1, 0, 0, 0],
+  [0, 1, 1, 5, 2, 0, 0, 0, 0],
+  [0, 3, 2, 5, 1, 0, 0, 0, 0],
+  [0, 5, 3, 5, 0, 0, 0, 0, 0],
+  [1, 1, 0, 1, 0, 0, 3, 0, 0],
+  [1, 1, 0, 2, 1, 0, 2, 0, 0],
+  [1, 3, 1, 2, 0, 0, 2, 0, 0],
+  [1, 3, 0, 3, 0, 0, 0, 0, 1],
+  [1, 1, 0, 3, 2, 0, 1, 0, 0],
+  [1, 3, 1, 3, 1, 0, 1, 0, 0],
+  [1, 5, 2, 3, 0, 0, 1, 0, 0],
+  [1, 4, 0, 4, 0, 0, 0, 1, 0],
+  [1, 7, 0, 4, 0, 1, 0, 0, 0],
+  [1, 1, 0, 4, 3, 0, 0, 0, 0],
+  [1, 3, 1, 4, 2, 0, 0, 0, 0],
+  [1, 5, 2, 4, 1, 0, 0, 0, 0],
+  [1, 7, 3, 4, 0, 0, 0, 0, 0],
+  [2, 3, 0, 0, 0, 0, 3, 0, 0],
+  [2, 3, 0, 1, 1, 0, 2, 0, 0],
+  [2, 5, 1, 1, 0, 0, 2, 0, 0],
+  [2, 5, 0, 2, 0, 0, 0, 0, 1],
+  [2, 3, 0, 2, 2, 0, 1, 0, 0],
+  [2, 5, 1, 2, 1, 0, 1, 0, 0],
+  [2, 7, 2, 2, 0, 0, 1, 0, 0],
+  [2, 6, 0, 3, 0, 0, 0, 1, 0],
+  [2, 9, 0, 3, 0, 1, 0, 0, 0],
+  [2, 3, 0, 3, 3, 0, 0, 0, 0],
+  [2, 5, 1, 3, 2, 0, 0, 0, 0],
+  [2, 7, 2, 3, 1, 0, 0, 0, 0],
+  [2, 9, 3, 3, 0, 0, 0, 0, 0],
+  [3, 5, 0, 0, 1, 0, 2, 0, 0],
+  [3, 7, 1, 0, 0, 0, 2, 0, 0],
+  [3, 7, 0, 1, 0, 0, 0, 0, 1],
+  [3, 5, 0, 1, 2, 0, 1, 0, 0],
+  [3, 7, 1, 1, 1, 0, 1, 0, 0],
+  [3, 9, 2, 1, 0, 0, 1, 0, 0],
+  [3, 8, 0, 2, 0, 0, 0, 1, 0],
+  [3, 11, 0, 2, 0, 1, 0, 0, 0],
+  [3, 5, 0, 2, 3, 0, 0, 0, 0],
+  [3, 7, 1, 2, 2, 0, 0, 0, 0],
+  [3, 9, 2, 2, 1, 0, 0, 0, 0],
+  [3, 11, 3, 2, 0, 0, 0, 0, 0],
+  [4, 9, 0, 0, 0, 0, 0, 0, 1],
+  [4, 7, 0, 0, 2, 0, 1, 0, 0],
+  [4, 9, 1, 0, 1, 0, 1, 0, 0],
+  [4, 11, 2, 0, 0, 0, 1, 0, 0],
+  [4, 10, 0, 1, 0, 0, 0, 1, 0],
+  [4, 13, 0, 1, 0, 1, 0, 0, 0],
+  [4, 7, 0, 1, 3, 0, 0, 0, 0],
+  [4, 9, 1, 1, 2, 0, 0, 0, 0],
+  [4, 11, 2, 1, 1, 0, 0, 0, 0],
+  [4, 13, 3, 1, 0, 0, 0, 0, 0],
+  [5, 12, 0, 0, 0, 0, 0, 1, 0],
+  [5, 15, 0, 0, 0, 1, 0, 0, 0],
+  [5, 9, 0, 0, 3, 0, 0, 0, 0],
+  [5, 11, 1, 0, 2, 0, 0, 0, 0],
+  [5, 13, 2, 0, 1, 0, 0, 0, 0],
+  [5, 15, 3, 0, 0, 0, 0, 0, 0]]
+
+def validAggregate : List Nat → Bool
+  | [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] =>
+      aa + aab + aabb + aabbb = 5 &&
+      bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3 &&
+      ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15
+  | _ => false
+
+/-- Simple bounds following immediately from the three linear edge-cover equations.
+They justify exactly the bounded box and elimination used by `enumAggregates`. -/
+theorem aggregate_bounds (aa ab bb aab abb bbb aabb abbb aabbb : Nat)
+    (h1 : aa + aab + aabb + aabbb = 5)
+    (h2 : bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3)
+    (h3 : ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15) :
+    aa ≤ 5 ∧ ab ≤ 15 ∧ bb ≤ 3 ∧ aab ≤ 5 ∧ abb ≤ 3 ∧ bbb ≤ 1 ∧
+      aabb ≤ 3 ∧ abbb ≤ 1 ∧ aabbb ≤ 1 := by
+  omega
+
+/-- Enumerate compositions of `total` into `parts` parts, each at most5. -/
+def comps : Nat → Nat → List (List Nat)
+  | 0, total => if total = 0 then [[]] else []
+  | parts+1, total =>
+      (range 6).flatMap fun x =>
+        if x ≤ total then (comps parts (total-x)).map fun xs => x :: xs else []
+
+def suml (xs : List Nat) : Nat := xs.foldl (·+·) 0
+
+def costOf (x : Nat) : Nat := if x ≤ 3 then 2 else if x = 4 then 5 else 9
+
+def incCost (xs : List Nat) : Nat := suml (xs.map costOf)
+
+def incDeficit (x : Nat) : Nat := if x < 3 then 3-x else 0
+
+def incSupport (q : Nat) (xs : List Nat) : Nat := q + suml (xs.map incDeficit)
+
+def aggregateQ : List Nat → Nat
+  | [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] => aa+ab+bb+aab+abb+bbb+aabb+abbb+aabbb
+  | _ => 0
+
+def aggregateXA : List Nat → Nat
+  | [aa,ab,_bb,aab,abb,_bbb,aabb,abbb,aabbb] => 2*aa+ab+2*aab+abb+2*aabb+abbb+2*aabbb
+  | _ => 0
+
+def aggregateXB : List Nat → Nat
+  | [_aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] => ab+2*bb+aab+2*abb+3*bbb+2*aabb+3*abbb+3*aabbb
+  | _ => 0
+
+/-- Combined-incidence arithmetic filter.  If `n4,n5` are the numbers of incidence-4/5
+vertices, cost≤23 leaves only `(n4,n5)=(0,0),(1,0),(2,0),(0,1)`.  For each such choice the
+support deficit is exactly `24-X+n4+2*n5`, where `X` is total incidence, provided the residual
+low-incidence total fits into the remaining low vertices. -/
+def permitsCombinedArithmetic (q x : Nat) : Bool :=
+  let test := fun n4 n5 =>
+    let low := x - 4*n4 - 5*n5
+    let k := 8 - n4 - n5
+    4*n4 + 5*n5 ≤ x && low ≤ 3*k && 12 ≤ q + 24 - x + n4 + 2*n5
+  test 0 0 || test 1 0 || test 2 0 || test 0 1
+
+def permitsArithmetic (v : List Nat) : Bool :=
+  permitsCombinedArithmetic (aggregateQ v) (aggregateXA v + aggregateXB v)
+
+def exceptionalData : List (List Nat) := [
+  [0, 1, 1, 3, 0, 0, 2, 0, 0],
+  [0, 1, 0, 4, 0, 0, 0, 0, 1],
+  [1, 1, 0, 1, 0, 0, 3, 0, 0],
+  [1, 1, 0, 2, 1, 0, 2, 0, 0],
+  [1, 3, 0, 3, 0, 0, 0, 0, 1],
+  [2, 3, 0, 0, 0, 0, 3, 0, 0]]
+
+/-- Semantic completeness of the bounded aggregate enumeration: every nonnegative integer
+solution of the three exact edge equations occurs in `enumAggregates`. -/
+theorem mem_enumAggregates_of_valid
+    (aa ab bb aab abb bbb aabb abbb aabbb : Nat)
+    (h1 : aa + aab + aabb + aabbb = 5)
+    (h2 : bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3)
+    (h3 : ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15) :
+    [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ enumAggregates := by
+  have hb := aggregate_bounds aa ab bb aab abb bbb aabb abbb aabbb h1 h2 h3
+  rw [enumAggregates]
+  rw [List.mem_flatMap]
+  refine ⟨aa, ?_, ?_⟩
+  · change aa ∈ List.range 6
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨aab, ?_, ?_⟩
+  · change aab ∈ List.range 6
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨aabb, ?_, ?_⟩
+  · change aabb ∈ List.range 4
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨bb, ?_, ?_⟩
+  · change bb ∈ List.range 4
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨abb, ?_, ?_⟩
+  · change abb ∈ List.range 4
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨bbb, ?_, ?_⟩
+  · change bbb ∈ List.range 2
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨abbb, ?_, ?_⟩
+  · change abbb ∈ List.range 2
+    rw [List.mem_range]; omega
+  dsimp only
+  have hs : aa + aab + aabb ≤ 5 := by omega
+  rw [if_pos hs]
+  have ht : 2*aab + 2*abb + 4*aabb + 3*abbb + 6*(5 - (aa+aab+aabb)) ≤ 15 := by omega
+  rw [if_pos ht]
+  have hbbeq : bb + abb + 3*bbb + aabb + 3*abbb + 3*(5 - (aa+aab+aabb)) = 3 := by omega
+  rw [if_pos hbbeq]
+  have haabbb : aabbb = 5 - (aa + aab + aabb) := by omega
+  have hab : ab = 15 - (2*aab + 2*abb + 4*aabb + 3*abbb + 6*(5 - (aa+aab+aabb))) := by omega
+  simp [haabbb, hab]
+
+end Aggregate
+
+open Aggregate in
+set_option maxRecDepth 100000 in
+theorem aggregate_certificate_data :
+    enumAggregates = aggregateData ∧
+    aggregateData.length = 63 ∧
+    aggregateData.all validAggregate = true ∧
+    aggregateData.filter permitsArithmetic = exceptionalData ∧
+    exceptionalData.length = 6 := by
+  decide +kernel
+
+
+/-- Quantified arithmetic compression: every valid aggregate shape-count vector passing the
+combined cost/support arithmetic filter is one of the six explicit exceptional vectors. -/
+theorem exceptional_aggregate_complete
+    (aa ab bb aab abb bbb aabb abbb aabbb : Nat)
+    (h1 : aa + aab + aabb + aabbb = 5)
+    (h2 : bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3)
+    (h3 : ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15)
+    (hperm : Aggregate.permitsArithmetic [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] = true) :
+    [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.exceptionalData := by
+  have hm : [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.enumAggregates :=
+    Aggregate.mem_enumAggregates_of_valid aa ab bb aab abb bbb aabb abbb aabbb h1 h2 h3
+  have hmdata : [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.aggregateData := by
+    rwa [aggregate_certificate_data.1] at hm
+  have hf : [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈
+      Aggregate.aggregateData.filter Aggregate.permitsArithmetic := by
+    rw [List.mem_filter]
+    exact ⟨hmdata, hperm⟩
+  rwa [aggregate_certificate_data.2.2.2.1] at hf
+
+
+/-- Exact arithmetic classification: the six exceptional vectors are precisely the valid
+aggregate solutions passing the combined arithmetic filter. -/
+theorem exceptional_aggregate_iff
+    (aa ab bb aab abb bbb aabb abbb aabbb : Nat) :
+    [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.exceptionalData ↔
+      (aa + aab + aabb + aabbb = 5 ∧
+       bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3 ∧
+       ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15) ∧
+      Aggregate.permitsArithmetic [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] = true := by
+  constructor
+  · intro hm
+    simp [Aggregate.exceptionalData] at hm
+    rcases hm with hvec|hvec|hvec|hvec|hvec|hvec
+    all_goals
+      obtain ⟨haa,hab,hbb,haab,habb,hbbb,haabb,habbb,haabbb⟩ := hvec
+      subst aa; subst ab; subst bb; subst aab; subst abb; subst bbb; subst aabb; subst abbb; subst aabbb
+      decide +kernel
+  · intro h
+    exact exceptional_aggregate_complete aa ab bb aab abb bbb aabb abbb aabbb
+      h.1.1 h.1.2.1 h.1.2.2 h.2
+
+
+
 section PointCliqueExtraction
 
 variable {α : Type*} [DecidableEq α]
@@ -652,6 +918,29 @@ theorem pointCliqueCover_shape_count_equations
     (pointCliqueCover_exactCover B linear adj_iff)
     (pointCliqueCover_all_clique B adj_iff)
     (pointCliqueCover_sizes B adj_iff)
+
+/-- End-to-end arithmetic compression of the geometrically extracted cover: if its
+cost/support arithmetic passes the combined filter, its nine shape counts are one of the six
+exceptional aggregate vectors of the kernel certificate. -/
+theorem pointCliqueCover_exceptional_aggregate
+    (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
+    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true))
+    (hperm : Aggregate.permitsArithmetic
+      [countAA (pointCliqueCover B), countAB (pointCliqueCover B), countBB (pointCliqueCover B),
+       countAAB (pointCliqueCover B), countABB (pointCliqueCover B), countBBB (pointCliqueCover B),
+       countAABB (pointCliqueCover B), countABBB (pointCliqueCover B), countAABBB (pointCliqueCover B)] = true) :
+    [countAA (pointCliqueCover B), countAB (pointCliqueCover B), countBB (pointCliqueCover B),
+     countAAB (pointCliqueCover B), countABB (pointCliqueCover B), countBBB (pointCliqueCover B),
+     countAABB (pointCliqueCover B), countABBB (pointCliqueCover B), countAABBB (pointCliqueCover B)] ∈
+      Aggregate.exceptionalData := by
+  have h := pointCliqueCover_shape_count_equations B linear adj_iff
+  exact exceptional_aggregate_complete
+    (countAA (pointCliqueCover B)) (countAB (pointCliqueCover B)) (countBB (pointCliqueCover B))
+    (countAAB (pointCliqueCover B)) (countABB (pointCliqueCover B)) (countBBB (pointCliqueCover B))
+    (countAABB (pointCliqueCover B)) (countABBB (pointCliqueCover B)) (countAABBB (pointCliqueCover B))
+    h.1 h.2.1 h.2.2 hperm
+
+#print axioms pointCliqueCover_exceptional_aggregate
 
 #print axioms card_le_five_of_isOrder8Clique
 #print axioms pointCliqueCover_exactCover
