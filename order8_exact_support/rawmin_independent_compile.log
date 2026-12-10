@@ -1,0 +1,2 @@
+'Order8RawMinScan.rawmin_cost21_scan_valid' depends on axioms: [propext]
+'Order8RawMinScan.rawmin_cost21_node_count' does not depend on any axioms
