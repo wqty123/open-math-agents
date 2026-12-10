@@ -182,3 +182,19 @@ The same attached scalar-contradiction chain remains an obsolete packed-state br
 ## Lower-size adapter audit
 
 R1's `Order8ScalarLowerSizeAdapter.lean` and `Order8ScalarCriticalOutcomeLowerAdapter.lean` independently compile rc0 with clean axioms. Their ambient size-cap argument is sound: under all-large (`size≥3`) ambient blocks, at least eight blocks, and true pair-cost budget at most23, any size6 block forces total cost at least28. No hidden geometric or injective-core assumption is introduced beyond the already explicit embedding used to infer `8≤m`. The critical-outcome lower wrapper preserves the three-way census interface exactly and removes the former size≤5 input obligation.
+
+## Positive exact-cover scan and cost-slack route (2026-12-11)
+
+- `Order8PositiveExactCoverScan.lean` independently recompiled rc0; `positive_tree_valid` axioms `[propext]` only.
+- Validator audit found no soundness flaw in the scan logic: `edgeCandLists` exactly matches the rows containing each edge, `candIncVec` exactly matches candidate vertex incidence increments, uncovered-edge orientation is correct, child-key equality enforces all viable rows, and dead leaves are unreachable for any exact cover.
+- Partial cost-after-candidate pruning is sound because vertex incidences and `costNib` are monotone: once the partial incidence cost exceeds 23 no completion can return to cost at most 23.
+- Independent external enumeration reproduced the classification premise: among 7,737 exact covers, exactly 60 have final `lcost≤23`; these split as 30 `(cost,support)=(23,10)` and 30 `(22,11)`.
+- `Order8CostSlackSupport.lean` now proves rc0/axioms-three that slack `23-incCost≤1` forces summed block sizes to the incidence-minimal baseline and hence exact core-support equality.
+- `Order8PositiveScanArithmetic.lean` proves rc0/axioms-three that `incSupportVec q xs` equals the geometric baseline expression, and gives `false_of_core_support12or13_positive_leaf` directly from high-cost/low-support positive leaves.
+- Remaining positive-scan gap is semantic tree reflection: mapping every geometric exact point-clique cover to a root-leaf path and identifying scan `q/xs` with cover cardinality and `incidenceList`.
+
+## Critical minimum degree bridge
+
+- `Order8CriticalGraphBridge.lean` now includes `five_le_degree_of_isVertexCritical_five`, rc0 and axioms `[propext, Classical.choice, Quot.sound]`.
+- This is the standard unused-color reinsertion proof: a degree-at-most-four vertex could be added back to a five-coloring of its deletion, contradicting non-five-colorability.
+- The theorem closes the upstream bridge from 5-vertex-criticality to complement maximum degree at most two for the census scan.
