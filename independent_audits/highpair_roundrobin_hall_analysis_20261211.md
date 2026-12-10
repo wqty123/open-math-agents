@@ -1169,3 +1169,23 @@ Existing infrastructure is stronger than initially apparent: `highPairDegree_loc
 `HindmanEnlargedLineShiftFree.lean` weakens the enlarged-line side condition from the strict requirement that the distinguished residual line shift to the top color `n` to the exact necessary condition: its shifted color must merely avoid every outside-star color `x-1`.  The theorem compiles cleanly with axioms only `propext`, `Classical.choice`, and `Quot.sound`.
 
 This matches the existing computational `shiftFreeMask`/`splitCertificateShiftFreeDistinguishedOK` interface.  Consequently the r1 residual requirement is not “distinguished line must have color zero”; color zero is only a sufficient way to shift to the top color.  The true residual theorem is the existence of a split coloring whose distinguished line is shift-free, a substantially weaker and more plausible support12/r1 target.
+
+## Generalized maximal low-colored subgraph route
+
+A potentially unified alternative to both enlarged-Hindman/r1 and r2-only maximal matching emerged.  For each exact-five row, fix a proper large five-coloring and give each uncovered pair edge the list of low colors absent at both endpoints.  Choose a maximum-cardinality properly list-edge-colored subgraph using the five low colors.  The desired properties are:
+
+1. every vertex has low incidence at least `max(0,pairdeg-8)`, so the residual pair degree is at most eight;
+2. critical residual degree-eight vertices induce a forest.
+
+Exact CP-SAT experiments found no counterexample:
+
+- depth9 mixed support13 rows: first 150/150 exact maximum solutions pass both properties;
+- depth10 mixed support13 rows: first 500/500 pass, critical counts `0:475, 1:25`;
+- depth11 mixed support13 rows: first 200/200 pass, critical counts `0:181, 1:19`;
+- production r2-only rows, first 5000 rows using row-supplied large colors and randomized greedy maximal solutions: 5000/5000 pass, critical counts `0:4990, 1:10`.
+
+The consistent absence of critical vertices of degree at least two is explained by a plausible list/capacitated analogue of Puleo's maximal `k`-edge-colorable subgraph theorem (arXiv:1510.07017).  Let `f(v)` be the number of large colors incident at `v` (equal to `largeRep(v)` in a proper coloring) and `D(v)=f(v)+lowdeg(v)`.  Critical residual vertices in the mixed exact-five setting always have `D(v)≤3` (deg8/r2 or r1-size5, deg9/size3, deg10/size4).  If the Puleo deficiency inequality adapts to phantom/forbidden colors, two critical residual neighbors would each contribute at least one to the deficiency sum; a critical vertex with two critical neighbors would violate the inequality.  Thus the critical induced graph would have maximum degree at most one, hence automatically be a forest.
+
+The main unresolved mathematical lemma is degree-demand: excluding undercovered deg9/10 vertices.  Puleo's inequality implies such a vertex would have mostly saturated neighbors (`D=5`).  Tight valid examples do occur with all residual neighbors saturated when `D=3` and two missing colors, so the proof must use the sharper threshold `D≤2` with three or four missing colors, plus the exact linear-space geometry.  This “saturation neighborhood impossible” counting lemma is now the central obstruction.
+
+Important implementation observation: the already accepted `R_Erdos19_erdos_19_R2_H2_R1_H1_R1.lean` file contains extensive Vizing fan/Kempe machinery (`vizing_insert_edge`) and the Fournier proof.  The needed list/capacitated Puleo theorem should be built by adapting that machinery rather than starting fan proofs from scratch.
