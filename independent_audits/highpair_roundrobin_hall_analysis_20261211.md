@@ -109,3 +109,19 @@ exact-isomorphism layer sizes 3, 12, 56, 223, 1034, 4823, 22745, 88232, 156964 t
 This is far smaller than the unrestricted 12-point linear-space census, but still large enough that
 split-coloring certification needs cost/support/peeled-aware pruning or reuse rather than naive
 per-row witnesses.
+
+## Cyclic backbone formalization
+
+`CyclicPairColoringBackbone.lean` independently formalizes the arithmetic common to cyclic
+round-robin and Hindman split colorings:
+
+- twelve-point pair color `x+y+1 mod 12` is proper at each vertex and satisfies the split
+  alternative on every ordered pair;
+- thirteen-point pair color `x+y mod 13` is proper at each vertex;
+- the missing loop colors `x+x mod 13` are injective in `x`, and each is absent from every pair
+  edge incident with `x`.
+
+The file compiles rc0 with axioms `propext` and `Quot.sound`, sha256
+`2f18c3c29cad52bd7c3f96c7055fa391bbb0e6ab77a596fe0bcc91c921ff6b61`. This is only the pair-edge
+backbone; it does not yet assign colors to large blocks or prove the required recoloring/transversal
+step.
