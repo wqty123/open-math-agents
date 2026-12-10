@@ -1,4 +1,4 @@
-import Order8PointCliqueExtraction
+import Order8GeometricProfile
 
 /-!
 # Pair-cost exclusion of oversized order-eight core blocks
@@ -58,5 +58,31 @@ theorem block_card_le_five_of_cost23
   omega
 
 #print axioms block_card_le_five_of_cost23
+
+
+/-- The exact reduction needed before using the executable truncated-cost geometric filter:
+true pair-cost budget 23 over eight large blocks yields both the size range `3..5` and the
+truncated-cost budget. -/
+theorem size35_and_truncated_cost_le23_of_pair_cost23
+    {α : Type*} [DecidableEq α] (B : Fin 8 → Finset α)
+    (hlarge : ∀ i : Fin 8, 3 ≤ (B i).card)
+    (hbudget : (∑ i : Fin 8, actualPairCost ((B i).card)) ≤ 23) :
+    (∀ i : Fin 8, 3 ≤ (B i).card ∧ (B i).card ≤ 5) ∧
+      (∑ i : Fin 8, E19Order8ArithmeticGlue.costOf ((B i).card)) ≤ 23 := by
+  have hsize : ∀ i : Fin 8, 3 ≤ (B i).card ∧ (B i).card ≤ 5 := by
+    intro i
+    exact ⟨hlarge i, block_card_le_five_of_cost23 B hlarge hbudget i⟩
+  refine ⟨hsize,?_⟩
+  have hsum : (∑ i : Fin 8, E19Order8ArithmeticGlue.costOf ((B i).card)) =
+      ∑ i : Fin 8, actualPairCost ((B i).card) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [E19Order8GeometricProfile.costOf_eq_pair_cost_of_size (hsize i).1 (hsize i).2]
+    rfl
+  rw [hsum]
+  exact hbudget
+
+#print axioms size35_and_truncated_cost_le23_of_pair_cost23
+
 
 end E19Order8LargeBlockCost
