@@ -1,0 +1,209 @@
+import Order8LowcliqueOMAAdapter
+
+/-!
+# Finite H4-side cost/support transport for the order-eight lowclique adapter
+
+This file contains only the small arithmetic bridge from the reduced `Fin 13` high-block-count
+leaf to the cost/support inputs of `Order8LowcliqueOMAAdapter`.
+-/
+
+namespace Order8LowcliqueH4Bridge
+
+open Finset
+open scoped Classical
+open Order8LowcliqueOMAAdapter
+
+/-- Global pair-counting identity on any complete linear space `(Fin n, L)`. -/
+lemma sum_choose_two_eq {n : ℕ} (L : Finset (Finset (Fin n)))
+    (_hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) :
+    ∑ a ∈ L, a.card.choose 2 = n.choose 2 := by
+  let P : Finset (Finset (Fin n)) := (Finset.univ : Finset (Fin n)).powersetCard 2
+  have hP_card : P.card = n.choose 2 := by
+    rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]
+  have hpw : (L : Set (Finset (Fin n))).PairwiseDisjoint (fun a => a.powersetCard 2) := by
+    intro a ha b hb hab
+    change Disjoint (a.powersetCard 2) (b.powersetCard 2)
+    rw [Finset.disjoint_left]
+    intro p hp1 hp2
+    obtain ⟨hpa, hp2c⟩ := Finset.mem_powersetCard.mp hp1
+    obtain ⟨hpb, _⟩ := Finset.mem_powersetCard.mp hp2
+    have hsub : p ⊆ a ∩ b := Finset.subset_inter hpa hpb
+    have h2le : 2 ≤ (a ∩ b).card := hp2c ▸ Finset.card_le_card hsub
+    have := hlin a ha b hb hab
+    omega
+  have hunion : L.biUnion (fun a => a.powersetCard 2) = P := by
+    ext p
+    simp only [Finset.mem_biUnion, Finset.mem_powersetCard, P, Finset.subset_univ, true_and]
+    constructor
+    · rintro ⟨_, _, _, hc⟩; exact hc
+    · intro hc
+      obtain ⟨i, j, hij, rfl⟩ := Finset.card_eq_two.mp hc
+      obtain ⟨e, heL, hie, hje⟩ := hcov i j hij
+      refine ⟨e, heL, ?_, hc⟩
+      intro z hz; simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl <;> assumption
+  have hcard_eq := congrArg Finset.card hunion
+  rw [Finset.card_biUnion hpw, hP_card] at hcard_eq
+  simpa only [Finset.card_powersetCard] using hcard_eq
+
+/-- Excess-plus-cardinality identity: `∑_{a ∈ L} (C(|a|,2) - 1) + |L| = C(n, 2)`. -/
+lemma sum_excess_add_card {n : ℕ} (L : Finset (Finset (Fin n)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) :
+    ∑ a ∈ L, (a.card.choose 2 - 1) + L.card = n.choose 2 := by
+  have hsum := sum_choose_two_eq L hsize hlin hcov
+  have hge1 : ∀ a ∈ L, 1 ≤ a.card.choose 2 := fun a ha => by
+    have h2 : (2 : ℕ).choose 2 = 1 := rfl
+    exact h2 ▸ Nat.choose_le_choose 2 (hsize a ha)
+  have hadd := Finset.sum_add_distrib (s := L) (f := fun a => a.card.choose 2 - 1) (g := fun _ => 1)
+  have hcongr : ∑ a ∈ L, (a.card.choose 2 - 1 + 1) = ∑ a ∈ L, a.card.choose 2 :=
+    Finset.sum_congr rfl fun a ha => Nat.sub_add_cancel (hge1 a ha)
+  rw [Finset.sum_const, smul_eq_mul, mul_one] at hadd
+  omega
+
+/-- The division-form block cost used by the positive scan is the binomial excess cost. -/
+lemma div_cost_eq_choose_cost (a : Finset (Fin 13)) :
+    a.card * (a.card - 1) / 2 - 1 = a.card.choose 2 - 1 := by
+  rw [Nat.choose_two_right]
+
+/-- Pair blocks contribute zero excess, so the global excess sum is already the large-block cost. -/
+lemma largeBlock_cost_eq_global_excess
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card) :
+    (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) =
+      ∑ a ∈ L, (a.card.choose 2 - 1) := by
+  rw [Finset.sum_congr rfl (fun a _ => div_cost_eq_choose_cost a)]
+  refine Finset.sum_subset (by intro x hx; exact (Finset.mem_filter.mp hx).1) ?_
+  intro x hxL hxlarge
+  have hlt3 : x.card < 3 := by
+    by_contra hnot
+    exact hxlarge (Finset.mem_filter.mpr ⟨hxL, Nat.le_of_not_gt hnot⟩)
+  have hx2 := hsize x hxL
+  have hcard2 : x.card = 2 := by omega
+  simp [hcard2]
+
+/-- In the reduced `Fin 13` high-block-count leaf, `55 ≤ |L|` is exactly the large-block
+cost cap `≤ 23`. -/
+theorem largeBlock_cost_le_23_of_card55
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (hcard : 55 ≤ L.card) :
+    (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23 := by
+  have hid := sum_excess_add_card L hsize hlin hcov
+  have h78 : (13 : ℕ).choose 2 = 78 := by decide
+  rw [h78] at hid
+  rw [largeBlock_cost_eq_global_excess L hsize]
+  omega
+
+/-- Large-block support in `Fin 13` is at most 13. -/
+theorem largeBlock_support_le_13 (L : Finset (Finset (Fin 13))) :
+    ((largeBlocks L).biUnion id).card ≤ 13 := by
+  simpa using Finset.card_le_univ ((largeBlocks L).biUnion id)
+
+/-- The H4 support lower bound upgrades to the exact support alternative used by the scan. -/
+theorem largeBlock_support_eq_12_or_13
+    (L : Finset (Finset (Fin 13)))
+    (hsupport : 12 ≤ ((largeBlocks L).biUnion id).card) :
+    ((largeBlocks L).biUnion id).card = 12 ∨ ((largeBlocks L).biUnion id).card = 13 := by
+  have hle := largeBlock_support_le_13 L
+  omega
+
+
+/-- Every large block has excess cost at least two. -/
+lemma cost_ge_two_of_large {n : Nat} {a : Finset (Fin n)} (ha : 3 ≤ a.card) :
+    2 ≤ a.card * (a.card - 1) / 2 - 1 := by
+  have hchoose : 3 ≤ a.card.choose 2 := by
+    have hbase : (3 : ℕ).choose 2 = 3 := by decide
+    rw [← hbase]
+    exact Nat.choose_le_choose 2 ha
+  rw [← Nat.choose_two_right a.card]
+  omega
+
+/-- Cost `≤ 23` bounds any critical core contained in the large-block family by order eleven:
+each core block is large and therefore contributes at least two to the cost budget. -/
+theorem core_card_le_11_of_largeCost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23) :
+    C.card ≤ 11 := by
+  let cost : Finset (Fin n) → Nat := fun a => a.card * (a.card - 1) / 2 - 1
+  have hsumCge : 2 * C.card ≤ ∑ a ∈ C, cost a := by
+    have hs : (∑ a ∈ C, (2 : Nat)) = 2 * C.card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub hx)).2
+  have hmono : ∑ a ∈ C, cost a ≤ ∑ a ∈ largeBlocks L, cost a := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsub (fun x _ _ => Nat.zero_le _)
+  have htotal : ∑ a ∈ largeBlocks L, cost a ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+#print axioms core_card_le_11_of_largeCost23
+
+
+/-- A five-vertex-critical block-intersection core has order at least six. -/
+theorem six_le_card_of_isVertexCritical_finsetBlockGraph
+    {n : Nat} (C : Finset (Finset (Fin n)))
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5) :
+    6 ≤ C.card := by
+  classical
+  have hne : Nonempty C := by
+    by_contra hnone
+    have : IsEmpty C := not_nonempty_iff.mp hnone
+    have hcol : (finsetBlockIntersectionGraph C).Colorable 5 := by
+      refine ⟨SimpleGraph.Coloring.mk (fun _ => 0) ?_⟩
+      intro a b hab
+      exact IsEmpty.elim inferInstance a
+    exact hcrit.1 hcol
+  obtain ⟨v⟩ := hne
+  have hdeg5 := E19CriticalSubgraph.degree_ge_of_isVertexCritical hcrit v
+  have hdeglt := (finsetBlockIntersectionGraph C).degree_lt_card_verts v
+  have hcardv : Fintype.card C = C.card := by simp
+  omega
+
+#print axioms six_le_card_of_isVertexCritical_finsetBlockGraph
+
+
+/-- Under the cost-23 budget, every five-vertex-critical large-block core has one of the
+possible orders `6,7,8,9,10,11`.  This is the arithmetic frame of the critical-core case split. -/
+theorem critical_core_card_cases_of_largeCost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23) :
+    C.card = 6 ∨ C.card = 7 ∨ C.card = 8 ∨ C.card = 9 ∨ C.card = 10 ∨ C.card = 11 := by
+  have hlower := six_le_card_of_isVertexCritical_finsetBlockGraph C hcrit
+  have hupper := core_card_le_11_of_largeCost23 L C hsub hcost
+  omega
+
+#print axioms critical_core_card_cases_of_largeCost23
+
+/-- Finite-H4 instantiation bridge for the strongest order-eight adapter endpoint.  The only
+inputs not derived here are precisely the chromatic/critical-core case-analysis inputs. -/
+theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (hcard55 : 55 ≤ L.card)
+    (hsupport12 : 12 ≤ ((largeBlocks L).biUnion id).card)
+    (hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5)
+    (hcardcrit : ∀ C : Finset (Finset (Fin 13)), C ⊆ largeBlocks L →
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 → C.card = 8) :
+    False := by
+  exact false_of_largeFamily_order8_noncolorable_of_criticalCard8
+    L hnot5 hcardcrit hlin
+    (largeBlock_cost_le_23_of_card55 L hsize hlin hcov hcard55)
+    (largeBlock_support_eq_12_or_13 L hsupport12)
+
+#print axioms largeBlock_cost_le_23_of_card55
+#print axioms largeBlock_support_eq_12_or_13
+#print axioms false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
+
+end Order8LowcliqueH4Bridge

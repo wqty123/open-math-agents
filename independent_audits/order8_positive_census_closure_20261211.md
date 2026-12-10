@@ -76,6 +76,9 @@ certificate theorems print only `[propext]`.
     non-5-colorability of the large-block intersection graph plus the case-analysis fact that every
     such critical core has order eight. A wrapper
     `..._chooseCost` accepts the upstream `Nat.choose 2 - 1` cost shape directly.
+ 11. `Order8LowcliqueH4Bridge` independently audited rc0/clean axioms: finite `Fin13` pair counting
+    turns `55≤|L|` into cost≤23, support≥12 into support=12∨13, and bounds critical-core order to
+    6–11; it correctly leaves only non-5-colorability and exact order classification exposed.
 13. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
     core of the ambient indexed intersection graph to the `Fin 8` core intersection graph. It also
     combines generic finite critical-subgraph extraction with a cardinality-eight critical-core
