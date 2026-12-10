@@ -52,3 +52,11 @@ There are two different chromatic uses of five colors:
 2. existence of a five-coloring whose induced endpoint forbidden lists admit a pair-edge extension.
 
 The first is necessary for the high-pair lane but not sufficient. The second is the actual constructive target.
+
+## Lean interface audit: `LowcliqueMissingColor.lean`
+
+R1's artifact sha256 `b48b1d6d182a4d250961f864f084358082ba49aee1f095dd0bd5a6eef9ec2939` independently compiled rc0 with clean three axioms.
+
+Audit conclusion: the interface is semantically sound for families whose blocks all have size at least two. If a block is not large (`¬3≤card`) it is exactly a pair block, so the three-way case split covers large-large, pair-pair, and both mixed orientations. `missingColors` intentionally tracks only colors used by incident pair blocks; incident large-large conflicts are already controlled by the large assignment. This is not a hidden omission.
+
+The remaining mathematical burden is exactly the construction of a proper pair-edge coloring together with a common-missing-color assignment for large blocks.
