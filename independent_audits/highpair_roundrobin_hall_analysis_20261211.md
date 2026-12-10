@@ -1215,3 +1215,18 @@ Current precise gaps:
 1. prove the uncolored complement `(g,f)`-factor theorem or a specialized 13-vertex constructive version;
 2. prove/jointly construct the list-edge-coloring layer; separating uncolored H first may be insufficient because many useful edges have list size only one or two;
 3. do not assume three global colors suffice—the explicit obstruction above rules that out.
+
+### Exact-demand pendant-forest sharpening
+
+The colored strong target appears substantially more rigid than the original maxdegree-three formulation.  In depth11 mixed support13 rows 1–200, exact CP-SAT remained 200/200 feasible even after imposing all of the following simultaneously:
+
+* every deg10 vertex has low-degree exactly 3;
+* every deg9 vertex exactly 2;
+* every deg8 vertex exactly 1;
+* every vertex of pair degree at most 7 has low-degree at most 1, hence can occur only as a pendant leaf.
+
+Moreover, enumerating exact solutions in rows 1–50 found a **forest** solution in all 50 rows (sometimes after discarding an initial cyclic solution).  Thus a stronger but empirically valid target is an exact-demand pendant forest: high-demand vertices have degree exactly `pairdeg-7`, low-demand vertices are leaves.  Component shapes in the first50 solutions are small and simple; deg8 vertices often pair directly with another deg8 vertex, while deg10 vertices act as degree-three branch nodes with deg8/low pendant leaves.
+
+This sharpening is important for two reasons.  First, tree edge-coloring can use leaf induction rather than general subcubic list-edge-coloring.  Second, the inverse-correlation slack is exact at deg10/r1 vertices: degree three against four nonforbidden large colors leaves one spare color at every branch vertex.  The remaining mathematical problem is to construct such a forest while avoiding local Hall defects in the edge lists.  This is now a plausible finite local obstruction classification target.
+
+High-degree count types in the first 2000 depth11 mixed rows are limited; the dominant types are `(n10,n8)=(2,4),(2,5),(1,6),(3,3)`, with no deg9 vertices observed in this sample.  The maximum total strong demand was 15.  These few count types may make a geometric case analysis feasible.
