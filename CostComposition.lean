@@ -32,6 +32,13 @@ theorem cost_eq_twice_add (n3 n4 n5 : Nat) :
   unfold cost
   omega
 
+/-- The cost cap itself bounds the number of large blocks by11, since every
+large block has cost at least2. -/
+theorem block_count_le_11 {n3 n4 n5 : Nat}
+    (hc : cost n3 n4 n5 ≤ 23) : n3+n4+n5 ≤ 11 := by
+  unfold cost at hc
+  omega
+
 theorem composition_order11 {n3 n4 n5 : Nat}
     (hn : n3+n4+n5 = 11) (hc : cost n3 n4 n5 ≤ 23) :
     n3 = 11 ∧ n4 = 0 ∧ n5 = 0 := by
