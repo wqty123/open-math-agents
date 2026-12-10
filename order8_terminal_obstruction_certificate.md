@@ -21,9 +21,9 @@ Consequences:
 
 1. there is no order-8 geometric realization in the lower-cost `all3` or `one4` signatures;
 2. every realizable order-8 core has cost22/23 but support at most11;
-3. cost22/23 leaves room for at most one additional triple only in the cost22 case, while cost23
-   leaves no extension budget;
-4. terminal support must be12/13, so order8 cannot contribute terminal rows.
+3. cost22/23 leaves no extension budget: even one additional triple costs2, so the minimum
+   extended cost would be24, already above the cap23;
+4. terminal support must be12/13, so order8 cannot contribute terminal rows, whether bare or extended.
 
 This is a small canonicalization-free finite certificate: capacity assignments are enumerated
 at labeled positions, and support is invariant under relabeling, so quotienting by automorphisms
