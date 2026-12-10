@@ -94,6 +94,101 @@ theorem false_of_largeFamily_order8_indexedCriticalCore
   exact no_embedded_geometry_order8_of_exists_vertexCritical_indexed_core
     A hexists linearIdx hlargeIdx hcostIdx hsupportIdx
 
+
+/-- Intersection graph on a finset of blocks, using the blocks themselves as vertices. -/
+def finsetBlockIntersectionGraph {n : Nat} (C : Finset (Finset (Fin n))) :
+    SimpleGraph C where
+  Adj x y := x ≠ y ∧ (x.1 ∩ y.1).Nonempty
+  symm := ⟨fun x y h => by
+    refine ⟨h.1.symm,?_⟩
+    simpa [Finset.inter_comm] using h.2⟩
+  loopless := ⟨fun x h => h.1 rfl⟩
+
+/-- Canonical equivalence of a cardinality-eight core finset with `Fin 8`. -/
+noncomputable def coreFinsetEquivFin8 {n : Nat} (C : Finset (Finset (Fin n))) (hcard : C.card = 8) :
+    C ≃ Fin 8 :=
+  C.equivFin.trans (finCongr hcard)
+
+/-- Embed a cardinality-eight subfamily of the large blocks into the canonical large-block index
+type. -/
+noncomputable def embedLargeCore {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 8) :
+    Fin 8 → Fin (largeBlocks L).card :=
+  fun i =>
+    let x := (coreFinsetEquivFin8 C hcard).symm i
+    (largeBlocks L).equivFin ⟨x.1,hsub x.2⟩
+
+theorem indexedLargeBlocks_embedLargeCore {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 8) (i : Fin 8) :
+    indexedLargeBlocks L (embedLargeCore L C hsub hcard i) =
+      ((coreFinsetEquivFin8 C hcard).symm i).1 := by
+  simp [indexedLargeBlocks, embedLargeCore]
+
+theorem embedLargeCore_injective {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 8) :
+    Function.Injective (embedLargeCore L C hsub hcard) := by
+  intro i j hij
+  apply (coreFinsetEquivFin8 C hcard).symm.injective
+  apply Subtype.ext
+  have hcongr := congrArg (indexedLargeBlocks L) hij
+  rw [indexedLargeBlocks_embedLargeCore,indexedLargeBlocks_embedLargeCore] at hcongr
+  exact hcongr
+
+/-- Isomorphism between the `Fin 8` indexed-core graph used by the positive scan and the natural
+intersection graph on the core finset itself. -/
+noncomputable def coreToFinsetBlockIso {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 8) :
+    Order8PositiveCriticalCoreInstantiation.coreIntersectionGraph
+      (indexedLargeBlocks L) (embedLargeCore L C hsub hcard) ≃g
+      finsetBlockIntersectionGraph C where
+  toEquiv := (coreFinsetEquivFin8 C hcard).symm
+  map_rel_iff' := by
+    intro i j
+    simp [finsetBlockIntersectionGraph, Order8PositiveCriticalCoreInstantiation.coreIntersectionGraph,
+      indexedLargeBlocks_embedLargeCore]
+
+
+/-- Strong OMA/finset-family endpoint: the critical core may be given directly as a
+cardinality-eight finset of large blocks, with vertex-criticality measured in its own block
+intersection graph. No indexed graph-side core input remains. -/
+theorem false_of_largeFamily_order8_vertexCriticalBlockCore
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 8)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23)
+    (hsupport : ((largeBlocks L).biUnion id).card = 12 ∨ ((largeBlocks L).biUnion id).card = 13) :
+    False := by
+  let A := indexedLargeBlocks L
+  let embed := embedLargeCore L C hsub hcard
+  have hinj : Function.Injective embed := embedLargeCore_injective L C hsub hcard
+  have linearCore : ∀ i j : Fin 8, i ≠ j → ((A (embed i)) ∩ (A (embed j))).card ≤ 1 := by
+    intro i j hij
+    exact hlin (A (embed i)) ((Finset.mem_filter.mp (indexedLargeBlocks_mem L (embed i))).1)
+      (A (embed j)) ((Finset.mem_filter.mp (indexedLargeBlocks_mem L (embed j))).1)
+      (fun hEq => hij (hinj ((indexedLargeBlocks_injective L) hEq)))
+  have hlargeIdx : ∀ j : Fin (largeBlocks L).card, 3 ≤ (A j).card := by
+    intro j
+    exact indexedLargeBlocks_large L j
+  have hcostIdx :
+      (∑ j : Fin (largeBlocks L).card, ((A j).card * ((A j).card - 1) / 2 - 1)) ≤ 23 := by
+    rw [sum_cost_indexedLargeBlocks]
+    exact hcost
+  have hsupportIdx : (ambientPoints A).card = 12 ∨ (ambientPoints A).card = 13 := by
+    rw [ambientPoints_indexedLargeBlocks]
+    exact hsupport
+  have hcritCore0 : E19CriticalSubgraph.IsVertexCritical
+      (Order8PositiveCriticalCoreInstantiation.coreIntersectionGraph A embed) 5 := by
+    exact E19CriticalTransport.isVertexCritical_of_iso_forward
+      (coreToFinsetBlockIso L C hsub hcard) hcrit
+  have hcritCore : _root_.IsVertexCritical
+      (Order8PositiveCriticalCoreInstantiation.coreIntersectionGraph A embed) 5 := by
+    exact hcritCore0
+  exact Order8PositiveVertexCriticalScanInterface.no_embedded_geometry_order8_of_vertexCritical_complementScanCertificate_positive_lower
+    A embed hinj linearCore hcritCore hlargeIdx hcostIdx hsupportIdx
+
+#print axioms false_of_largeFamily_order8_vertexCriticalBlockCore
+
 #print axioms false_of_largeFamily_order8_indexedCriticalCore
 
 end Order8LowcliqueOMAAdapter

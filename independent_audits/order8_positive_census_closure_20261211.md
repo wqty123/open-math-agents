@@ -68,8 +68,10 @@ certificate theorems print only `[propext]`.
     the high-clique case rather than a lowclique case.
 12. `Order8LowcliqueOMAAdapter.lean` canonically reindexes the upstream finset family's large
     blocks, proving the cost-sum and support-union reindexing equations. Upstream may now state
-    linearity, cost and support directly over `L.filter (3≤card)`; only the order-8 indexed
-    critical-core existence input remains graph-side.
+    linearity, cost and support directly over `L.filter (3≤card)`. The strong endpoint
+    `false_of_largeFamily_order8_vertexCriticalBlockCore` now also accepts the critical core as a
+    cardinality-eight finset of blocks with vertex-criticality measured in its own block
+    intersection graph; no indexed graph-side core input remains.
 13. `Order8CriticalCoreExtraction.lean` now transports a cardinality-eight vertex-critical induced
     core of the ambient indexed intersection graph to the `Fin 8` core intersection graph. It also
     combines generic finite critical-subgraph extraction with a cardinality-eight critical-core
