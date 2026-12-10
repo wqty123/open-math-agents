@@ -306,3 +306,57 @@ The proof plan therefore becomes:
 This is a substantially better interface than trying to modify round-robin
 list edge-coloring: it uses the high density of the cocktail-party residual
 rather than exact cyclic alignment.
+
+
+## 10. Computational breakthrough: strong six-color absorption
+
+A direct CP-SAT experiment now gives a much stronger and simpler target than
+the original minimum-hit b-matching formulation.
+
+For every one of the 4,611 dominant five-triple star rows for which the quick
+solver found a proper six-coloring of the block-intersection graph, there is a
+set of six color-indexed pair-edge matchings such that:
+
+- matching edges in color `c` avoid the support of all large blocks of color
+  `c`;
+- each color class is a matching;
+- distinct colors use disjoint pair edges;
+- after removing all chosen pair edges, **every vertex has residual degree at
+  most 6**.
+
+Exact scan:
+
+```text
+dominant star rows:       4613
+large-block 6-coloring:   4611 found, 2 impossible/exceptional
+target residual <= 6:     4611/4611 CP-SAT OPTIMAL
+```
+
+Because `k=6` and `6+6=12 < 13`, this is stronger than the MAF degree bound.
+In particular there are no saturated vertices at all, so the Fournier forest
+condition is vacuous.  Thus the entire dominant core13 case reduces to one
+compact structural statement:
+
+```text
+Core13 strong absorption conjecture/lemma.
+For six petal triples plus five linear transversal triples, if the large-block
+intersection graph is properly six-colored, then the uncovered pair graph
+contains six disjoint color-avoiding matchings whose union lowers every vertex
+degree to at most six.
+```
+
+The two exceptional rows genuinely have no quick/backtracking six-coloring of
+the large-block intersection graph.  Both have a proper seven-coloring, and in
+both cases CP-SAT finds seven color-avoiding pair matchings with residual
+maximum degree at most six (stronger than the required `13-7=6`, exactly tight
+in one vertex for one row but without a forest obstruction in the sampled
+witness).  Hence the small exceptional subclass may be handled by a k=7
+variant of the same absorption lemma.
+
+This experiment does not itself constitute a proof, but it changes the proof
+target materially.  We no longer need a delicate saturated-set forest repair or
+minimum-hit allocation.  We need a dense-graph matching decomposition theorem:
+six/seven disjoint matchings that collectively cover at least `d(v)-6`
+incidences at each vertex.  The cocktail-party residual is dense enough that
+such a theorem may follow from repeated matching extraction plus the
+replication/color-support correlation.
