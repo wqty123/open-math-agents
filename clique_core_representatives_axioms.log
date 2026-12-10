@@ -1,2 +1,3 @@
-'E19CliqueCoreRepresentatives.core_cost_support_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CliqueCoreRepresentatives.core_incTypes_match_img' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19CliqueCoreRepresentatives.core_matches_padding_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CliqueCoreRepresentatives.core_cost_support_viable' depends on axioms: [propext, Classical.choice, Quot.sound]

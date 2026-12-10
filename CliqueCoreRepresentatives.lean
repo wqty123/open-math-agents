@@ -68,6 +68,117 @@ def designOf : ℕ → List ℕ
 def designFinset (ty : ℕ) : Finset (Finset (Fin 6)) :=
   ((designOf ty).map maskToFinset6).toFinset
 
+def canonical6 : List ℕ := [0,1,2,3,4,5]
+
+theorem lt6_of_mem_canonical6 {x : ℕ} (hx : x ∈ canonical6) : x < 6 := by
+  simp [canonical6] at hx
+  omega
+
+def finOfLt6 (x : ℕ) (hx : x < 6) : Fin 6 := ⟨x, hx⟩
+
+theorem memCanonical6Lt6 : ∀ x ∈ canonical6, x < 6 := by
+  intro x hx
+  exact lt6_of_mem_canonical6 hx
+
+theorem memLt6_of_perm (perm : List ℕ) (h : List.Perm perm canonical6) :
+    ∀ x ∈ perm, x < 6 := by
+  intro x hx
+  exact lt6_of_mem_canonical6 ((h.mem_iff).mp hx)
+
+/-- Convert a list permutation of `canonical6` into the corresponding list of `Fin 6` entries. -/
+abbrev finPermList (perm : List ℕ) (h : List.Perm perm canonical6) : List (Fin 6) :=
+  perm.pmap finOfLt6 (memLt6_of_perm perm h)
+
+theorem finPermList_canonical6 :
+    finPermList canonical6 (List.Perm.refl canonical6) = List.finRange 6 := by
+  decide
+
+theorem finPermList_perm_finRange (perm : List ℕ) (h : List.Perm perm canonical6) :
+    List.Perm (finPermList perm h) (List.finRange 6) := by
+  have hp : List.Perm
+      (perm.pmap finOfLt6 (memLt6_of_perm perm h))
+      (canonical6.pmap finOfLt6 memCanonical6Lt6) :=
+    List.Perm.pmap finOfLt6 h
+  have hc : canonical6.pmap finOfLt6 memCanonical6Lt6 = List.finRange 6 := by
+    decide
+  simpa [finPermList, hc] using hp
+
+theorem finPermList_nodup (perm : List ℕ) (h : List.Perm perm canonical6) :
+    (finPermList perm h).Nodup := by
+  exact (List.Perm.nodup_iff (finPermList_perm_finRange perm h)).mpr (List.nodup_finRange 6)
+
+theorem finPermList_forall_mem (perm : List ℕ) (h : List.Perm perm canonical6) :
+    ∀ x : Fin 6, x ∈ finPermList perm h := by
+  intro x
+  rw [List.Perm.mem_iff (finPermList_perm_finRange perm h)]
+  exact List.mem_finRange x
+
+theorem finPermList_length (perm : List ℕ) (h : List.Perm perm canonical6) :
+    (finPermList perm h).length = 6 := by
+  have hl := List.Perm.length_eq (finPermList_perm_finRange perm h)
+  simpa using hl
+
+/-- The genuine `Fin 6` equivalence encoded by a natural-list permutation.  Entry `i` of the
+input list is the image of `i`; see the application lemma below. -/
+def equivOfNatPerm (perm : List ℕ) (h : List.Perm perm canonical6) : Fin 6 ≃ Fin 6 :=
+  (finCongr (finPermList_length perm h)).symm.trans
+    (List.Nodup.getEquivOfForallMemList _ (finPermList_nodup perm h)
+      (finPermList_forall_mem perm h))
+
+/-- Raw equivalence indexed by the converted list itself.  Its length is6 by
+`finPermList_length`; keeping this type avoids dependent casts in the alignment lemma. -/
+def equivOfNatPermRaw (perm : List ℕ) (h : List.Perm perm canonical6) :
+    Fin (finPermList perm h).length ≃ Fin 6 :=
+  List.Nodup.getEquivOfForallMemList _ (finPermList_nodup perm h)
+    (finPermList_forall_mem perm h)
+
+/-- Semantic alignment: the `i`th entry of the natural permutation is the image of the
+corresponding raw index. -/
+theorem equivOfNatPermRaw_apply_val (perm : List ℕ) (h : List.Perm perm canonical6)
+    (i : Fin (finPermList perm h).length) :
+    ((equivOfNatPermRaw perm h i) : ℕ) = perm.getD i.1 0 := by
+  have hi : i.1 < perm.length := by
+    have hi0 := i.2
+    simpa [finPermList] using hi0
+  unfold equivOfNatPermRaw
+  rw [List.Nodup.getEquivOfForallMemList_apply]
+  unfold finPermList
+  rw [List.get_eq_getElem]
+  rw [List.getElem_pmap]
+  rw [List.getD_eq_getElem perm 0 hi]
+  rfl
+
+
+
+/-- Forward input→canonical permutation lists.  These are inverse-position permutations of
+the canonical-order arrangements in `corePerm`. -/
+def coreForwardPerm : ℕ → List ℕ
+  | 0 => [0,2,3,1,4,5]
+  | 1 => [0,1,2,3,4,5]
+  | 2 => [2,4,0,1,5,3]
+  | 3 => [5,4,3,0,1,2]
+  | 4 => [5,1,2,3,0,4]
+  | 5 => [0,2,5,4,3,1]
+  | 6 => [0,2,4,5,3,1]
+  | 7 => [2,0,1,3,4,5]
+  | 8 => [0,2,3,1,4,5]
+  | 9 => [0,2,3,1,4,5]
+  | 10 => [1,2,3,4,5,0]
+  | 11 => [1,2,3,5,0,4]
+  | 12 => [1,5,2,0,4,3]
+  | 13 => [0,1,2,3,4,5]
+  | 14 => [1,2,3,4,5,0]
+  | _ => [0,1,2,3,4,5]
+
+theorem coreForwardPerm_is_perm (ci : Fin 15) : List.Perm (coreForwardPerm ci.1) canonical6 := by
+  fin_cases ci <;> decide
+
+def coreInputToCanonicalEquiv (ci : Fin 15) : Fin 6 ≃ Fin 6 :=
+  equivOfNatPerm (coreForwardPerm ci.1) (coreForwardPerm_is_perm ci)
+
+def img (e : Fin 6 ≃ Fin 6) (W : Finset (Finset (Fin 6))) : Finset (Finset (Fin 6)) :=
+  W.image (Finset.map e.toEmbedding)
+
 def coreMask : ℕ → ℕ → ℕ
   | 0, i => match i with
     | 0 => 7
@@ -294,6 +405,12 @@ theorem core_incTypes_match (ci : Fin 15) :
     permuteTypesPos (corePerm ci.1) (coreBlocks ci) = designFinset (coreTy ci.1) := by
   fin_cases ci <;> decide
 
+/-- Standard census-interface form of the same incidence-type alignment: a genuine `Fin 6`
+equivalence transports input incidence types exactly onto the canonical representative design. -/
+theorem core_incTypes_match_img (ci : Fin 15) :
+    img (coreInputToCanonicalEquiv ci) (incTypes (coreBlocks ci)) = designFinset (coreTy ci.1) := by
+  fin_cases ci <;> decide
+
 /-- Exact private-padding alignment for all fifteen cores. -/
 theorem core_private_padding_match (ci : Fin 15) :
     actPad (privateCountList (coreBlocks ci)) (corePerm ci.1) = coreRepPad ci.1 := by
@@ -330,7 +447,7 @@ def CoreMatchesPaddingRep (ci : Fin 15) : Prop :=
   (∀ i j : Fin 6, i ≠ j → ((coreBlocks ci i) ∩ (coreBlocks ci j)).card ≤ 1) ∧
   (∀ i j : Fin 6, i ≠ j → ((coreBlocks ci i) ∩ (coreBlocks ci j)).Nonempty) ∧
   (∀ i : Fin 6, 3 ≤ (coreBlocks ci i).card ∧ (coreBlocks ci i).card ≤ 5) ∧
-  permuteTypesPos (corePerm ci.1) (coreBlocks ci) = designFinset (coreTy ci.1) ∧
+  img (coreInputToCanonicalEquiv ci) (incTypes (coreBlocks ci)) = designFinset (coreTy ci.1) ∧
   actPad (privateCountList (coreBlocks ci)) (corePerm ci.1) = coreRepPad ci.1 ∧
   (repsOf (coreTy ci.1)).getD (coreRepIndex ci.1) [] = coreRepPad ci.1 ∧
   coreRepPad ci.1 ∈ repsOf (coreTy ci.1)
