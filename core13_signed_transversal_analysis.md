@@ -22,6 +22,39 @@ A direct consequence is the support split:
 - in support13, extensions add no new support, so the entire problem is internal to the signed
   transversal model.
 
+
+### Exact cost scope
+
+The residual cost cap11 is not an extra heuristic.  Core13 consists of six triples, hence its
+core cost is exactly `6( binom(3,2)-1 )=12`.  The reduced terminal leaf has total large-block
+cost at most23, so every extension family satisfies
+
+```text
+sum (binom(|B|,2)-1) ≤ 23-12 = 11.
+```
+
+Thus the signed enumeration below is exactly the terminal cost scope, assuming that global cost
+hypothesis.
+
+### Signed compatibility correspondence
+
+The signed model is semantically exact, not merely a coding convenience.  Each outer vertex is
+uniquely determined by its petal coordinate and sign.  For two signed transversals:
+
+- a shared vertex is precisely a coordinate where both blocks are defined with the same sign;
+- distinct agreement coordinates give distinct shared vertices.
+
+Therefore
+
+```text
+|A∩B| = # { coordinates i : A and B are both defined at i with the same sign }.
+```
+
+In particular linear compatibility `(A∩B).card≤1` is exactly the condition that the two signed
+vectors have at most one same-sign agreement.  This equivalence is not yet kernelized in Lean;
+the current prototype proves only the representation half (center avoidance and petal
+transversality).
+
 ## 2. Candidate counts
 
 The signed model reproduces the candidate counts exactly:
@@ -90,6 +123,41 @@ has only26 keys.  The leading ones are:
 The full raw output is `/tmp/star5_degdist.txt` locally.  This coordinate census ignores signs and
 vertex-level split, so it is only a first invariant layer; it is not enough for isomorphism
 classification.
+
+## 4a. Canonical certificate-row census
+
+Decoding `core13.satbin` reproduces exactly6,375 canonical prefix-closed nodes.  Since the core
+already has support13, **all** nodes are support-valid.  The depth/composition distribution is:
+
+```text
+depth: 0→1, 1→3, 2→23, 3→121, 4→1614, 5→4613
+
+composition (triples,quads,quints):
+(5,0,0) 4613   (4,0,0) 420    (3,0,0) 39
+(3,1,0) 1194   (2,0,0) 7      (2,1,0) 82
+(1,0,0) 1      (1,0,1) 4      (1,1,0) 6
+(0,0,0) 1      (0,0,1) 1      (0,1,0) 1
+(0,2,0) 6
+```
+
+The dominant canonical rows are indeed five-triple extensions.  Their sorted coordinate-degree
+census still has only26 keys; the largest are:
+
+```text
+433221 1269   333222 790   432222 521   333321 490
+433320 269    443211 223   433311 192   442221 182
+```
+
+The certificate verifier also confirms all6,375 rows use library/type0 terminal witnesses and no
+direct fallback witness:
+
+```text
+nodes6375 supportvalid6375 lib6375 fallback0
+```
+
+This means the canonical/certificate layer is already automorphism-compressed.  The further
+opportunity is to group these rows by coordinate/sign invariants and prove uniform witnesses per
+invariant class, rather than enlarge enumeration.
 
 ## 5. Mathematical significance
 
