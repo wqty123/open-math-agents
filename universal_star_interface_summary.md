@@ -109,6 +109,9 @@ PBD6ExactTypeAlignment.lean
   → exact node indices [15,19,68,85,249,323,361,383,557,591]
     align in order with padding `designOf 0..9`
 
+IncidenceDegreeTransport.lean
+  → incident-type counts transport exactly through the census relabeling
+
 PaddingClassification.lean
   → reflected semantic orbit classification of viable private padding
 ```
