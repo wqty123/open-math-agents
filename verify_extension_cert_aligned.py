@@ -1,6 +1,7 @@
 import json,itertools,sys
 bad=[];tot=0;cores=0
-for ln,line in enumerate(open('/tmp/extension_cert_aligned.jsonl'),1):
+fn=sys.argv[1] if len(sys.argv)>1 else '/tmp/extension_cert_aligned.jsonl'
+for ln,line in enumerate(open(fn),1):
  w=json.loads(line);cores+=1;n=w['n'];caps=w['caps'];key=list(map(int,w['key'].split()))
  if w.get('coreblocks')!=key:bad.append((ln,'coreblocks_key_mismatch'))
  # reconstruct witness-label blocks from clique cover/private padding
