@@ -81,6 +81,25 @@ types have one articulation point.  This is an important semantic check: closed 
 optional in the general factor-critical ear decomposition.  After allowing triangle-free closed
 ears of length≥5, reproduction is exact.
 
+## Edge-count correction and Mathlib checkpoint
+
+Do not describe edge counts11–26 as merely geometric.  They are the distribution of the abstract
+connected exactcritical complement census itself; for example `C11` is triangle-free
+factor-critical and hence an exactcritical complement.  The geometric positive rows are much more
+concentrated, but row-level and unlabeled-type counts must be kept separate.
+
+A useful formalization checkpoint is `FactorCriticalInterface.lean`.  Current Mathlib already
+contains `SimpleGraph.tutte` and the perfect-matching API; the interface file compiles cleanly and
+defines:
+
+```lean
+def IsFactorCritical (G : SimpleGraph V) : Prop :=
+  ∀ v : V, ∃ M : ((⊤ : G.Subgraph).deleteVerts {v}).coe.Subgraph, M.IsPerfectMatching
+```
+
+Thus one major piece of matching machinery is already kernelized.  Missing are the finite
+critical-cover argument excluding Tutte violators and the odd-ear decomposition theorem itself.
+
 ## Kernel-checkability consequence
 
 This is a major structural improvement, but not yet a complete kernel solution:
