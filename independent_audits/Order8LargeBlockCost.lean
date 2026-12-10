@@ -60,6 +60,50 @@ theorem block_card_le_five_of_cost23
 #print axioms block_card_le_five_of_cost23
 
 
+
+/-- Ambient form: if eight distinct large core blocks embed in an ambient large-block family
+whose total true pair-cost is at most 23, then every ambient block has size at most five. -/
+theorem ambient_block_card_le_five_of_cost23
+    {α : Type*} [DecidableEq α] {m : Nat}
+    (A : Fin m → Finset α) (embed : Fin 8 → Fin m)
+    (hinj : Function.Injective embed)
+    (hlarge : ∀ j : Fin m, 3 ≤ (A j).card)
+    (hbudget : (∑ j : Fin m, actualPairCost ((A j).card)) ≤ 23)
+    (k : Fin m) : (A k).card ≤ 5 := by
+  by_contra hnot
+  have h6 : 6 ≤ (A k).card := by omega
+  have hkcost : 14 ≤ actualPairCost ((A k).card) :=
+    fourteen_le_actualPairCost_of_six_le h6
+  have hpoint : ∀ j : Fin m,
+      2 + (if j = k then 12 else 0) ≤ actualPairCost ((A j).card) := by
+    intro j
+    by_cases hjk : j = k
+    · subst j
+      simpa using hkcost
+    · simp [hjk]
+      exact two_le_actualPairCost_of_three_le (hlarge j)
+  have hsumle : (∑ j : Fin m, (2 + (if j = k then 12 else 0))) ≤
+      ∑ j : Fin m, actualPairCost ((A j).card) := by
+    apply Finset.sum_le_sum
+    intro j hj
+    exact hpoint j
+  have hsplit : (∑ j : Fin m, (2 + (if j = k then 12 else 0))) =
+      2 * m + 12 := by
+    rw [Finset.sum_add_distrib]
+    have hone : (∑ j : Fin m, if j = k then 12 else 0) = 12 := by simp
+    have htwo : (∑ _j : Fin m, 2) = m * 2 := by simp
+    rw [htwo, hone]
+    omega
+  have hm8 : 8 ≤ m := by
+    have hle : Fintype.card (Fin 8) ≤ Fintype.card (Fin m) :=
+      Fintype.card_le_of_injective embed hinj
+    simp at hle
+    exact hle
+  omega
+
+#print axioms ambient_block_card_le_five_of_cost23
+
+
 /-- The exact reduction needed before using the executable truncated-cost geometric filter:
 true pair-cost budget 23 over eight large blocks yields both the size range `3..5` and the
 truncated-cost budget. -/
