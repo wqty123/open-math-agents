@@ -94,3 +94,23 @@ include `chromatic index of group divisible designs`, `partial parallel classes`
 `resolvable/nearly resolvable GDDs`.  Initial searches found definitions and STS configuration
 results, but no general exact theorem for arbitrary type-`2^z` 3-GDDs.  This remains a promising
 targeted literature audit rather than evidence of a shortcut.
+
+### Resolvability numerics
+
+The type-`2^z` transversal GDD has replication number `z−1` and block count
+
+```text
+2z(z−1)/3
+```
+
+when integrality conditions permit it.  Full parallel classes exist only if `3 | 2z`; hence the
+minimum possible chromatic index is:
+
+- `z−1` only in the fully resolvable/divisible case;
+- otherwise at least `z`.
+
+The fresh non-star palette has `z+1` colors, so the slack above the absolute minimum is only one
+or two depending on divisibility.  This makes the full-STS core a near-resolvability problem for
+3-GDDs of type `2^z`, not a loose edge-coloring problem.  It also explains why direct Reed-type
+bounds are attractive: even the ideal Reed bound would give approximately `2z−2`, safely below
+`2z+1`, but current exact graph-coloring theorems do not cover this class.
