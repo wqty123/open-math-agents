@@ -412,3 +412,18 @@ the exact-five r2 lane:
 This matches the sound constructive logic audited in R1's solver.  The remaining trusted step is a
 semantic soundness theorem transporting this computational checker into `ExactFivePairCertificateGlue`,
 plus row identity/completeness for the input large-block list.
+
+## Full exact-five r2 payload audit
+
+R1's `r2_exact5_certificates.txt` contains 35,214 rows.  Independent Python revalidation here checked
+all rows against the deterministic `pairMasks 13` order: large-block shape/linearity, lengths,
+palettes, large properness, pair properness, and mixed endpoint avoidance.  Result: **35,214/35,214
+valid, 0 bad**.  R1's `ExactFiveCertificateCompute.lean` sha256
+`2c3ed816d87df6ecf0046e87f8c9e8eabd395b5ba1b4fcbedd8c09caf711cc36` independently compiles rc0 and is
+semantically the parameterized version of the same checker as `ExactFivePairCertificateCompute.lean`.
+
+Boundary: these payloads are valid certificate data, but not yet trusted proofs.  Missing pieces are
+semantic soundness into `ExactFivePairCertificateGlue`, row identity/completeness, and a compact
+kernel representation.  Exact-fiveness itself need not be certified for the sharpened endpoint; a
+proper five-coloring is sufficient, while the external row-classification determines which rows are in
+the r2 exact-five lane.
