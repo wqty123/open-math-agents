@@ -39,6 +39,22 @@ A proposed compact certificate row is:
 
 Properness should be checked as “every color class is a matching”; splitness is pointwise Low/High.
 
+## Current sharpened architecture (latest)
+
+- `FiniteH4SupportSplitSharpened.lean`: independently audited rc0/three-axiom master split. Support12 goes entirely to Hindman; support13 pairwise-six cores go to highclique; support13 five-colorable peeled cases go to high-pair; non-five-colorable order9/10/11 cases go to lowclique forward completeness.
+- `HighPairSupport13CaseArchitecture.lean`: high-pair endpoint decomposes into an r1 enlarged-Hindman endpoint and an r2 exact-five certificate endpoint; it instantiates both original and sharpened endpoint shapes.
+- `ExactFivePairCertificateGlue.lean`: verified semantic glue from fixed large five-coloring + proper pair-edge thirteen-coloring with mixed endpoint avoidance to the endpoint's subtype proper coloring.
+- `ExactFivePairCertificateCompute.lean`: computational payload checker for exact-five certificates; semantic soundness to the glue is still pending.
+- `SplitCertificateCompute.lean`, `SplitCertificateSoundness.lean`, `TestSplitRowCert215.lean`: row-linked split-certificate format and soundness for the certificate completion family. The 215 lowclique support12 payloads independently `#eval` true here.
+
+## Remaining trusted gaps, in dependency order
+
+1. Highclique exact adapter: the packaged theorem interface matches the master endpoint exactly, but the exact new `E19m/HighcliqueEndpointAdapter.lean` file was unavailable to this audit session. Required final check is only compile plus `#print axioms`; no mathematical mismatch is currently visible.
+2. Support12 Hindman: transport Fin12 certificate completion colorings back to the Fin13 support12 residual family using row identity/order, then apply Hindman one-point extension. Need full coverage of all support12 rows, not only the 215 lowclique rows.
+3. Support13 r1: generalized distinguished-color0 split certificates plus the same transport layer, then enlarged-Hindman extension.
+4. Support13 r2: emit exact-five certificate payloads, prove computational-checker soundness into `ExactFivePairCertificateGlue`, and cover all exact-five r2 rows.
+5. Lowclique forward completeness: kernel/certified execution of pruning and layer generation remains open; implementation-level audits found no hidden ordering/hash-collision gap.
+
 ## Explicit warnings / retracted routes
 
 - Do not use minimal-subcover monotonicity. It is false that `completion(H) ⊆ completion(H0)` for `H0⊆H`; extra large blocks are not lines of the smaller completion.
