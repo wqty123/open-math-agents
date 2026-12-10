@@ -1,3 +1,4 @@
+'E19HighcliqueLegality.legal_step_inputs_of_pair_cost_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19HighcliqueLegality.legal_of_exact_large_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19HighcliqueLegality.legal_step_inputs_of_exact_large_family' depends on axioms: [propext,
  Classical.choice,

@@ -68,6 +68,30 @@ theorem costOfLarge_eq_choose_sub_one {s : ℕ} (h3 : 3 ≤ s) (h5 : s ≤ 5) :
     costOfLarge s = s.choose 2 - 1 := by
   interval_cases s <;> decide
 
+
+/-- Adapter from the standard pair-counting excess cost budget to the step-cost legality
+predicate. -/
+theorem legal_step_inputs_of_pair_cost_budget
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L.filter (fun b => 3 ≤ b.card), 3 ≤ a.card ∧ a.card ≤ 5)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcostpair : ∑ a ∈ L.filter (fun b => 3 ≤ b.card), (a.card.choose 2 - 1) ≤ 23)
+    (W : Finset (Finset (Fin 13)))
+    (hW : W ⊆ L.filter (fun b => 3 ≤ b.card))
+    (B : Finset (Fin 13)) (hB : B ∈ L.filter (fun b => 3 ≤ b.card)) (hBW : B ∉ W) :
+    Legal W B := by
+  have hcoststep : costF (L.filter fun b => 3 ≤ b.card) ≤ 23 := by
+    have heq : costF (L.filter fun b => 3 ≤ b.card) =
+        ∑ a ∈ L.filter (fun b => 3 ≤ b.card), (a.card.choose 2 - 1) := by
+      apply Finset.sum_congr rfl
+      intro a ha
+      exact costOfLarge_eq_choose_sub_one (hsize a ha).1 (hsize a ha).2
+    rw [heq]
+    exact hcostpair
+  exact legal_step_inputs_of_exact_large_family L hsize hlin hcoststep W hW B hB hBW
+
+#print axioms legal_step_inputs_of_pair_cost_budget
+
 #print axioms legal_of_exact_large_family
 #print axioms legal_step_inputs_of_exact_large_family
 
