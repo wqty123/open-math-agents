@@ -1,0 +1,8 @@
+'E19HighcliqueAbstractStates.feasible_insert_of_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19HighcliqueAbstractStates.legalStepProp_abstractStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19HighcliqueAbstractStates.exists_represented_large_family_of_highclique_abstract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19HighcliqueAbstractStates.coverProperColoring_of_highclique_terminal_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
