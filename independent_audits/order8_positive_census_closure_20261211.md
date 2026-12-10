@@ -6,26 +6,26 @@ The order-8 lowclique positive-census chain is closed in this session up to the 
 
 ```lean
 Order8PositiveComplementScanCompositionInterface.
-  no_embedded_geometry_order8_of_vertexCritical_complementScan_positive_lower
+  no_embedded_geometry_order8_of_vertexCritical_complementScanCertificate_positive_lower
 ```
 
 It proves `False` from only the natural geometric/critical-core inputs:
 
 - an injective embedding `embed : Fin 8 → Fin m`;
 - linear intersections for the eight embedded core blocks;
-- `(coreIntersectionGraph A embed).CliqueFree 6`;
 - `IsVertexCritical (coreIntersectionGraph A embed) 5`;
 - ambient block size lower bound `3 ≤ card`;
 - global true pair-cost budget `≤ 23`;
 - exact ambient support cardinality 12 or 13.
 
-No scalar exceptional-shape chain, no manual scan mask, and no separate complement-degree input remain.
+No scalar exceptional-shape chain, no manual scan mask, no separate complement-degree input, and no separate clique-free input remain. Clique-freeness is derived from vertex-criticality by `cliqueFree_six_of_isVertexCritical_five`.
 
 ## Independently compiled components
 
 All final modules below compiled locally with `lake env lean` and printed only the official axioms
 `[propext, Classical.choice, Quot.sound]` unless noted otherwise:
 
+- `Order8PositiveVertexCriticalScanInterface.lean` (strongest final interface)
 - `Order8PositiveComplementScanCompositionInterface.lean`
 - `Order8GraphMaskRepresentation.lean`
 - `Order8PositiveComplementScanInterface.lean`

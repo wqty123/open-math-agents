@@ -48,6 +48,25 @@ theorem exact_six_of_isVertexCritical_five (G : SimpleGraph (Fin 8))
     G.Colorable 6 ∧ ¬ G.Colorable 5 :=
   ⟨colorable_six_of_isVertexCritical_five G hcrit,hcrit.1⟩
 
+
+/-- A five-vertex-critical graph on eight vertices has no six-clique: deleting any vertex
+outside such a clique would still leave a non-five-colorable clique. -/
+theorem cliqueFree_six_of_isVertexCritical_five (G : SimpleGraph (Fin 8))
+    (hcrit : IsVertexCritical G 5) : G.CliqueFree 6 := by
+  intro s hs
+  have hlt : s.card < (Finset.univ : Finset (Fin 8)).card := by
+    simp [hs.card_eq]
+  obtain ⟨v, _hvuniv, hvnot⟩ := Finset.exists_mem_notMem_of_card_lt_card hlt
+  have hcf : (G.induce {w | w ≠ v}).CliqueFree 6 :=
+    (hcrit.2 v).cliqueFree (by decide : 5 < 6)
+  have hcfon := (SimpleGraph.cliqueFree_induce_iff G {w | w ≠ v} 6).mp hcf
+  have hsub : ↑s ⊆ ({w | w ≠ v} : Set (Fin 8)) := by
+    intro x hx
+    exact fun hxv => hvnot (hxv ▸ hx)
+  exact hcfon hsub hs
+
+#print axioms cliqueFree_six_of_isVertexCritical_five
+
 /-- Minimum degree at least five on eight vertices implies maximum degree at most two
 in the complement. -/
 theorem complement_degree_le_two_of_min_degree_five (G : SimpleGraph (Fin 8))
