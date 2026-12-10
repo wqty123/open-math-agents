@@ -4,9 +4,9 @@
 
 Any full configuration whose large-block intersection graph is not 5-colorable contains an
 induced vertex-critical subgraph of chromatic number at least6: repeatedly delete vertices whose
-deletion does not reduce the chromatic number.  In the present arithmetic range the critical
-core has chromatic number exactly6; higher chromatic cases are excluded separately by cost/order
-arithmetic.
+deletion does not reduce the chromatic number.  The critical core automatically has chromatic number exactly6: it is not
+5-colorable, but deleting any vertex leaves a5-colorable graph, and reinserting that vertex with
+one fresh sixth color gives a6-coloring.
 
 Pair-edge blocks are not needed in this core: a coloring of all blocks restricts to a proper
 coloring of the large-block intersection graph, so large-block non5colorability already implies
