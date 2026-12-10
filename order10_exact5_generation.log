@@ -1,0 +1,27 @@
+e0 states 1 full 0 crit 0
+e1 states 1 full 0 crit 0
+e2 states 1 full 0 crit 0
+e3 states 3 full 0 crit 0
+e4 states 5 full 0 crit 0
+e5 states 12 full 0 crit 0
+e6 states 29 full 0 crit 0
+e7 states 76 full 0 crit 0
+e8 states 216 full 0 crit 0
+e9 states 666 full 94 crit 0
+e10 states 1937 full 602 crit 0
+e11 states 5204 full 2445 crit 0
+e12 states 12659 full 7618 crit 0
+e13 states 27657 full 19566 crit 0
+e14 states 54185 full 42812 crit 0
+e15 states 94449 full 80671 crit 4
+e16 states 144763 full 130653 crit 76
+e17 states 192362 full 180466 crit 392
+e18 states 217322 full 209368 crit 867
+e19 states 203380 full 199402 crit 881
+e20 states 152350 full 150972 crit 410
+e21 states 87012 full 86723 crit 71
+e22 states 35225 full 35197 crit 5
+e23 states 9005 full 9005 crit 1
+e24 states 1188 full 1188 crit 0
+e25 states 60 full 60 crit 0
+TOTAL attempts 33767745 viable 22478636 scans 69611575 isotests 55025788 fulltotal 1156842 crittotal 2707
