@@ -1,5 +1,5 @@
 import E19m.AnchoredReachability
-import E19m.MainHighcliqueLegality
+import E19m.HighcliqueLegality
 
 /-!
 Monotonicity interface for anchored legality: a saturation certificate checked for a weaker
@@ -21,7 +21,7 @@ theorem legalStepProp_of_imp {n : ℕ} {ι : Type*}
   intro i W e hstate B hstrong
   exact hweak i W e hstate B (himp W B hstrong)
 
-open E19MainHighcliqueLegality
+open E19HighcliqueLegality
 
 /-- The executable bitstream legality test: size 3–5, pairwise linearity, and the cumulative
 cost bound.  It deliberately omits support queries. -/

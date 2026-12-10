@@ -1,0 +1,4 @@
+'E19AnchoredWitnessSemantics.image_core_union_ext_of_coreInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19AnchoredWitnessSemantics.quickLegalHighclique_image_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
