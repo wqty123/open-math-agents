@@ -1,0 +1,18 @@
+e0 states 1 full 0
+e1 states 1 full 0
+e2 states 1 full 0
+e3 states 3 full 0
+e4 states 5 full 0
+e5 states 11 full 0
+e6 states 27 full 0
+e7 states 68 full 18
+e8 states 149 full 73
+e9 states 276 full 182
+e10 states 414 full 326
+e11 states 492 full 430
+e12 states 459 full 427
+e13 states 307 full 298
+e14 states 136 full 134
+e15 states 35 full 35
+e16 states 6 full 6
+TOTAL attempts 40899 viable 26451 scans 28080 isotests 26665 fulltotal 1929
