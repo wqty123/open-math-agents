@@ -892,3 +892,17 @@ triple of consecutive positive positions `{x,x+1,x+2}` is exactly closed under t
 with the cyclic color of its endpoints, so cyclic-safe large blocks and arithmetic-progression structure are
 natural proof targets.  Sample assignments are not uniformly cyclic after perturbation, so this is not yet a
 theorem, but it gives a precise explanation for why span/boundary ordering is effective.
+
+## Lean static portfolio and negative exact-cyclic result
+
+R1's `Split12StaticGreedyReflective.lean` sha256
+`7fae37186d3ef9f0625b2a9da72f240862e55fec4bdc2c1245c110e8d397fb96` compiles locally rc0.  Its stable span
+ordering, low/high decomposition, mode0–6 priorities, and fixed-rotation mode search match the C++ scanner.
+Independent regression using regenerated static rotations hit `(0,0)`, `(1,1)`, and `(2,0)`; all three full
+`splitPackedPermRowCertificateOK` evaluations returned true.
+
+The exact cyclic-construction hypothesis is negative.  If every pair line is forced to use
+`c=i+j+1 mod 12`, and large blocks may only use reflection-closed/loop-safe colors, then **0/100** sample rows
+are feasible in any residual rotation.  Thus static greedy is only a round-robin-backbone-plus-perturbation
+phenomenon.  Future structural work should target direct span-layer induction/invariants, not reflection closure
+alone.
