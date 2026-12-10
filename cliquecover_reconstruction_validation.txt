@@ -1,0 +1,1 @@
+rows 173 catalogkeys 173 totalvalid 280 hits 280 missrows 0 generatedkeys 149 validdist 0:24 1:70 2:59 4:15 6:4 8:1 hitdist 0:24 1:70 2:59 4:15 6:4 8:1 misses
