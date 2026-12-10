@@ -6,6 +6,27 @@ namespace LowcliqueCost
 block sizes 3,4,5. Equivalently, for total order `n`, cost is `2*n+3*n4+7*n5`. -/
 def cost (n3 n4 n5 : Nat) : Nat := 2*n3 + 5*n4 + 9*n5
 
+
+/-- Arithmetic bridge from the pair-count inequality to the lowclique cost cap.
+Here `pairSum = 3*n3 + 6*n4 + 10*n5` is the sum of `choose(|B|,2)`
+over `m = n3+n4+n5` large blocks.  Subtracting one for each block gives
+`2*n3 + 5*n4 + 9*n5`. -/
+theorem cost_le_of_pair_sum_le {n3 n4 n5 m pairSum : Nat}
+    (hm : m = n3+n4+n5)
+    (hpair : pairSum = 3*n3 + 6*n4 + 10*n5)
+    (hle : pairSum ≤ m + 23) :
+    cost n3 n4 n5 ≤ 23 := by
+  unfold cost
+  omega
+
+/-- The same bridge with `m` and `pairSum` expanded, for direct use after a
+vertex-sum/pair-partition lemma. -/
+theorem cost_le_of_expanded_pair_sum_le {n3 n4 n5 : Nat}
+    (hle : 3*n3 + 6*n4 + 10*n5 ≤ (n3+n4+n5) + 23) :
+    cost n3 n4 n5 ≤ 23 := by
+  unfold cost
+  omega
+
 theorem cost_eq_twice_add (n3 n4 n5 : Nat) :
     cost n3 n4 n5 = 2*(n3+n4+n5) + 3*n4 + 7*n5 := by
   unfold cost
