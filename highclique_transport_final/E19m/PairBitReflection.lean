@@ -179,4 +179,34 @@ theorem pairBitMask_disjoint_zero_iff_linear
 #print axioms pairIndex_inj_on_pairs
 #print axioms pairBitMask_disjoint_zero_iff_linear
 
+/-- `encode` turns union of bit positions into bitwise OR. -/
+theorem encode_union169 (A B : Finset (Fin 169)) :
+    E19AtomicMask.encode (A ∪ B) =
+      E19AtomicMask.encode A ||| E19AtomicMask.encode B := by
+  apply Nat.eq_of_testBit_eq
+  intro j
+  apply Bool.eq_iff_iff.mpr
+  rw [Nat.testBit_or, Bool.or_eq_true, E19AtomicMask.testBit_encode_nat,
+    E19AtomicMask.testBit_encode_nat, E19AtomicMask.testBit_encode_nat]
+  constructor
+  · rintro ⟨i,hi,rfl⟩
+    rw [Finset.mem_union] at hi
+    rcases hi with hi | hi
+    · exact Or.inl ⟨i,hi,rfl⟩
+    · exact Or.inr ⟨i,hi,rfl⟩
+  · rintro (⟨i,hi,rfl⟩ | ⟨i,hi,rfl⟩)
+    · exact ⟨i,Finset.mem_union_left B hi,rfl⟩
+    · exact ⟨i,Finset.mem_union_right A hi,rfl⟩
+
+/-- Adding one block ORs its pair bits into the accumulated covered-pair mask, exactly as the
+bitstream verifier does imperatively. -/
+theorem coveredPairBitMask_insert
+    (W : Finset (Finset (Fin 13))) (B : Finset (Fin 13)) (_hBW : B ∉ W) :
+    coveredPairBitMask (insert B W) = pairBitMask B ||| coveredPairBitMask W := by
+  dsimp [coveredPairBitMask, coveredPairIndexFinset]
+  rw [Finset.biUnion_insert, encode_union169]
+  rfl
+
+#print axioms coveredPairBitMask_insert
+
 end E19PairBitReflection
