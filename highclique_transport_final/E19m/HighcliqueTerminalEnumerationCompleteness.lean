@@ -88,6 +88,38 @@ theorem terminal_anchor_canonical_enumeration_ready
   intro P hP B hB hBP
   exact legalHighclique_of_terminalFeasible_prefix Wc T hfeasc hsupc P hP B hB hBP
 
+
+/-- Canonical terminal certificates are sufficient for all abstract anchored terminal states.
+After pulling an arbitrary anchor back to canonical coordinates, applying the canonical terminal
+theorem, and transporting the colouring forward again, the universal terminal obligation of
+`HighcliqueAbstractStates` remains only on families containing an exact canonical core. -/
+theorem terminalCertificateColoring_abstract_of_canonical
+    (T : ℕ)
+    (hcanonical : ∀ ci : Fin 15, ∀ W : Finset (Finset (Fin 13)),
+      coreCanonicalFamily ci ⊆ W →
+      FeasibleHighcliqueFamily T W →
+      (familySupport W).card = T →
+      TerminalCertificateColoring W)
+    (i : AbstractHighcliqueState T)
+    (hsupport : ((abstractStates T i).biUnion id).card = T) :
+    TerminalCertificateColoring (abstractStates T i) := by
+  let W0 := abstractStates T i
+  have hfeas : FeasibleHighcliqueFamily T W0 := i.2.1
+  obtain ⟨ci,f,hanchor⟩ := i.2.2
+  have hready := terminal_anchor_canonical_enumeration_ready W0 T hfeas hsupport ci f hanchor
+  let Wc := W0.image (Finset.map f.symm.toEmbedding)
+  have hcolc : TerminalCertificateColoring Wc :=
+    hcanonical ci Wc hready.2.2.1 hready.1 hready.2.1
+  have hforward : TerminalCertificateColoring (Wc.image (Finset.map f.toEmbedding)) :=
+    terminalCertificateColoring_image_of_source Wc f hcolc
+  have hround : Wc.image (Finset.map f.toEmbedding) = W0 := by
+    dsimp [Wc]
+    have h := image_map_symm_left W0 f.symm
+    simpa using h
+  rwa [hround] at hforward
+
+#print axioms terminalCertificateColoring_abstract_of_canonical
+
 #print axioms terminal_anchor_canonical_enumeration_ready
 #print axioms legalHighclique_of_terminalFeasible_prefix
 
