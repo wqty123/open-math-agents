@@ -5,7 +5,7 @@
 The order-8 lowclique positive-census chain is closed in this session up to the following theorem:
 
 ```lean
-Order8PositiveComplementScanCompositionInterface.
+Order8PositiveVertexCriticalScanInterface.
   no_embedded_geometry_order8_of_vertexCritical_complementScanCertificate_positive_lower
 ```
 
@@ -64,8 +64,8 @@ certificate theorems print only `[propext]`.
 ## Caveats
 
 - This is not yet the final upstream Erdos19 integration theorem: a caller still must construct the
-  order-8 critical core, prove its `CliqueFree 6` and 5-vertex-critical facts, and provide the ambient
-  geometric linear/budget/support hypotheses.
+  order-8 critical core, prove its 5-vertex-critical fact, and provide the ambient geometric
+  linear/budget/support hypotheses. `CliqueFree 6` is derived internally from vertex-criticality.
 - The handoff copy is a source artifact collection, not a Lake package; consume it by copying the
   files into the formal-conjectures source root or reproducing the import environment.
 - The highclique proofcert lane was structurally audited separately; no semantic flaw was found in
