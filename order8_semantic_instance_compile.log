@@ -1,0 +1,17 @@
+'Order8SemanticReflection.edgeSetOfMask_lor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8SemanticReflection.disjoint_edgeSetOfMask_of_land_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Order8SemanticReflection.chooseLeastUncovered_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8SemanticReflection.fullEdges_xor_testBit_of_lt' depends on axioms: [propext, Quot.sound]
+'Order8SemanticReflection.ctz23_bit_of_lt' depends on axioms: [propext, Quot.sound]
+'Order8SemanticReflection.ctz23_eq_twenty_three_no_low_bits' depends on axioms: [propext, Quot.sound]
+'Order8SemanticReflection.edgeCandLists_entries_lt79' does not depend on any axioms
+'Order8SemanticReflection.memNat_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8SemanticReflection.mem_edgeCandList_iff_edge_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8SemanticReflection.chooseLeastUncovered_reflect_eq_ctz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Order8SemanticReflection.reflectBitState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8SemanticReflection.order8Viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8SemanticReflection.order8Problem' depends on axioms: [propext, Classical.choice, Quot.sound]

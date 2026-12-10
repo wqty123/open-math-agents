@@ -495,6 +495,28 @@ theorem core_reppad_mem_repsOf (ci : Fin 15) :
     coreRepPad ci.1 ∈ repsOf (coreTy ci.1) := by
   fin_cases ci <;> decide
 
+
+/-- Forward coordinate relabeling of a six-bit mask, in the same convention as
+`PaddingClassificationForward.imageMask`: entry `perm[i]` is the new coordinate of old
+block label `i`. -/
+def imageMaskFwd (perm : List ℕ) (m : ℕ) : ℕ :=
+  (bit m 0 <<< perm.getD 0 0) ||| (bit m 1 <<< perm.getD 1 0) |||
+  (bit m 2 <<< perm.getD 2 0) ||| (bit m 3 <<< perm.getD 3 0) |||
+  (bit m 4 <<< perm.getD 4 0) ||| (bit m 5 <<< perm.getD 5 0)
+
+/-- Canonical representative form of the geometric padding-orbit target.  Here the orbit
+permutation is a design automorphism inside the canonical frame; it is not the earlier
+input→canonical census permutation.  For the concrete canonical representatives the identity
+automorphism already sends private padding exactly to the tabulated representative row. -/
+theorem core_canonical_padding_witness_target (ci : Fin 15) :
+    ∃ perm rep : List ℕ,
+      List.Perm perm canonical6 ∧
+      List.Perm ((designOf (coreTy ci.1)).map (imageMaskFwd perm)) (designOf (coreTy ci.1)) ∧
+      actPad (privateCountList (coreCanonicalBlocks ci)) perm = rep ∧
+      rep ∈ repsOf (coreTy ci.1) := by
+  refine ⟨canonical6, coreRepPad ci.1, ?_, ?_, ?_, ?_⟩
+  all_goals fin_cases ci <;> decide
+
 def CoreMatchesPaddingRep (ci : Fin 15) : Prop :=
   (∀ i j : Fin 6, i ≠ j → ((coreBlocks ci i) ∩ (coreBlocks ci j)).card ≤ 1) ∧
   (∀ i j : Fin 6, i ≠ j → ((coreBlocks ci i) ∩ (coreBlocks ci j)).Nonempty) ∧

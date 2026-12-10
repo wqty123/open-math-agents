@@ -68,8 +68,11 @@ Status after independent audits in this session.
 1. Complete high-clique proofcert/transport for all fifteen cores; the kernel session owns the
    packed-transform/membership soundness side.  Representative-side validation is now closed.
 2. Order8: connect critical-core structural classification (`C5 join K3`) to the finite graph
-   instance used by extraction.
-3. Order8: reflect the six exceptional search trees semantically back to geometric covers.
+   instance used by extraction; generic tree soundness and the first bitmask semantic-reflection
+   layer now exist, but executable-tree recursion reflection is still open.
+3. Order8: finish recursive executable-tree reflection and viability soundness for the six
+   exceptional search trees.  Pure incidence/cost/support arithmetic glue is now kernelized in
+   `Order8ArithmeticGlue.lean`, but geometric/profile instantiation remains open.
 4. Order8/dense lowclique: package the final contradiction into the completeness reduction.
 
 ## Independent verification status

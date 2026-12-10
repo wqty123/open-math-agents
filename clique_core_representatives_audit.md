@@ -37,3 +37,15 @@ Cost/support values by core:
 |14|3,3,3,3,3,5|19|11|
 
 All key theorem axioms are exactly `[propext, Classical.choice, Quot.sound]`; no `sorry`, `native_decide`, or added axioms.
+
+
+## Padding-orbit target alignment
+
+`core_canonical_padding_witness_target` now packages the representative side in exactly the
+shape of `CoreExactSupport.exists_enumSix_padding_witness`: a design automorphism `perm`, a
+representative row `rep`, exact forward padding transport, and `rep ∈ repsOf ty`.
+
+Direction distinction: `coreForwardPerm` / `corePerm` are input-to-canonical census reindexing
+data.  They are not the design-automorphism orbit witness used inside the canonical padding
+classification.  In the canonical representative frame the identity automorphism already maps
+private padding exactly to the tabulated representative row, which is what the theorem verifies.

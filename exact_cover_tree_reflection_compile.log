@@ -1,0 +1,4 @@
+'ExactCoverTreeReflection.completion_candidate_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.completion_erase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.treeSoundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.no_completion_of_certifiedTree' depends on axioms: [propext, Classical.choice, Quot.sound]

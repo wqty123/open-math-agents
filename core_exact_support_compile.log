@@ -1,0 +1,4 @@
+'E19CoreExactSupport.core_support_reaches_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CoreExactSupport.enumSix_support_reaches_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CoreExactSupport.viable_enumSix_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CoreExactSupport.exists_enumSix_padding_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
