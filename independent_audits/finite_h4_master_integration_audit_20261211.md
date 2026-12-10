@@ -1,0 +1,40 @@
+# Independent audit of `FiniteH4MasterIntegration.lean`
+
+sha256 `5491f52ac739b8578a95bc2bceb1ad86bc3bd9be839a24666a372b58f99f1435`; independently compiled rc0, axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+## Verdict
+
+The master split is structurally sound and the three endpoint propositions are accurately isolated:
+
+1. `HighcliqueExactSupportEndpoint`
+2. `LowcliqueForwardCompletenessEndpoint`
+3. `HighPairColorableEndpoint`
+
+The direct highclique instantiation is valid without criticality: a pairwise-intersecting six-core is sufficient, and all size/cost/support/linearity inputs are derived from exact-H4 geometry.
+
+## Highclique endpoint fit
+
+`HighcliqueExactSupportEndpoint` matches the conclusion of `E19m/ConcreteHighcliqueEndToEnd.coverProperColoring_of_highclique_enumeration` up to argument order and the definitional expansion of `CoverProperColoring`:
+
+```lean
+def CoverProperColoring L :=
+  ∃ c : L → Fin 13, ∀ A B : L, A ≠ B →
+    (A.val ∩ B.val).Nonempty → c A ≠ c B
+```
+
+This is exactly the endpoint conclusion. The geometric inputs are also the same: card-six core, core subset of large blocks, minimum size two, large sizes 3–5, ambient linearity, cost≤23, support equality and lower bound, core linearity, and pairwise intersection.
+
+Therefore once the v9/1209-module closure supplies:
+
+- `states`
+- `hstep : AnchoredInduction.legalStepProp states ...`
+- `hanchors : ∀ ci : Fin 15, ∃ i0, states i0 = coreCanonicalFamily ci`
+- `hterm : ∀ i, 12 ≤ support(states i) → TerminalCertificateColoring (states i)`
+
+the minimal adapter should simply reorder arguments and unfold `CoverProperColoring`. No additional mathematical glue is needed.
+
+## Caveats
+
+- The local checkout's current `E19m/ConcreteHighcliqueEndToEnd.lean` is stale/inconsistent (`E19HighcliqueLegality.Legal` unknown), so the adapter could not be compiled against the 57 local modules here. This does not affect the semantic fit with the corrected interface reported by the kernel session, but final instantiation must compile against the main session's 1209-module closure.
+- `LowcliqueForwardCompletenessEndpoint` is stronger than strictly necessary because it quantifies over every highclique-free non-five-colorable exact-H4 large family, not only those already known to contain order9/10/11 critical cores. Strength is safe for sufficiency but makes the endpoint harder to prove.
+- The master theorem does not reduce the constructive high-pair lane; it correctly leaves it as a named endpoint.
