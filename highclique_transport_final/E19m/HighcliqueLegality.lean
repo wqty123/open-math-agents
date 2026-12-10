@@ -1,98 +1,107 @@
-import Mathlib
+import E19m.SupportReachability
 
 /-!
-Concrete legality predicate for anchored highclique extension enumeration.
-
-The key monotone invariants are block size, pairwise linearity, and the cumulative excess-cost
-budget.  Support is deliberately **not** part of one-step legality: support is a terminal
-selection condition and is not monotone in the required prefix form.
+Concrete highclique extension legality and its soundness on prefixes of a feasible large
+family.  This is the mathematical justification for the cost/support pruning used by the
+anchored enumeration certificates.
 -/
 
 namespace E19HighcliqueLegality
 
 open Finset
+open E19SupportReachability
 
-/-- Cost contribution of a large block of size `3/4/5`. -/
-def costOfLarge : ℕ → ℕ
-  | 3 => 2
-  | 4 => 5
-  | _ => 9
+def familyCost (W : Finset (Finset (Fin 13))) : ℕ :=
+  ∑ a ∈ W, excessCost a
 
-def costF (W : Finset (Finset (Fin 13))) : ℕ :=
-  ∑ U ∈ W, costOfLarge U.card
+def familySupport (W : Finset (Finset (Fin 13))) : Finset (Fin 13) :=
+  W.biUnion id
 
-/-- One-step anchored-extension legality.  These conditions are exactly the monotone invariants
-inherited by every prefix of a linear exact large-block family. -/
-def Legal (W : Finset (Finset (Fin 13))) (B : Finset (Fin 13)) : Prop :=
+/-- Legality of adding one large block in the exact-support anchored enumeration. -/
+def LegalHighclique (T : ℕ) (W : Finset (Finset (Fin 13))) (B : Finset (Fin 13)) : Prop :=
   3 ≤ B.card ∧ B.card ≤ 5 ∧
-    (∀ U ∈ W, (B ∩ U).card ≤ 1) ∧
-    costF W + costOfLarge B.card ≤ 23
+  (∀ U ∈ W, (B ∩ U).card ≤ 1) ∧
+  familyCost (insert B W) ≤ 23 ∧
+  (familySupport (insert B W)).card ≤ T ∧
+  T ≤ (familySupport (insert B W)).card +
+    3 * ((23 - familyCost (insert B W)) / 2)
 
-/-- Every nonmember block of a valid large family is a legal addition to every prefix of that
-family.  This is the concrete instantiation needed for `reach_large_family`'s `hlegal`. -/
-theorem legal_of_exact_large_family
-    (Hlarge : Finset (Finset (Fin 13)))
-    (hsize : ∀ A ∈ Hlarge, 3 ≤ A.card ∧ A.card ≤ 5)
-    (hlin : ∀ A ∈ Hlarge, ∀ B ∈ Hlarge, A ≠ B → (A ∩ B).card ≤ 1)
-    (hcost : costF Hlarge ≤ 23)
+theorem familySupport_subset_of_subset
+    {W H : Finset (Finset (Fin 13))} (h : W ⊆ H) :
+    familySupport W ⊆ familySupport H := by
+  intro z hz
+  rw [familySupport, Finset.mem_biUnion] at hz
+  rw [familySupport, Finset.mem_biUnion]
+  obtain ⟨B,hB,hzB⟩ := hz
+  exact ⟨B,h hB,hzB⟩
+
+/-- Every still-unused block of a feasible large family is legal against every prefix of that
+family not already containing it.  The important support lower bound is not a heuristic: it is
+forced by the fact that the remaining blocks must complete support `T` within the global cost
+budget. -/
+theorem legalHighclique_of_large_prefix
+    (Hlarge : Finset (Finset (Fin 13))) (T : ℕ)
+    (hsize : ∀ a ∈ Hlarge, 3 ≤ a.card ∧ a.card ≤ 5)
+    (hcost : familyCost Hlarge ≤ 23)
+    (hsupport : (familySupport Hlarge).card = T)
+    (hlinH : ∀ a ∈ Hlarge, ∀ b ∈ Hlarge, a ≠ b → (a ∩ b).card ≤ 1)
     (W : Finset (Finset (Fin 13))) (hW : W ⊆ Hlarge)
-    (B : Finset (Fin 13)) (hB : B ∈ Hlarge) (hBW : B ∉ W) :
-    Legal W B := by
-  refine ⟨(hsize B hB).1, (hsize B hB).2, ?_, ?_⟩
-  · intro U hU
-    exact hlin B hB U (hW hU) (fun hEq => hBW (hEq ▸ hU))
-  · have hsubcost : costF (insert B W) ≤ costF Hlarge := by
-      apply Finset.sum_le_sum_of_subset
-      exact insert_subset hB hW
-    unfold costF at hsubcost hcost ⊢
-    rw [Finset.sum_insert hBW] at hsubcost
+    (B : Finset (Fin 13)) (hBH : B ∈ Hlarge) (hBW : B ∉ W) :
+    LegalHighclique T W B := by
+  classical
+  let W1 := insert B W
+  have hW1sub : W1 ⊆ Hlarge := by
+    intro x hx
+    rw [Finset.mem_insert] at hx
+    rcases hx with rfl | hx
+    · exact hBH
+    · exact hW hx
+  have hsizeB := hsize B hBH
+  have hlin : ∀ U ∈ W, (B ∩ U).card ≤ 1 := by
+    intro U hU
+    have hUH : U ∈ Hlarge := hW hU
+    have hne : B ≠ U := by
+      intro hEq
+      subst U
+      exact hBW hU
+    exact hlinH B hBH U hUH hne
+  have hcostW1 : familyCost W1 ≤ 23 := by
+    have hle : familyCost W1 ≤ familyCost Hlarge := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg hW1sub
+      intro x hxH hxnot
+      exact Nat.zero_le _
+    exact le_trans hle hcost
+  have hsupW1 : (familySupport W1).card ≤ T := by
+    have hsub := familySupport_subset_of_subset hW1sub
+    have hcard := Finset.card_le_card hsub
     omega
-
-/-- The same theorem in the exact argument shape used by the reachability skeleton. -/
-theorem legal_step_inputs_of_exact_large_family
-    (L : Finset (Finset (Fin 13)))
-    (hsize : ∀ a ∈ L.filter (fun b => 3 ≤ b.card), 3 ≤ a.card ∧ a.card ≤ 5)
-    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
-    (hcost : costF (L.filter fun b => 3 ≤ b.card) ≤ 23)
-    (W : Finset (Finset (Fin 13)))
-    (hW : W ⊆ L.filter (fun b => 3 ≤ b.card))
-    (B : Finset (Fin 13)) (hB : B ∈ L.filter (fun b => 3 ≤ b.card)) (hBW : B ∉ W) :
-    Legal W B := by
-  apply legal_of_exact_large_family (L.filter fun b => 3 ≤ b.card)
-      hsize _ hcost W hW B hB hBW
-  intro A hA U hU hne
-  exact hlin A (mem_filter.mp hA).1 U (mem_filter.mp hU).1 hne
-
-/-- Cost written as `choose(size,2)-1` agrees with the step cost on the large-block range. -/
-theorem costOfLarge_eq_choose_sub_one {s : ℕ} (h3 : 3 ≤ s) (h5 : s ≤ 5) :
-    costOfLarge s = s.choose 2 - 1 := by
-  interval_cases s <;> decide
-
-
-/-- Adapter from the standard pair-counting excess cost budget to the step-cost legality
-predicate. -/
-theorem legal_step_inputs_of_pair_cost_budget
-    (L : Finset (Finset (Fin 13)))
-    (hsize : ∀ a ∈ L.filter (fun b => 3 ≤ b.card), 3 ≤ a.card ∧ a.card ≤ 5)
-    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
-    (hcostpair : ∑ a ∈ L.filter (fun b => 3 ≤ b.card), (a.card.choose 2 - 1) ≤ 23)
-    (W : Finset (Finset (Fin 13)))
-    (hW : W ⊆ L.filter (fun b => 3 ≤ b.card))
-    (B : Finset (Fin 13)) (hB : B ∈ L.filter (fun b => 3 ≤ b.card)) (hBW : B ∉ W) :
-    Legal W B := by
-  have hcoststep : costF (L.filter fun b => 3 ≤ b.card) ≤ 23 := by
-    have heq : costF (L.filter fun b => 3 ≤ b.card) =
-        ∑ a ∈ L.filter (fun b => 3 ≤ b.card), (a.card.choose 2 - 1) := by
-      apply Finset.sum_congr rfl
+  have hreach : T ≤ (familySupport W1).card +
+      3 * ((23 - familyCost W1) / 2) := by
+    let add := Hlarge \ W1
+    let remaining := 23 - familyCost W1
+    have hlo : ∀ a ∈ add, 3 ≤ a.card := by
       intro a ha
-      exact costOfLarge_eq_choose_sub_one (hsize a ha).1 (hsize a ha).2
-    rw [heq]
-    exact hcostpair
-  exact legal_step_inputs_of_exact_large_family L hsize hlin hcoststep W hW B hB hBW
+      exact (hsize a (Finset.mem_sdiff.mp ha).1).1
+    have hhi : ∀ a ∈ add, a.card ≤ 5 := by
+      intro a ha
+      exact (hsize a (Finset.mem_sdiff.mp ha).1).2
+    have hsplitcost : (∑ a ∈ add, excessCost a) + familyCost W1 = familyCost Hlarge := by
+      dsimp [add, familyCost]
+      exact Finset.sum_sdiff hW1sub
+    have hcostadd : ∑ a ∈ add, excessCost a ≤ remaining := by
+      dsimp [remaining]
+      omega
+    have hunion : W1 ∪ add = Hlarge := by
+      dsimp [add]
+      exact Finset.union_sdiff_of_subset hW1sub
+    have htotal : ((W1 ∪ add).biUnion id).card = T := by
+      rw [hunion]
+      exact hsupport
+    have h := support_reaches_with_remaining_budget W1 add remaining T hlo hhi hcostadd htotal
+    dsimp [familySupport, remaining] at h ⊢
+    exact h
+  exact ⟨hsizeB.1,hsizeB.2,hlin,hcostW1,hsupW1,hreach⟩
 
-#print axioms legal_step_inputs_of_pair_cost_budget
-
-#print axioms legal_of_exact_large_family
-#print axioms legal_step_inputs_of_exact_large_family
+#print axioms E19HighcliqueLegality.legalHighclique_of_large_prefix
 
 end E19HighcliqueLegality
