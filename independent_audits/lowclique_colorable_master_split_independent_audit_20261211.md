@@ -9,3 +9,7 @@ Audit conclusions:
 - The partner identity is correctly weighted by `card-1`, not by an unweighted replication count.
 - The replication bound uses only `S⊆L`, linearity, coverage, and minimum block size; no critical-core or chromatic assumption is hidden.
 - The artifact does not close the high-pair lane; it isolates it. Remaining work is residual constructive enumeration/coloring for r=0/1/2 local backbones.
+
+## Scale update from R1 STS subclass audit
+
+A later audit shows the high-pair five-colorable lane cannot be closed as a small finite terminal enumeration: already 762,581 labeled STS-derived subfamilies satisfy the full H4 side conditions, with at least 95,142 distinct vertex-isomorphism classes. Therefore residual work should aim at a general constructive coloring theorem (round-robin/Hall/SDR structure), not terminal catalog compression. The report also observes high sampled round-robin hit rates, supporting the constructive direction.

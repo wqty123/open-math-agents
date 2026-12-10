@@ -65,3 +65,64 @@ constructive side, but they do not enumerate or close the present five-colorable
 The support-12 `r=0` examples show that high pair degree itself does not contradict H4 and does
 not make the problem vacuous; those examples are handled there by round-robin certificates despite
 not being five-colorable.
+
+## Decisive scale test: STS(13) subfamilies
+
+A cyclic STS(13) exists with base blocks `{0,1,4}` and `{0,2,7}` developed modulo 13.
+Fix vertex `0` and take the 20 triples avoiding it.  Every subset of `m∈[6,11]` triples gives a
+linear large-block system with:
+
+- support exactly the other 12 vertices, hence the high-pair case `r=0`, `pairDegree_L(0)=12`;
+- cost `2m≤22` and completed family size `78-2m≥56`;
+- large-block count `m∈[6,11]`, block size 3, support 12;
+- the negative Theorem-C-shaped H4 condition automatically, because for triples the required
+  inequality would be `2m+2K≤11`, impossible for `m≥6`, `K≥1`.
+
+Exhaustive evaluation of all 762,926 such subsets found:
+
+| `m` | subsets | 5-colorable large graph | peel-13 core exists | both H4-side valid |
+|---:|---:|---:|---:|---:|
+| 6 | 38,760 | 38,760 | 38,760 | 38,760 |
+| 7 | 77,520 | 77,520 | 77,520 | 77,520 |
+| 8 | 125,970 | 125,970 | 125,970 | 125,970 |
+| 9 | 167,960 | 167,960 | 167,960 | 167,960 |
+| 10 | 184,756 | 184,732 | 184,756 | 184,732 |
+| 11 | 167,960 | 167,639 | 167,960 | 167,639 |
+| total | 762,926 | 762,581 | 762,926 | 762,581 |
+
+Every peeled core also retained a vertex of `S`-pair-degree at least seven, so these are genuine
+five-colorable high-pair H4 instances, not merely geometric approximations.
+
+Canonicalizing the labeled subsets by vertex relabeling (before color filtering) gives:
+
+| `m` | labeled subsets | canonical keys |
+|---:|---:|---:|
+| 6 | 38,760 | 199 |
+| 7 | 77,520 | 925 |
+| 8 | 125,970 | 4,336 |
+| 9 | 167,960 | 15,330 |
+| 10 | 184,756 | 32,499 |
+| 11 | 167,960 | 42,198 |
+| total | 762,926 | 95,487 |
+
+Only 345 labeled subsets are non-5-colorable, so they can account for at most 345 canonical keys.
+Thus there are at least **95,142 distinct vertex-isomorphism classes of five-colorable full-H4
+high-pair instances already inside this one highly symmetric STS(13) subfamily**.
+
+A separate naive labeled fixed-`v` exact-cover prototype for the `r=2` case hit its 20,000,000-node
+cap before finishing; even within those explored nodes it had already counted 19,534,597
+cost/support-valid colorable large-system prefixes/configurations.  This is only a lower-bound scale
+indicator, but it agrees with the STS test.
+
+## Consequence
+
+The five-colorable high-pair lane is **not small and cannot be closed by terminal-style row
+enumeration** without a new structural reduction.  Even a heavily restricted subclass has about
+95k non-isomorphic instances.  The viable direction is a direct constructive coloring theorem —
+most plausibly a round-robin/permutation-plus-Hall theorem — or a reduction showing that these
+instances are impossible for a reason not yet visible.  They cannot simply be enumerated like the
+355 critical/extension terminals.
+
+Preliminary random sampling of these STS subfamilies shows round-robin witnesses are common:
+with only 200 random permutations, 50/50 samples at orders 10 and 11 hit a witness, and 47–48/50
+at orders 6–8.  This supports the constructive round-robin direction rather than exclusion.
