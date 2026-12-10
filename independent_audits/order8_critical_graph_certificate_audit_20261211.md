@@ -125,3 +125,9 @@ The fixed-order 74,547-node pruning tree is semantically sound in design, but no
 - Reimplemented the executable validator in Python: root validation is true.
 - Enumerated all 152,219 max-degree-at-most-two 8-vertex bitmasks externally and simulated the adaptive tree. Outcomes: 9,073 independent-six, 142,474 five-cover, 672 canonical, zero invalid, zero bad leaves.
 - Therefore the logical tree is very likely correct; the observed Lean failure is a nested-constructor kernel/elaboration memory problem, not evidence of a logical false leaf. Single-file kernel validation should not be rerun; use a depth-limited forest or flat/sharded certificate.
+
+## Sharded kernel certificate audit (2026-12-11)
+
+- Independent recompilation spot checks passed rc0 for `Order8ComplementScanLightCommon`, `Order8ComplementScanPrefix`, and the largest sampled shards 11/61/73. Shard theorem axioms were only `[propext]`.
+- External prefix audit parsed all 74 shard leaves and 8 terminal cover leaves. Every shard index 0..73 occurs exactly once, and every reached `(decided,present)` state exactly matches `complementScanShardStates`; there are no missing or mismatched states.
+- Therefore the shard decomposition itself is externally consistent. Remaining formal work is not tree correctness but composition/reflection: aggregate shard theorems, light↔graph bitmask equivalence, and the graph-degree to `degreeMask` bridge.
