@@ -1,0 +1,6 @@
+'E19HighcliqueCanonicalTerminalInterface.terminalCertificateColoring_abstract_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19HighcliqueCanonicalTerminalInterface.terminalCertificateColoring_canonical_of_coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
