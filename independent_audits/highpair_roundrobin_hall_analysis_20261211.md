@@ -74,3 +74,14 @@ Boundary caveat: this file proves only the support package. It does not yet cons
 Updated `LowcliqueOnePointExtension.lean` sha256 `f3a48f8a5c2eaadcd127bfd3c1e12f6ec36fc19bf869b32788980a8c7271a8ad` independently compiled rc0/clean. `exists_coloring_onePointExtension` is semantically sound: every block through `v` is assumed to be a star pair, so the mixed case is forced to meet the residual block at the non-`v` endpoint, where the missing-color hypothesis applies. Star-star injectivity and residual-residual properness cover the other cases.
 
 The constructive gap is now exactly the existence of a residual full-linear-space coloring with an injective missing-color transversal. This artifact does not itself provide that coloring or transversal.
+
+## Literature-derived structural alternative: Hindman split colorings
+
+A relevant structural mechanism in Hindman-style EFL proofs is the *split coloring* one-point extension:
+
+- if a reduced linear space on `w` points has a split coloring, then adding a new point joined only by pair edges preserves a split coloring;
+- consequently, in the exact `r=0` high-pair branch, where the large support is exactly the other twelve vertices and every one of those vertices is incident with a large block, the problem can alternatively be reduced to existence of a split coloring of the residual reduced 12-point linear space.
+
+This is not the same as the missing-color-transversal formulation. It may be more promising because the pair-only point is handled by a uniform color-shifting construction rather than by solving an SDR afterward. The hard computational/contentious part is still existence of split colorings for the relevant reduced 12-point spaces. However exact-H4 cost `≤23`, at most eleven large blocks, block sizes at most five, and peeled-core conditions are far more restrictive than the class of all reduced 12-point linear spaces. A targeted proof or enumeration of split colorings under those constraints may be feasible where the unrestricted census is not.
+
+This observation is informed by the public Hindman/EFL literature; no external proof or certificate is being copied into the formal artifact chain.
