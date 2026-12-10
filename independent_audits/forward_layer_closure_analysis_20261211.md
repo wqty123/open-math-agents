@@ -42,3 +42,14 @@ Once those are kernelized or otherwise certified, the abstract layer-closure ind
 ## Caveat noticed in the exactiso prototype
 
 The prototype does not reject non-five-colorable intermediate states. That is not a completeness bug: such states are only extra work, because any true prefix of a critical core is five-colorable. It does mean the published layer sizes are upper bounds rather than the smallest possible search using all proven invariants.
+
+## Lean relabeling transport now formalized
+
+`GeneratorRelabelingInvariants.lean` independently compiles rc0/clean. It now proves:
+
+- vertex relabeling induces a block-intersection graph isomorphism;
+- five-colorability transport through that isomorphism;
+- linearity, generator cost, replication, state cardinality, and block-intersection degree are invariant;
+- most importantly, `forwardPrefixInvariant_relabelBlocks` transports the entire consolidated `ForwardPrefixInvariant` package through a vertex permutation, assuming only forward invariance of the target composition predicate.
+
+This removes the main semantic transport burden from layer-closure induction. What remains is implementation-specific: exact incidence-isomorphism merge soundness and proof that the extension loop tests every candidate block.

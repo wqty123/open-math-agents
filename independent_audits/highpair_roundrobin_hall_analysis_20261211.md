@@ -34,6 +34,8 @@ In the refined local trichotomy, `r=0` implies `pairDeg(v)=12`, so `v` lies outs
 
 Deleting `v` therefore leaves a complete linear space on the 12 support vertices (large blocks plus pair edges). If that 12-point space has a proper 12-edge-coloring with a system of distinct missing colors at the 12 vertices, then assigning those missing colors to the twelve star edges `v-x` gives a 13-coloring of the full 13-point space. This is exactly a one-point extension / missing-color-SDR problem. Round-robin witnesses are one way to manufacture the transversal.
 
+**Precision correction (following R1's audit):** here “proper 12-edge-coloring” must mean a proper coloring of **all residual blocks** in the 12-point linear space, large blocks and pair blocks alike. It is not enough to edge-color only the residual pair graph: assigning star-edge colors consumes missing colors at their endpoints and can invalidate a previously chosen large-block assignment. The r0 target is therefore residual full-linear-space coloring + injective missing-color transversal. This is distinct from the separate `LowcliqueMissingColor` glue, where a 13-color pair coloring is fixed first and large blocks are then assigned colors missing under that full pair coloring; the two formulations must not be mixed.
+
 This explains why the lane resists small finite terminal enumeration even though the local large-block count is small: the hard object is the colorable extension pattern on a 12-point linear space, not the handful of large blocks alone.
 
 ## Relation to list-edge-coloring
