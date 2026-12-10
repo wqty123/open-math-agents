@@ -5,6 +5,24 @@ a decomposition of the edges of `K6` into cliques of size at least2.  In the cli
 the six indices are the six pairwise-intersecting large blocks and each design block is one
 intersection point.
 
+## Canonical representatives for the labels
+
+The labels refer to the following designs, writing `012` for the triple `{0,1,2}` and `01` for
+the pair `{0,1}`:
+
+```text
+D0  01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+D1  01 02 03 04 05 12 13 14 15 23 24 25 345
+D2  01 02 03 04 05 12 13 14 15 2345
+D3  01 02 03 04 05 12 13 145 234 25 35
+D4  01 02 03 04 05 12345
+D5  01 02 03 045 12 134 15 235 24
+D6  01 02 03 045 123 14 15 24 25 34 35
+D7  01 02 03 045 1234 15 25 35
+D8  01 023 045 124 135 25 34
+D9  012345
+```
+
 ## 1. Reduction by maximum design-block size
 
 Let `r` be the maximum size of a design block.

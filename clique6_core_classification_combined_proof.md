@@ -31,6 +31,24 @@ support = q+Σp_i,
 cost = Σ (binom(d_i+p_i,2)-1).
 ```
 
+## Canonical representatives for the labels
+
+The labels refer to the following designs, writing `012` for the triple `{0,1,2}` and `01` for
+the pair `{0,1}`:
+
+```text
+D0  01 02 03 04 05 12 13 14 15 23 24 25 34 35 45
+D1  01 02 03 04 05 12 13 14 15 23 24 25 345
+D2  01 02 03 04 05 12 13 14 15 2345
+D3  01 02 03 04 05 12 13 145 234 25 35
+D4  01 02 03 04 05 12345
+D5  01 02 03 045 12 134 15 235 24
+D6  01 02 03 045 123 14 15 24 25 34 35
+D7  01 02 03 045 1234 15 25 35
+D8  01 023 045 124 135 25 34
+D9  012345
+```
+
 ## 2. Handwritten classification of PBD(6)
 
 Let `r` be the maximum design-block size.
