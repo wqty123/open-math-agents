@@ -29,6 +29,13 @@
 'E19Order8GeometricProfile.baseline_counts_le_sum_block_cards' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'E19Order8GeometricProfile.sum_padding_cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8GeometricProfile.support_plus_cost_slack_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.support_plus_cost_slack_lower_bound_of_pair_cost_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'E19Order8GeometricProfile.incCost_le23_of_pair_cost_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19Order8GeometricProfile.incCost_incidenceList_le_block_costs' depends on axioms: [propext,
  Classical.choice,

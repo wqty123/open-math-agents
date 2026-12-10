@@ -397,6 +397,131 @@ theorem baseline_counts_le_sum_block_cards
 
 
 
+
+/-- Padding one block beyond its incidence-minimal size costs at least three units of excess
+cost per added vertex.  This is the pointwise form used to bound support gain by cost slack. -/
+theorem block_padding_cost_lower
+    (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
+    (hsize : ∀ i : Fin 8, 3 ≤ (B i).card ∧ (B i).card ≤ 5) (i : Fin 8) :
+    3 * (B i).card + costOf (incidenceAt (pointCliqueCover B) i) ≤
+      costOf (B i).card + 3 * (3 + highExtra (incidenceAt (pointCliqueCover B) i)) := by
+  have hle : incidenceAt (pointCliqueCover B) i ≤ (B i).card := by
+    rw [incidenceAt_pointCliqueCover_eq_shared_card B linear i]
+    exact Finset.card_le_card (Finset.filter_subset _ _)
+  have h3 : 3 ≤ (B i).card := (hsize i).1
+  have h5 : (B i).card ≤ 5 := (hsize i).2
+  have hle5 : incidenceAt (pointCliqueCover B) i ≤ 5 := hle.trans h5
+  unfold costOf highExtra
+  split_ifs <;> omega
+
+/-- Summed padding cost lower bound, with sizes and baseline kept un-subtracted to avoid
+natural-truncation ambiguity. -/
+theorem sum_padding_cost_lower
+    (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
+    (hsize : ∀ i : Fin 8, 3 ≤ (B i).card ∧ (B i).card ≤ 5) :
+    3 * (∑ i : Fin 8, (B i).card) + incCost (incidenceList (pointCliqueCover B)) ≤
+      (∑ i : Fin 8, costOf (B i).card) +
+        3 * (24 + countEq (incidenceList (pointCliqueCover B)) 4 +
+          2 * countEq (incidenceList (pointCliqueCover B)) 5) := by
+  have hpoint (i : Fin 8) := block_padding_cost_lower B linear hsize i
+  have hsum := Finset.sum_le_sum (s := Finset.univ) fun i _hi => hpoint i
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib] at hsum
+  have hleft1 : (∑ i : Fin 8, 3 * (B i).card) = 3 * (∑ i : Fin 8, (B i).card) := by
+    rw [Finset.mul_sum]
+  have hleft2 : (∑ i : Fin 8, costOf (incidenceAt (pointCliqueCover B) i)) =
+      incCost (incidenceList (pointCliqueCover B)) := by
+    rw [incCost, incidenceList]
+    have hmap : ((List.finRange 8).map fun i => incidenceAt (pointCliqueCover B) i).map costOf =
+        (List.finRange 8).map fun i => costOf (incidenceAt (pointCliqueCover B) i) := by
+      rw [List.map_map]
+      rfl
+    rw [hmap, finRange_map_sum_eq_finset_sum]
+  have hright : (∑ i : Fin 8, 3 * (3 + highExtra (incidenceAt (pointCliqueCover B) i))) =
+      3 * (24 + countEq (incidenceList (pointCliqueCover B)) 4 +
+        2 * countEq (incidenceList (pointCliqueCover B)) 5) := by
+    calc
+      (∑ i : Fin 8, 3 * (3 + highExtra (incidenceAt (pointCliqueCover B) i))) =
+          3 * (∑ i : Fin 8, (3 + highExtra (incidenceAt (pointCliqueCover B) i))) := by
+        rw [Finset.mul_sum]
+      _ = 3 * (24 + countEq (incidenceList (pointCliqueCover B)) 4 +
+          2 * countEq (incidenceList (pointCliqueCover B)) 5) := by
+        congr 1
+        have hx := sum_incidence_highExtra_eq_counts (B := B)
+        have h3sum : (∑ _i : Fin 8, 3) = 24 := by simp
+        rw [Finset.sum_add_distrib]
+        omega
+  omega
+
+#print axioms sum_padding_cost_lower
+
+
+/-- Weakened support lower bound including the cost-slack padding capacity.  Unlike the raw
+incidence-minimal support expression, this inequality is a necessary consequence of actual
+support and the block-cost budget: each extra padded vertex costs at least three excess-cost
+units. -/
+theorem support_plus_cost_slack_lower_bound
+    (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
+    (hsize : ∀ i : Fin 8, 3 ≤ (B i).card ∧ (B i).card ≤ 5)
+    (hcost : (∑ i : Fin 8, costOf (B i).card) ≤ 23)
+    (hsupport : 12 ≤ (corePoints B).card) :
+    12 ≤ (pointCliqueCover B).card +
+      (24 + countEq (incidenceList (pointCliqueCover B)) 4 +
+        2 * countEq (incidenceList (pointCliqueCover B)) 5) +
+      (23 - incCost (incidenceList (pointCliqueCover B))) / 3 -
+      (incidenceList (pointCliqueCover B)).sum := by
+  let xs := incidenceList (pointCliqueCover B)
+  let q := (pointCliqueCover B).card
+  let x := xs.sum
+  let base := 24 + countEq xs 4 + 2 * countEq xs 5
+  let ci := incCost xs
+  let sumB := ∑ i : Fin 8, (B i).card
+  let slack := (23 - ci) / 3
+  have hbase_le : base ≤ sumB := by
+    dsimp [base, sumB, xs]
+    exact baseline_counts_le_sum_block_cards B linear hsize
+  have hxbnd : ∀ y ∈ xs, y ≤ 5 := by
+    intro y hy
+    dsimp [xs] at hy
+    rw [incidenceList, List.mem_map] at hy
+    obtain ⟨i, -, rfl⟩ := hy
+    have hle : incidenceAt (pointCliqueCover B) i ≤ (B i).card := by
+      rw [incidenceAt_pointCliqueCover_eq_shared_card B linear i]
+      exact Finset.card_le_card (Finset.filter_subset _ _)
+    exact hle.trans (hsize i).2
+  have hxlebase : x ≤ base := by
+    dsimp [x, base]
+    have hlen : xs.length = 8 := by simp [xs, incidenceList]
+    have hb := E19Order8ArithmeticGlue.sum_le_profile_bound_expanded xs hxbnd
+    omega
+  have hcostpad := sum_padding_cost_lower B linear hsize
+  have hcinc : 3 * sumB + ci ≤ 23 + 3 * base := by
+    dsimp [sumB, ci, base, xs] at hcostpad ⊢
+    omega
+  have hdiffmul : 3 * (sumB - base) ≤ 23 - ci := by
+    omega
+  have hdiffdiv : sumB - base ≤ slack := by
+    dsimp [slack]
+    apply (Nat.le_div_iff_mul_le (k := 3) (x := sumB - base) (y := 23 - ci) (by decide)).mpr
+    rw [Nat.mul_comm]
+    exact hdiffmul
+  have hsumUpper : sumB ≤ base + slack := by
+    omega
+  have hsupEq := corePoints_card_eq_cover_add_sizes_sub_incidence B linear
+  change (corePoints B).card = q + sumB - x at hsupEq
+  have hxlesumB : x ≤ sumB := le_trans hxlebase hbase_le
+  have hxqsum : x ≤ q + sumB := by omega
+  have hsadd : (corePoints B).card + x = q + sumB := by
+    rw [hsupEq, Nat.sub_add_cancel hxqsum]
+  let target := q + base + slack - x
+  have hqtarget : x ≤ q + base + slack := by omega
+  have htadd : target + x = q + base + slack := by
+    dsimp [target]
+    rw [Nat.sub_add_cancel hqtarget]
+  change 12 ≤ target
+  omega
+
+#print axioms support_plus_cost_slack_lower_bound
+
 /-- Monotonicity of the small incidence-cost step function. -/
 theorem costOf_le_of_le_five {a b : Nat} (hab : a ≤ b) (hb : b ≤ 5) :
     costOf a ≤ costOf b := by
@@ -450,6 +575,27 @@ theorem incCost_le23_of_pair_cost_budget
     apply Finset.sum_le_sum
     intro i hi
     rw [costOf_eq_pair_cost_of_size (hsize i).1 (hsize i).2]
+
+
+/-- Support-plus-cost-slack lower bound in the standard geometric pair-cost budget form. -/
+theorem support_plus_cost_slack_lower_bound_of_pair_cost_budget
+    (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
+    (hsize : ∀ i : Fin 8, 3 ≤ (B i).card ∧ (B i).card ≤ 5)
+    (hcost : (∑ i : Fin 8, ((B i).card * ((B i).card - 1) / 2 - 1)) ≤ 23)
+    (hsupport : 12 ≤ (corePoints B).card) :
+    12 ≤ (pointCliqueCover B).card +
+      (24 + countEq (incidenceList (pointCliqueCover B)) 4 +
+        2 * countEq (incidenceList (pointCliqueCover B)) 5) +
+      (23 - incCost (incidenceList (pointCliqueCover B))) / 3 -
+      (incidenceList (pointCliqueCover B)).sum := by
+  have hsumeq : (∑ i : Fin 8, costOf (B i).card) =
+      ∑ i : Fin 8, ((B i).card * ((B i).card - 1) / 2 - 1) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    exact costOf_eq_pair_cost_of_size (hsize i).1 (hsize i).2
+  exact support_plus_cost_slack_lower_bound B linear hsize (hsumeq.trans_le hcost) hsupport
+
+#print axioms support_plus_cost_slack_lower_bound_of_pair_cost_budget
 
 #print axioms incCost_le23_of_pair_cost_budget
 #print axioms incCost_incidenceList_le_block_costs
