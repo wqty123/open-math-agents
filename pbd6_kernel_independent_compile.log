@@ -1,0 +1,194 @@
+BUILD Mod 12:42:20
+E19m/Mod.lean:13:0: warning: automatically included section variable(s) unused in theorem `E19Atomic.incType_eq_head_tail`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+E19m/Mod.lean:33:0: warning: automatically included section variable(s) unused in theorem `E19Atomic.incType_symm_of_preserving`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+E19m/Mod.lean:53:0: warning: automatically included section variable(s) unused in theorem `E19Atomic.exists_mem_of_incType_ne_zero`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+E19m/Mod.lean:74:0: warning: automatically included section variable(s) unused in theorem `E19Atomic.incType_testBit`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+E19m/Mod.lean:89:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E19m/Mod.lean:167:0: warning: automatically included section variable(s) unused in theorem `E19Atomic.card_eq_zero_add_hittypes`:
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+E19m/Mod.lean:395:5: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+E19m/Mod.lean:1027:8: warning: This simp argument is unused:
+  Nat.testBit_lor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:1038:12: warning: This simp argument is unused:
+  Nat.testBit_land
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ta, tb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:1051:8: warning: This simp argument is unused:
+  Nat.testBit_land
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.testBit_lor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:1051:26: warning: This simp argument is unused:
+  Nat.testBit_lor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.testBit_land]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:1068:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+E19m/Mod.lean:1558:17: warning: This simp argument is unused:
+  tstate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_image, List.mem_toFinset, List.mem_map, List.mem_append, List.mem_cons,
+    List.mem_nil_iff, or_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:1584:76: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+E19m/Mod.lean:1636:15: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+E19m/Mod.lean:1643:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E19m/Mod.lean:1650:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E19m/Mod.lean:1657:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+E19m/Mod.lean:1636:15: warning: Unused tactic linter: `try tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+E19m/Mod.lean:1707:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+E19m/Mod.lean:1708:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+E19m/Mod.lean:1779:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+E19m/Mod.lean:1780:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+E19m/Mod.lean:2321:30: warning: This simp argument is unused:
+  Bool.not_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.or_eq_true, Bool.eq_false_iff, decide_eq_true_eq] at z
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:2321:48: warning: This simp argument is unused:
+  Bool.eq_false_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.or_eq_true, Bool.not_eq_true, decide_eq_true_eq] at z
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:2337:46: warning: This simp argument is unused:
+  Bool.not_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ovEndpointCert, Bool.or_eq_true, Bool.eq_false_iff, decide_eq_true_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:2337:64: warning: This simp argument is unused:
+  Bool.eq_false_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ovEndpointCert, Bool.or_eq_true, Bool.not_eq_true, decide_eq_true_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E19m/Mod.lean:2699:8: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BUILD Bridge 12:42:43
+E19m/Bridge.lean:42:21: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hb, List.mem_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BUILD PBD6Data 12:42:46
+BUILD PBD6Sat 12:42:56
+BUILD PBD6Cert 12:43:00
+'E19PBD6Cert.saturation_cert' depends on axioms: [propext, Quot.sound]
+'E19PBD6Cert.perms_valid' does not depend on any axioms
+BUILD PBD6Census 12:44:15
+'E19PBD6Census.partial_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD PBD6Exact 12:44:18
+BUILD PBD6ExactCensus 12:44:22
+'E19PBD6ExactCensus.exact_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PBD6ExactCensus.exact_rows_validation' depends on axioms: [propext, Quot.sound]
+BUILD IncidencePBD 12:44:35
+'E19IncidencePBD.incTypes_exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incTypes_inter_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incSet_inter_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incSet_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD PBD6IncidenceBridge 12:44:39
+'E19PBD6IncidenceBridge.incidence_types_census' depends on axioms: [propext, Classical.choice, Quot.sound]
