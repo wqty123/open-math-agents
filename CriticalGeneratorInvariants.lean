@@ -257,6 +257,40 @@ theorem forwardPrefixInvariant_of_proper_subset_critical
       exact Finset.filter_subset_filter (p := fun b : Finset (Fin n) => v ∈ b) hsub
     exact le_trans (Finset.card_le_card hfilter) hrepC
 
+/-- Soundness of the forward generator's linear cost-slack pruning rule.  Every additional
+large block costs at least `2`, so if the current cost plus twice the number of remaining slots
+already exceeds the cap, no target-depth completion within the cap can exist. -/
+theorem cost_slack_prune_sound
+    {n : Nat} {P C : Finset (Finset (Fin n))} {costCap depth : Nat}
+    (hsub : P ⊆ C)
+    (hsize : ∀ b ∈ C, 3 ≤ b.card)
+    (hcostC : generatorCost C ≤ costCap)
+    (hcardC : C.card = depth)
+    (hpruned : costCap < generatorCost P + 2 * (depth - P.card)) :
+    False := by
+  classical
+  let costBlock : Finset (Fin n) → Nat := fun a => a.card.choose 2 - 1
+  have hdecomp := Finset.sum_sdiff hsub (f := costBlock)
+  have hlower : (∑ b ∈ C \ P, (2 : Nat)) ≤ ∑ b ∈ C \ P, costBlock b := by
+    apply Finset.sum_le_sum
+    intro b hb
+    have hbC : b ∈ C := (Finset.mem_sdiff.mp hb).1
+    have hcard3 : 3 ≤ b.card := hsize b hbC
+    have hch := Nat.choose_le_choose 2 hcard3
+    norm_num at hch
+    change 2 ≤ b.card.choose 2 - 1
+    omega
+  rw [Finset.sum_const] at hlower
+  have hdiffcard : (C \ P).card = depth - P.card := by
+    rw [Finset.card_sdiff_of_subset hsub, hcardC]
+  have hdiffcost : 2 * (depth - P.card) ≤ ∑ b ∈ C \ P, costBlock b := by
+    rw [← hdiffcard]
+    simpa [Nat.mul_comm] using hlower
+  have hgenP : generatorCost P = ∑ b ∈ P, costBlock b := rfl
+  have hgenC : generatorCost C = ∑ b ∈ C, costBlock b := rfl
+  omega
+
 #print axioms forwardPrefixInvariant_of_proper_subset_critical
+#print axioms cost_slack_prune_sound
 
 end CriticalGeneratorInvariants

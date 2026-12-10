@@ -84,3 +84,12 @@ extension loop.  It is the certified/kernelized proof that the pruning rules are
 specified and that every canonical layer row witnessed in the output is produced by this process.
 The semantic soundness of the principal pruning rules is now separately formalized in
 `CriticalGeneratorInvariants.lean` and `GeneratorRelabelingInvariants.lean`.
+
+## Cost-slack pruning soundness formalized
+
+`cost_slack_prune_sound` is now in `CriticalGeneratorInvariants.lean`: if every remaining large
+block costs at least two, the prefix cost plus twice the number of remaining slots exceeds the cap,
+and a target-depth completion within the cap exists, contradiction.  The theorem compiles rc0 with
+axioms `propext`, `Classical.choice`, and `Quot.sound`.  Together with the earlier degree-potential,
+critical-prefix colorability, replication, linearity, composition, and relabeling transport results,
+this closes the semantic soundness of the forward generator's principal pruning rules.
