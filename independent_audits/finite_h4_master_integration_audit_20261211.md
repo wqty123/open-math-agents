@@ -97,3 +97,22 @@ recorded in `independent_audits/HighcliqueEndpointAdapter.lean.draft`.
 proof uses a strengthened dichotomy in which the high-pair branch carries that colorability fact, so
 the endpoint no longer has to cover non-five-colorable critical rows.  The updated file compiles rc0
 with axioms `propext`, `Classical.choice`, `Quot.sound`, sha256 `a6604c6d7fd914fe710ffecac29a54f447b6a79e7eaa5020bd814a4404cea2dd`.
+
+## Sharpened support-split integration audit
+
+`FiniteH4SupportSplitSharpened.lean` (sha256
+`92a03bc06fda15d362456dc568149e02373c9bc137af41a9b6e9b5b25c83f09b`) independently compiles rc0
+with axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+Semantic audit: the support12 branch is sent entirely to `HindmanSupport12Endpoint`; support13
+pairwise-six cores go to `HighcliqueExactSupport13Endpoint`; support13 five-colorable peeled cases go
+only to the explicitly colorable high-pair endpoint; non-five-colorable order9/10/11 critical cases
+go to forward lowclique enumeration.  This matches the intended architecture.  The direct colorability
+case split does not weaken the critical lane because the peeled-core package (including negative H4)
+is still supplied by exact-H4 input, and the non-colorable branch derives the critical core from
+large-graph noncolorability before applying the order split.
+
+Consequence for highclique adapter audit: it is sufficient for the original proofcert theorem
+`coverProperColoring_highclique_exact_support` to instantiate `HighcliqueExactSupport13Endpoint`;
+because the proofcert theorem is T-general and the support13 endpoint adds `T=13`, the only arithmetic
+step needed is `T=13 → 12≤T`.
