@@ -357,3 +357,7 @@ that the supplied large masks are exactly the large-block family/residual family
 support/cost/canonical-row membership.  Those identities must be part of the semantic soundness or
 row-instantiation layer.  R1 explicitly has not yet added the soundness theorem, so this is a validated
 payload format, not yet a trusted certificate theorem.
+
+Update: `HighPairSupport13CaseArchitecture.lean` now also instantiates the sharpened integration's
+`HighPairColorableSupport13ColorableEndpoint` from the same r1/r2 endpoints.  Both the original and
+sharpened endpoint versions compile rc0 with the three standard axioms.

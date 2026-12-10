@@ -1,4 +1,5 @@
 import FiniteH4SupportSplitIntegration
+import FiniteH4SupportSplitSharpened
 import LowcliqueSupport13HighPairCases
 import ExactFivePairCertificateGlue
 
@@ -63,6 +64,15 @@ theorem highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificat
   · obtain ⟨cert, -⟩ := hr2 L S hpeeled hsize hle5 hlin hcov hsupport13 hcolor v hv hcase2.1 hcase2.2
     exact exists_subtype_certificateColor L hsize cert
 
+/-- The same combination also instantiates the sharpened integration's explicitly colorable
+high-pair endpoint. -/
+theorem highPairColorableSupport13ColorableEndpoint_of_r1Hindman_of_r2ExactFiveCertificate
+    (hr1 : HindmanR1HighPairEndpoint)
+    (hr2 : ExactFiveR2CertificateEndpoint) :
+    FiniteH4SupportSplitSharpened.HighPairColorableSupport13ColorableEndpoint :=
+  highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificate hr1 hr2
+
 #print axioms highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificate
+#print axioms highPairColorableSupport13ColorableEndpoint_of_r1Hindman_of_r2ExactFiveCertificate
 
 end HighPairSupport13CaseArchitecture
