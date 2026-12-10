@@ -1,0 +1,11 @@
+'E19PaddingClassify.maskToFinset_finsetToMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PaddingClassify.finsetToMask_maskToFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PaddingClassify.designList_exact_cover_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PaddingClassify.designList_card_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PaddingClassify.designList_pairwise_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PaddingClassify.designOf_exact_cover_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+true
+'E19PaddingClassify.paddingClassificationChecked_true' depends on axioms: [propext]
+'E19PaddingClassify.exists_padding_witness' depends on axioms: [propext, Quot.sound]
+'E19PaddingClassify.exists_padding_witness_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19PaddingClassify.exists_padding_witness_semantic' depends on axioms: [propext, Classical.choice, Quot.sound]
