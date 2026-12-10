@@ -1,0 +1,6 @@
+'E19AnchoredCandidateScanSemantics.legalStepProp_highclique_of_candidateRestrictedQuick' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19AnchoredCandidateScanSemantics.canonicalStepProp_of_candidateRestricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
