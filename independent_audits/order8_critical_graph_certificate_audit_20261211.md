@@ -74,3 +74,28 @@ The following artifacts now compile independently with clean axioms:
 No permutation-direction or complement-polarity inversion was found. `coreIntersectionGraph` includes the distinctness conjunct in adjacency, and the wrapper correctly strips it when transporting to the exact-cover alignment.
 
 The scan target can therefore be exactly: given the complement of `coreIntersectionGraph A embed`, produce either an independent-six witness, a five-clique-cover witness, or a canonical permutation witness. A raw unrestricted degree-cap-two edge-decision tree has 610,275 nodes and 152,219 leaves. Reachable DP states indexed by edge position plus degree vector number 31,131, so a memoized/dynamic certificate may be substantially smaller if kernel cost is an issue.
+
+## Pruned scan replication and normalized cover witnesses
+
+Independently replicated the recursive pruning prototype using lexicographic edge order. The result agrees exactly:
+
+- 74,547 nodes
+- 29,875 leaves
+- 672 canonical leaves
+- 6,821 independent-six leaves
+- 22,382 cover-five leaves
+- zero bad leaves
+
+The early-stopping rules are monotone in the correct direction:
+
+- a clique cover witness depends only on edges fixed present and remains valid under future edge insertions;
+- an independent-six witness is sound once all fifteen internal pair positions are already decided and none is present.
+
+The canonical leaf degree-profile test is sufficient: five degree-two vertices plus three degree-zero vertices mean the nonisolated part is a simple 2-regular graph on five vertices, necessarily a single 5-cycle.
+
+A further useful simplification emerged. In any max-degree-two graph, cliques have size at most three. A cover of eight vertices by at most five cliques exists iff either:
+
+1. there is a matching of size three; or
+2. there is a triangle plus a vertex-disjoint edge.
+
+This was checked against all 46 possible path/cycle component profiles and exactly agrees with clique-cover number at most five. Consequently cover-five certificate leaves can be normalized to either three disjoint edges plus two singleton cliques, or one triangle plus one disjoint edge plus three singleton cliques. The scan does not need arbitrary overlapping five-clique witnesses.
