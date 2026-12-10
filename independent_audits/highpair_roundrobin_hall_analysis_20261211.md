@@ -232,3 +232,12 @@ colors is large-block assignment plus color-12 pairs, confirming that pair-color
 necessary.  These JSONL rows are **experimental certificates**, not yet Lean kernel certificates;
 they do not close the Hindman endpoint.  In particular, they cover only lowclique catalog rows, not
 all reduced support12 spaces or highclique support12 states.
+
+## Formal modulo-13 split backbone
+
+`HindmanRoundRobin13SplitBackbone.lean` now formally proves the key arithmetic fact observed in the
+CSP experiments: for any `x,y ∈ {1,…,12}`, the modulo-13 round-robin pair color `(x+y)%13` is
+pointwise split in Hindman's sense.  If `x+y<13`, the color is above both endpoints (a Low line); if
+`x+y≥13`, the wrapped color is below both endpoints (a High line).  The file compiles rc0 with
+axioms `propext`, `Classical.choice`, `Quot.sound`, sha256
+`102204138b656fa8e338a1ae1efa59530debfe38e17f24ae452958d8f525ac5a`.
