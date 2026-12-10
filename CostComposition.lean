@@ -70,8 +70,24 @@ theorem composition_order8 {n3 n4 n5 : Nat}
 
 theorem composition_order7 {n3 n4 n5 : Nat}
     (hn : n3+n4+n5 = 7) (hc : cost n3 n4 n5 ≤ 23) :
-    (n4 ≤ 3 ∧ n5 = 0 ∧ n3 + n4 = 7) ∨
-    (n4 = 0 ∧ n5 = 1 ∧ n3 = 6) := by
+    (n3 = 7 ∧ n4 = 0 ∧ n5 = 0) ∨
+    (n3 = 6 ∧ n4 = 1 ∧ n5 = 0) ∨
+    (n3 = 5 ∧ n4 = 2 ∧ n5 = 0) ∨
+    (n3 = 4 ∧ n4 = 3 ∧ n5 = 0) ∨
+    (n3 = 6 ∧ n4 = 0 ∧ n5 = 1) := by
+  unfold cost at hc
+  omega
+
+/-- Explicit finite size-composition list for six large blocks.  This is the
+arithmetical entry point for the clique6/PBD classification. -/
+theorem composition_order6 {n3 n4 n5 : Nat}
+    (hn : n3+n4+n5 = 6) (hc : cost n3 n4 n5 ≤ 23) :
+    (n3 = 6 ∧ n4 = 0 ∧ n5 = 0) ∨
+    (n3 = 5 ∧ n4 = 1 ∧ n5 = 0) ∨
+    (n3 = 4 ∧ n4 = 2 ∧ n5 = 0) ∨
+    (n3 = 3 ∧ n4 = 3 ∧ n5 = 0) ∨
+    (n3 = 5 ∧ n4 = 0 ∧ n5 = 1) ∨
+    (n3 = 4 ∧ n4 = 1 ∧ n5 = 1) := by
   unfold cost at hc
   omega
 
