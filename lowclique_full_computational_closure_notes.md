@@ -77,3 +77,20 @@ additional scans give no positives:
 
 Thus including the previously omitted modes does not change the closure, but they are part of
 the noncircular completeness statement.
+
+## Sharp-support pruning warning
+
+Terminal-only support filters must not be used during critical-core generation.  The
+canonical realization census contains low-support exact-critical cores that are indispensable
+for the extension layer:
+
+```text
+d11 all3: support10/T23=1, support11/T22=23, support12/T21=88, support13/T20=61
+d10 one4: support10/T21=3, support11/T20=45, support12/T19=63, support13/T18=26
+d10 all3: support10/T20=2, support11/T19=1, support12/T18=1, support13/T17=1
+```
+
+Here `T=sum(|e|-1)` over nonsingleton dual edges.  Thus a terminal-only `T=20/21`
+generator is not a complete core generator.  The abstract-complement route avoids this by
+generating exact-critical abstract types without support pruning and only afterwards splitting
+realization keys by support/cost.
