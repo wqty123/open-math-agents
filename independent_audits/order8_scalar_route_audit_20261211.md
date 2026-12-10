@@ -138,7 +138,7 @@ The `8<m` branch remains the separate raw-min cost21 obstruction. The 355 lowcli
 
 ## Remaining integration gaps / caveats
 
-- The scalar kernel scan is independently verified, but recursive semantic reflection for the six scalar trees is still in progress; until `no_completion_scalarTargeti` exists, there is no end-to-end semantic exclusion.
+- The scalar kernel scan and recursive semantic reflection are independently verified. `Order8ScalarRecursiveReflection.lean` compiles rc0 locally; all six `no_completion_scalarTree0..5` theorems have clean axioms `[propext, Classical.choice, Quot.sound]`, and the six exec-valid leaf theorems have `[propext]`. Thus end-to-end scalar exact-cover exclusion is closed. Geometric weighted-sum glue is now the remaining scalar-specific interface.
 - `candScalarShape` reflection is currently verified externally but not exposed as a Lean theorem. This is the main new geometric-glue obligation.
 - The scalar-only semantic instance is now correct, but it must not be merged back into the packed `shapeVec/auxVec` framework.
 - Canonical adjacency alignment remains the dominant upstream gap for the 355 cases. Independent external census evidence supports the finite uniqueness route: among exactly-23-edge 8-vertex graphs satisfying min-degree≥5/no-K6/not-5-colorable/vertex-critical, there are exactly 672 labeled graphs, all isomorphic to `C5 join K3`; `8!/60=672`. This is computational evidence, not yet a Lean certificate.
