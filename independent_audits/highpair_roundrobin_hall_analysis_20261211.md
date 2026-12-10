@@ -791,3 +791,36 @@ Regression on independent sample100:
 
 These tests validate the interface semantics.  They do not establish canonical row no-omission or production
 kernel cost.
+
+## Structural edge-coloring observations for the two dominant profiles
+
+The exact-five pair task can be viewed as edge-coloring the uncovered-pair graph `P` with thirteen colors,
+where colors 0..4 have vertex-dependent forbiddens induced by the large-block coloring, while colors 5..12
+are universally allowed.  This suggests a structural route rather than row enumeration.
+
+Useful arithmetic:
+
+- For the eleven-triple profile, if `r(x)` is the number of incident triples, pair-graph degree is
+  `d(x)=12-2r(x)`.  Thus degrees are even, `Σr=33`, and `Σd=90` (`45` pair edges).
+- For nine triples plus one quadruple, if `q(x)` is membership in the quadruple and `t(x)` counts incident
+  triples, `d(x)=12-2t(x)-3q(x)`.  Again `45` pair edges.
+- For an uncovered pair `uv`, the initial exact-five list size is at least `13-r(u)-r(v)` in the all-triple
+  profile, equivalently `1+(d(u)+d(v))/2`.
+
+Consequences and obstacles:
+
+1. Colors 5..12 give nine universally safe colors.  If one could prove `P` has chromatic index at most nine,
+   the entire mixed-avoidance problem would disappear.  Vizing alone is insufficient unless `Δ(P)≤8`.
+   Samples often have `Δ=8`, but support thirteen by itself permits degree ten.
+2. `P` is sparse (`45` edges on thirteen vertices), so class-I/II structure may still make a nine-high-color
+   theorem possible even when `Δ` is nine or ten.  This is a promising targeted theorem for the two dominant
+   profiles.
+3. A naive greedy list-size condition fails.  In the exactfive sample100, no row satisfies the simple
+   edge-by-edge condition `|L(uv)| > max(d(u),d(v))` for all edges.  Any structural proof must exploit the
+   linear-space complement, not just worst-case line-graph degree.
+4. Nevertheless the degree/list relation is strong: high-degree vertices have low large replication and hence
+   long lists.  This inverse relation is the structural reason MRV greedy may be universally successful and
+   is worth formal analysis before falling back to canonical enumeration.
+
+This does not yet yield a theorem, but it gives a concrete target: prove a nine-high-color or thirteen-color
+list-edge-coloring lemma for complements of mostly-triple linear hypergraphs with the above degree sequences.
