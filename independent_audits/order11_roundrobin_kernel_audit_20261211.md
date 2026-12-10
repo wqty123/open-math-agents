@@ -26,4 +26,7 @@ Printed axioms are within `[propext, Classical.choice, Quot.sound]` (`order11_al
 
 This artifact closes the terminal constructive half for the 149 canonical order-11 representatives.
 It does not yet prove completeness/canonical classification of an arbitrary order-11 critical large-block
-core as one of these rows, nor the final transport into the upstream H4 finset-family coloring conclusion.
+core as one of these rows. The final post-classification transport is now closed:
+`Order11RoundRobinH4Interface.color_of_order11_certified_row_reached` (rc0/clean axioms) turns any
+vertex-relabelled copy of a certified row into the upstream proper 13-coloring of the full family,
+including pair blocks.
