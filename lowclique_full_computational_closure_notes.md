@@ -59,3 +59,21 @@ abstract complement types. The remaining hard object is not terminal witness siz
 semantics; it is kernel-checkable completeness of the finite canonical graph generation and
 of the small-order critical-component catalogs. A formal certificate must also record explicit
 capacity assignments and exact-cover witnesses, not only positive type existence.
+
+## Complete arithmetic signature scan
+
+To avoid circularly using the catalog signatures, the completeness pipeline must include every
+arithmetically possible cost<=23 signature, not only signatures observed in the catalog. The
+additional scans give no positives:
+
+| depth | mode | cost | positives |
+|---|---|---:|---:|
+| d8 | all triples | 16 | 0/1 |
+| d8 | one quad | 19 | 0/1 |
+| d8 | two quads | 22 | 1/1 |
+| d8 | one size5 | 23 | 1/1 |
+| d9 | all triples | 18 | 0/7 |
+| d9 | one quad | 21 | 2/7 |
+
+Thus including the previously omitted modes does not change the closure, but they are part of
+the noncircular completeness statement.

@@ -39,7 +39,8 @@ def exactcrit(h,n):
  return all(coverk(cla,full&~(1<<x),5,n) for x in range(n))
 
 bad=[];total=0
-for fn in sorted(glob.glob('/tmp/geowit/*.jsonl')):
+files=sys.argv[1:] or sorted(glob.glob('/tmp/geowit/*.jsonl'))
+for fn in files:
  for ln,line in enumerate(open(fn),1):
   total+=1;w=json.loads(line);n=w['n'];h=decg6(w['graph6']);g=[0]*n
   for i in range(n):
@@ -48,6 +49,7 @@ for fn in sorted(glob.glob('/tmp/geowit/*.jsonl')):
   err=[]
   caps=w['caps'];cl=w['cliques']
   if len(caps)!=n or any(x<3 or x>5 for x in caps):err.append('caps')
+  if sum(x*(x-1)//2-1 for x in caps)>23:err.append('cost')
   inc=[0]*n;covered=[0]*n
   for m in cl:
    z=m.bit_count()
@@ -96,5 +98,7 @@ for fn in sorted(glob.glob('/tmp/geowit/*.jsonl')):
   if not exactcrit(h,n):err.append('not exactcrit')
   if err:bad.append((fn,ln,w['graph6'],sorted(set(err))))
 print('total',total,'bad',len(bad))
+if total==0:
+ print('ERROR: no witness records read');sys.exit(2)
 if bad:
  print(*bad[:10],sep='\n');sys.exit(1)

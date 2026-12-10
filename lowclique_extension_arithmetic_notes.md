@@ -36,3 +36,10 @@ The file is only about 4.7KB uncompressed. Since actual embeddings can be relabe
 fixed witness universe, exhaustive labeled triple enumeration over that universe is complete
 up to isomorphism. Kernel verification can therefore be a small finite check rather than a
 search proof.
+
+## Signature completeness caveat
+
+The terminal/extension split above assumes all arithmetic signatures are scanned. Modes with
+lower cost (d8 all3/one4 and d9 all3) were omitted from an earlier summary only because they do
+not occur in the catalog; independent scans give zero geometric positives, so the conclusion is
+unchanged. A formal certificate should include those zero-scan results explicitly.
