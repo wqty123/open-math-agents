@@ -104,3 +104,34 @@ depth10 layer from164,212 to46,888 states and total exact-iso tests from3,877,04
 
 This is a mathematical prune, not a heuristic.  It should be included in the kernel generation
 specification.
+
+## Terminal-relevant support horizon
+
+Support pruning becomes sound if it is formulated as a terminal-relevant upper bound rather than as
+a constraint on the abstract core itself.  At a partial configuration with cost `c` and depth `t`,
+let `S=23-c` be the remaining cost slack.  No terminal configuration can contain more than
+`11-t` further large blocks, because every large block costs at least2 and order/cost arithmetic
+bounds the total number by11.  Cost slack may further reduce this number to
+`m=min(11-t,floor(S/2))`.
+
+A block of size3 has support/cost ratio3/2; size4 and size5 have smaller ratios4/5 and5/9.  Thus
+the maximum possible additional support is bounded by first counting `m` triples and then allowing
+size4 upgrades costing3 per extra support point:
+
+```text
+potential_gain <= 3*m + floor((S-2*m)/3)
+```
+
+This is only an upper bound, which is exactly what a prune requires.  If current support plus this
+gain is below12, no terminal support12/13 configuration can descend from the prefix, regardless of
+whether the later blocks belong to the critical core or are extension blocks.  The layer-closure
+induction therefore remains valid for terminal-relevant generation.  It is not valid as a catalog
+of all abstract exact-critical cores.
+
+With this interpretation the terminal-relevant core catalog has245 keys:
+
+```text
+d8 0, d9 2, d10 94, d11 149
+```
+
+The319-key nosup catalog remains the correct museum/full-core catalog.
