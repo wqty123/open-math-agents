@@ -499,3 +499,20 @@ properness.  Result: **9319/9319 valid, 0 bad**.  Rotation distribution: 0:7458,
 
 This is strong validated certificate data.  It still requires semantic rowIdentity transport and a
 completeness connection from the highclique terminal enumeration to the exact-H4 support12 lane.
+
+## Packed-permutation row identity audit
+
+The updated `SplitCertificateCompute.lean` independently compiles rc0.  Audit of
+`rowPackedPermIdentityOK`: the five-bit packed permutation is a full target-vertex→certificate-position
+map; position12 is reserved for the deleted vertex; support equality and ordered target-block relabeling
+are the correct semantic linkage shape.  The nested-looking `packedPermOK` lambda is semantically the
+intended pairwise injectivity check, though it should eventually be parenthesized more explicitly for
+readability.
+
+Independent Python validation of all 9319 packed-permutation rows checked permutation validity,
+missing-point support equality, exact relabeling, certificate linearity/shape, unpacked color palette,
+splitness, and properness: **9319/9319 valid, 0 bad**.
+
+R1's kernel-performance warning is important: `by decide` on nested tuple/list chunks is currently too
+expensive.  These payloads should be treated as validated certificate data until a bitstream/nat-indexed
+kernel checker or per-row reflection architecture is chosen.
