@@ -78,3 +78,17 @@ For a factor-critical order9 graph `H`, a perfect matching of `H−v` is a four-
   on the odd ear theorem and on correctness of the skeleton+chord separation argument.
 - Chord closure is much smaller than the order11 problem but still not a kernel-sized proof by
   itself.  The structural theorem chain is the important compression.
+
+## Cross-order validation: order7 exact4
+
+The same odd-ear/chord closure method was run at order7 with maximum complement degree3:
+
+```text
+skeleton counts: order3=1, order5=2, order7=6
+factor-critical maxdeg3 types after chord closure: 15
+exact4-critical complement types:                  7
+```
+
+All7 match `exactcrit_n7_r4.graph6` up to exact graph isomorphism in both directions
+(`hits7 back7 missing0`).  This validates the method on a second independent census.  Script:
+`validate_fc7_odd_ear.py`.
