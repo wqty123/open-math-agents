@@ -1,0 +1,144 @@
+# Independent audit: order-8 scalar weighted exact-cover route
+
+Date: 2026-12-11
+Auditor session: devin-237572031de2492e8aba2b6bb0fea562
+
+## Local verification performed
+
+- `Order8ScalarKernelCert.lean`: independent compile rc0. `scalar_order8_exception_tree_scans_valid` depends only on `[propext]`; node-count theorem is axiom-free.
+- `ScalarExactCoverReflection.lean`: independent compile rc0. `capViableSound`, `completion_erase_step`, `treeSoundness`, and `no_completion_of_certifiedTree` all have axioms `[propext, Classical.choice, Quot.sound]`.
+- Corrected `Order8ScalarSemanticInstance.lean`: independent compile rc0 after switching to the scalar-only framework. `scalarOrder8Problem` and `scalarOrder8ViableSound` are clean.
+- The first attached scalar semantic instance did **not** compile against the packed/vector `ExactCoverTreeReflection.Problem`; that mismatch was real and is now fixed by the scalar-only framework.
+
+## Weight/target alignment audit
+
+Current scalar weights, in shape-type order `[aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb]`:
+
+```text
+[8128306, 17, 148, 3890452, 7586, 120227, 589, 2, 9]
+```
+
+Independent arithmetic confirms that the dot products with the six exceptional rows are exactly the certificate targets:
+
+```text
+[0,1,1,3,0,0,2,0,0] -> 11672699
+[0,1,0,4,0,0,0,0,1] -> 15561834
+[1,1,0,1,0,0,3,0,0] -> 12020542
+[1,1,0,2,1,0,2,0,0] -> 15917991
+[1,3,0,3,0,0,0,0,1] -> 19799722
+[2,3,0,0,0,0,3,0,0] -> 16258430
+```
+
+Independent parsing of `candVertices` and `candScalarShape` confirms that every one of the 79 rows has the scalar weight assigned to its unique `(aCount,bCount)` shape key. No mismatches were found. Candidate frequency order is `[5,15,3,15,15,1,15,5,5]`; this is consistent with the geometrically constrained candidate table.
+
+## Four requested audit questions
+
+### 1. Is weighted equality as a necessary consequence of the aggregate count vector enough for contradiction?
+
+Yes, directionally sound. If the exact nine-type count vector is `v`, then every geometric exact cover has weighted sum
+
+```text
+sum_C w(shapeKey C) = w · v = target_v
+```
+
+because `shapeKey` is a function and the nine types partition the rows. The scalar exact-cover completion is intentionally weaker than the original exact count/incidence completion: it forgets most arithmetic constraints. Therefore the set of scalar completions is a superset of the geometrically possible completions. If the certified scalar tree excludes every scalar completion, it certainly excludes every geometric completion.
+
+No converse implication is needed. Positivity of the weights is not needed for this logical direction, although all current weights are positive.
+
+### 2. Is scalar pruning sound for every partial-state Completion?
+
+Yes. The generic `capViableSound` proof is correct. If `c ∈ T` and
+
+```text
+weightAcc + sum_T weight = target,
+```
+
+then `weight c` is one natural-number summand of `sum_T weight`; hence
+
+```text
+weightAcc + weight c ≤ target.
+```
+
+This uses only monotonicity/nonnegativity of natural-number addition. It applies at arbitrary partial states, not just leaves. The scalar `validTree` semantic layer then correctly:
+- rejects a full-cover leaf exactly when its scalar weight equals target;
+- accepts nonfull leaves only when the semantic option set is empty;
+- recursively covers every semantic option at branching nodes.
+
+The executable scalar validator is structurally compatible with this semantics: it uses the first missing edge, filters rows containing that edge and disjoint from the covered mask, applies exactly the scalar cap, and requires exact child-key equality (stronger than the semantic coverage requirement).
+
+### 3. What exact geometric aggregate glue interfaces must be exposed?
+
+The old packed incidence/cost glue is not needed for scalar completion. The required interfaces are narrower:
+
+1. Row-index conversion and edge semantics, already present in `Order8RowIntegration`:
+   - `rowIndexedFamily`
+   - `rowIndexed_biUnion_edgeSet_eq_univ`
+   - `rowIndexed_pairwise_disjoint_edgeSet`
+   These can be reused because scalar `edgeSet` is the same `edgeSetOfMask candEdges` function.
+
+2. **Missing scalar row-weight reflection**. `candidate_row_exists_of_finset` currently returns only `candVertices/candEdges/candIncAdd/candShapeAdd`; it does not return `candScalarShape`. A new theorem is needed of the form:
+
+```lean
+candScalarShape.getD (rowOfClique C ...).val 0 = scalarWeightOfShapeKey (shapeKey C)
+```
+
+or equivalently a mask-level theorem:
+
+```lean
+candScalarShape.getD r 0 = scalarWeightOfShapeIndex (shapeIndexOf vm)
+```
+
+under the same clique/size side conditions.
+
+3. Finite fiber-sum theorem:
+
+```lean
+∑ C ∈ F, scalarWeightOfShapeKey (shapeKey C)
+  = 8128306 * countAA F + 17 * countAB F + 148 * countBB F
+    + 3890452 * countAAB F + 7586 * countABB F + 120227 * countBBB F
+    + 589 * countAABB F + 2 * countABBB F + 9 * countAABBB F
+```
+
+4. Six target evaluations: if the count vector is exceptional row i, the above dot product equals `scalarTargeti`.
+
+5. Row-indexed scalar completion constructor for each exceptional case, using only:
+   - `ExactCover graphEdges F`
+   - clique/size 2..5 hypotheses
+   - the nine count equalities for that row
+   - scalar weight reflection/fiber sum
+
+   It must not need `incidenceAt≤5` or `incCost≤23`; those are packed-framework artifacts.
+
+6. Six final `no_scalar_rowIndexed_completion_targeti` theorems obtained from certified scalar trees.
+
+### 4. How does scalar exact-cover exclusion connect back to the 355 lowclique geometric cases?
+
+The scalar route should replace the packed exact-cover obstruction inside the exact-support (`m=8`) branch. Concretely, build a scalar analogue of:
+
+```lean
+no_pointCliqueCover_of_exact_support
+```
+
+using the same geometric inputs:
+- linearity;
+- canonical adjacency alignment;
+- block sizes 3..5;
+- pair-cost budget≤23;
+- exact support 12 or 13.
+
+The existing geometric profile still derives exceptional aggregate membership from support/cost arithmetic. After that, scalar completion uses only the count vector; incidence-cost glue is unnecessary.
+
+Then substitute this scalar exact-support obstruction into:
+
+```lean
+no_embedded_geometry_order8_of_relabelled_alignment_full
+```
+
+The `8<m` branch remains the separate raw-min cost21 obstruction. The 355 lowclique rows do not need 355 individual exact-cover scans: each row only has to instantiate the embedded geometry inputs, especially the relabelled canonical adjacency alignment.
+
+## Remaining integration gaps / caveats
+
+- The scalar kernel scan is independently verified, but recursive semantic reflection for the six scalar trees is still in progress; until `no_completion_scalarTargeti` exists, there is no end-to-end semantic exclusion.
+- `candScalarShape` reflection is currently verified externally but not exposed as a Lean theorem. This is the main new geometric-glue obligation.
+- The scalar-only semantic instance is now correct, but it must not be merged back into the packed `shapeVec/auxVec` framework.
+- Canonical adjacency alignment remains the dominant upstream gap for the 355 cases. Independent external census evidence supports the finite uniqueness route: among exactly-23-edge 8-vertex graphs satisfying min-degree≥5/no-K6/not-5-colorable/vertex-critical, there are exactly 672 labeled graphs, all isomorphic to `C5 join K3`; `8!/60=672`. This is computational evidence, not yet a Lean certificate.
