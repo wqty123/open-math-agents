@@ -427,3 +427,19 @@ semantic soundness into `ExactFivePairCertificateGlue`, row identity/completenes
 kernel representation.  Exact-fiveness itself need not be certified for the sharpened endpoint; a
 proper five-coloring is sufficient, while the external row-classification determines which rows are in
 the r2 exact-five lane.
+
+## Exact-five semantic soundness first interface
+
+`ExactFiveCertificateSoundness.lean` now compiles rc0 with axioms `propext`, `Classical.choice`,
+`Quot.sound`.  Its `certificateOfPayload` constructs an `ExactFivePairCertificate` for the payload's
+large/pair completion family from:
+
+- proper large/pair color lists in deterministic order;
+- mixed intersection avoidance;
+- finite bit-count and in-range side facts.
+
+The side facts are exactly the kind of per-row propositions generated certificates can discharge by
+kernel `decide`; the nontrivial semantic transport (large/pair source classification, lookup colors,
+properness, mixed avoidance) is now proved once.  Remaining integration work is to package those side
+facts into the checker/packed format and prove row identity between payload families and target exact
+H4 families.
