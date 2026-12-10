@@ -234,4 +234,30 @@ theorem star_or_card_le_seven {F : Finset (Finset α)}
   · exact Or.inr (card_le_seven_of_linear_intersecting_no_common_point
       rank3 linear intersecting hstar)
 
+/-- Clique compression form used for line graphs: any pairwise-intersecting subfamily of a
+linear triple system either lies in one vertex star, hence is bounded by maximum degree, or has
+at most seven edges. -/
+theorem intersecting_subfamily_card_le_maxDegree_or_seven {F K : Finset (Finset α)} {D : ℕ}
+    (rank3 : ∀ E ∈ F, E.card = 3)
+    (linear : ∀ A ∈ F, ∀ B ∈ F, A ≠ B → (A ∩ B).card ≤ 1)
+    (hKF : K ⊆ F)
+    (intersectingK : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).Nonempty)
+    (hdeg : ∀ x, deg F x ≤ D) :
+    K.card ≤ max D 7 := by
+  classical
+  by_cases hstar : ∃ x, ∀ E ∈ K, x ∈ E
+  · obtain ⟨x, hx⟩ := hstar
+    have hsub : K ⊆ F.filter fun E => x ∈ E := by
+      intro E hE
+      exact Finset.mem_filter.mpr ⟨hKF hE, hx E hE⟩
+    have hle : K.card ≤ deg F x := Finset.card_le_card hsub
+    exact (hle.trans (hdeg x)).trans (Nat.le_max_left D 7)
+  · have rank3K : ∀ E ∈ K, E.card = 3 := fun E hE => rank3 E (hKF hE)
+    have linearK : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1 :=
+      fun A hA B hB hne => linear A (hKF hA) B (hKF hB) hne
+    have h7 := card_le_seven_of_linear_intersecting_no_common_point
+      rank3K linearK intersectingK hstar
+    exact h7.trans (Nat.le_max_right D 7)
+
+
 end E19TripleClique
