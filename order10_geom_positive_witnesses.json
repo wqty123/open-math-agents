@@ -1,0 +1,230 @@
+{
+  "feasible": [
+    {
+      "catalogIndex": 1347,
+      "cliqueSizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "color": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        2,
+        2
+      ],
+      "directCliqueMasks": [
+        18,
+        25,
+        517,
+        322,
+        192,
+        384,
+        44
+      ],
+      "excess": 11,
+      "graph6": "II?KhqkRo",
+      "support": 12
+    },
+    {
+      "catalogIndex": 1992,
+      "cliqueSizes": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "color": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1
+      ],
+      "directCliqueMasks": [
+        516,
+        264,
+        144,
+        3,
+        73,
+        98,
+        276
+      ],
+      "excess": 10,
+      "graph6": "IH_XQfD`w",
+      "support": 13
+    },
+    {
+      "catalogIndex": 2209,
+      "cliqueSizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "color": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1
+      ],
+      "directCliqueMasks": [
+        257,
+        68,
+        520,
+        80,
+        161,
+        34,
+        134,
+        280
+      ],
+      "excess": 11,
+      "graph6": "IPoOGteow",
+      "support": 12
+    },
+    {
+      "catalogIndex": 2254,
+      "cliqueSizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "color": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        2
+      ],
+      "directCliqueMasks": [
+        516,
+        544,
+        19,
+        66,
+        137,
+        84,
+        296
+      ],
+      "excess": 11,
+      "graph6": "IRAGgThow",
+      "support": 12
+    },
+    {
+      "catalogIndex": 2463,
+      "cliqueSizes": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "color": [
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "directCliqueMasks": [
+        261,
+        515,
+        38,
+        72,
+        80,
+        152
+      ],
+      "excess": 10,
+      "graph6": "IEgZB?VBw",
+      "support": 13
+    },
+    {
+      "catalogIndex": 2581,
+      "cliqueSizes": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "color": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "directCliqueMasks": [
+        129,
+        576,
+        21,
+        18,
+        70,
+        168,
+        776
+      ],
+      "excess": 11,
+      "graph6": "IF?kISjr?",
+      "support": 12
+    }
+  ],
+  "format": "O10GEO1-prototype",
+  "rows": 2707,
+  "scope": "order10 exact5 connected-complement factor + one universal triple residual in depth11 all-triple core",
+  "stats": {
+    "dead": 25848,
+    "excessPruned": 24,
+    "feasibleCount": 6,
+    "totalColorings": 23131,
+    "totalNodes": 87157
+  }
+}
