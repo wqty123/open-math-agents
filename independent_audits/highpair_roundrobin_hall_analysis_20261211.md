@@ -934,3 +934,27 @@ large-greedy output, so the fixed-certificate caveat disappears on the sample.
 The strict cyclic closure route is therefore retired.  The best structural target is now a list-edge-coloring
 lemma driven by the inverse relation, probably with a small amount of local recoloring rather than a single
 fixed greedy rule.
+
+## Corrected inverse-degree random baseline and static scan significance
+
+An earlier random-graph baseline used the wrong degree sum and is retracted.  In the dominant all-triple
+support13 profile, total pairs are `C(13,2)=78`; eleven triples cover33 pairs, leaving45 residual pair edges
+and degree sum90.  Vertex incidence `t` still gives degree `12-2t` and available palette lower bound `13-t`,
+so slack remains `1+t`.
+
+Corrected random baseline: random simple graphs with degree sum90, even degrees `12-2t`, and random forbidden
+low sets of size `t` had minimum-color failures in 3/290 trials under descending availability order, but the
+five-color-priority static portfolio succeeded in **0/290**.  This ignores large-block geometry, so it is only
+evidence for the inverse-slack list-edge structure, not a proof of the actual rows.
+
+R1's full exactFive scan is much stronger: an eight-ordering/five-color static portfolio succeeds on
+**6,014,014/6,014,341** rows with only327 failures, all without backtracking or forward checking.  Moreover all
+287 failures in chunk x00 are rescued by some rotation.  Because rotation leaves degrees and availability sizes
+invariant, this rescue is a tie-order effect, not a new mathematical constraint.  If the remaining40 failures
+are also rescued, exactFive color regeneration becomes rotation+static replay with zero patched rows.
+
+This is now the most credible structural route: the inverse-slack palette relation is strong enough that only
+deterministic tie-order pathologies remain.  It also suggests a round-robin/list-edge explanation.  The residual
+pair graph is `K13` minus the internal pairs of linear large cliques; each incident triple removes exactly two
+potential edge-color incidences at a vertex, which is precisely where the inverse degree/palette relation comes
+from.  Strict cyclic closure is still false, but flexible list-edge recoloring remains plausible.
