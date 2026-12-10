@@ -10,6 +10,8 @@ Validated kernel interfaces:
 - `core_reppad_eq_indexed_rep` checks the exact `ty/rep index` table entry, not merely membership;
 - `core_cost_support_viable` checks support≤13, cost≤23, and the divisibility lower-bound slack test;
 - `core_reordered_incTypes_match` and `core_reordered_private_padding_match` check the direct block-reordering semantics without automorphism witnesses;
+- `core_canonical_block_card_eq_deg_add_rep`, `core_canonical_support_card_eq_design_length_add_sum_rep`, and `core_canonical_cost_eq_padding_cost` check the exact size/support/cost meaning of the padding representative;
+- the unified theorem now includes those size/support/cost equations as well;
 - unified theorem: `core_matches_padding_rep`.
 
 Important direction convention: the alignment table's `perm` is a block reordering, not a padding-automorphism witness. Canonical block `j` is original input block `perm[j]`. The artifact now kernel-checks this direct semantics through `coreCanonicalBlocks`: reordered incidence types and private vectors are exactly the representative rows. For the census-interface theorem `core_incTypes_match_img`, the induced forward input→canonical label permutation is the position of an input label in `perm`; this induced label permutation must not be confused with the independent automorphism witnesses in `PaddingClassificationForward.lean`.

@@ -152,6 +152,16 @@ theorem equivOfNatPermRaw_apply_val (perm : List ℕ) (h : List.Perm perm canoni
 
 
 
+
+/-- Incident degree of coordinate `i` in a mask-list design. -/
+def deg (design : List ℕ) (i : ℕ) : ℕ :=
+  (design.map fun m => bit m i).sum
+
+def choose2m1 (size : ℕ) : ℕ := size * (size - 1) / 2 - 1
+
+def paddingCost (degs pad : List ℕ) : ℕ :=
+  ((degs.zip pad).map fun dp => choose2m1 (dp.1 + dp.2)).sum
+
 /-- Forward input→canonical permutation lists.  These are inverse-position permutations of
 the canonical-order arrangements in `corePerm`. -/
 def coreForwardPerm : ℕ → List ℕ
@@ -438,6 +448,26 @@ theorem core_private_padding_match (ci : Fin 15) :
     actPad (privateCountList (coreBlocks ci)) (coreForwardPerm ci.1) = coreRepPad ci.1 := by
   fin_cases ci <;> decide
 
+/-- Direct size accounting in the canonical padding form: each reordered core block size is
+exactly the representative design degree plus representative private padding. -/
+theorem core_canonical_block_card_eq_deg_add_rep (ci : Fin 15) (j : Fin 6) :
+    (coreCanonicalBlocks ci j).card =
+      deg (designOf (coreTy ci.1)) j.1 + (coreRepPad ci.1).getD j.1 0 := by
+  fin_cases ci <;> fin_cases j <;> decide
+
+/-- Direct support accounting in the canonical padding form. -/
+theorem core_canonical_support_card_eq_design_length_add_sum_rep (ci : Fin 15) :
+    (support6 (coreCanonicalBlocks ci)).card =
+      (designOf (coreTy ci.1)).length + (coreRepPad ci.1).sum := by
+  fin_cases ci <;> decide
+
+/-- Direct cost accounting: geometric block-cost sum equals the padding classifier's
+`choose2m1(deg+pad)` cost for the corresponding representative row. -/
+theorem core_canonical_cost_eq_padding_cost (ci : Fin 15) :
+    (∑ j : Fin 6, choose2m1 (coreCanonicalBlocks ci j).card) =
+      paddingCost ((List.range 6).map (deg (designOf (coreTy ci.1)))) (coreRepPad ci.1) := by
+  fin_cases ci <;> decide
+
 /-- Finite viability data for each representative core: support is within the 13-vertex core,
 the large-block cost obeys the `≤23` budget, and the divisible-pair lower-bound slack test holds. -/
 theorem core_cost_support_viable (ci : Fin 15) :
@@ -473,12 +503,19 @@ def CoreMatchesPaddingRep (ci : Fin 15) : Prop :=
   actPad (privateCountList (coreBlocks ci)) (coreForwardPerm ci.1) = coreRepPad ci.1 ∧
   incTypes (coreCanonicalBlocks ci) = designFinset (coreTy ci.1) ∧
   privateCountList (coreCanonicalBlocks ci) = coreRepPad ci.1 ∧
+  (∀ j : Fin 6, (coreCanonicalBlocks ci j).card =
+    deg (designOf (coreTy ci.1)) j.1 + (coreRepPad ci.1).getD j.1 0) ∧
+  (support6 (coreCanonicalBlocks ci)).card =
+    (designOf (coreTy ci.1)).length + (coreRepPad ci.1).sum ∧
+  (∑ j : Fin 6, choose2m1 (coreCanonicalBlocks ci j).card) =
+    paddingCost ((List.range 6).map (deg (designOf (coreTy ci.1)))) (coreRepPad ci.1) ∧
   (repsOf (coreTy ci.1)).getD (coreRepIndex ci.1) [] = coreRepPad ci.1 ∧
   coreRepPad ci.1 ∈ repsOf (coreTy ci.1)
 
 /-- Unified interface: every anchored core is a validated linear pairwise-intersecting six-block
 core whose incidence type and private padding exactly match its padding representative. -/
 theorem core_matches_padding_rep (ci : Fin 15) : CoreMatchesPaddingRep ci := by
-  fin_cases ci <;> refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  fin_cases ci <;> refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 end E19CliqueCoreRepresentatives

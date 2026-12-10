@@ -1,6 +1,10 @@
-'E19CliqueCoreRepresentatives.core_reordered_incTypes_match' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E19CliqueCoreRepresentatives.core_reordered_private_padding_match' depends on axioms: [propext,
+'E19CliqueCoreRepresentatives.core_canonical_block_card_eq_deg_add_rep' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'E19CliqueCoreRepresentatives.core_incTypes_match_img' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CliqueCoreRepresentatives.core_canonical_support_card_eq_design_length_add_sum_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CliqueCoreRepresentatives.core_canonical_cost_eq_padding_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'E19CliqueCoreRepresentatives.core_matches_padding_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
