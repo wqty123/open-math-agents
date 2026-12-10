@@ -68,3 +68,29 @@ variable petal count `z`.
    `q≤v` for STS still appears to sit inside the same open exact frontier.
 3. The interface is most useful as a structural decomposition: universal/near-universal stars
    give petal geometry, while positive slack `u=(n−1)−2z` measures deviation from that model.
+
+## Group-divisible-design reformulation (added)
+
+In the exact universal-star case `n=2z+1`, deleting the center `x` does more than produce signed
+transversals.  If the ambient system is a Steiner triple system (every pair covered exactly once),
+the non-center triples form a **3-GDD of type `2^z`**:
+
+- the groups are the z star petals, each of size2;
+- every block meets each group in at most one point;
+- every pair from distinct groups is covered exactly once;
+- pairs inside a group are precisely the star edges and are not covered by transversal blocks.
+
+Thus the edge-coloring problem is literally the chromatic index of this GDD, with color classes
+being partial parallel classes, plus the forced z distinct colors of the star edges.
+
+Numerically the transversal subsystem has maximum vertex replication `z−1`, while there are only
+`z+1` colors not used on the star.  If it could be colored with just those fresh colors, the full
+STS would be `2z+1=n` colorable.  This shows the exact difficulty sharply: even the zero-slack STS
+core would follow from a very strong `Δ+2`-type chromatic-index theorem for arbitrary 3-GDDs of
+type `2^z`, or from a correlated use of the z star colors on unused petals.
+
+This is a better literature interface than the informal signed-vector wording: search terms should
+include `chromatic index of group divisible designs`, `partial parallel classes`, `frames`, and
+`resolvable/nearly resolvable GDDs`.  Initial searches found definitions and STS configuration
+results, but no general exact theorem for arbitrary type-`2^z` 3-GDDs.  This remains a promising
+targeted literature audit rather than evidence of a shortcut.
