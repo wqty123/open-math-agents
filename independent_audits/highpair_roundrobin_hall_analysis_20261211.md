@@ -1017,3 +1017,22 @@ this simplification passed100 unique explicit rows in about45–47ms/row.  It al
 For production integration, input size/linearity need not be reverified when row identity matches a target family
 whose endpoint hypotheses already supply those properties.  A conditional color-only checker still needs coverage
 grid union to identify uncovered pairs, but can omit popcount, range, collision rejection, and duplicate validation.
+
+## r1-priority case split and colorable4 edge-nine reduction
+
+The mixed r1+r2 coexistence issue has been formalized.  `HighPairSupport13CaseArchitecture.lean` now contains
+`HasR1HighPairVertex`, an r2-only exact-five endpoint with the additional hypothesis that no r1 high-pair vertex
+exists, and a compiled reduction that prioritizes r1 vertices before invoking r2.  This aligns the353,859-row
+r2-only scan semantics with the formal endpoint; mixed rows are legitimately assigned to r1.
+
+The colorable4 subcase has a correct disjoint-palette reduction, in contrast to the false universal pair8 route.
+`HighPairEdge9ColorReduction.lean` proves that a proper large-block four-coloring plus a proper nine-edge-coloring
+of pair blocks yields the required thirteen-color proper coloring, using palettes0–3 and4–12.  The theorem compiles
+with only the standard axioms.  Thus exact-chromatic5 rows are the only ones requiring mixed list-edge certificates;
+colorable4 rows can use ordinary nine-edge-coloring regeneration or certificates.
+
+Kernel-cost boundary: the OMA checker allows30 minutes for the submission compile.  Even the current45–47ms/row
+bitstream checker would cost about25–28 minutes for35k rows before catalog/no-omission overhead, so direct rowwise
+kernel evaluation is at the edge of feasibility.  Batching or structural regeneration is still necessary, but the
+colorable4 lane's pair data is too large to store explicitly; rotation+static/dynamic regeneration hints are the
+appropriate compression there.
