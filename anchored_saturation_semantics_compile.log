@@ -1,0 +1,6 @@
+'E19AnchoredSaturationSemantics.represented_of_oneStepSaturated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19AnchoredSaturationSemantics.represented_of_oneStepSaturated_fin13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
