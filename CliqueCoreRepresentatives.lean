@@ -300,6 +300,10 @@ def repsOf : ℕ → List (List ℕ)
   | 9 => [[2,2,2,2,2,2]]
   | _ => []
 
+theorem core_reppad_eq_indexed_rep (ci : Fin 15) :
+    (repsOf (coreTy ci.1)).getD (coreRepIndex ci.1) [] = coreRepPad ci.1 := by
+  fin_cases ci <;> decide
+
 theorem core_reppad_mem_repsOf (ci : Fin 15) :
     coreRepPad ci.1 ∈ repsOf (coreTy ci.1) := by
   fin_cases ci <;> decide
@@ -310,11 +314,12 @@ def CoreMatchesPaddingRep (ci : Fin 15) : Prop :=
   (∀ i : Fin 6, 3 ≤ (coreBlocks ci i).card ∧ (coreBlocks ci i).card ≤ 5) ∧
   permuteTypesPos (corePerm ci.1) (coreBlocks ci) = designFinset (coreTy ci.1) ∧
   actPad (privateCountList (coreBlocks ci)) (corePerm ci.1) = coreRepPad ci.1 ∧
+  (repsOf (coreTy ci.1)).getD (coreRepIndex ci.1) [] = coreRepPad ci.1 ∧
   coreRepPad ci.1 ∈ repsOf (coreTy ci.1)
 
 /-- Unified interface: every anchored core is a validated linear pairwise-intersecting six-block
 core whose incidence type and private padding exactly match its padding representative. -/
 theorem core_matches_padding_rep (ci : Fin 15) : CoreMatchesPaddingRep ci := by
-  fin_cases ci <;> refine ⟨by decide, by decide, by decide, by decide, by decide, by decide⟩
+  fin_cases ci <;> refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 end E19CliqueCoreRepresentatives
