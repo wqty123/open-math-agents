@@ -89,6 +89,52 @@ theorem highPairDegree_local_cases
   · exact Or.inr (Or.inl ⟨hr, by omega, by omega⟩)
   · exact Or.inr (Or.inr ⟨hr, by omega⟩)
 
+
+/-- Pair-degree is controlled by large replication: every large block through `v` accounts
+for at least two of the twelve partners of `v`. -/
+theorem pairDeg_add_two_mul_largeRep_le_twelve
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (v : Fin 13) :
+    pairDeg L v + 2 * largeRep L v ≤ 12 := by
+  have hid0 := pairDegree_add_large_excess_eq_twelve L hsize hlin hcov v
+  have hid : pairDeg L v + largeExcess L v = 12 := by
+    simpa [pairDeg, largeExcess, largeIncident] using hid0
+  have hlower : 2 * largeRep L v ≤ largeExcess L v := by
+    rw [largeExcess, largeRep]
+    calc 2 * (largeIncident L v).card = ∑ _B ∈ largeIncident L v, 2 := by
+          rw [Finset.sum_const]; simp [mul_comm]
+      _ ≤ ∑ B ∈ largeIncident L v, (B.card - 1) := by
+          apply Finset.sum_le_sum
+          intro B hB
+          have h3 : 3 ≤ B.card := by
+            have h1 := (Finset.mem_filter.mp hB).1
+            exact (Finset.mem_filter.mp h1).2
+          omega
+  omega
+
+/-- Arithmetic list-slack inequality for a pair edge `{u,v}` when large blocks use at most
+five colors.  Here `min 5 (r u + r v)` is the worst possible number of distinct large-block
+colors forbidden at the two endpoints.  The inequality is exact in the low-replication range
+and even stronger once `r u + r v ≥ 6`. -/
+theorem pair_edge_five_color_slack_arithmetic
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (u v : Fin 13) :
+    2 + pairDeg L u + pairDeg L v ≤
+      2 * (13 - min 5 (largeRep L u + largeRep L v)) := by
+  have hu := pairDeg_add_two_mul_largeRep_le_twelve L hsize hlin hcov u
+  have hv := pairDeg_add_two_mul_largeRep_le_twelve L hsize hlin hcov v
+  by_cases h : largeRep L u + largeRep L v ≤ 5
+  · rw [min_eq_right h]
+    omega
+  · rw [min_eq_left (by omega : 5 ≤ largeRep L u + largeRep L v)]
+    omega
+
 /-- Refined arithmetic trichotomy, exposing the exact block sizes.  In the `r=1` case the
 unique large block has size `3/4/5` exactly when `pairDeg=10/9/8`; in the `r=2` case both
 incident large blocks are triples. -/
@@ -162,8 +208,11 @@ theorem highPairDegree_local_cases_refined
         simp [largeExcess, hR, hne]
       omega
 
-#print axioms highPairDegree_local_cases_refined
 
+#print axioms pairDeg_add_two_mul_largeRep_le_twelve
+#print axioms pair_edge_five_color_slack_arithmetic
+
+#print axioms highPairDegree_local_cases_refined
 #print axioms highPairDegree_local_cases
 
 end LowcliqueHighPairLocalCases

@@ -29,3 +29,9 @@ This is the clean master case split that upstream can instantiate before invokin
 Updated `LowcliqueColorableMasterSplit.lean` sha256 `9a5e0288a0650a43db3bcd2d025ae0c3e4a9ed867eacb501c6a87a281acc52fe` independently compiled rc0/clean. It is backward compatible: all downstream refined local-case and master-dichotomy files still compile unchanged rc0/clean.
 
 The new implication is correct in the direction proved: for any fixed proper `k`-coloring, H4 negativity implies some vertex with `13≤k+pairDeg_S(v)`. Caution: this does **not** by itself prove the claimed equivalence “H4 negative iff χ+M≥13.” The negative existential is quantified over all `k` and all proper `k`-colorings, while `χ+M≥13` is only a scalar chromatic/maxdegree condition. It is a useful necessary filter, not yet a characterization.
+
+## Pair-edge slack arithmetic audit
+
+R1's updated local-cases artifact sha256 `0b75d4016a9554625a91813a9bbee0632d6d8d2761f6ac15780e8791aad1cc36` was merged here with the independently added refined trichotomy preserved. The merged file compiles rc0/clean. The arithmetic theorem `pair_edge_five_color_slack_arithmetic` itself is correct as a numerical consequence of `pairDeg+2r≤12`.
+
+Important semantic caveat: the displayed inequality is an edge-wise *average/sum* slack shape, not by itself the standard greedy list-edge-coloring requirement. For a pair edge `uv`, a greedy line-graph criterion would compare the large-color list lower bound `13-min(5,r_u+r_v)` with the line-graph degree bound `(pairDeg u-1)+(pairDeg v-1)+1`; that stronger inequality is not implied by the arithmetic theorem. Thus this artifact is useful arithmetic preparation, but it does not yet establish that the needed list-edge-coloring slack exists, and no sufficiently strong exact list-edge-coloring theorem has been identified.
