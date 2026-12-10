@@ -191,6 +191,393 @@ theorem block_card_eq_incidentTypes_add_private
   omega
 
 
+
+
+/-- Private padding size is determined directly by primal block size and exact-cover degree. -/
+theorem private_card_eq_block_sub_incidentTypes
+    (A : Fin 6 → Finset (Fin 13))
+    (hlin : ∀ i j : Fin 6, i ≠ j → (A i ∩ A j).card ≤ 1)
+    (i : Fin 6) :
+    (privateVertices A i).card = (A i).card - (incidentTypes A i).card := by
+  have h := block_card_eq_incidentTypes_add_private A hlin i
+  omega
+
+#print axioms E19IncidencePBD.private_card_eq_block_sub_incidentTypes
+
+/-- Vertex support of the six blocks. -/
+def support6 (A : Fin 6 → Finset (Fin 13)) : Finset (Fin 13) :=
+  (Finset.univ : Finset (Fin 6)).biUnion A
+
+/-- Shared support vertices: those belonging to at least two blocks. -/
+def sharedSupport (A : Fin 6 → Finset (Fin 13)) : Finset (Fin 13) :=
+  (support6 A).filter fun z => 2 ≤ (incSet A z).card
+
+/-- Private support vertices: those belonging to exactly one block. -/
+def privateSupport (A : Fin 6 → Finset (Fin 13)) : Finset (Fin 13) :=
+  (support6 A).filter fun z => ¬ 2 ≤ (incSet A z).card
+
+theorem mem_support6 {A : Fin 6 → Finset (Fin 13)} {z : Fin 13} :
+    z ∈ support6 A ↔ ∃ i : Fin 6, z ∈ A i := by
+  simp [support6]
+
+theorem sharedSupport_image_eq_incTypes
+    (A : Fin 6 → Finset (Fin 13)) :
+    (sharedSupport A).image (incSet A) = incTypes A := by
+  ext q
+  constructor
+  · intro hq
+    obtain ⟨z, hz, hzq⟩ := Finset.mem_image.mp hq
+    have hcard : 2 ≤ (incSet A z).card := (Finset.mem_filter.mp hz).2
+    subst hzq
+    exact mem_incTypes.mpr ⟨hcard, z, rfl⟩
+  · intro hq
+    obtain ⟨hcard, z, hzq⟩ := mem_incTypes.mp hq
+    have hzsupport : z ∈ support6 A := by
+      have hq2 : 2 ≤ q.card := hcard
+      obtain ⟨i, hi⟩ := Finset.card_pos.mp (by omega : 0 < q.card)
+      have hzi : z ∈ A i := by
+        apply mem_incSet.mp
+        rw [← hzq]
+        exact hi
+      exact mem_support6.mpr ⟨i, hzi⟩
+    apply Finset.mem_image.mpr
+    refine ⟨z, ?_, hzq.symm⟩
+    apply Finset.mem_filter.mpr
+    exact ⟨hzsupport, by rw [← hzq]; exact hcard⟩
+
+theorem card_sharedSupport_eq_card_incTypes
+    (A : Fin 6 → Finset (Fin 13))
+    (hlin : ∀ i j : Fin 6, i ≠ j → (A i ∩ A j).card ≤ 1) :
+    (sharedSupport A).card = (incTypes A).card := by
+  rw [← sharedSupport_image_eq_incTypes A]
+  symm
+  apply Finset.card_image_iff.mpr
+  intro z hz w hw hzw
+  apply eq_of_incSet_eq_of_two_le_card A hlin ?_ hzw
+  exact (Finset.mem_filter.mp hz).2
+
+#print axioms E19IncidencePBD.card_sharedSupport_eq_card_incTypes
+
+
+/-- Union of the per-block private vertex sets. -/
+def privateUnion (A : Fin 6 → Finset (Fin 13)) : Finset (Fin 13) :=
+  (Finset.univ : Finset (Fin 6)).biUnion fun i => privateVertices A i
+
+theorem privateUnion_eq_privateSupport
+    (A : Fin 6 → Finset (Fin 13)) :
+    privateUnion A = privateSupport A := by
+  ext z
+  constructor
+  · intro hz
+    obtain ⟨i, -, hzi⟩ := Finset.mem_biUnion.mp hz
+    have hzAi : z ∈ A i := (Finset.mem_filter.mp hzi).1
+    have hpriv : ¬ 2 ≤ (incSet A z).card := (Finset.mem_filter.mp hzi).2
+    apply Finset.mem_filter.mpr
+    exact ⟨mem_support6.mpr ⟨i, hzAi⟩, hpriv⟩
+  · intro hz
+    obtain ⟨hzsupp, hpriv⟩ := Finset.mem_filter.mp hz
+    obtain ⟨i, hzAi⟩ := mem_support6.mp hzsupp
+    apply Finset.mem_biUnion.mpr
+    refine ⟨i, Finset.mem_univ i, ?_⟩
+    apply Finset.mem_filter.mpr
+    exact ⟨hzAi, hpriv⟩
+
+theorem privateVertices_pairwise_disjoint
+    (A : Fin 6 → Finset (Fin 13)) :
+    Set.PairwiseDisjoint (↑(Finset.univ : Finset (Fin 6)) : Set (Fin 6)) (fun i => privateVertices A i) := by
+  intro i _hi j _hj hij
+  apply Finset.disjoint_left.mpr
+  intro z hzi hzj
+  have hzAi : z ∈ A i := (Finset.mem_filter.mp hzi).1
+  have hzAj : z ∈ A j := (Finset.mem_filter.mp hzj).1
+  have hi : i ∈ incSet A z := mem_incSet.mpr hzAi
+  have hj : j ∈ incSet A z := mem_incSet.mpr hzAj
+  have hgt : 1 < (incSet A z).card := Finset.one_lt_card.mpr ⟨i, hi, j, hj, hij⟩
+  have h2 : 2 ≤ (incSet A z).card := by omega
+  exact (Finset.mem_filter.mp hzj).2 h2
+
+theorem card_privateUnion_eq_sum_privateVertices
+    (A : Fin 6 → Finset (Fin 13)) :
+    (privateUnion A).card =
+      ∑ i : Fin 6, (privateVertices A i).card := by
+  unfold privateUnion
+  rw [Finset.card_biUnion (privateVertices_pairwise_disjoint A)]
+
+#print axioms E19IncidencePBD.privateUnion_eq_privateSupport
+#print axioms E19IncidencePBD.card_privateUnion_eq_sum_privateVertices
+
+
+
+/-- Vertices having exactly incidence type `q`. -/
+abbrev typedVertices (A : Fin 6 → Finset (Fin 13)) (q : Finset (Fin 6)) :=
+  {z : Fin 13 // incSet A z = q}
+
+instance typedVerticesFinite (A : Fin 6 → Finset (Fin 13)) (q : Finset (Fin 6)) :
+    Finite (typedVertices A q) :=
+  Finite.of_injective Subtype.val Subtype.val_injective
+
+noncomputable instance typedVerticesFintype (A : Fin 6 → Finset (Fin 13)) (q : Finset (Fin 6)) :
+    Fintype (typedVertices A q) := Fintype.ofFinite _
+
+/-- Every size-at-least-two incidence type that occurs has exactly one vertex. -/
+theorem card_typedVertices_eq_one_of_mem_incTypes
+    (A : Fin 6 → Finset (Fin 13))
+    (hlin : ∀ i j : Fin 6, i ≠ j → (A i ∩ A j).card ≤ 1)
+    {q : Finset (Fin 6)} (hq : q ∈ incTypes A) :
+    Fintype.card (typedVertices A q) = 1 := by
+  obtain ⟨hcard, z, hzq⟩ := mem_incTypes.mp hq
+  let x0 : typedVertices A q := ⟨z, hzq.symm⟩
+  apply Fintype.card_eq_one_iff.mpr
+  refine ⟨x0, ?_⟩
+  intro y
+  apply Subtype.ext
+  have hyq : incSet A y.1 = q := y.2
+  have hzz : incSet A z = incSet A y.1 := by
+    rw [← hzq, hyq]
+  have hzy : z = y.1 := eq_of_incSet_eq_of_two_le_card A hlin (by rw [← hzq]; exact hcard) hzz
+  exact hzy.symm
+
+/-- A size-at-least-two type absent from `incTypes` has no vertex. -/
+theorem card_typedVertices_eq_zero_of_not_mem_incTypes
+    (A : Fin 6 → Finset (Fin 13))
+    {q : Finset (Fin 6)}
+    (hcard : 2 ≤ q.card) (hq : q ∉ incTypes A) :
+    Fintype.card (typedVertices A q) = 0 := by
+  apply Fintype.card_eq_zero_iff.mpr
+  constructor
+  intro x
+  apply hq
+  exact mem_incTypes.mpr ⟨hcard, x.1, x.2.symm⟩
+
+#print axioms E19IncidencePBD.card_typedVertices_eq_one_of_mem_incTypes
+#print axioms E19IncidencePBD.card_typedVertices_eq_zero_of_not_mem_incTypes
+
+
+/-- Shared incidence types completely determine all size-at-least-two type populations. -/
+theorem typed_count_eq_of_card_ge_two_of_incTypes_eq
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hrep : ∀ i j : Fin 6, i ≠ j → (rep i ∩ rep j).card ≤ 1)
+    (hinp : ∀ i j : Fin 6, i ≠ j → (inp i ∩ inp j).card ≤ 1)
+    (htypes : incTypes rep = incTypes inp)
+    (q : Finset (Fin 6)) (hcard : 2 ≤ q.card) :
+    Fintype.card (typedVertices rep q) = Fintype.card (typedVertices inp q) := by
+  by_cases hq : q ∈ incTypes rep
+  · have hqinp : q ∈ incTypes inp := by rwa [htypes] at hq
+    rw [card_typedVertices_eq_one_of_mem_incTypes rep hrep hq]
+    rw [card_typedVertices_eq_one_of_mem_incTypes inp hinp hqinp]
+  · have hq' : q ∉ incTypes inp := by rw [← htypes]; exact hq
+    rw [card_typedVertices_eq_zero_of_not_mem_incTypes rep hcard hq]
+    rw [card_typedVertices_eq_zero_of_not_mem_incTypes inp hcard hq']
+
+#print axioms E19IncidencePBD.typed_count_eq_of_card_ge_two_of_incTypes_eq
+
+
+
+/-- Singleton incidence-type populations are exactly the corresponding private padding counts. -/
+theorem card_typedVertices_singleton_eq_privateVertices
+    (A : Fin 6 → Finset (Fin 13)) (i : Fin 6) :
+    Fintype.card (typedVertices A {i}) = (privateVertices A i).card := by
+  rw [Fintype.card_subtype]
+  have hfilter :
+      (Finset.univ.filter fun z : Fin 13 => incSet A z = {i}) = privateVertices A i := by
+    ext z
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, privateVertices]
+    constructor
+    · intro h
+      have hzi : z ∈ A i := mem_incSet.mp (by rw [h]; simp)
+      refine ⟨hzi, ?_⟩
+      intro htwo
+      rw [h] at htwo
+      simp at htwo
+    · intro hz
+      obtain ⟨hzi, hpriv⟩ := hz
+      apply Finset.ext
+      intro j
+      constructor
+      · intro hj
+        rw [Finset.mem_singleton]
+        by_contra hne
+        have hiz : i ∈ incSet A z := mem_incSet.mpr hzi
+        have htwo : 1 < (incSet A z).card :=
+          Finset.one_lt_card.mpr ⟨j, hj, i, hiz, hne⟩
+        exact hpriv htwo
+      · intro hj
+        simp only [Finset.mem_singleton] at hj
+        subst hj
+        exact mem_incSet.mpr hzi
+  rw [hfilter]
+
+#print axioms E19IncidencePBD.card_typedVertices_singleton_eq_privateVertices
+
+/-- Empty incidence-type vertices are exactly vertices outside the support. -/
+theorem card_typedVertices_empty_eq
+    (A : Fin 6 → Finset (Fin 13)) :
+    Fintype.card (typedVertices A ∅) = 13 - (support6 A).card := by
+  rw [Fintype.card_subtype]
+  have hfilter :
+      (Finset.univ.filter fun z : Fin 13 => incSet A z = ∅) =
+        Finset.univ \ support6 A := by
+    ext z
+    simp only [Finset.mem_filter, Finset.mem_univ, Finset.mem_sdiff, true_and]
+    constructor
+    · intro h hz
+      obtain ⟨i, hzi⟩ := mem_support6.mp hz
+      have hi : i ∈ incSet A z := mem_incSet.mpr hzi
+      rw [h] at hi
+      simp at hi
+    · intro h
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro i hi
+      apply h
+      exact mem_support6.mpr ⟨i, mem_incSet.mp hi⟩
+  rw [hfilter]
+  rw [Finset.card_univ_sdiff]
+  simp
+
+#print axioms E19IncidencePBD.card_typedVertices_empty_eq
+
+
+/-- Full population equality supplied to the global permutation theorem.
+
+Once the shared exact-cover types agree, it remains only to check each private singleton
+count and the total support size; every other incidence-type population follows. -/
+theorem typed_count_eq_of_transport_data
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hrep : ∀ i j : Fin 6, i ≠ j → (rep i ∩ rep j).card ≤ 1)
+    (hinp : ∀ i j : Fin 6, i ≠ j → (inp i ∩ inp j).card ≤ 1)
+    (htypes : incTypes rep = incTypes inp)
+    (hprivate : ∀ i : Fin 6,
+      (privateVertices rep i).card = (privateVertices inp i).card)
+    (hsupport : (support6 rep).card = (support6 inp).card)
+    (q : Finset (Fin 6)) :
+    Fintype.card (typedVertices rep q) = Fintype.card (typedVertices inp q) := by
+  by_cases hq0 : q = ∅
+  · subst q
+    rw [card_typedVertices_empty_eq, card_typedVertices_empty_eq, hsupport]
+  · by_cases hq2 : 2 ≤ q.card
+    · exact typed_count_eq_of_card_ge_two_of_incTypes_eq rep inp hrep hinp htypes q hq2
+    · have hq1 : q.card = 1 := by
+        have hpos : 0 < q.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hq0)
+        omega
+      obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hq1
+      rw [card_typedVertices_singleton_eq_privateVertices,
+        card_typedVertices_singleton_eq_privateVertices, hprivate i]
+
+#print axioms E19IncidencePBD.typed_count_eq_of_transport_data
+
+
+/-- The finite partition lemma: equality of every incidence-type population gives a
+global incidence-preserving permutation. -/
+theorem exists_perm_preserving_incSet
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hcount : ∀ q : Finset (Fin 6),
+      Fintype.card (typedVertices rep q) = Fintype.card (typedVertices inp q)) :
+    ∃ σ : Fin 13 ≃ Fin 13, ∀ z : Fin 13,
+      incSet inp (σ z) = incSet rep z := by
+  let piece : ∀ q : Finset (Fin 6), typedVertices rep q ≃ typedVertices inp q :=
+    fun q => Fintype.equivOfCardEq (hcount q)
+  let mid :
+      (Σ q : Finset (Fin 6), typedVertices rep q) ≃
+      (Σ q : Finset (Fin 6), typedVertices inp q) :=
+    Equiv.sigmaCongrRight piece
+  let σ : Fin 13 ≃ Fin 13 :=
+    (Equiv.sigmaFiberEquiv (incSet rep)).symm.trans
+      (mid.trans (Equiv.sigmaFiberEquiv (incSet inp)))
+  refine ⟨σ, ?_⟩
+  intro z
+  change incSet inp ((Equiv.sigmaFiberEquiv (incSet inp))
+    (mid ((Equiv.sigmaFiberEquiv (incSet rep)).symm z))) = incSet rep z
+  rw [show (Equiv.sigmaFiberEquiv (incSet rep)).symm z =
+    ⟨incSet rep z, ⟨z, rfl⟩⟩ from rfl]
+  change incSet inp ((Equiv.sigmaFiberEquiv (incSet inp))
+    (mid ⟨incSet rep z, ⟨z, rfl⟩⟩)) = incSet rep z
+  rw [show mid ⟨incSet rep z, ⟨z, rfl⟩⟩ =
+    ⟨incSet rep z, piece (incSet rep z) ⟨z, rfl⟩⟩ from rfl]
+  change incSet inp ((piece (incSet rep z) ⟨z, rfl⟩).1) = incSet rep z
+  exact (piece (incSet rep z) ⟨z, rfl⟩).2
+
+lemma mem_block_perm_of_incSet
+    {rep inp : Fin 6 → Finset (Fin 13)} {σ : Fin 13 ≃ Fin 13}
+    (hσ : ∀ z : Fin 13, incSet inp (σ z) = incSet rep z)
+    (z : Fin 13) (i : Fin 6) :
+    σ z ∈ inp i ↔ z ∈ rep i := by
+  have h := hσ z
+  constructor
+  · intro hz
+    have : i ∈ incSet inp (σ z) := mem_incSet.mpr hz
+    have : i ∈ incSet rep z := by rwa [h] at this
+    exact mem_incSet.mp this
+  · intro hz
+    have : i ∈ incSet rep z := mem_incSet.mpr hz
+    have : i ∈ incSet inp (σ z) := by rwa [← h] at this
+    exact mem_incSet.mp this
+
+/-- Equal incidence-type populations transport all six blocks exactly. -/
+theorem exists_perm_transport_blocks
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hcount : ∀ q : Finset (Fin 6),
+      Fintype.card (typedVertices rep q) = Fintype.card (typedVertices inp q)) :
+    ∃ σ : Fin 13 ≃ Fin 13, ∀ i : Fin 6,
+      (rep i).map σ.toEmbedding = inp i := by
+  rcases exists_perm_preserving_incSet rep inp hcount with ⟨σ, hσ⟩
+  refine ⟨σ, ?_⟩
+  intro i
+  apply Finset.ext
+  intro z
+  constructor
+  · intro hz
+    rcases Finset.mem_map.mp hz with ⟨w, hw, rfl⟩
+    exact (mem_block_perm_of_incSet hσ w i).mpr hw
+  · intro hz
+    apply Finset.mem_map.mpr
+    refine ⟨σ.symm z, (mem_block_perm_of_incSet hσ (σ.symm z) i).mp ?_, ?_⟩
+    · rwa [σ.apply_symm_apply] at *
+    · exact σ.apply_symm_apply z
+
+/-- Complete geometric transport interface: canonical exact-cover type, matching private
+padding counts, and matching support cardinality imply an exact vertex permutation of
+all six primal blocks. -/
+theorem exists_perm_transport_blocks_of_transport_data
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hrep : ∀ i j : Fin 6, i ≠ j → (rep i ∩ rep j).card ≤ 1)
+    (hinp : ∀ i j : Fin 6, i ≠ j → (inp i ∩ inp j).card ≤ 1)
+    (htypes : incTypes rep = incTypes inp)
+    (hprivate : ∀ i : Fin 6,
+      (privateVertices rep i).card = (privateVertices inp i).card)
+    (hsupport : (support6 rep).card = (support6 inp).card) :
+    ∃ σ : Fin 13 ≃ Fin 13, ∀ i : Fin 6,
+      (rep i).map σ.toEmbedding = inp i := by
+  apply exists_perm_transport_blocks
+  intro q
+  exact typed_count_eq_of_transport_data rep inp hrep hinp htypes hprivate hsupport q
+
+#print axioms E19IncidencePBD.exists_perm_transport_blocks_of_transport_data
+
+/-- Exact support decomposition used by the padding certificate: support vertices are
+precisely the exact-cover types plus all private padding vertices. -/
+theorem support_card_eq_incTypes_add_sum_private
+    (A : Fin 6 → Finset (Fin 13))
+    (hlin : ∀ i j : Fin 6, i ≠ j → (A i ∩ A j).card ≤ 1) :
+    (support6 A).card =
+      (incTypes A).card + ∑ i : Fin 6, (privateVertices A i).card := by
+  have hpart := Finset.card_filter_add_card_filter_not
+    (fun z => 2 ≤ (incSet A z).card) (s := support6 A)
+  have hsh := card_sharedSupport_eq_card_incTypes A hlin
+  have hpu := card_privateUnion_eq_sum_privateVertices A
+  have hunion := privateUnion_eq_privateSupport A
+  have hpriv : (privateSupport A).card = ∑ i : Fin 6, (privateVertices A i).card := by
+    rw [← hunion]
+    exact hpu
+  calc
+    (support6 A).card = (sharedSupport A).card + (privateSupport A).card := by
+      exact hpart.symm
+    _ = (incTypes A).card + (privateSupport A).card := by
+      rw [hsh]
+    _ = (incTypes A).card + ∑ i : Fin 6, (privateVertices A i).card := by
+      rw [hpriv]
+
+#print axioms E19IncidencePBD.support_card_eq_incTypes_add_sum_private
+
 /-- A private vertex of block `i` has exactly the singleton incidence type `{i}`. -/
 theorem incSet_eq_singleton_of_private
     (A : Fin 6 → Finset (Fin 13)) {i : Fin 6} {z : Fin 13}
@@ -284,5 +671,101 @@ theorem incTypes_isPBD6
 
 #print axioms E19IncidencePBD.incSet_inter_card_le_one
 #print axioms E19IncidencePBD.incSet_pair_unique
+
+/-- Support equality is forced by equal exact-cover types and equal private padding counts. -/
+theorem support_card_eq_of_core_data
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hrep : ∀ i j : Fin 6, i ≠ j → (rep i ∩ rep j).card ≤ 1)
+    (hinp : ∀ i j : Fin 6, i ≠ j → (inp i ∩ inp j).card ≤ 1)
+    (htypes : incTypes rep = incTypes inp)
+    (hprivate : ∀ i : Fin 6,
+      (privateVertices rep i).card = (privateVertices inp i).card) :
+    (support6 rep).card = (support6 inp).card := by
+  rw [support_card_eq_incTypes_add_sum_private rep hrep,
+    support_card_eq_incTypes_add_sum_private inp hinp, htypes]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  exact hprivate i
+
+/-- Minimized geometric transport interface.  Once the exact-cover types and the six
+private padding counts agree, a global vertex permutation transports all six blocks. -/
+theorem exists_perm_transport_blocks_of_core_data
+    (rep inp : Fin 6 → Finset (Fin 13))
+    (hrep : ∀ i j : Fin 6, i ≠ j → (rep i ∩ rep j).card ≤ 1)
+    (hinp : ∀ i j : Fin 6, i ≠ j → (inp i ∩ inp j).card ≤ 1)
+    (htypes : incTypes rep = incTypes inp)
+    (hprivate : ∀ i : Fin 6,
+      (privateVertices rep i).card = (privateVertices inp i).card) :
+    ∃ σ : Fin 13 ≃ Fin 13, ∀ i : Fin 6,
+      (rep i).map σ.toEmbedding = inp i := by
+  apply exists_perm_transport_blocks_of_transport_data rep inp hrep hinp htypes hprivate
+  exact support_card_eq_of_core_data rep inp hrep hinp htypes hprivate
+
+#print axioms E19IncidencePBD.support_card_eq_of_core_data
+#print axioms E19IncidencePBD.exists_perm_transport_blocks_of_core_data
+
+
+
+/-- Reindexing blocks by the inverse of a coordinate permutation acts by that permutation
+on incidence sets. -/
+theorem incSet_reindex
+    (A : Fin 6 → Finset (Fin 13)) (e : Fin 6 ≃ Fin 6) (z : Fin 13) :
+    incSet (fun i => A (e.symm i)) z = (incSet A z).map e.toEmbedding := by
+  ext j
+  constructor
+  · intro hj
+    have hz : z ∈ A (e.symm j) := (mem_incSet (A := fun i => A (e.symm i))).mp hj
+    rw [Finset.mem_map]
+    refine ⟨e.symm j, mem_incSet.mpr hz, ?_⟩
+    simp
+  · intro hj
+    rw [Finset.mem_map] at hj
+    obtain ⟨i, hi, hij⟩ := hj
+    have hz : z ∈ A i := (mem_incSet (A := A)).mp hi
+    apply mem_incSet.mpr
+    have hij' : j = e i := by
+      change e i = j at hij
+      exact hij.symm
+    rw [hij']
+    simp [hz]
+
+/-- Consequently the whole incidence-type family is reindexed by the coordinate permutation. -/
+theorem incTypes_reindex
+    (A : Fin 6 → Finset (Fin 13)) (e : Fin 6 ≃ Fin 6) :
+    incTypes (fun i => A (e.symm i)) =
+      (incTypes A).image (fun q => q.map e.toEmbedding) := by
+  classical
+  ext q
+  constructor
+  · intro hq
+    rw [incTypes, Finset.mem_filter, Finset.mem_image] at hq
+    obtain ⟨⟨z, -, hzq⟩, hcard⟩ := hq
+    rw [incTypes, Finset.mem_image]
+    refine ⟨incSet A z, ?_, ?_⟩
+    · rw [Finset.mem_filter]
+      refine ⟨?_, ?_⟩
+      · exact Finset.mem_image.mpr ⟨z, Finset.mem_univ z, rfl⟩
+      · have hqnew : q = (incSet A z).map e.toEmbedding := by
+          rw [← hzq]
+          exact incSet_reindex A e z
+        rw [hqnew, Finset.card_map] at hcard
+        exact hcard
+    · exact (incSet_reindex A e z).symm.trans hzq
+  · intro hq
+    rw [Finset.mem_image] at hq
+    obtain ⟨q0, hq0, hqeq⟩ := hq
+    rw [incTypes, Finset.mem_filter, Finset.mem_image] at hq0
+    obtain ⟨⟨z, -, hzq0⟩, hcard⟩ := hq0
+    rw [incTypes, Finset.mem_filter]
+    constructor
+    · rw [Finset.mem_image]
+      refine ⟨z, Finset.mem_univ z, ?_⟩
+      rw [incSet_reindex, hzq0]
+      exact hqeq
+    · rw [← hqeq, Finset.card_map]
+      exact hcard
+
+#print axioms E19IncidencePBD.incTypes_reindex
 
 end E19IncidencePBD

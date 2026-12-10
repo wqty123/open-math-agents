@@ -1,0 +1,32 @@
+'E19IncidencePBD.eq_of_incSet_eq_of_two_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.private_card_eq_block_sub_incidentTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.card_sharedSupport_eq_card_incTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.privateUnion_eq_privateSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.card_privateUnion_eq_sum_privateVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.card_typedVertices_eq_one_of_mem_incTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.card_typedVertices_eq_zero_of_not_mem_incTypes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19IncidencePBD.typed_count_eq_of_card_ge_two_of_incTypes_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19IncidencePBD.card_typedVertices_singleton_eq_privateVertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19IncidencePBD.card_typedVertices_empty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.typed_count_eq_of_transport_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.exists_perm_transport_blocks_of_transport_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19IncidencePBD.support_card_eq_incTypes_add_sum_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incSet_eq_singleton_of_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.block_card_eq_incidentTypes_add_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.pairwise_inter_of_exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incTypes_isPBD6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incTypes_exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incTypes_inter_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incSet_inter_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incSet_pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.support_card_eq_of_core_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.exists_perm_transport_blocks_of_core_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19IncidencePBD.incTypes_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
