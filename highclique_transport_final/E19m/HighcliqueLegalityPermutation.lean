@@ -1,5 +1,6 @@
 import E19m.AnchoredWitnessSemantics
 import E19m.TerminalColoringBridge
+import E19m.AnchoredCoordinateLifting
 
 /-!
 Permutation invariance of the full semantic highclique legality predicate.
@@ -56,5 +57,19 @@ theorem legalHighclique_image_perm
     exact hreach
 
 #print axioms legalHighclique_image_perm
+
+
+open E19AnchoredCoordinateLifting
+
+/-- Canonical anchored saturation plus permutation invariance yields the exact highclique
+`legalStepProp` input of the proofcert interface. -/
+theorem legalStepProp_highclique_of_canonicalStepProp
+    {ι : Type*} (states : ι → Finset (Finset (Fin 13))) (T : ℕ)
+    (hsat : canonicalStepProp states (LegalHighclique T)) :
+    AnchoredInduction.legalStepProp states (LegalHighclique T) :=
+  legalStepProp_of_canonicalStepProp states (LegalHighclique T)
+    (fun W B σ h => legalHighclique_image_perm T W B σ h) hsat
+
+#print axioms legalStepProp_highclique_of_canonicalStepProp
 
 end E19HighcliqueLegalityPermutation
