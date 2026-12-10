@@ -608,3 +608,30 @@ every complete linear family is exactly its large blocks plus uncovered pair lin
 `exists_subtype_coloring_of_packedExactFiveRowCertificate`: packed exact-five kernel row certificate plus
 `blocks.toFinset.image(decode13)=largeBlocks L` directly yields the endpoint subtype coloring.  Thus support13
 semantic transport is closed modulo row completeness/census, matching the Hindman support12 situation.
+
+## Constructive row interfaces isolated
+
+`ConstructiveRowEndpointInterfaces.lean` compiles rc0 with only the three standard axioms.  It defines the
+two exact remaining census propositions:
+
+- `HindmanSupport12PackedRowCompleteness`: every exact-H4 support12 family has a packedperm row certificate
+  whose target masks exactly represent its large blocks; this implies `HindmanSupport12Endpoint`.
+- `HighPairSupport13ExactFiveRowCompleteness`: every sharpened support13 highpair instance has a packed
+  exact-five row certificate whose masks exactly represent its large blocks; this implies the sharpened
+  highpair endpoint.
+
+Thus no semantic transport obligations remain in either constructive lane.  The only mathematical/computational
+residue is proving these two row-completeness propositions with kernel-feasible census regeneration or
+compression.
+
+## Packed sample audit
+
+Both supplied sample100 files were independently checked twice:
+
+- independent Python reimplementation of the Lean bit/checker semantics: split12 100/100 valid, exact-five
+  100/100 valid;
+- direct Lean `#eval`: all 100 split rows pass `splitPackedPermRowCertificateOK`; all 100 exact-five rows pass
+  both `exactFivePackedCertificateOK` and `exactFivePackedKernelCertificateOK`.
+
+No format/order/packing mismatch was found in the samples.  This validates the interfaces but not census
+completeness or full-payload kernel feasibility.
