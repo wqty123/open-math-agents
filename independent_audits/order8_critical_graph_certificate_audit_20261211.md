@@ -111,3 +111,10 @@ The fixed-order 74,547-node pruning tree is semantically sound in design, but no
 ## Bitmask reflection audit
 
 `Order8ComplementBitmaskReflection.lean` independently compiles rc0. Audit found no inversion or missing constraint in the first reflection layer: the 28 lexicographic upper-triangular positions are complete; independent and clique validators correctly quantify over internal endpoint positions; the five-cover validator enforces length5, clique validity, and vertex coverage; the packed permutation validator enforces eight distinct digits below8, hence injectivity/permutation; canonical isomorphism validation checks every unordered pair in both directions through mask equality. Bits outside positions0..27 are ignored by `graphOfMask` and therefore harmless. The explicit five-mask cover witness is correct but less compact than the normalized matching/triangle-plus-edge reflection.
+
+## Positive critical-core downstream wrapper (2026-12-11)
+
+- `Order8PositiveCriticalCoreInstantiation.lean` independently compiles rc0 with clean axioms.
+- It connects a three-way complement census outcome, canonical permutation, or labelled `C5+3K1` decomposition directly to the positive exact-cover lowclique obstruction, bypassing scalar exceptional arithmetic.
+- It also includes `complement_degree_le_two_of_vertexCritical_five` and `no_embedded_geometry_order8_of_vertexCritical_outcome_positive_lower`.
+- Remaining scan-specific obligation is only the kernelized maxdeg≤2 complement decision tree and its semantic reflection.
