@@ -114,3 +114,11 @@ or two depending on divisibility.  This makes the full-STS core a near-resolvabi
 3-GDDs of type `2^z`, not a loose edge-coloring problem.  It also explains why direct Reed-type
 bounds are attractive: even the ideal Reed bound would give approximately `2z−2`, safely below
 `2z+1`, but current exact graph-coloring theorems do not cover this class.
+
+### Literature distinction: existence is not universality
+
+Hanani/nearly Kirkman triple systems show that for many admissible orders there exist STS(v)
+with chromatic index close to `(v+1)/2`.  This does **not** imply that every STS(v) has such a
+coloring.  General arbitrary-STS bounds still go from the replication lower bound about `v/2` to
+the Brooks bound about `3v/2`, with probabilistic asymptotics but no exact universal `≤v` theorem.
+Thus the existential design literature cannot close the EFL full-STS core.
