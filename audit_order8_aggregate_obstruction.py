@@ -5,14 +5,21 @@ def cost_size(s):return s*(s-1)//2-1
 
 def aggregate_solutions():
     out=[]
-    for aa,bb,ab,aab,abb,aabb,abbb in product(range(16),repeat=7):
-        if aa+aab+aabb!=5:continue
-        if bb+abb+aabb+3*abbb!=3:continue
-        if ab+2*aab+2*abb+4*aabb+3*abbb!=15:continue
-        q=aa+bb+ab+aab+abb+aabb+abbb
-        xa=2*aa+ab+2*aab+abb+2*aabb+abbb
-        xb=2*bb+ab+aab+2*abb+2*aabb+3*abbb
-        out.append((aa,bb,ab,aab,abb,aabb,abbb,q,xa,xb))
+    # First choose the AA-edge shape counts, then the BB-edge shape counts;
+    # the AB equation determines ab in the innermost loop.
+    for aa in range(6):
+        for aab in range(6-aa):
+            aabb=5-aa-aab
+            for bb in range(4):
+                for abb in range(4-bb):
+                    for abbb in range(2):
+                        if bb+abb+aabb+3*abbb!=3:continue
+                        ab=15-2*aab-2*abb-4*aabb-3*abbb
+                        if ab<0:continue
+                        q=aa+bb+ab+aab+abb+aabb+abbb
+                        xa=2*aa+ab+2*aab+abb+2*aabb+abbb
+                        xb=2*bb+ab+aab+2*abb+2*aabb+3*abbb
+                        out.append((aa,bb,ab,aab,abb,aabb,abbb,q,xa,xb))
     return out
 
 def incidence_rows(total,n,lo,hi):
