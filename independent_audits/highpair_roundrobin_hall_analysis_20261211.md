@@ -313,3 +313,18 @@ Important limitations:
 
 Conclusion: the constructive logic is sound; the next blocker is certificate emission and a verified
 checker, not more search power.
+
+## Exact-five pair-certificate semantic glue
+
+`ExactFivePairCertificateGlue.lean` is now available and compiles rc0 with axioms
+`propext`, `Classical.choice`, `Quot.sound`.  It defines `ExactFivePairCertificate L` as:
+
+- a proper `Fin 5` coloring of large blocks;
+- a proper `Fin 13` coloring of pair blocks;
+- endpoint-wise mixed avoidance: every pair-block color differs from the embedded color of every
+  incident large block.
+
+`proper_certificateColor` proves these data combine into a proper coloring of the whole family, and
+`exists_subtype_certificateColor` gives the exact subtype-valued conclusion used by
+`HighPairColorableSupport13Endpoint`.  Thus generated exact-five certificates can plug directly into
+the trusted chain once they carry kernel-checkable proofs of the three certificate fields.
