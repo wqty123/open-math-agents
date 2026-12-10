@@ -1,0 +1,70 @@
+# Universal-star signed-transversal interface audit
+
+## Exact geometric reduction
+
+For a linear 3-uniform hypergraph on `n` vertices, every vertex replication number `z` satisfies
+`2z≤n−1`.  The clean universal-star case therefore requires the parity hypothesis
+
+```text
+n odd,   z=(n−1)/2.
+```
+
+If `x` has degree `z`, the `z` triples through `x` have pairwise disjoint petal pairs by
+linearity.  These petal pairs contain `2z=n−1` distinct outside vertices, hence form a perfect
+matching on `V\{x}`.
+
+Every triple `T` not containing `x` then chooses at most one endpoint from each petal pair: if it
+chose both endpoints of one petal, it would share that pair with the corresponding star triple,
+contradicting linearity.  Since `|T|=3`, it actually chooses exactly one endpoint from each of
+three distinct petals.  Thus the non-center subsystem is exactly a signed partial transversal
+hypergraph, generalizing the finite core13 star model.
+
+For even `n`, `z≤(n−2)/2`; there is at least one outside vertex not covered by maximum-star
+petals.  The general parameter should therefore be
+
+```text
+u=(n−1)−2z
+```
+
+the number of outside vertices not covered by the maximum star.
+
+## Coloring significance
+
+Let `z=(n−1)/2` and `n=2z+1`.  The star edges require `z` distinct colors.  At first sight this
+leaves `z+1` other colors for transversal triples, but the reduction is stronger: a transversal
+triple touches only three petals, so it is disjoint from the star edges of the other `z−3`
+petals and may reuse those star colors.  Hence each transversal triple has a potential palette of
+size about
+
+```text
+(z+1)+(z−3)=2z−2=n−3.
+```
+
+This is close to the generalized-Vizing scale and explains both why the universal-star model is
+structurally attractive and why it is not automatically easy: the hard list-coloring correlation
+is exactly which star colors are forbidden by the three touched petals.
+
+## Compatibility structure
+
+As in core13, encode a transversal triple as a signed partial vector over petal coordinates.  Two
+transversal triples share a vertex exactly when they are defined at a common coordinate with the
+same sign.  Distinct agreement coordinates give distinct shared vertices.  Therefore linearity is
+equivalent to
+
+```text
+same-sign agreement count ≤1
+```
+
+for every pair of triples.  The finite core13 prototype already validates the center-avoidance
+and petal-transversality direction in Lean; the general theorem still needs to be formalized for
+variable petal count `z`.
+
+## Audit caveats
+
+1. The reduction does not trivialize exact coloring.  The signed-transversal subsystem can still
+   have maximum replication close to `z`, and its exact edge-coloring problem retains the
+   generalized-Vizing difficulty.
+2. Full STS is not known to be easy: the stronger Rosa-type bounds are conjectural, and exact
+   `q≤v` for STS still appears to sit inside the same open exact frontier.
+3. The interface is most useful as a structural decomposition: universal/near-universal stars
+   give petal geometry, while positive slack `u=(n−1)−2z` measures deviation from that model.
