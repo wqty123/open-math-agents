@@ -248,6 +248,16 @@ def coreRepPad : ℕ → List ℕ
   | 14 => [0,1,1,1,1,1]
   | _ => [0,0,0,0,0,0]
 
+
+def support6 (A : Fin 6 → Finset (Fin 13)) : Finset (Fin 13) :=
+  (Finset.univ : Finset (Fin 6)).biUnion A
+
+/-- Correct large-block cost contribution `choose(size,2)-1`. -/
+def blockCost (size : ℕ) : ℕ := size * (size - 1) / 2 - 1
+
+def coreCost (ci : Fin 15) : ℕ :=
+  ∑ i : Fin 6, blockCost (coreBlocks ci i).card
+
 def coreRepIndex : ℕ → ℕ
   | 0 => 0
   | 1 => 3
@@ -287,6 +297,14 @@ theorem core_incTypes_match (ci : Fin 15) :
 /-- Exact private-padding alignment for all fifteen cores. -/
 theorem core_private_padding_match (ci : Fin 15) :
     actPad (privateCountList (coreBlocks ci)) (corePerm ci.1) = coreRepPad ci.1 := by
+  fin_cases ci <;> decide
+
+/-- Finite viability data for each representative core: support is within the 13-vertex core,
+the large-block cost obeys the `≤23` budget, and the divisible-pair lower-bound slack test holds. -/
+theorem core_cost_support_viable (ci : Fin 15) :
+    coreCost ci ≤ 23 ∧
+    (support6 (coreBlocks ci)).card ≤ 13 ∧
+    12 ≤ (support6 (coreBlocks ci)).card + 3 * ((23 - coreCost ci) / 2) := by
   fin_cases ci <;> decide
 
 /-- The representative padding row is exactly the tabulated row of `repsOf` at the supplied
