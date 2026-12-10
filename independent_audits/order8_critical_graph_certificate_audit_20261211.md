@@ -99,3 +99,9 @@ A further useful simplification emerged. In any max-degree-two graph, cliques ha
 2. there is a triangle plus a vertex-disjoint edge.
 
 This was checked against all 46 possible path/cycle component profiles and exactly agrees with clique-cover number at most five. Consequently cover-five certificate leaves can be normalized to either three disjoint edges plus two singleton cliques, or one triangle plus one disjoint edge plus three singleton cliques. The scan does not need arbitrary overlapping five-clique witnesses.
+
+## Adaptive scan compression and normalized-cover reflection
+
+The fixed-order 74,547-node pruning tree is semantically sound in design, but not optimal. Allowing each node to choose its next undecided edge adaptively reduces the externally replicated tree to about 29–33k nodes with simple heuristics; a small grid search found 28,572 nodes / 11,873 leaves (canonical leaves remain 672, bad0). Dynamic ordering is complete because every root-to-leaf path still decides every edge position; certificate nodes merely need to store their selected edge index.
+
+`Order8CoverWitnessReflection.lean` now closes the semantic gap from normalized cover witnesses to `CriticalComplementOutcome.cover5`: either three disjoint edges or triangle-plus-disjoint-edge, each packaged by a permutation, yields an indexed five-clique cover. It compiles rc0 with clean axioms. Thus scan leaves can use compact permutation+kind encodings rather than explicit Finset covers.
