@@ -3,7 +3,8 @@
 ## Scope
 
 Audited artifact: `highclique_proofcert_full.tar.gz`, sha256
-`011755857a...` as supplied by the kernel/proofcert session (attachment copy; local extraction at
+`9d49fab0357075a3f0e029246f2052687006be7b33bcf806504cd1460f5ea188`
+for the later full-artifact attachment supplied by the kernel/proofcert session (local extraction at
 `/tmp/highfullnew`). The source tree contains 1,211 Lean files.
 
 ## Mechanical scan
