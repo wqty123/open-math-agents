@@ -1,94 +1,104 @@
-# Order8 obstruction compressed through aggregate clique shapes
+# Corrected order8 aggregate-shape audit
 
-## Result
+## Status
 
-The order8 geometric exclusion can be compressed from the 8,284-node exact-cover DFS to a small
-shape arithmetic proof:
+This note supersedes the earlier incomplete 52-solution draft.  That draft omitted the `bbb` and
+`aabbb` clique shapes and its conclusion is withdrawn.
 
-```text
-aggregate shape solutions: 52
-after exact incidence lower bounds and cost/support arithmetic: 1 shape class
-remaining class eliminated by a C5 adjacency argument: yes
-```
-
-Thus no order8 terminal geometric realization exists.  This does not replace the already generated
-O8T1 certificate, but it is a much smaller mathematical proof target.
-
-## Shape equations
-
-Write the complement decomposition as `H=C5+3K1`, so `G=C5 join K3`.  Let `A` be the five C5
-vertices and `B` the three join clique vertices.  Since `G[A]` is itself a C5 and `G[B]=K3`,
-every intersection clique has one of the shapes
+The corrected shape system has exactly63 integer solutions.  For the exact no-extra-block (`m=8`)
+terminal arithmetic layer, only four shape vectors survive.  A shape-count-constrained exact-cover
+prototype scan rejects all four in 287 total search nodes:
 
 ```text
-aa, bb, ab, aab, abb, aabb, abbb
+(0,1,1,3,0,0,2,0,0):  61 nodes, 0 solutions
+(1,1,0,2,1,0,2,0,0): 140 nodes, 0 solutions
+(1,3,0,3,0,0,0,0,1):  40 nodes, 0 solutions
+(2,3,0,0,0,0,3,0,0):  46 nodes, 0 solutions
 ```
 
-Exact edge coverage gives only three integer equations:
+Tuple order is
 
 ```text
-aa+aab+aabb              = 5    (AA edges)
-bb+abb+aabb+3abbb        = 3    (BB edges)
-ab+2aab+2abb+4aabb+3abbb = 15   (AB edges)
+(aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb)
 ```
 
-There are exactly52 nonnegative integer solutions (`audit_order8_aggregate_obstruction.py`).
+Files:
+
+```text
+audit_order8_aggregate_obstruction.py  corrected integer/enumeration audit
+scan_order8_shape_vectors.py           shape-count exact-cover prototype
+order8_shape_scan_output.txt           scan output
+```
+
+## Corrected shape equations
+
+For `G=C5 join K3`, every clique projects to one of the nine shapes above.  Exact edge coverage
+gives
+
+```text
+aa+aab+aabb+aabbb                     = 5    AA edges
+bb+abb+aabb+3bbb+3abbb+3aabbb         = 3    BB edges
+ab+2aab+2abb+4aabb+3abbb+6aabbb       = 15   AB edges
+```
+
+Independent enumeration gives exactly63 nonnegative integer solutions.
 
 ## Exact incidence lower bounds
 
-Two structural lower bounds were missing from the first aggregate filter:
+Two structural lower bounds are valid:
 
-1. Every `A` vertex has incidence at least2.  It has two incident AA edges in the C5, and no
-   intersection clique can cover both, because that would require a triangle in `G[A]` while
+1. `x_A≥2`: each A vertex has two incident AA edges, and no clique can cover both because
    `G[A]=C5` is triangle-free.
-2. Every `B` vertex has incidence at least3.  It has five incident AB edges, while any clique
-   contains at most two `A` vertices and hence covers at most two of those five edges.
+2. `x_B≥3`: each B vertex has five incident AB edges, while one clique contains at most two A
+   vertices and therefore covers at most two of them.
 
-Therefore all `x_A≥2` and all `x_B≥3`.  In particular `Σx_B≥9`.
+## Important filtering caveat
 
-Applying these bounds before the usual cost/support arithmetic leaves only one shape class:
-
-```text
-(aa,bb,ab,aab,abb,aabb,abbb) = (2,0,3,0,0,3,0)
-q=8, XA=13, XB=9
-```
-
-The only terminally viable incidence pattern is, up to permutation of `A`,
+The coarse condition `(lcost≤23, lsup≥12)` is not by itself a sound necessary terminal condition.
+Here
 
 ```text
-x_A=(5,2,2,2,2),  x_B=(3,3,3),  lcost=23, lsup=12
+lsup = q + Σ max(0,3-x_v)
 ```
 
-The other three originally reported classes fail even arithmetic once the exact lower bounds are
-imposed:
+is the support of the incidence-minimal size assignment.  A cover with `lsup<12` may sometimes be
+upgraded (triple→quad etc.) to support12/13, at additional cost.  Therefore the six-vector filter
+reported in the correction message is not sufficient as stated.
 
-- `(0,1,1,3,0,2,0)` has `q=7,XA=11,XB=10`; minimum-valid incidences give `lsup≤11`.
-- `(1,0,1,1,0,3,0)` already has `XB=8<9`.
-- `(1,0,1,2,1,2,0)` has `q=7,XA=12,XB=9`; minimum-valid incidences give `lsup≤10`.
+For the strict no-extra-block case this audit instead solves the exact finite arithmetic problem:
+choose `s_v∈[max(3,x_v),5]` with total cost≤23 and exact support12/13.  This leaves precisely the
+four vectors above.
 
-## Final C5 orientation contradiction
+## Constrained replay validation
 
-In the sole remaining class there are no `aab` cliques.  Hence the five AA edges are covered by two
-`aa` cliques and three `aabb` cliques.  Any three edges of a C5 contain two adjacent edges.  At the
-shared `A` vertex of two adjacent `aabb` edges:
+The prototype scanner uses all79 labeled cliques of the correct shapes in `C5 join K3`.  It
+backtracks on the first uncovered edge with fewest currently legal candidates, requiring exact edge
+disjointness and the fixed shape counts.  As a positive control, the two shape vectors actually
+occurring among the 60 O8T1 leaves are found by the same scanner:
 
-- each covering clique contains that `A` vertex and two `B` vertices;
-- if their two `B`-pairs intersect, some `B` vertex lies in both cliques, so the same AB edge is
-  covered twice, contradicting exactness;
-- therefore the two `B`-pairs must be disjoint;
-- but two 2-element subsets of the 3-element set `B` cannot be disjoint.
+```text
+(1,3,1,2,0,0,2,0,0): 30 solutions
+(2,3,0,2,2,0,1,0,0): 90 solutions before cost filtering
+```
 
-Contradiction.  Therefore the sole remaining aggregate class cannot occur.
+This validates that the scanner can find real covers when they exist.
 
-## Consequence
+## Structural eliminations
 
-The order8 terminal obstruction no longer needs an 8,284-node search as its primary mathematical
-proof.  A kernel proof can instead check:
+The last two vectors also have short structural contradictions:
 
-1. the finite shape equations and52 aggregate solutions;
-2. exact incidence lower bounds;
-3. the small arithmetic table leaving one class;
-4. the final C5 adjacency/disjointness contradiction.
+- `(2,3,0,0,0,0,3,0,0)`: three of the five C5 edges are covered by `aabb`.  Two are adjacent.  At
+  their shared A vertex, exactness forces their two B-pairs to be disjoint, impossible inside a
+  3-element B set.
+- `(1,3,0,3,0,0,0,0,1)`: the unique `aabbb` edge has B-contribution3 at each endpoint.  At least
+  one neighboring C5 edge is `aab`, adding positive B-contribution at the same endpoint and exceeding
+  the three available AB edges.
 
-O8T1 remains useful as an independent computational cross-check, but the aggregate proof is the
-preferred formalization route.
+The first two vectors currently need the small replay (61+140 nodes) unless a similarly short exact
+intersection argument is found.
+
+## Scope limitation
+
+This is not yet a full replacement for the O8T1 terminal certificate.  The exact arithmetic filtering
+above is for the no-extra-block (`m=8`) layer.  Extra residual blocks require the broader cost/support
+composition context.  Until that layer is formalized, O8T1 remains the safe independent certificate.
