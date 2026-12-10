@@ -346,4 +346,57 @@ theorem pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph
 #print axioms pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph
 
 
+noncomputable def coreFinsetEquivFin7 {n : Nat} (C : Finset (Finset (Fin n))) (hcard : C.card = 7) :
+    C ≃ Fin 7 :=
+  C.equivFin.trans (finCongr hcard)
+
+/-- The natural block-intersection graph of a card-seven core relabelled on `Fin 7`. -/
+noncomputable def relabelledFinsetBlockGraph7 {n : Nat} (C : Finset (Finset (Fin n)))
+    (hcard : C.card = 7) : SimpleGraph (Fin 7) where
+  Adj i j := i ≠ j ∧
+    (((coreFinsetEquivFin7 C hcard).symm i).1 ∩ ((coreFinsetEquivFin7 C hcard).symm j).1).Nonempty
+  symm := ⟨fun i j hij => by
+    refine ⟨hij.1.symm,?_⟩
+    simpa [Finset.inter_comm] using hij.2⟩
+  loopless := ⟨fun i h => h.1 rfl⟩
+
+noncomputable def relabelledFinsetBlockIso7 {n : Nat} (C : Finset (Finset (Fin n)))
+    (hcard : C.card = 7) :
+    relabelledFinsetBlockGraph7 C hcard ≃g finsetBlockIntersectionGraph C where
+  toEquiv := (coreFinsetEquivFin7 C hcard).symm
+  map_rel_iff' := by
+    intro i j
+    simp [relabelledFinsetBlockGraph7, finsetBlockIntersectionGraph]
+
+/-- Finset-core form of the order-seven exclusion. -/
+theorem not_isVertexCritical_finsetBlockGraph_card7
+    {n : Nat} (C : Finset (Finset (Fin n))) (hcard : C.card = 7)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5) : False := by
+  have hcritRelabel : E19CriticalSubgraph.IsVertexCritical
+      (relabelledFinsetBlockGraph7 C hcard) 5 := by
+    exact E19CriticalTransport.isVertexCritical_of_iso_forward
+      (relabelledFinsetBlockIso7 C hcard) hcrit
+  exact E19CriticalSmallOrder.not_isVertexCritical_five_fin7
+    (relabelledFinsetBlockGraph7 C hcard) hcritRelabel
+
+#print axioms not_isVertexCritical_finsetBlockGraph_card7
+
+/-- Refined critical-core order split after the formal order-seven exclusion. -/
+theorem critical_core_card_cases_of_largeCost23_no7
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23) :
+    C.card = 6 ∨ C.card = 8 ∨ C.card = 9 ∨ C.card = 10 ∨ C.card = 11 := by
+  have hcases := critical_core_card_cases_of_largeCost23 L C hsub hcrit hcost
+  rcases hcases with h6 | h7 | h8 | h9 | h10 | h11
+  · exact Or.inl h6
+  · exact False.elim (not_isVertexCritical_finsetBlockGraph_card7 C h7 hcrit)
+  · exact Or.inr (Or.inl h8)
+  · exact Or.inr (Or.inr (Or.inl h9))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl h10)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr h11)))
+
+#print axioms critical_core_card_cases_of_largeCost23_no7
+
 end Order8LowcliqueH4Bridge
