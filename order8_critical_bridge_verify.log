@@ -1,0 +1,5 @@
+'colorable_succ_of_delete_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'colorable_six_of_isVertexCritical_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exact_six_of_isVertexCritical_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'complement_degree_le_two_of_min_degree_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'complement_indepNum_le_five_of_cliquefree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
