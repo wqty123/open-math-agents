@@ -1132,3 +1132,9 @@ The subset-search witness format was still unnecessarily pessimistic because it 
 The resulting `r2exact5_recolored_large_fixedfactor.txt.gz` was independently validated for all35,214 rows.  The recolored large colorings are proper; fixed-factor selected edges are uncovered, endpoint-compatible and matchings; residual degree is at most8; and the critical induced residual graph is a forest.  Low-edge counts are min2, max11, average5.267; critical-set sizes are `0:3110, 1:8930, 2:14254, 3:8920`.
 
 Consequently the exact-five finite terminal payload needs no factor subset or permutation bits at all: only the large-block coloring must be represented, while factors0–4 are public constants.  Kernel checking scans only30 fixed factor-edge candidates per row and needs no dictionary lookup.  This supersedes both direct11 low records and subset-id compression, and is strong evidence for a purely structural fixed-factor theorem.
+
+## Fixed-factor permutation success distribution
+
+Counting all120 assignments of fixed factors0–4 to color labels gives an unexpectedly large success margin. Across the35,214 r2 exact-five rows, every row succeeds; the number of successful assignments per row ranges from12 to120, with average88.4791/120 (about73.7%). Total successful row/assignment pairs are3,115,702.
+
+This distribution strongly supports a structural averaging proof: a random factor/color assignment succeeds with high probability for every observed row, and even the worst row retains12 successful assignments. The remaining mathematical task is to turn the local hit/failure geometry into a rigorous lower bound, including the small critical-forest allowance.
