@@ -88,7 +88,10 @@ certificate theorems print only `[propext]`.
     core also forces every large block to size at most five by pure cost arithmetic;
     `Order6HighcliqueH4Interface` packages this into the exact highclique finite endpoint shape
     (rc0/clean axioms, with the highclique enumeration endpoint passed as an explicit hypothesis).
-    R1's
+    For order11, R1's positive-realization audit is confirmed: exclusion is impossible, but the
+    149 round-robin witnesses are now kernel-checked in `Order11RoundRobinCertificates.lean`
+    (`decide +kernel`, rc0/clean axioms). Remaining there is canonical-classification/transport,
+    not terminal coloring. R1's
     corrected existential order-eight interface is merged into the handoff: upstream should use
     `color_of_largeFamily_order8_existsCriticalCore_of_exactH4`, not the stronger legacy
     `∀ critical C, C.card=8` shape.
