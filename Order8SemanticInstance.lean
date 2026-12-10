@@ -114,6 +114,44 @@ theorem fullEdges_xor_testBit_of_lt (cov i : Nat) (hi : i < 23) :
 
 #print axioms fullEdges_xor_testBit_of_lt
 
+/-- Every candidate edge mask is contained in the 23 edge bits. -/
+theorem candEdges_all_le_fullEdges :
+    candEdges.all (fun x => x ≤ fullEdges) = true := by
+  decide +kernel
+
+#print axioms candEdges_all_le_fullEdges
+
+/-- For masks bounded by the 23 edge bits, semantic disjointness is exactly bitwise disjointness. -/
+theorem disjoint_edgeSetOfMask_iff_land_eq_zero_of_le {a b : Nat} (ha : a ≤ fullEdges) :
+    Disjoint (edgeSetOfMask a) (edgeSetOfMask b) ↔ a &&& b = 0 := by
+  constructor
+  · intro hd
+    by_contra hne
+    obtain ⟨i,hi⟩ := Nat.exists_testBit_of_ne_zero hne
+    have habit : (a.testBit i && b.testBit i) = true := by
+      rw [← Nat.testBit_land]
+      exact hi
+    have haboth := Bool.and_eq_true_iff.mp habit
+    have ha_i : a.testBit i = true := haboth.1
+    have hb_i : b.testBit i = true := haboth.2
+    by_cases hilow : i < 23
+    · let e : Fin 23 := ⟨i,hilow⟩
+      have hmema : e ∈ edgeSetOfMask a := (mem_edgeSetOfMask a e).mpr ha_i
+      have hmemb : e ∈ edgeSetOfMask b := (mem_edgeSetOfMask b e).mpr hb_i
+      exact (Finset.disjoint_left.mp hd) hmema hmemb
+    · have hi23 : 23 ≤ i := Nat.le_of_not_lt hilow
+      have hfull : fullEdges < 2^23 := by decide
+      have ha23 : a < 2^23 := lt_of_le_of_lt ha hfull
+      have hpow : 2^23 ≤ 2^i := Nat.pow_le_pow_right (by decide) hi23
+      have hai : a < 2^i := lt_of_lt_of_le ha23 hpow
+      have hfalse : a.testBit i = false := Nat.testBit_eq_false_of_lt hai
+      rw [ha_i] at hfalse
+      simp at hfalse
+  · exact disjoint_edgeSetOfMask_of_land_eq_zero
+
+#print axioms disjoint_edgeSetOfMask_iff_land_eq_zero_of_le
+
+
 /-- Bit zero test used by the executable trailing-zero scan. -/
 lemma land_one_eq_testBit_zero (z : Nat) : (z &&& 1 = 1) ↔ z.testBit 0 = true := by
   have h : z &&& 1 = z % 2 := by
@@ -206,6 +244,17 @@ theorem ctz23_eq_twenty_three_no_low_bits (x : Nat) (h : ctz23 x = 23) :
 
 #print axioms ctz23_eq_twenty_three_no_low_bits
 
+
+/-- Row-indexed form of the candidate-mask bound. -/
+theorem candEdges_rows_le_fullEdges :
+    (List.range 79).all (fun i => candEdges.getD i 0 ≤ fullEdges) = true := by
+  decide +kernel
+
+theorem candEdge_le_fullEdges (c : Fin 79) :
+    candEdges.getD c.val 0 ≤ fullEdges := by
+  exact of_decide_eq_true ((List.all_eq_true.mp candEdges_rows_le_fullEdges) c.val (List.mem_range.mpr c.isLt))
+
+#print axioms candEdge_le_fullEdges
 
 /-- Entries of every executable per-edge candidate list are valid candidate indices. -/
 theorem edgeCandLists_entries_lt79 :
@@ -344,18 +393,635 @@ def order8Viable (target : Nat) (st : State (Fin 23)) (c : Fin 79) : Bool :=
   let sh' := st.shapeAcc + candShapeAdd.getD c.val 0
   incOk inc' && lcost inc' ≤ 23 && TreeScan.shapeLe sh' target
 
+/-- Any bit at or above position 23 is clear in a mask bounded by `fullEdges`. -/
+theorem testBit_false_of_le_fullEdges_of_ge23 {x i : Nat}
+    (hx : x ≤ fullEdges) (hi : 23 ≤ i) :
+    x.testBit i = false := by
+  have hfull : fullEdges < 2^23 := by decide
+  have hpow : 2^23 ≤ 2^i := Nat.pow_le_pow_right (by decide) hi
+  exact Nat.testBit_eq_false_of_lt (lt_of_lt_of_le (lt_of_le_of_lt hx hfull) hpow)
+
+/-- Bitwise-or of masks bounded by the 23 edge bits stays within those bits. -/
+theorem lor_le_fullEdges_of_le {a b : Nat}
+    (ha : a ≤ fullEdges) (hb : b ≤ fullEdges) :
+    a ||| b ≤ fullEdges := by
+  by_contra hnot
+  have hge : 2^23 ≤ a ||| b := by
+    have hf : fullEdges + 1 = 2^23 := by decide
+    omega
+  have hdivpos : 0 < (a ||| b) / 2^23 := Nat.div_pos hge (by decide)
+  have hshiftne : (a ||| b) >>> 23 ≠ 0 := by
+    rw [Nat.shiftRight_eq_div_pow]
+    omega
+  obtain ⟨j,hj⟩ := Nat.exists_testBit_of_ne_zero hshiftne
+  have hbit23j : (a ||| b).testBit (23 + j) = true := by
+    have hshift := hj
+    rw [Nat.testBit_shiftRight] at hshift
+    exact hshift
+  have hbits := congrArg id hbit23j
+  rw [Nat.testBit_lor] at hbits
+  have ha23j : a.testBit (23 + j) = false :=
+    testBit_false_of_le_fullEdges_of_ge23 ha (Nat.le_add_right 23 j)
+  have hb23j : b.testBit (23 + j) = false :=
+    testBit_false_of_le_fullEdges_of_ge23 hb (Nat.le_add_right 23 j)
+  rw [ha23j,hb23j] at hbits
+  simp at hbits
+
+#print axioms lor_le_fullEdges_of_le
+
+/-- The full edge mask represents the whole 23-edge universe. -/
+theorem edgeSetOfMask_fullEdges :
+    edgeSetOfMask fullEdges = Finset.univ := by
+  ext e
+  simp [mem_edgeSetOfMask, fullEdges_testBit_of_lt e e.isLt]
+
+/-- The executable scan never goes past 23. -/
+theorem ctz23_le_23 (x : Nat) : ctz23 x ≤ 23 := by
+  have hs := ctzStep_spec 23 x 0
+  rcases hs with ⟨hend,_⟩ | ⟨hlt,_,_⟩
+  · change ctzStep 23 x 0 ≤ 23
+    omega
+  · change ctzStep 23 x 0 ≤ 23
+    omega
+
+/-- For a coverage mask bounded by the 23 edge bits, equality with `fullEdges` is exactly
+semantic full coverage. -/
+theorem cov_eq_fullEdges_iff_reflect_covered_univ (st : BitState)
+    (hbound : st.cov ≤ fullEdges) :
+    st.cov = fullEdges ↔ (reflectBitState st).covered = Finset.univ := by
+  constructor
+  · intro h
+    change edgeSetOfMask st.cov = Finset.univ
+    rw [h]
+    exact edgeSetOfMask_fullEdges
+  · intro hcover
+    apply Nat.eq_of_testBit_eq
+    intro i
+    by_cases hi : i < 23
+    · let e : Fin 23 := ⟨i,hi⟩
+      have hmem : e ∈ edgeSetOfMask st.cov := by
+        have hu : e ∈ (reflectBitState st).covered := by
+          rw [hcover]
+          exact Finset.mem_univ e
+        simpa [reflectBitState] using hu
+      have hcovbit : st.cov.testBit i = true := (mem_edgeSetOfMask _ _).mp hmem
+      rw [hcovbit, fullEdges_testBit_of_lt i hi]
+    · have hi23 : 23 ≤ i := Nat.le_of_not_lt hi
+      have hfull23 : fullEdges < 2^23 := by decide
+      have hpow : 2^23 ≤ 2^i := Nat.pow_le_pow_right (by decide) hi23
+      have hcovlt : st.cov < 2^i := lt_of_lt_of_le (lt_of_le_of_lt hbound hfull23) hpow
+      have hfulllt : fullEdges < 2^i := lt_of_lt_of_le hfull23 hpow
+      rw [Nat.testBit_eq_false_of_lt hcovlt, Nat.testBit_eq_false_of_lt hfulllt]
+
+/-- If a bounded coverage mask is not full, the executable missing-edge scan finds an edge. -/
+theorem ctz23_missing_lt_of_cov_ne_full (st : BitState)
+    (hbound : st.cov ≤ fullEdges) (hne : st.cov ≠ fullEdges) :
+    ctz23 (fullEdges ^^^ st.cov) < 23 := by
+  by_contra hnotlt
+  have hle := ctz23_le_23 (fullEdges ^^^ st.cov)
+  have hge : 23 ≤ ctz23 (fullEdges ^^^ st.cov) := Nat.le_of_not_lt hnotlt
+  have h23 : ctz23 (fullEdges ^^^ st.cov) = 23 := le_antisymm hle hge
+  have hnolow := ctz23_eq_twenty_three_no_low_bits _ h23
+  have hcover : (reflectBitState st).covered = Finset.univ := by
+    ext e
+    constructor
+    · intro _
+      exact Finset.mem_univ e
+    · intro _
+      have hmissfalse := hnolow e.val e.isLt
+      have hxor := fullEdges_xor_testBit_of_lt st.cov e.val e.isLt
+      rw [hmissfalse] at hxor
+      have hcovbit : st.cov.testBit e.val = true := by
+        cases hb : st.cov.testBit e.val
+        · rw [hb] at hxor
+          simp at hxor
+        · rfl
+      exact (mem_edgeSetOfMask _ _).mpr hcovbit
+  exact hne ((cov_eq_fullEdges_iff_reflect_covered_univ st hbound).mpr hcover)
+
+#print axioms edgeSetOfMask_fullEdges
+#print axioms ctz23_missing_lt_of_cov_ne_full
+
+/-- The semantic step agrees exactly with the executable bitmask state update. -/
+theorem step_order8Problem_reflect (target : Nat) (st : BitState) (c : Fin 79) :
+    step (order8Problem target) (reflectBitState st) c =
+      reflectBitState
+        { cov := st.cov ||| candEdges.getD c.val 0
+          inc := st.inc + candIncAdd.getD c.val 0
+          sh := st.sh + candShapeAdd.getD c.val 0 } := by
+  cases st
+  simp [step, reflectBitState, order8Problem, edgeSetOfMask_lor]
+
+#print axioms step_order8Problem_reflect
+
+/-- Executable options at a bitmask state, exactly as computed by the scan. -/
+def execOptions (target : Nat) (st : BitState) : List Nat :=
+  let pair := ctz23 (fullEdges ^^^ st.cov)
+  (TreeScan.calcOptions st.cov pair).filter fun ci =>
+    TreeScan.validOption target st.inc st.sh ci
+
+/-- Semantic branching options are exactly the executable filtered options, reflected across
+`Fin 79` candidate indices.  This is the central finite-table reflection lemma. -/
+theorem mem_semanticOptions_iff_mem_execOptions
+    (target : Nat) (st : BitState) (c : Fin 79)
+    (hlt : ctz23 (fullEdges ^^^ st.cov) < 23) :
+    c ∈ options (order8Problem target) (order8Viable target)
+        chooseLeastUncovered (reflectBitState st) ↔
+      c.val ∈ execOptions target st := by
+  let pair := ctz23 (fullEdges ^^^ st.cov)
+  let e0 : Fin 23 := ⟨pair, by simpa [pair] using hlt⟩
+  have hchoose : chooseLeastUncovered (reflectBitState st) = some e0 :=
+    chooseLeastUncovered_reflect_eq_ctz st hlt
+  rw [mem_options_iff]
+  constructor
+  · intro hopt
+    rcases hopt with ⟨⟨e,hechoose,heedge⟩,hdisj,hviable⟩
+    have heeq : e = e0 := by
+      rw [hchoose] at hechoose
+      exact (Option.some.inj hechoose).symm
+    subst e
+    rw [execOptions, List.mem_filter]
+    constructor
+    · unfold TreeScan.calcOptions
+      rw [List.mem_filter]
+      constructor
+      · have hebit : Nat.testBit (candEdges.getD c.val 0) e0.val = true :=
+          (mem_edgeSetOfMask _ _).mp heedge
+        exact (mem_edgeCandList_iff_edge_bit e0 c).mpr hebit
+      · have hland : candEdges.getD c.val 0 &&& st.cov = 0 := by
+          exact (disjoint_edgeSetOfMask_iff_land_eq_zero_of_le (candEdge_le_fullEdges c)).mp hdisj
+        exact beq_iff_eq.mpr hland
+    · exact hviable
+  · intro hm
+    rw [execOptions, List.mem_filter] at hm
+    rcases hm with ⟨hraw,hviable⟩
+    unfold TreeScan.calcOptions at hraw
+    rw [List.mem_filter] at hraw
+    rcases hraw with ⟨hlist,hlandbool⟩
+    have heedge : e0 ∈ edgeSetOfMask (candEdges.getD c.val 0) := by
+      have hbit := (mem_edgeCandList_iff_edge_bit e0 c).mp hlist
+      exact (mem_edgeSetOfMask _ _).mpr hbit
+    have hdisj : Disjoint (edgeSetOfMask (candEdges.getD c.val 0)) (reflectBitState st).covered := by
+      have hland : candEdges.getD c.val 0 &&& st.cov = 0 := beq_iff_eq.mp hlandbool
+      exact (disjoint_edgeSetOfMask_iff_land_eq_zero_of_le (candEdge_le_fullEdges c)).mpr hland
+    exact ⟨⟨e0,hchoose,heedge⟩,hdisj,hviable⟩
+
+#print axioms mem_semanticOptions_iff_mem_execOptions
+
+/-- Total conversion of a natural candidate index to `Fin 79`; correctness is separately
+proved for indices already known to be below79. -/
+def fin79OfNat (n : Nat) : Fin 79 :=
+  ⟨n % 79, Nat.mod_lt n (by decide)⟩
+
+theorem fin79OfNat_val_of_lt (n : Nat) (h : n < 79) :
+    (fin79OfNat n).val = n := by
+  exact Nat.mod_eq_of_lt h
+
+/-- Row-indexed form of candidate-list entry bounds. -/
+theorem edgeCandLists_rows_entries_lt79 :
+    (List.range 23).all (fun e =>
+      (edgeCandLists.getD e []).all fun ci => ci < 79) = true := by
+  decide +kernel
+
+theorem lt79_of_mem_edgeCandList (e : Fin 23) (ci : Nat)
+    (hm : ci ∈ edgeCandLists.getD e.val []) : ci < 79 := by
+  have hrow := (List.all_eq_true.mp edgeCandLists_rows_entries_lt79) e.val
+    (List.mem_range.mpr e.isLt)
+  exact of_decide_eq_true ((List.all_eq_true.mp hrow) ci hm)
+
+theorem lt79_of_mem_execOptions (target : Nat) (st : BitState) (ci : Nat)
+    (hlt : ctz23 (fullEdges ^^^ st.cov) < 23)
+    (hm : ci ∈ execOptions target st) : ci < 79 := by
+  let pair := ctz23 (fullEdges ^^^ st.cov)
+  let e0 : Fin 23 := ⟨pair, by simpa [pair] using hlt⟩
+  rw [execOptions, List.mem_filter] at hm
+  unfold TreeScan.calcOptions at hm
+  rw [List.mem_filter] at hm
+  exact lt79_of_mem_edgeCandList e0 ci hm.1.1
+
+/-- An executable option index reflects to a semantic option in `Fin 79`. -/
+theorem mem_semanticOptions_of_mem_execOptions
+    (target : Nat) (st : BitState) (ci : Nat)
+    (hlt : ctz23 (fullEdges ^^^ st.cov) < 23)
+    (hm : ci ∈ execOptions target st) :
+    fin79OfNat ci ∈ options (order8Problem target) (order8Viable target)
+      chooseLeastUncovered (reflectBitState st) := by
+  have hci : ci < 79 := lt79_of_mem_execOptions target st ci hlt hm
+  have hval : (fin79OfNat ci).val = ci := fin79OfNat_val_of_lt ci hci
+  have hm' : (fin79OfNat ci).val ∈ execOptions target st := by
+    rwa [hval]
+  exact (mem_semanticOptions_iff_mem_execOptions target st (fin79OfNat ci) hlt).mpr hm'
+
+/-- If the executable option list is empty, the semantic option finset is empty. -/
+theorem semanticOptions_empty_of_execOptions_nil
+    (target : Nat) (st : BitState)
+    (hlt : ctz23 (fullEdges ^^^ st.cov) < 23)
+    (hempty : execOptions target st = []) :
+    options (order8Problem target) (order8Viable target)
+      chooseLeastUncovered (reflectBitState st) = ∅ := by
+  apply Finset.eq_empty_iff_forall_notMem.mpr
+  intro c hc
+  have hm := (mem_semanticOptions_iff_mem_execOptions target st c hlt).mp hc
+  rw [hempty] at hm
+  simp at hm
+
+#print axioms mem_semanticOptions_of_mem_execOptions
+#print axioms semanticOptions_empty_of_execOptions_nil
+
 /-- Remaining arithmetic obligation for the lowclique branch: any candidate participating in
 a semantic completion must pass this monotone filter.  In the final integration this will be
 proved from the exact shape target plus the lowclique incidence cost/support constraints. -/
 def order8ViableSoundObligation (target : Nat) : Prop :=
   ViableSound (order8Problem target) (order8Viable target)
 
+/-- Convert an executable search tree to the semantic tree type, using bounded recursion just
+as in the executable validator. -/
+def treeOfONode : Nat → TreeScan.ONode → Tree (Fin 79)
+  | 0, _ => .mk []
+  | fuel+1, node =>
+      .mk (node.children.map fun ch => (fin79OfNat ch.1, treeOfONode fuel ch.2))
+
+#print axioms treeOfONode
+
+
+/-- Full-cover unfolding of the executable validator, with no boolean simplification. -/
+theorem validNode_succ_full (fuel target cov inc sh status pair : Nat)
+    (children : List (Nat × TreeScan.ONode))
+    (hcov : (cov == fullEdges) = true) :
+    TreeScan.validNode (fuel+1) target (TreeScan.ONode.mk status pair children) cov inc sh =
+      (sh != target && status == 0 && pair == 255 && children.isEmpty) := by
+  rw [TreeScan.validNode.eq_2]
+  rw [hcov]
+  rfl
+
+/-- Non-full unfolding of the executable validator, with no boolean simplification. -/
+theorem validNode_succ_nonfull (fuel target cov inc sh status pair : Nat)
+    (children : List (Nat × TreeScan.ONode))
+    (hcov : (cov == fullEdges) = false) :
+    TreeScan.validNode (fuel+1) target (TreeScan.ONode.mk status pair children) cov inc sh =
+      (pair == ctz23 (fullEdges ^^^ cov) &&
+        if ((TreeScan.calcOptions cov (ctz23 (fullEdges ^^^ cov))).filter fun ci =>
+              TreeScan.validOption target inc sh ci).isEmpty then
+          (status == 0 && children.isEmpty)
+        else
+          (status == 2 && TreeScan.childKeys children ==
+              ((TreeScan.calcOptions cov (ctz23 (fullEdges ^^^ cov))).filter fun ci =>
+                TreeScan.validOption target inc sh ci) &&
+            children.all fun ch =>
+              TreeScan.validNode fuel target ch.2
+                (cov ||| candEdges.getD ch.1 0)
+                (inc + candIncAdd.getD ch.1 0)
+                (sh + candShapeAdd.getD ch.1 0))) := by
+  rw [TreeScan.validNode.eq_2]
+  rw [hcov]
+  rfl
+
+/-- Main recursive reflection theorem: executable node validation implies semantic tree validation
+at the reflected bitmask state. -/
+theorem validNode_reflects_validTree :
+    ∀ fuel target (st : BitState) (node : TreeScan.ONode),
+      st.cov ≤ fullEdges →
+      TreeScan.validNode fuel target node st.cov st.inc st.sh = true →
+      validTree (order8Problem target) (order8Viable target) chooseLeastUncovered
+        fuel (reflectBitState st) (treeOfONode fuel node) = true := by
+  intro fuel
+  induction fuel with
+  | zero =>
+      intro target st node hbound hv
+      rw [TreeScan.validNode.eq_1] at hv
+      simp at hv
+  | succ fuel ih =>
+      intro target st node hbound hv
+      cases node with
+      | mk status pair chs =>
+          have htreenode :
+              treeOfONode (fuel+1) (TreeScan.ONode.mk status pair chs) =
+                Tree.mk (List.map (fun ch => (fin79OfNat ch.1, treeOfONode fuel ch.2)) chs) := rfl
+          by_cases hcovfull : st.cov = fullEdges
+          · have hcovbeq : (st.cov == fullEdges) = true := beq_iff_eq.mpr hcovfull
+            rw [validNode_succ_full fuel target st.cov st.inc st.sh status pair chs hcovbeq] at hv
+            simp at hv
+            have hshneq : st.sh ≠ target := hv.1.1.1
+            have hchildempty : chs = [] := hv.2
+            rw [htreenode]
+            rw [ExactCoverTreeReflection.validTree.eq_2]
+            have hcoveruniv : (reflectBitState st).covered = Finset.univ :=
+              (cov_eq_fullEdges_iff_reflect_covered_univ st hbound).mp hcovfull
+            rw [if_pos hcoveruniv]
+            apply Bool.and_eq_true_iff.mpr
+            constructor
+            · rw [hchildempty]
+              rfl
+            · apply decide_eq_true
+              change st.sh ≠ target
+              exact hshneq
+          · have hcovbeq : (st.cov == fullEdges) = false := by
+              cases hb : st.cov == fullEdges
+              · rfl
+              · exact False.elim (hcovfull (beq_iff_eq.mp hb))
+            rw [validNode_succ_nonfull fuel target st.cov st.inc st.sh status pair chs hcovbeq] at hv
+            have hbranch := (Bool.and_eq_true_iff.mp hv).2
+            have hctz : ctz23 (fullEdges ^^^ st.cov) < 23 :=
+              ctz23_missing_lt_of_cov_ne_full st hbound hcovfull
+            rw [htreenode]
+            rw [ExactCoverTreeReflection.validTree.eq_2]
+            have hnotcover : ¬ (reflectBitState st).covered = Finset.univ := by
+              intro hc
+              exact hcovfull ((cov_eq_fullEdges_iff_reflect_covered_univ st hbound).mpr hc)
+            rw [if_neg hnotcover]
+            have hoptseq :
+                ((TreeScan.calcOptions st.cov (ctz23 (fullEdges ^^^ st.cov))).filter fun ci =>
+                  TreeScan.validOption target st.inc st.sh ci) = execOptions target st := rfl
+            rw [hoptseq] at hbranch
+            cases hexec : execOptions target st with
+            | nil =>
+                rw [hexec] at hbranch
+                simp at hbranch
+                have hsempty := semanticOptions_empty_of_execOptions_nil target st hctz hexec
+                have hcard0 : (options (order8Problem target) (order8Viable target)
+                    chooseLeastUncovered (reflectBitState st)).card = 0 := by
+                  rw [hsempty]
+                  simp
+                rw [if_pos hcard0]
+                cases chs with
+                | nil => rfl
+                | cons ch rest =>
+                    have hce : ch :: rest = [] := hbranch.2
+                    simp at hce
+            | cons opt rest =>
+                rw [hexec] at hbranch
+                simp at hbranch
+                rcases hbranch with ⟨⟨hstatus,hkeysbool⟩,hrec⟩
+                have hoptmem : opt ∈ execOptions target st := by
+                  rw [hexec]
+                  simp
+                have hoptsem := mem_semanticOptions_of_mem_execOptions target st opt hctz hoptmem
+                have hcardpos : 0 < (options (order8Problem target) (order8Viable target)
+                    chooseLeastUncovered (reflectBitState st)).card :=
+                  Finset.card_pos.mpr ⟨fin79OfNat opt,hoptsem⟩
+                have hcardne : ¬ (options (order8Problem target) (order8Viable target)
+                    chooseLeastUncovered (reflectBitState st)).card = 0 := by omega
+                rw [if_neg hcardne]
+                apply Bool.and_eq_true_iff.mpr
+                constructor
+                · apply List.all_eq_true.mpr
+                  intro rch hrch
+                  rcases List.mem_map.mp hrch with ⟨och,hoch,rfl⟩
+                  have hvrec := hrec och.1 och.2 hoch
+                  have hkmem : och.1 ∈ TreeScan.childKeys chs := by
+                    unfold TreeScan.childKeys
+                    exact List.mem_map.mpr ⟨och,hoch,rfl⟩
+                  rw [hkeysbool] at hkmem
+                  have hkmemexec : och.1 ∈ execOptions target st := by
+                    rw [hexec]
+                    exact hkmem
+                  have hklt : och.1 < 79 :=
+                    lt79_of_mem_execOptions target st och.1 hctz hkmemexec
+                  have hfinval : (fin79OfNat och.1).val = och.1 :=
+                    fin79OfNat_val_of_lt och.1 hklt
+                  have hchildbound :
+                      (st.cov ||| candEdges.getD och.1 0) ≤ fullEdges :=
+                    lor_le_fullEdges_of_le hbound (candEdge_le_fullEdges ⟨och.1,hklt⟩)
+                  have hstep := step_order8Problem_reflect target st (fin79OfNat och.1)
+                  rw [hfinval] at hstep
+                  rw [hstep]
+                  exact ih target
+                    { cov := st.cov ||| candEdges.getD och.1 0
+                      inc := st.inc + candIncAdd.getD och.1 0
+                      sh := st.sh + candShapeAdd.getD och.1 0 }
+                    och.2 hchildbound hvrec
+                · apply List.all_eq_true.mpr
+                  intro c hc
+                  have hcopt : c ∈ options (order8Problem target) (order8Viable target)
+                      chooseLeastUncovered (reflectBitState st) :=
+                    Finset.mem_toList.mp hc
+                  have hcexec : c.val ∈ execOptions target st :=
+                    (mem_semanticOptions_iff_mem_execOptions target st c hctz).mp hcopt
+                  rw [hexec] at hcexec
+                  rw [← hkeysbool] at hcexec
+                  unfold TreeScan.childKeys at hcexec
+                  rcases List.mem_map.mp hcexec with ⟨och,hoch,hfst⟩
+                  have hfinval : (fin79OfNat och.1).val = c.val := by
+                    rw [hfst]
+                    exact fin79OfNat_val_of_lt c.val c.isLt
+                  have hkeyeq : fin79OfNat och.1 = c := Fin.ext hfinval
+                  apply List.any_eq_true.mpr
+                  refine ⟨(fin79OfNat och.1, treeOfONode fuel och.2),?_,?_⟩
+                  · exact List.mem_map.mpr ⟨och,hoch,rfl⟩
+                  · simp [hkeyeq]
+
+#print axioms validNode_reflects_validTree
+
+/-- Executable validation with the explicit coverage-bound invariant needed by reflection.
+All states reachable from the initial exact-cover scan satisfy this invariant. -/
+def order8ExecValid (target fuel : Nat) (st : BitState) (tree : TreeScan.ONode) : Bool :=
+  decide (st.cov ≤ fullEdges) &&
+    TreeScan.validNode fuel target tree st.cov st.inc st.sh
+
+/-- The executable/semantic reflection instance for order-8 exact-cover trees. -/
+def order8ExecutableReflection (target : Nat) :
+    ExecutableReflection (order8Problem target) (order8Viable target)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  reflectState := reflectBitState
+  reflectTree := treeOfONode
+  execValid := order8ExecValid target
+  reflects := by
+    intro fuel st tree hv
+    unfold order8ExecValid at hv
+    have hand := Bool.and_eq_true_iff.mp hv
+    have hbound : st.cov ≤ fullEdges := of_decide_eq_true hand.1
+    exact validNode_reflects_validTree fuel target st tree hbound hand.2
+
+
+theorem edgeSetOfMask_zero : edgeSetOfMask 0 = ∅ := by
+  ext e
+  simp [edgeSetOfMask]
+
+/-- Root bitmask state of every exceptional scan. -/
+def initialBitState : BitState := ⟨0,0,0⟩
+
+theorem reflect_initialBitState :
+    reflectBitState initialBitState = ⟨∅,0,0⟩ := by
+  unfold reflectBitState initialBitState
+  rw [edgeSetOfMask_zero]
+
+#print axioms order8ExecutableReflection
+#print axioms reflect_initialBitState
+
+/-- Kernel validation of the first exceptional tree at the reflected root state. -/
+theorem tree0_exec_valid :
+    order8ExecValid TreeScan.target0 32 initialBitState TreeScan.tree0 = true := by
+  decide +kernel
+
+/-- Certified reflection of the first exceptional tree, parameterized only by the remaining
+viability-soundness proof. -/
+def certifiedTree0
+    (hviable : ViableSound (order8Problem TreeScan.target0) (order8Viable TreeScan.target0)) :
+    CertifiedTree (order8Problem TreeScan.target0) (order8Viable TreeScan.target0)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  fuel := 32
+  tree := TreeScan.tree0
+  exec := order8ExecutableReflection TreeScan.target0
+  viable_sound := hviable
+  choose_sound := chooseLeastUncovered_sound
+  initial := initialBitState
+  initial_reflect := reflect_initialBitState
+  exec_valid := tree0_exec_valid
+
+theorem no_completion_tree0
+    (hviable : ViableSound (order8Problem TreeScan.target0) (order8Viable TreeScan.target0)) :
+    ¬ ∃ T, Completion (order8Problem TreeScan.target0) ⟨∅,0,0⟩ T :=
+  no_completion_of_certifiedTree _ _ _ (certifiedTree0 hviable)
+
+#print axioms tree0_exec_valid
+#print axioms certifiedTree0
+#print axioms no_completion_tree0
+
+/-- Kernel validation of exceptional tree 1 at the reflected root state. -/
+theorem tree1_exec_valid :
+    order8ExecValid TreeScan.target1 32 initialBitState TreeScan.tree1 = true := by
+  decide +kernel
+
+/-- Certified reflection of exceptional tree 1, parameterized only by viability soundness. -/
+def certifiedTree1
+    (hviable : ViableSound (order8Problem TreeScan.target1) (order8Viable TreeScan.target1)) :
+    CertifiedTree (order8Problem TreeScan.target1) (order8Viable TreeScan.target1)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  fuel := 32
+  tree := TreeScan.tree1
+  exec := order8ExecutableReflection TreeScan.target1
+  viable_sound := hviable
+  choose_sound := chooseLeastUncovered_sound
+  initial := initialBitState
+  initial_reflect := reflect_initialBitState
+  exec_valid := tree1_exec_valid
+
+theorem no_completion_tree1
+    (hviable : ViableSound (order8Problem TreeScan.target1) (order8Viable TreeScan.target1)) :
+    ¬ ∃ T, Completion (order8Problem TreeScan.target1) ⟨∅,0,0⟩ T :=
+  no_completion_of_certifiedTree _ _ _ (certifiedTree1 hviable)
+
+#print axioms tree1_exec_valid
+#print axioms no_completion_tree1
+
+
+/-- Kernel validation of exceptional tree 2 at the reflected root state. -/
+theorem tree2_exec_valid :
+    order8ExecValid TreeScan.target2 32 initialBitState TreeScan.tree2 = true := by
+  decide +kernel
+
+/-- Certified reflection of exceptional tree 2, parameterized only by viability soundness. -/
+def certifiedTree2
+    (hviable : ViableSound (order8Problem TreeScan.target2) (order8Viable TreeScan.target2)) :
+    CertifiedTree (order8Problem TreeScan.target2) (order8Viable TreeScan.target2)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  fuel := 32
+  tree := TreeScan.tree2
+  exec := order8ExecutableReflection TreeScan.target2
+  viable_sound := hviable
+  choose_sound := chooseLeastUncovered_sound
+  initial := initialBitState
+  initial_reflect := reflect_initialBitState
+  exec_valid := tree2_exec_valid
+
+theorem no_completion_tree2
+    (hviable : ViableSound (order8Problem TreeScan.target2) (order8Viable TreeScan.target2)) :
+    ¬ ∃ T, Completion (order8Problem TreeScan.target2) ⟨∅,0,0⟩ T :=
+  no_completion_of_certifiedTree _ _ _ (certifiedTree2 hviable)
+
+#print axioms tree2_exec_valid
+#print axioms no_completion_tree2
+
+
+/-- Kernel validation of exceptional tree 3 at the reflected root state. -/
+theorem tree3_exec_valid :
+    order8ExecValid TreeScan.target3 32 initialBitState TreeScan.tree3 = true := by
+  decide +kernel
+
+/-- Certified reflection of exceptional tree 3, parameterized only by viability soundness. -/
+def certifiedTree3
+    (hviable : ViableSound (order8Problem TreeScan.target3) (order8Viable TreeScan.target3)) :
+    CertifiedTree (order8Problem TreeScan.target3) (order8Viable TreeScan.target3)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  fuel := 32
+  tree := TreeScan.tree3
+  exec := order8ExecutableReflection TreeScan.target3
+  viable_sound := hviable
+  choose_sound := chooseLeastUncovered_sound
+  initial := initialBitState
+  initial_reflect := reflect_initialBitState
+  exec_valid := tree3_exec_valid
+
+theorem no_completion_tree3
+    (hviable : ViableSound (order8Problem TreeScan.target3) (order8Viable TreeScan.target3)) :
+    ¬ ∃ T, Completion (order8Problem TreeScan.target3) ⟨∅,0,0⟩ T :=
+  no_completion_of_certifiedTree _ _ _ (certifiedTree3 hviable)
+
+#print axioms tree3_exec_valid
+#print axioms no_completion_tree3
+
+
+/-- Kernel validation of exceptional tree 4 at the reflected root state. -/
+theorem tree4_exec_valid :
+    order8ExecValid TreeScan.target4 32 initialBitState TreeScan.tree4 = true := by
+  decide +kernel
+
+/-- Certified reflection of exceptional tree 4, parameterized only by viability soundness. -/
+def certifiedTree4
+    (hviable : ViableSound (order8Problem TreeScan.target4) (order8Viable TreeScan.target4)) :
+    CertifiedTree (order8Problem TreeScan.target4) (order8Viable TreeScan.target4)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  fuel := 32
+  tree := TreeScan.tree4
+  exec := order8ExecutableReflection TreeScan.target4
+  viable_sound := hviable
+  choose_sound := chooseLeastUncovered_sound
+  initial := initialBitState
+  initial_reflect := reflect_initialBitState
+  exec_valid := tree4_exec_valid
+
+theorem no_completion_tree4
+    (hviable : ViableSound (order8Problem TreeScan.target4) (order8Viable TreeScan.target4)) :
+    ¬ ∃ T, Completion (order8Problem TreeScan.target4) ⟨∅,0,0⟩ T :=
+  no_completion_of_certifiedTree _ _ _ (certifiedTree4 hviable)
+
+#print axioms tree4_exec_valid
+#print axioms no_completion_tree4
+
+
+/-- Kernel validation of exceptional tree 5 at the reflected root state. -/
+theorem tree5_exec_valid :
+    order8ExecValid TreeScan.target5 32 initialBitState TreeScan.tree5 = true := by
+  decide +kernel
+
+/-- Certified reflection of exceptional tree 5, parameterized only by viability soundness. -/
+def certifiedTree5
+    (hviable : ViableSound (order8Problem TreeScan.target5) (order8Viable TreeScan.target5)) :
+    CertifiedTree (order8Problem TreeScan.target5) (order8Viable TreeScan.target5)
+      chooseLeastUncovered BitState TreeScan.ONode where
+  fuel := 32
+  tree := TreeScan.tree5
+  exec := order8ExecutableReflection TreeScan.target5
+  viable_sound := hviable
+  choose_sound := chooseLeastUncovered_sound
+  initial := initialBitState
+  initial_reflect := reflect_initialBitState
+  exec_valid := tree5_exec_valid
+
+theorem no_completion_tree5
+    (hviable : ViableSound (order8Problem TreeScan.target5) (order8Viable TreeScan.target5)) :
+    ¬ ∃ T, Completion (order8Problem TreeScan.target5) ⟨∅,0,0⟩ T :=
+  no_completion_of_certifiedTree _ _ _ (certifiedTree5 hviable)
+
+#print axioms tree5_exec_valid
+#print axioms no_completion_tree5
+
 /-- Remaining executable-reflection obligation for one exceptional target.  A complete instance
 must show that the bitmask `validTree` recursion implies the semantic recursion at every
 reflected partial state. -/
 def order8ExecutableReflectionObligation (target : Nat) : Prop :=
   Nonempty (ExecutableReflection (order8Problem target) (order8Viable target)
-    chooseLeastUncovered BitState)
+    chooseLeastUncovered BitState TreeScan.ONode)
 
 #print axioms reflectBitState
 #print axioms order8Viable

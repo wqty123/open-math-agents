@@ -14,7 +14,7 @@ obligation behind an axiom or a `sorry`.
 namespace ExactCoverTreeReflection
 
 variable {E C : Type*} [DecidableEq E] [DecidableEq C] [Fintype E] [Fintype C]
-variable {ExecState : Type*}
+variable {ExecState ExecTree : Type*}
 
 /-- Exact-cover problem data. `shape` is a scalar exact accumulator; packed shape-count vectors
 can instantiate it. -/
@@ -23,6 +23,8 @@ structure Problem (E C : Type*) [DecidableEq E] [DecidableEq C] [Fintype E] [Fin
   shape : C → Nat
   /-- Additive auxiliary accumulator available to pruning predicates (for example packed incidence counts). -/
   aux : C → Nat
+  /-- Final validity constraint on the total additive auxiliary accumulator. -/
+  auxValid : Nat → Prop
   target : Nat
   edge_nonempty : ∀ c, (edgeSet c).Nonempty
 
@@ -38,7 +40,8 @@ def Completion (P : Problem E C) (st : State E) (T : Finset C) : Prop :=
   (∀ c ∈ T, Disjoint (P.edgeSet c) st.covered) ∧
   (∀ c ∈ T, ∀ d ∈ T, c ≠ d → Disjoint (P.edgeSet c) (P.edgeSet d)) ∧
   st.covered ∪ T.biUnion P.edgeSet = Finset.univ ∧
-  st.shapeAcc + (∑ c ∈ T, P.shape c) = P.target
+  st.shapeAcc + (∑ c ∈ T, P.shape c) = P.target ∧
+  P.auxValid (st.auxAcc + (∑ c ∈ T, P.aux c))
 
 /-- A chooser returns some currently uncovered edge, and returns `none` only for a full cover. -/
 def ChooseOracle (choose : State E → Option E) : Prop :=
@@ -128,9 +131,11 @@ theorem completion_erase_step
     (P : Problem E C) (st : State E) (T : Finset C) (c : C)
     (hcomp : Completion P st T) (hcT : c ∈ T) :
     Completion P (step P st c) (T.erase c) := by
-  rcases hcomp with ⟨hdisjCovered,hpair,hunion,hshape⟩
+  rcases hcomp with ⟨hdisjCovered,hpair,hunion,hshape,hauxValid⟩
   have hsplit_sum : P.shape c + (∑ x ∈ T.erase c, P.shape x) = ∑ x ∈ T, P.shape x :=
     Finset.add_sum_erase T (fun x => P.shape x) hcT
+  have hsplit_aux : P.aux c + (∑ x ∈ T.erase c, P.aux x) = ∑ x ∈ T, P.aux x :=
+    Finset.add_sum_erase T (fun x => P.aux x) hcT
   have hsplit_union : P.edgeSet c ∪ (T.erase c).biUnion P.edgeSet = T.biUnion P.edgeSet := by
     conv_rhs => rw [← Finset.insert_erase hcT]
     rw [Finset.biUnion_insert]
@@ -148,10 +153,15 @@ theorem completion_erase_step
   constructor
   · rw [step, Finset.union_assoc, hsplit_union]
     exact hunion
+  constructor
   · rw [step]
     change (st.shapeAcc + P.shape c) + (∑ x ∈ T.erase c, P.shape x) = P.target
     rw [← hsplit_sum] at hshape
     omega
+  · rw [step]
+    change P.auxValid ((st.auxAcc + P.aux c) + (∑ x ∈ T.erase c, P.aux x))
+    rw [Nat.add_assoc, hsplit_aux]
+    exact hauxValid
 
 #print axioms completion_candidate_option
 #print axioms completion_erase_step
@@ -194,7 +204,7 @@ theorem treeSoundness
                 rw [hfull]
                 exact Finset.mem_univ e
               exact (Finset.disjoint_left.mp hdisj) he hecov
-            have hshape := hT.2.2.2
+            have hshape := hT.2.2.2.1
             rw [hemptyT] at hshape
             simp at hshape
             have hand := (Bool.and_eq_true _ _).mp hv
@@ -232,39 +242,40 @@ theorem treeSoundness
 bitmask validator) to the semantic tree validator.  Reflection is state-indexed, because the
 proof must recurse through partially covered states rather than only inspect the root. -/
 structure ExecutableReflection (P : Problem E C) (viable : State E → C → Bool)
-    (choose : State E → Option E) (ExecState : Type*) where
-  reflect : ExecState → State E
-  execValid : Nat → ExecState → Tree C → Bool
+    (choose : State E → Option E) (ExecState ExecTree : Type*) where
+  reflectState : ExecState → State E
+  reflectTree : Nat → ExecTree → Tree C
+  execValid : Nat → ExecState → ExecTree → Bool
   reflects : ∀ fuel st tree, execValid fuel st tree = true →
-    validTree P viable choose fuel (reflect st) tree = true
+    validTree P viable choose fuel (reflectState st) (reflectTree fuel tree) = true
 
 /-- A certified tree packages executable validation, semantic reflection, and the two
 semantic hypotheses needed for generic tree soundness.  The order-8 certificate is complete
 once each exceptional vector supplies this structure. -/
 structure CertifiedTree (P : Problem E C) (viable : State E → C → Bool)
-    (choose : State E → Option E) (ExecState : Type*) where
+    (choose : State E → Option E) (ExecState ExecTree : Type*) where
   fuel : Nat
-  tree : Tree C
-  exec : ExecutableReflection P viable choose ExecState
+  tree : ExecTree
+  exec : ExecutableReflection P viable choose ExecState ExecTree
   viable_sound : ViableSound P viable
   choose_sound : ChooseOracle choose
   initial : ExecState
-  initial_reflect : exec.reflect initial = ⟨∅,0,0⟩
+  initial_reflect : exec.reflectState initial = ⟨∅,0,0⟩
   exec_valid : exec.execValid fuel initial tree = true
 
 /-- Immediate semantic exclusion exposed by any certified exact-cover tree. -/
 theorem no_completion_of_certifiedTree
     (P : Problem E C) (viable : State E → C → Bool) (choose : State E → Option E)
-    (cert : CertifiedTree P viable choose ExecState) :
+    (cert : CertifiedTree P viable choose ExecState ExecTree) :
     ¬ ∃ T, Completion P ⟨∅,0,0⟩ T := by
   have hvalid0 : validTree P viable choose cert.fuel
-      (cert.exec.reflect cert.initial) cert.tree = true :=
+      (cert.exec.reflectState cert.initial) (cert.exec.reflectTree cert.fuel cert.tree) = true :=
     cert.exec.reflects cert.fuel cert.initial cert.tree cert.exec_valid
-  have hvalid : validTree P viable choose cert.fuel ⟨∅,0,0⟩ cert.tree = true := by
+  have hvalid : validTree P viable choose cert.fuel ⟨∅,0,0⟩ (cert.exec.reflectTree cert.fuel cert.tree) = true := by
     rw [← cert.initial_reflect]
     exact hvalid0
   exact treeSoundness P viable choose cert.viable_sound cert.choose_sound
-    cert.fuel ⟨∅,0,0⟩ cert.tree hvalid
+    cert.fuel ⟨∅,0,0⟩ (cert.exec.reflectTree cert.fuel cert.tree) hvalid
 
 #print axioms no_completion_of_certifiedTree
 

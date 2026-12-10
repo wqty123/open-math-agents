@@ -1,0 +1,35 @@
+'E19Order8GeometricProfile.incidenceList_le_five_of_block_sizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.incidenceAt_pointCliqueCover_eq_shared_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.pointCliqueCover_card_eq_sharedCorePoints_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.block_card_eq_incidence_add_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.corePoints_card_eq_shared_add_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.privateCorePoints_card_eq_sum_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.sum_block_cards_eq_incidence_add_private_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.corePoints_card_eq_pointCliqueCover_add_private_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.corePoints_card_eq_cover_add_sizes_sub_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.sum_highExtra_eq_counts' depends on axioms: [propext, Quot.sound]
+'E19Order8GeometricProfile.baseline_counts_le_sum_block_cards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8GeometricProfile.incCost_le23_of_pair_cost_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8GeometricProfile.incCost_incidenceList_le_block_costs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
