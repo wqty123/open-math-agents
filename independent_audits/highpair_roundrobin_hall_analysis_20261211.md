@@ -210,3 +210,25 @@ star-pair hypothesis required by both the missing-color constructor and the Hind
 extension is not an extra mathematical assumption in the support-12 lane; it follows directly from
 `largeRep=0`.  Updated sha256 `1c6a24a8b7011f5b75595937c665e0f51c333fb243f4f9e69923b2bd48a92fc0`,
 rc0, axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+## Experimental split-CSP certificates for lowclique support12 rows
+
+A targeted CSP experiment now gives split colorings for **all 215 support12 rows** in the 355-row
+lowclique round-robin catalog.  Files:
+
+- `independent_audits/split_csp_lowclique215.py`
+- `independent_audits/lowclique215_split_certificate_experiment.jsonl`
+
+Method: relabel each terminal row by its stored round-robin permutation, delete the missing support
+vertex, use a cyclic rotation of the remaining twelve vertices as the Hindman order, and solve the
+proper-coloring CSP whose color domains are exactly the pointwise split alternatives
+`c < min(A)` or `max(A) ≤ c` in palette `0..11`.  Pair colors are not fixed to the cyclic backbone;
+they are CSP variables.  All 215 rows solve quickly.  In the identity rotation, 176/215 solve; the
+remaining 39 solve after rotations 1, 2, 3, or 5.  No reflection was needed.
+
+Interpretation: the modulo-13 round-robin pair backbone is intrinsically split after deleting one
+vertex: every uncovered pair line is split in every row.  The obstruction to using fixed backbone
+colors is large-block assignment plus color-12 pairs, confirming that pair-color adjustment is
+necessary.  These JSONL rows are **experimental certificates**, not yet Lean kernel certificates;
+they do not close the Hindman endpoint.  In particular, they cover only lowclique catalog rows, not
+all reduced support12 spaces or highclique support12 states.
