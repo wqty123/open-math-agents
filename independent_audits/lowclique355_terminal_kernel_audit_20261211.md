@@ -23,3 +23,18 @@ The terminal constructive half for all 355 canonical lowclique rows is now kerne
 ## Unified transport layer
 
 `Lowclique355RoundRobinCertificates.lean` defines `IsLowclique355Row` as membership in one of the four already kernel-checked catalogs and proves `colored_of_mem_lowclique355Rows` rc0/clean. `Lowclique355RoundRobinH4Interface.color_of_lowclique355_certified_row_reached` gives one post-classification endpoint for all355 rows. Both independently compiled rc0 and print only `[propext, Classical.choice, Quot.sound]` for the endpoint.
+
+## Unified/kernelized raw-to-canonical layer
+
+R1's stronger unified artifact replaces the earlier composition-only layer:
+
+- `Lowclique355RoundRobinCertificates.lowclique355_all_termRowOK`: one kernel-decided certificate for all355 canonical rows; independently recompiled here rc0, axiom output `[propext]`.
+- `Lowclique355IsomorphismCertificates.lowclique355_all_isoRowOK`: kernel-decided raw-generator-to-canonical relabeling certificate; independently recompiled rc0, `[propext]`.
+- External audit of `lowclique355_isomorphism_witnesses.jsonl`: 355/355 rows have valid permutations; applying `vertexPermutation` directly to raw masks exactly reproduces canonical masks in all cases; counts are 149/91/1 critical and 62/52 extension; canonical and raw vectors are each distinct.
+
+Additional glue formalized independently in this session:
+
+- `Lowclique355GeneratorIsomorphismJoin.lean` kernel-checks that every canonical target of the355 isomorphism rows is present in the355 round-robin rows, and exposes semantic membership. rc0; join certificate no axioms, semantic extraction `[propext, Quot.sound]`.
+- `Lowclique355GeneratorRowH4Interface.color_of_lowclique355_generator_row_reached` composes raw-row reachability, isomorphism certificates, cross-catalog join, and round-robin transport. rc0, clean three axioms.
+
+Thus upstream no longer needs canonical labels: it suffices to identify the large-block family with a raw forward-generator row up to vertex relabeling. The remaining proof obligation is completeness of the raw forward-generator terminal catalog, not canonicalization or terminal coloring.
