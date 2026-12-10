@@ -42,18 +42,23 @@ Properness should be checked as “every color class is a matching”; splitness
 ## Current sharpened architecture (latest)
 
 - `FiniteH4SupportSplitSharpened.lean`: independently audited rc0/three-axiom master split. Support12 goes entirely to Hindman; support13 pairwise-six cores go to highclique; support13 five-colorable peeled cases go to high-pair; non-five-colorable order9/10/11 cases go to lowclique forward completeness.
+- `FiniteH4SupportSplitHighclique12.lean`: refined support12 split. Pairwise-six support12 families can use the original T-general highclique endpoint; Hindman is only needed for the no-pairwise-six-core remainder. This fixes the highclique9319 coverage mismatch.
 - `HighPairSupport13CaseArchitecture.lean`: high-pair endpoint decomposes into an r1 enlarged-Hindman endpoint and an r2 exact-five certificate endpoint; it instantiates both original and sharpened endpoint shapes.
 - `ExactFivePairCertificateGlue.lean`: verified semantic glue from fixed large five-coloring + proper pair-edge thirteen-coloring with mixed endpoint avoidance to the endpoint's subtype proper coloring.
-- `ExactFivePairCertificateCompute.lean`: computational payload checker for exact-five certificates; semantic soundness to the glue is still pending.
-- `SplitCertificateCompute.lean`, `SplitCertificateSoundness.lean`, `TestSplitRowCert215.lean`: row-linked split-certificate format and soundness for the certificate completion family. The 215 lowclique support12 payloads independently `#eval` true here.
+- `ExactFiveCertificateCompute.lean` and `ExactFiveCertificateSoundness.lean`: computational exact-five payload checker plus verified soundness into `ExactFivePairCertificateGlue`; once the target family equals the payload completion family, the endpoint subtype coloring is already formally obtained.
+- `SplitCertificateCompute.lean`, `SplitCertificateSoundness.lean`, `SplitCertificateNatTransport.lean`, `HindmanSupport12CertificateGlue.lean`: row-linked split-certificate format, soundness, positive-natural transport, and abstract Hindman certificate glue.
+- `HindmanFin13ImageTransport.lean`, `HindmanStarPairTransport.lean`, `HindmanResidualImageTransport.lean`: palette-bounded pullback to Fin13, missing-vertex star-pair construction, and packaged one-row residual-image transport.
+- `LinearSpacePuncturedCompletion.lean`: geometric theorem that deleting a large-support-missing vertex leaves exactly large blocks plus punctured uncovered pairs.
+- `CompletionMapCommute.lean`: completion commutes with injective finite vertex embeddings; use the finite `Fin 12` intermediate, not `ℕ` directly.
 
 ## Remaining trusted gaps, in dependency order
 
 1. Highclique exact adapter: the packaged theorem interface matches the master endpoint exactly, but the exact new `E19m/HighcliqueEndpointAdapter.lean` file was unavailable to this audit session. Required final check is only compile plus `#print axioms`; no mathematical mismatch is currently visible.
-2. Support12 Hindman: transport Fin12 certificate completion colorings back to the Fin13 support12 residual family using row identity/order, then apply Hindman one-point extension. Need full coverage of all support12 rows, not only the 215 lowclique rows.
-3. Support13 r1: generalized distinguished-color0 split certificates plus the same transport layer, then enlarged-Hindman extension.
-4. Support13 r2: emit exact-five certificate payloads, prove computational-checker soundness into `ExactFivePairCertificateGlue`, and cover all exact-five r2 rows.
-5. Lowclique forward completeness: kernel/certified execution of pruning and layer generation remains open; implementation-level audits found no hidden ordering/hash-collision gap.
+2. Support12 Hindman census/completeness: cover the **no-pairwise-six-core support12 remainder** (after the refined `FiniteH4SupportSplitHighclique12` split), not merely highclique TermC*T12 rows or the 215 lowclique rows.
+3. Support12 representation transport: prove the finite certificate representation lemma `completionIn univ (blocks.toFinset.image (decode 12)) = completionFamily 12 blocks`, connect packed-permutation row identity through the punctured-support/`Fin12` equivalence, then instantiate the already packaged Hindman transport chain.
+4. Support13 r1: generalized distinguished/shift-free split certificates plus an analogous transport layer, then enlarged-Hindman extension.
+5. Support13 r2: packed exact-five payload format, row identity/completeness for the 35,214 emitted rows, and kernel-feasible evaluation. Abstract checker soundness is already closed.
+6. Lowclique forward completeness: kernel/certified execution of pruning and layer generation remains open; implementation-level audits found no hidden ordering/hash-collision gap.
 
 ## Explicit warnings / retracted routes
 
