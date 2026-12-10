@@ -1,0 +1,2070 @@
+{
+  "format": "O9GEO1-prototype",
+  "layers": {
+    "allTripleResidualTriple": {
+      "feasibleCount": 2,
+      "witnesses": [
+        {
+          "catalogIndex": 195,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            20,
+            36,
+            24,
+            40,
+            321,
+            66,
+            386
+          ],
+          "excess": 9,
+          "graph6": "H?r@d_{",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 209,
+          "color": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            5,
+            9,
+            6,
+            10,
+            304,
+            448
+          ],
+          "excess": 8,
+          "graph6": "H?opuJo",
+          "quadVertex": null,
+          "support": 13
+        }
+      ]
+    },
+    "factorQuadResidualTriple": {
+      "feasibleCount": 47,
+      "witnesses": [
+        {
+          "catalogIndex": 0,
+          "color": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            384,
+            33,
+            73,
+            66,
+            26,
+            20,
+            44
+          ],
+          "excess": 10,
+          "graph6": "H?`@F_]",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 5,
+          "color": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            129,
+            384,
+            41,
+            36,
+            18,
+            74,
+            28
+          ],
+          "excess": 10,
+          "graph6": "H?`DB_]",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 7,
+          "color": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            384,
+            41,
+            36,
+            18,
+            74,
+            28
+          ],
+          "excess": 9,
+          "graph6": "H?`DF_]",
+          "quadVertex": 3,
+          "support": 13
+        },
+        {
+          "catalogIndex": 15,
+          "color": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            2,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            11,
+            6,
+            28,
+            40,
+            112,
+            448
+          ],
+          "excess": 10,
+          "graph6": "H?`FAqs",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 22,
+          "color": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            0,
+            2,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            192,
+            384,
+            11,
+            5,
+            44,
+            24,
+            112
+          ],
+          "excess": 10,
+          "graph6": "H?`FBqU",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 24,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "directCliqueMasks": [
+            192,
+            320,
+            9,
+            37,
+            14,
+            18,
+            20
+          ],
+          "excess": 9,
+          "graph6": "H?`F@w{",
+          "quadVertex": 2,
+          "support": 13
+        },
+        {
+          "catalogIndex": 29,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            96,
+            192,
+            384,
+            3,
+            5,
+            14,
+            24,
+            52
+          ],
+          "excess": 10,
+          "graph6": "H?`DbQs",
+          "quadVertex": 2,
+          "support": 12
+        },
+        {
+          "catalogIndex": 42,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            65,
+            257,
+            146,
+            52,
+            40,
+            88
+          ],
+          "excess": 9,
+          "graph6": "H?bBD`w",
+          "quadVertex": 4,
+          "support": 13
+        },
+        {
+          "catalogIndex": 50,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "directCliqueMasks": [
+            18,
+            193,
+            386,
+            52,
+            24,
+            104
+          ],
+          "excess": 10,
+          "graph6": "H?bB@qs",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 55,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            18,
+            130,
+            384,
+            321,
+            52,
+            24,
+            104
+          ],
+          "excess": 10,
+          "graph6": "H?bBDhw",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 58,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            65,
+            257,
+            82,
+            52,
+            40,
+            152
+          ],
+          "excess": 9,
+          "graph6": "H?b@f@w",
+          "quadVertex": 4,
+          "support": 13
+        },
+        {
+          "catalogIndex": 63,
+          "color": [
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "directCliqueMasks": [
+            144,
+            96,
+            160,
+            7,
+            9,
+            266,
+            82
+          ],
+          "excess": 10,
+          "graph6": "H?b@b_k",
+          "quadVertex": 1,
+          "support": 12
+        },
+        {
+          "catalogIndex": 65,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            18,
+            20,
+            36,
+            24,
+            40,
+            65,
+            385,
+            322
+          ],
+          "excess": 10,
+          "graph6": "H?b@b_{",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 66,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            65,
+            129,
+            136,
+            82,
+            36,
+            276,
+            56
+          ],
+          "excess": 10,
+          "graph6": "H?b@bRO",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 83,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            129,
+            257,
+            18,
+            130,
+            52,
+            40,
+            88
+          ],
+          "excess": 9,
+          "graph6": "H?bF@pw",
+          "quadVertex": 4,
+          "support": 13
+        },
+        {
+          "catalogIndex": 92,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            20,
+            36,
+            24,
+            320,
+            193,
+            274,
+            168
+          ],
+          "excess": 10,
+          "graph6": "H?bBbQs",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 96,
+          "color": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            1,
+            0
+          ],
+          "directCliqueMasks": [
+            9,
+            160,
+            320,
+            193,
+            26,
+            20,
+            44
+          ],
+          "excess": 10,
+          "graph6": "H?bBbO\\",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 104,
+          "color": [
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            18,
+            96,
+            160,
+            384,
+            5,
+            6,
+            11,
+            336
+          ],
+          "excess": 10,
+          "graph6": "H?bBbqs",
+          "quadVertex": 1,
+          "support": 12
+        },
+        {
+          "catalogIndex": 115,
+          "color": [
+            0,
+            1,
+            2,
+            1,
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          "directCliqueMasks": [
+            20,
+            40,
+            192,
+            3,
+            13,
+            262,
+            176
+          ],
+          "excess": 10,
+          "graph6": "H?bDJ_]",
+          "quadVertex": 2,
+          "support": 12
+        },
+        {
+          "catalogIndex": 128,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            2,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            65,
+            48,
+            96,
+            7,
+            12,
+            26,
+            386
+          ],
+          "excess": 10,
+          "graph6": "H?`acgi",
+          "quadVertex": 1,
+          "support": 12
+        },
+        {
+          "catalogIndex": 134,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            33,
+            257,
+            264,
+            146,
+            84,
+            56
+          ],
+          "excess": 9,
+          "graph6": "H?`ed`g",
+          "quadVertex": 4,
+          "support": 13
+        },
+        {
+          "catalogIndex": 137,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            2
+          ],
+          "directCliqueMasks": [
+            258,
+            48,
+            96,
+            192,
+            7,
+            12,
+            26
+          ],
+          "excess": 9,
+          "graph6": "H?`ebQT",
+          "quadVertex": 1,
+          "support": 13
+        },
+        {
+          "catalogIndex": 139,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            258,
+            80,
+            96,
+            13,
+            10,
+            161,
+            22
+          ],
+          "excess": 10,
+          "graph6": "H?`eaqb",
+          "quadVertex": 1,
+          "support": 12
+        },
+        {
+          "catalogIndex": 141,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            33,
+            129,
+            130,
+            274,
+            84,
+            56
+          ],
+          "excess": 9,
+          "graph6": "H?`e`qo",
+          "quadVertex": 4,
+          "support": 13
+        },
+        {
+          "catalogIndex": 148,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            24,
+            40,
+            384,
+            289,
+            82,
+            20,
+            196
+          ],
+          "excess": 10,
+          "graph6": "H?`cm`w",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 149,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            258,
+            24,
+            40,
+            289,
+            82,
+            20,
+            196
+          ],
+          "excess": 10,
+          "graph6": "H?`cm_x",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 151,
+          "color": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "directCliqueMasks": [
+            144,
+            192,
+            320,
+            3,
+            10,
+            13,
+            56
+          ],
+          "excess": 9,
+          "graph6": "H?`cj`w",
+          "quadVertex": 3,
+          "support": 13
+        },
+        {
+          "catalogIndex": 153,
+          "color": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "directCliqueMasks": [
+            3,
+            5,
+            10,
+            12,
+            24,
+            304,
+            448
+          ],
+          "excess": 9,
+          "graph6": "H?`cjRo",
+          "quadVertex": 3,
+          "support": 13
+        },
+        {
+          "catalogIndex": 154,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            24,
+            129,
+            289,
+            18,
+            66,
+            84,
+            168
+          ],
+          "excess": 10,
+          "graph6": "H?`cjPw",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 156,
+          "color": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "directCliqueMasks": [
+            132,
+            192,
+            320,
+            3,
+            10,
+            13,
+            56
+          ],
+          "excess": 9,
+          "graph6": "H?`cipw",
+          "quadVertex": 3,
+          "support": 13
+        },
+        {
+          "catalogIndex": 157,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            384,
+            13,
+            10,
+            161,
+            22,
+            66,
+            80
+          ],
+          "excess": 10,
+          "graph6": "H?`cira",
+          "quadVertex": 1,
+          "support": 12
+        },
+        {
+          "catalogIndex": 161,
+          "color": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "directCliqueMasks": [
+            132,
+            288,
+            192,
+            13,
+            10,
+            259,
+            56
+          ],
+          "excess": 10,
+          "graph6": "H?`cioj",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 175,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "directCliqueMasks": [
+            129,
+            258,
+            48,
+            96,
+            192,
+            13,
+            6,
+            26
+          ],
+          "excess": 10,
+          "graph6": "H?bebQT",
+          "quadVertex": 1,
+          "support": 12
+        },
+        {
+          "catalogIndex": 176,
+          "color": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            3,
+            5,
+            258,
+            40,
+            48,
+            80,
+            137,
+            324
+          ],
+          "excess": 10,
+          "graph6": "H?bebO\\",
+          "quadVertex": 0,
+          "support": 12
+        },
+        {
+          "catalogIndex": 178,
+          "color": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            257,
+            6,
+            10,
+            131,
+            84,
+            56
+          ],
+          "excess": 9,
+          "graph6": "H?be`pw",
+          "quadVertex": 1,
+          "support": 13
+        },
+        {
+          "catalogIndex": 185,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            1
+          ],
+          "directCliqueMasks": [
+            18,
+            258,
+            20,
+            260,
+            136,
+            96,
+            161,
+            88
+          ],
+          "excess": 10,
+          "graph6": "H?`vBQR",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 195,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            20,
+            36,
+            24,
+            40,
+            321,
+            66,
+            386
+          ],
+          "excess": 9,
+          "graph6": "H?r@d_{",
+          "quadVertex": 0,
+          "support": 13
+        },
+        {
+          "catalogIndex": 196,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            20,
+            36,
+            24,
+            40,
+            384,
+            65,
+            257,
+            322
+          ],
+          "excess": 9,
+          "graph6": "H?r@f_{",
+          "quadVertex": 8,
+          "support": 13
+        },
+        {
+          "catalogIndex": 200,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            34,
+            130,
+            24,
+            40,
+            384,
+            321,
+            68,
+            276
+          ],
+          "excess": 10,
+          "graph6": "H?qad`S",
+          "quadVertex": 8,
+          "support": 12
+        },
+        {
+          "catalogIndex": 201,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            65,
+            129,
+            34,
+            130,
+            84,
+            56,
+            264,
+            272
+          ],
+          "excess": 10,
+          "graph6": "H?qa`r_",
+          "quadVertex": 4,
+          "support": 12
+        },
+        {
+          "catalogIndex": 203,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "directCliqueMasks": [
+            20,
+            68,
+            24,
+            40,
+            384,
+            193,
+            162
+          ],
+          "excess": 9,
+          "graph6": "H?qa`ro",
+          "quadVertex": 7,
+          "support": 13
+        },
+        {
+          "catalogIndex": 207,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "directCliqueMasks": [
+            24,
+            5,
+            9,
+            14,
+            112,
+            160,
+            448
+          ],
+          "excess": 10,
+          "graph6": "H?ovE_w",
+          "quadVertex": 3,
+          "support": 12
+        },
+        {
+          "catalogIndex": 209,
+          "color": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            5,
+            9,
+            6,
+            10,
+            48,
+            272,
+            288,
+            448
+          ],
+          "excess": 9,
+          "graph6": "H?opuJo",
+          "quadVertex": 8,
+          "support": 13
+        },
+        {
+          "catalogIndex": 210,
+          "color": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "directCliqueMasks": [
+            5,
+            9,
+            6,
+            10,
+            192,
+            320,
+            144,
+            160,
+            304
+          ],
+          "excess": 10,
+          "graph6": "H?opvbo",
+          "quadVertex": 7,
+          "support": 12
+        },
+        {
+          "catalogIndex": 217,
+          "color": [
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            3,
+            5,
+            80,
+            96,
+            42,
+            28,
+            448
+          ],
+          "excess": 10,
+          "graph6": "HCOfBa[",
+          "quadVertex": 6,
+          "support": 12
+        },
+        {
+          "catalogIndex": 224,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            34,
+            160,
+            5,
+            20,
+            273,
+            14,
+            448
+          ],
+          "excess": 10,
+          "graph6": "HCQf@pS",
+          "quadVertex": 2,
+          "support": 12
+        },
+        {
+          "catalogIndex": 225,
+          "color": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            17,
+            129,
+            10,
+            12,
+            20,
+            162,
+            448
+          ],
+          "excess": 9,
+          "graph6": "HCQf@o[",
+          "quadVertex": 7,
+          "support": 13
+        }
+      ]
+    },
+    "residualQuad": {
+      "feasibleCount": 28,
+      "witnesses": [
+        {
+          "catalogIndex": 11,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            0,
+            2,
+            0
+          ],
+          "directCliqueMasks": [
+            384,
+            6,
+            26,
+            45,
+            240
+          ],
+          "excess": 10,
+          "graph6": "H?`@f?{",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 42,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "directCliqueMasks": [
+            20,
+            416,
+            192,
+            15,
+            120
+          ],
+          "excess": 10,
+          "graph6": "H?bBD`w",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 54,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "directCliqueMasks": [
+            258,
+            160,
+            20,
+            15,
+            120
+          ],
+          "excess": 9,
+          "graph6": "H?bBBo{",
+          "quadVertex": null,
+          "support": 13
+        },
+        {
+          "catalogIndex": 55,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "directCliqueMasks": [
+            288,
+            192,
+            384,
+            20,
+            15,
+            120
+          ],
+          "excess": 10,
+          "graph6": "H?bBDhw",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 56,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            257,
+            192,
+            384,
+            20,
+            15,
+            120
+          ],
+          "excess": 10,
+          "graph6": "H?bBDhY",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 72,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            3,
+            1,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            65,
+            384,
+            7,
+            10,
+            224,
+            60
+          ],
+          "excess": 10,
+          "graph6": "H?b@bQs",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 80,
+          "color": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            3,
+            1,
+            3,
+            1
+          ],
+          "directCliqueMasks": [
+            96,
+            384,
+            11,
+            6,
+            193,
+            60
+          ],
+          "excess": 10,
+          "graph6": "H?b@bqs",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 110,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            3,
+            0,
+            3,
+            1
+          ],
+          "directCliqueMasks": [
+            129,
+            96,
+            7,
+            10,
+            448,
+            60
+          ],
+          "excess": 10,
+          "graph6": "H?bBRqs",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 130,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            0,
+            1,
+            1
+          ],
+          "directCliqueMasks": [
+            96,
+            289,
+            18,
+            15,
+            212
+          ],
+          "excess": 10,
+          "graph6": "H?`acgy",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 134,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "directCliqueMasks": [
+            7,
+            10,
+            28,
+            112,
+            160,
+            448
+          ],
+          "excess": 10,
+          "graph6": "H?`ed`g",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 136,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ],
+          "directCliqueMasks": [
+            7,
+            10,
+            28,
+            192,
+            384,
+            368
+          ],
+          "excess": 10,
+          "graph6": "H?`ebRo",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 139,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            0,
+            2,
+            0,
+            1
+          ],
+          "directCliqueMasks": [
+            132,
+            96,
+            192,
+            18,
+            15,
+            312
+          ],
+          "excess": 10,
+          "graph6": "H?`eaqb",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 147,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            3
+          ],
+          "directCliqueMasks": [
+            192,
+            384,
+            13,
+            10,
+            289,
+            86
+          ],
+          "excess": 10,
+          "graph6": "H?`cn@w",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 156,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            1,
+            3
+          ],
+          "directCliqueMasks": [
+            192,
+            13,
+            10,
+            417,
+            86
+          ],
+          "excess": 10,
+          "graph6": "H?`cipw",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 157,
+          "color": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            2,
+            2,
+            3
+          ],
+          "directCliqueMasks": [
+            384,
+            161,
+            82,
+            20,
+            15
+          ],
+          "excess": 9,
+          "graph6": "H?`cira",
+          "quadVertex": null,
+          "support": 13
+        },
+        {
+          "catalogIndex": 162,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "directCliqueMasks": [
+            144,
+            160,
+            13,
+            10,
+            289,
+            86
+          ],
+          "excess": 10,
+          "graph6": "H?`cn`w",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 165,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            2
+          ],
+          "directCliqueMasks": [
+            384,
+            13,
+            10,
+            161,
+            86
+          ],
+          "excess": 9,
+          "graph6": "H?`cjra",
+          "quadVertex": null,
+          "support": 13
+        },
+        {
+          "catalogIndex": 176,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            3,
+            3,
+            2,
+            0,
+            2
+          ],
+          "directCliqueMasks": [
+            40,
+            80,
+            5,
+            259,
+            224,
+            30
+          ],
+          "excess": 10,
+          "graph6": "H?bebO\\",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 178,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            0,
+            3
+          ],
+          "directCliqueMasks": [
+            257,
+            48,
+            13,
+            6,
+            26,
+            480
+          ],
+          "excess": 10,
+          "graph6": "H?be`pw",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 182,
+          "color": [
+            0,
+            1,
+            2,
+            0,
+            3,
+            3,
+            0,
+            3,
+            1
+          ],
+          "directCliqueMasks": [
+            40,
+            96,
+            192,
+            384,
+            3,
+            261,
+            30
+          ],
+          "excess": 10,
+          "graph6": "H?bbV_]",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 195,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "directCliqueMasks": [
+            20,
+            36,
+            24,
+            40,
+            321,
+            66,
+            386
+          ],
+          "excess": 9,
+          "graph6": "H?r@d_{",
+          "quadVertex": null,
+          "support": 13
+        },
+        {
+          "catalogIndex": 202,
+          "color": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "directCliqueMasks": [
+            24,
+            40,
+            162,
+            276,
+            68,
+            449
+          ],
+          "excess": 10,
+          "graph6": "H?qa`pS",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 209,
+          "color": [
+            0,
+            1,
+            0,
+            1,
+            2,
+            2,
+            3,
+            3,
+            2
+          ],
+          "directCliqueMasks": [
+            9,
+            6,
+            320,
+            384,
+            99,
+            156
+          ],
+          "excess": 10,
+          "graph6": "H?opuJo",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 210,
+          "color": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            3
+          ],
+          "directCliqueMasks": [
+            5,
+            9,
+            6,
+            10,
+            192,
+            320,
+            432
+          ],
+          "excess": 9,
+          "graph6": "H?opvbo",
+          "quadVertex": null,
+          "support": 13
+        },
+        {
+          "catalogIndex": 216,
+          "color": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            2,
+            2,
+            3
+          ],
+          "directCliqueMasks": [
+            5,
+            9,
+            6,
+            10,
+            80,
+            400,
+            160,
+            352
+          ],
+          "excess": 10,
+          "graph6": "H?o~fbo",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 219,
+          "color": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            0,
+            3,
+            0,
+            3
+          ],
+          "directCliqueMasks": [
+            6,
+            10,
+            192,
+            384,
+            277,
+            120
+          ],
+          "excess": 10,
+          "graph6": "HCOf@pS",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 221,
+          "color": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            3,
+            3,
+            3
+          ],
+          "directCliqueMasks": [
+            12,
+            88,
+            96,
+            135,
+            305
+          ],
+          "excess": 10,
+          "graph6": "HCOf?xo",
+          "quadVertex": null,
+          "support": 12
+        },
+        {
+          "catalogIndex": 224,
+          "color": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            0,
+            3
+          ],
+          "directCliqueMasks": [
+            34,
+            160,
+            14,
+            448,
+            277
+          ],
+          "excess": 9,
+          "graph6": "HCQf@pS",
+          "quadVertex": null,
+          "support": 13
+        }
+      ]
+    }
+  }
+}
