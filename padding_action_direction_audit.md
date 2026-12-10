@@ -13,16 +13,17 @@ actPad pad p:
 Thus `imageMask p` is the forward coordinate action, while `actPad pad p` is the pullback action
 by the same permutation (equivalently, the forward action of `p⁻¹` on private-count vectors).
 
-This is not a completeness error: the witness permutation ranges over an automorphism group, which
-is closed under inversion, so the classified orbit representatives are unchanged.  It is, however,
-a real transport-interface caveat.  When consuming
+This is not a census-completeness error, and the PBD6 kernel census itself does not use `actPad`.
+Its certificate interface uses one forward action throughout (`input/incidence labels → canonical
+representative labels`).  The caveat applies only when combining reflected padding witnesses with
+transport/private-count vectors.  When consuming
 
 ```lean
 isAuto (designOf ty) perm = true ∧ actPad pad perm = rep
 ```
 
-one must not assume that `perm` itself moves private count `pad[i]` to `rep[perm[i]]` in the
-forward pointwise sense.  The correct semantic reading is either:
+in the padding layer one must not assume that `perm` itself moves private count `pad[i]` to
+`rep[perm[i]]` in the forward pointwise sense.  The correct semantic reading is either:
 
 1. `perm` acts forward on incidence masks and backward/pullback on padding vectors; or
 2. after converting `perm` to a `Fin 6` equivalence, use its inverse for the padding transport.
