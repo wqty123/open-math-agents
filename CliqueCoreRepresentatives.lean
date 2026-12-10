@@ -389,6 +389,25 @@ def coreRepIndex : ℕ → ℕ
   | 14 => 0
   | _ => 0
 
+theorem corePerm_entry_lt6 (ci : Fin 15) (j : Fin 6) :
+    (corePerm ci.1).getD j.1 0 < 6 := by
+  fin_cases ci <;> fin_cases j <;> decide
+
+/-- Canonical-order block system: canonical block `j` is original block `corePerm[j]`.
+This is the exact semantics of `core_rep_alignment_direct.md`. -/
+def coreCanonicalBlocks (ci : Fin 15) (j : Fin 6) : Finset (Fin 13) :=
+  coreBlocks ci ⟨(corePerm ci.1).getD j.1 0, corePerm_entry_lt6 ci j⟩
+
+/-- Direct reordered incidence-type alignment, with no automorphism permutation involved. -/
+theorem core_reordered_incTypes_match (ci : Fin 15) :
+    incTypes (coreCanonicalBlocks ci) = designFinset (coreTy ci.1) := by
+  fin_cases ci <;> decide
+
+/-- Direct reordered private-padding alignment, with no automorphism permutation involved. -/
+theorem core_reordered_private_padding_match (ci : Fin 15) :
+    privateCountList (coreCanonicalBlocks ci) = coreRepPad ci.1 := by
+  fin_cases ci <;> decide
+
 /-- Raw geometric validation of each concrete core. -/
 theorem core_blocks_linear (ci : Fin 15) :
     ∀ i j : Fin 6, i ≠ j → ((coreBlocks ci i) ∩ (coreBlocks ci j)).card ≤ 1 := by
@@ -452,12 +471,14 @@ def CoreMatchesPaddingRep (ci : Fin 15) : Prop :=
   (∀ i : Fin 6, 3 ≤ (coreBlocks ci i).card ∧ (coreBlocks ci i).card ≤ 5) ∧
   img (coreInputToCanonicalEquiv ci) (incTypes (coreBlocks ci)) = designFinset (coreTy ci.1) ∧
   actPad (privateCountList (coreBlocks ci)) (coreForwardPerm ci.1) = coreRepPad ci.1 ∧
+  incTypes (coreCanonicalBlocks ci) = designFinset (coreTy ci.1) ∧
+  privateCountList (coreCanonicalBlocks ci) = coreRepPad ci.1 ∧
   (repsOf (coreTy ci.1)).getD (coreRepIndex ci.1) [] = coreRepPad ci.1 ∧
   coreRepPad ci.1 ∈ repsOf (coreTy ci.1)
 
 /-- Unified interface: every anchored core is a validated linear pairwise-intersecting six-block
 core whose incidence type and private padding exactly match its padding representative. -/
 theorem core_matches_padding_rep (ci : Fin 15) : CoreMatchesPaddingRep ci := by
-  fin_cases ci <;> refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  fin_cases ci <;> refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 end E19CliqueCoreRepresentatives

@@ -9,9 +9,10 @@ Validated kernel interfaces:
 - the six private padding counts transported by `actPad` exactly equal the indexed `repsOf` row;
 - `core_reppad_eq_indexed_rep` checks the exact `ty/rep index` table entry, not merely membership;
 - `core_cost_support_viable` checks support≤13, cost≤23, and the divisibility lower-bound slack test;
+- `core_reordered_incTypes_match` and `core_reordered_private_padding_match` check the direct block-reordering semantics without automorphism witnesses;
 - unified theorem: `core_matches_padding_rep`.
 
-Important direction convention: the alignment table's `perm` is a canonical-order arrangement. Canonical coordinate `j` denotes input block `perm[j]`; therefore the forward input→canonical label map is the position of the input label in `perm`. It must not be interpreted as the forward value map `i ↦ perm[i]`. This is the convention consistent with both the tabulated incidence masks and `actPad`.
+Important direction convention: the alignment table's `perm` is a block reordering, not a padding-automorphism witness. Canonical block `j` is original input block `perm[j]`. The artifact now kernel-checks this direct semantics through `coreCanonicalBlocks`: reordered incidence types and private vectors are exactly the representative rows. For the census-interface theorem `core_incTypes_match_img`, the induced forward input→canonical label permutation is the position of an input label in `perm`; this induced label permutation must not be confused with the independent automorphism witnesses in `PaddingClassificationForward.lean`.
 
 Cost/support values by core:
 
