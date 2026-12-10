@@ -361,3 +361,11 @@ payload format, not yet a trusted certificate theorem.
 Update: `HighPairSupport13CaseArchitecture.lean` now also instantiates the sharpened integration's
 `HighPairColorableSupport13ColorableEndpoint` from the same r1/r2 endpoints.  Both the original and
 sharpened endpoint versions compile rc0 with the three standard axioms.
+
+Update on R1's 215-row checker payload: `TestSplitCert215.lean` sha256
+`c270182a7d72fc15483ee40843332fca05b5b219edb339322d1ccff7eef8b748` independently compiles here and
+its `#eval` returns `true`.  This validates the payload format computationally.  It still does not
+link the relabeled masks back to the original lowclique rows; the permutation/order data and a
+soundness theorem are required before trusted use.  The attached converter script appears stale or
+truncated for reproduction because its final loop emits only the first five evals, while the test
+file itself correctly contains 215 entries.
