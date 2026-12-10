@@ -185,6 +185,42 @@ theorem critical_core_card_cases_of_largeCost23
 
 #print axioms critical_core_card_cases_of_largeCost23
 
+/-- Order-eight obstruction from the existence of one order-eight critical block core.  This is
+the correct case-split shape: upstream only needs the extracted core in the order-eight branch,
+not the stronger and generally implausible claim that every critical core has order eight. -/
+theorem false_of_largeFamily_order8_of_existsVertexCriticalBlockCore
+    {n : Nat} (L : Finset (Finset (Fin n)))
+    (hexists : ∃ C : Finset (Finset (Fin n)), C ⊆ largeBlocks L ∧
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 ∧ C.card = 8)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23)
+    (hsupport : ((largeBlocks L).biUnion id).card = 12 ∨ ((largeBlocks L).biUnion id).card = 13) :
+    False := by
+  obtain ⟨C,hsub,hcrit,hcard⟩ := hexists
+  exact false_of_largeFamily_order8_vertexCriticalBlockCore
+    L C hsub hcard hcrit hlin hcost hsupport
+
+#print axioms false_of_largeFamily_order8_of_existsVertexCriticalBlockCore
+
+/-- Finite-H4 bridge in the natural order-eight case shape: one extracted critical core has
+order eight. -/
+theorem false_of_largeFamily_order8_existsCriticalCore_of_h4finite
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (hcard55 : 55 ≤ L.card)
+    (hsupport12 : 12 ≤ ((largeBlocks L).biUnion id).card)
+    (hexists : ∃ C : Finset (Finset (Fin 13)), C ⊆ largeBlocks L ∧
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 ∧ C.card = 8) :
+    False := by
+  exact false_of_largeFamily_order8_of_existsVertexCriticalBlockCore
+    L hexists hlin
+    (largeBlock_cost_le_23_of_card55 L hsize hlin hcov hcard55)
+    (largeBlock_support_eq_12_or_13 L hsupport12)
+
+#print axioms false_of_largeFamily_order8_existsCriticalCore_of_h4finite
+
 /-- Finite-H4 instantiation bridge for the strongest order-eight adapter endpoint.  The only
 inputs not derived here are precisely the chromatic/critical-core case-analysis inputs. -/
 theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
@@ -202,6 +238,84 @@ theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
     L hnot5 hcardcrit hlin
     (largeBlock_cost_le_23_of_card55 L hsize hlin hcov hcard55)
     (largeBlock_support_eq_12_or_13 L hsupport12)
+
+/-- Conditional H4-lane instantiation theorem.  This uses the exact hypotheses of the reduced
+high-block-count high-`m` full-support leaf, plus the two remaining case-analysis inputs:
+non-5-colorability of the large-block intersection graph and the order-eight critical-core
+restriction.  Under those inputs the geometry is contradictory, so the required coloring exists
+by `False.elim`. -/
+theorem color_of_largeFamily_order8_noncolorable_criticalCard8_of_exactH4
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (_hmax5 : ∀ b ∈ L, b.card ≤ 5)
+    (hcard55 : 55 ≤ L.card)
+    (_hm6 : 6 ≤ (L.filter fun b => 3 ≤ b.card).card)
+    (_hm11 : (L.filter fun b => 3 ≤ b.card).card ≤ 11)
+    (hsupport12 : 12 ≤ ((L.filter fun b => 3 ≤ b.card).biUnion id).card)
+    (_hcore : ∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
+      (∀ a ∈ S, 13 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
+      20 ≤ S.card ∧
+      (∃ e ∈ S, e.card = 2) ∧
+      ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k),
+        (∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B) ∧
+        ∀ v : Fin 13, k + (S.filter fun e => e.card = 2 ∧ v ∈ e).card + 1 ≤ 13)
+    (_hpairdeg : ∃ v : Fin 13, 4 ≤ (L.filter fun a => a.card = 2 ∧ v ∈ a).card)
+    (_hnosharp : ¬ ∃ K bmax : ℕ, 1 ≤ K ∧ 3 ≤ bmax ∧ (∀ a ∈ L, 3 ≤ a.card → a.card ≤ bmax) ∧
+      ((L.filter fun a => 3 ≤ a.card).card ≤ K * (2 * K + 1) ∨
+        ∀ v : Fin 13, (L.filter fun a => 3 ≤ a.card ∧ v ∈ a).card ≤ K) ∧
+      (∀ b ∈ L, 3 ≤ b.card → 2 * (L.filter fun a => 3 ≤ a.card).card + 2 * K ≤ 13 - b.card + 1) ∧
+      (∀ b ∈ L, 3 ≤ b.card →
+        (3 * bmax - 4) * ((L.filter fun a => 3 ≤ a.card).card - 1) < (bmax - 1) * (13 - b.card) ∨
+        ∀ v : Fin 13, v ∉ b →
+          2 * (L.filter fun a => 3 ≤ a.card).card +
+            ∑ a ∈ L.filter (fun a => 3 ≤ a.card ∧ v ∈ a), (a.card - 1) ≤ 13 - b.card + 1))
+    (hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5)
+    (hcardcrit : ∀ C : Finset (Finset (Fin 13)), C ⊆ largeBlocks L →
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 → C.card = 8) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  exact False.elim (false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
+    L hsize hlin hcov hcard55 hsupport12 hnot5 hcardcrit)
+
+/-- Preferred exact-H4 order-eight lane: upstream supplies one extracted order-eight critical
+core.  Unlike the `hcardcrit` version, this matches the actual order-case split semantics. -/
+theorem color_of_largeFamily_order8_existsCriticalCore_of_exactH4
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (_hmax5 : ∀ b ∈ L, b.card ≤ 5)
+    (hcard55 : 55 ≤ L.card)
+    (_hm6 : 6 ≤ (L.filter fun b => 3 ≤ b.card).card)
+    (_hm11 : (L.filter fun b => 3 ≤ b.card).card ≤ 11)
+    (hsupport12 : 12 ≤ ((L.filter fun b => 3 ≤ b.card).biUnion id).card)
+    (_hcore : ∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
+      (∀ a ∈ S, 13 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
+      20 ≤ S.card ∧
+      (∃ e ∈ S, e.card = 2) ∧
+      ¬ ∃ (k : ℕ) (c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin k),
+        (∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B) ∧
+        ∀ v : Fin 13, k + (S.filter fun e => e.card = 2 ∧ v ∈ e).card + 1 ≤ 13)
+    (_hpairdeg : ∃ v : Fin 13, 4 ≤ (L.filter fun a => a.card = 2 ∧ v ∈ a).card)
+    (_hnosharp : ¬ ∃ K bmax : ℕ, 1 ≤ K ∧ 3 ≤ bmax ∧ (∀ a ∈ L, 3 ≤ a.card → a.card ≤ bmax) ∧
+      ((L.filter fun a => 3 ≤ a.card).card ≤ K * (2 * K + 1) ∨
+        ∀ v : Fin 13, (L.filter fun a => 3 ≤ a.card ∧ v ∈ a).card ≤ K) ∧
+      (∀ b ∈ L, 3 ≤ b.card → 2 * (L.filter fun a => 3 ≤ a.card).card + 2 * K ≤ 13 - b.card + 1) ∧
+      (∀ b ∈ L, 3 ≤ b.card →
+        (3 * bmax - 4) * ((L.filter fun a => 3 ≤ a.card).card - 1) < (bmax - 1) * (13 - b.card) ∨
+        ∀ v : Fin 13, v ∉ b →
+          2 * (L.filter fun a => 3 ≤ a.card).card +
+            ∑ a ∈ L.filter (fun a => 3 ≤ a.card ∧ v ∈ a), (a.card - 1) ≤ 13 - b.card + 1))
+    (hexists : ∃ C : Finset (Finset (Fin 13)), C ⊆ largeBlocks L ∧
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 ∧ C.card = 8) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  exact False.elim (false_of_largeFamily_order8_existsCriticalCore_of_h4finite
+    L hsize hlin hcov hcard55 hsupport12 hexists)
+
+#print axioms color_of_largeFamily_order8_existsCriticalCore_of_exactH4
+
+#print axioms color_of_largeFamily_order8_noncolorable_criticalCard8_of_exactH4
 
 #print axioms largeBlock_cost_le_23_of_card55
 #print axioms largeBlock_support_eq_12_or_13
@@ -230,5 +344,6 @@ theorem pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph
   exact hadj.2
 
 #print axioms pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph
+
 
 end Order8LowcliqueH4Bridge
