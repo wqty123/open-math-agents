@@ -98,6 +98,8 @@ CliqueExtraction.lean
 
 IncidencePBD.lean
   → incTypes A exact-cover semantics
+  → block_card_eq_incidentTypes_add_private
+    (block size = incident design-type count + singleton/private count)
 
 PBD6IncidenceBridge.lean (kernel bundle)
   → incidence_types_census
