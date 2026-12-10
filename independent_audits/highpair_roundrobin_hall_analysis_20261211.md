@@ -328,3 +328,32 @@ checker, not more search power.
 `exists_subtype_certificateColor` gives the exact subtype-valued conclusion used by
 `HighPairColorableSupport13Endpoint`.  Thus generated exact-five certificates can plug directly into
 the trusted chain once they carry kernel-checkable proofs of the three certificate fields.
+
+## Support13 r1/r2 architecture now Lean-packaged
+
+`HighPairSupport13CaseArchitecture.lean` compiles rc0 with axioms `propext`, `Classical.choice`,
+`Quot.sound`.  It defines separate endpoints for:
+
+- r1: enlarged-Hindman constructive lane;
+- r2: exact-five certificate lane returning an `ExactFivePairCertificate L`.
+
+The theorem `highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificate` combines them
+into the sharpened `HighPairColorableSupport13Endpoint`.  This is semantic architecture only: neither
+endpoint is yet closed by certificates.
+
+## R1 split-certificate computational checker audit
+
+`SplitCertificateCompute.lean` independently compiles rc0.  Audit of the checker logic:
+
+- `fits` correctly tests that a pair mask is not contained in any large block, because clearing one
+  bit of a two-bit intersection is zero exactly when the intersection has at most one point.
+- deterministic completion order is large blocks first, then pair masks with `j` outer and `i` inner.
+- one-based pointwise splitness is correctly encoded as `max≤color ∨ color<min`.
+- the quadratic properness test correctly enforces different colors on distinct intersecting lines.
+- large masks are checked in-range, nodup, size3–5, and pairwise linear.
+
+Important boundary: the checker validates a completion coloring in isolation.  It does not yet prove
+that the supplied large masks are exactly the large-block family/residual family of a target row, nor
+support/cost/canonical-row membership.  Those identities must be part of the semantic soundness or
+row-instantiation layer.  R1 explicitly has not yet added the soundness theorem, so this is a validated
+payload format, not yet a trusted certificate theorem.
