@@ -11,6 +11,8 @@ intended for the main session's collection pass.
      `petalUnion E x = univ.erase x` when center degree is `z` on `2z+1` vertices.
    - Proves non-center triples cannot use two endpoints of one petal.
    - Proves exact near-universal slack count `(n−1)−2z`.
+   - Now also formalizes the GDD interface: same-petal pairs are absent from non-center blocks,
+     and cross-petal pairs have unique non-center coverage under ambient unique pair coverage.
    - Axioms checked: `[propext, Classical.choice, Quot.sound]`.
 
 2. `UniversalStarSignedCompatibility.lean`
