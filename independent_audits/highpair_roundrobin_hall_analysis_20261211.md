@@ -443,3 +443,16 @@ kernel `decide`; the nontrivial semantic transport (large/pair source classifica
 properness, mixed avoidance) is now proved once.  Remaining integration work is to package those side
 facts into the checker/packed format and prove row identity between payload families and target exact
 H4 families.
+
+## Positive-natural split transport audit
+
+`SplitCertificateNatTransport.lean` sha256
+`30da03c93b43b6d62bee846bb5942b759d54981043b0462ff8897c0c6ce46752` independently compiles rc0
+with the three standard axioms.  Semantic audit passes: the `Fin12` position `i` is embedded as
+positive natural `i+1`; Low/High orientation is preserved correctly; properness is pulled back along
+the injective embedding.  This is a valid initial-coloring coordinate transform for Hindman.
+It does not yet construct the extended family or prove row identity with a target Fin13 family.
+
+R1 reports 9319/9319 highclique support12 row-linked certificates emitted and validated; the packed
+payload is archived compressed here for reproduction, but independent revalidation of row linkage was
+not repeated in this audit because the row-linked JSONL itself was not attached.

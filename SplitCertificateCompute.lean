@@ -106,4 +106,27 @@ def splitRowCertificateDistinguishedOK
   splitCertificateDistinguishedOK 12 12 certBlocks colors distinguished
 
 
+/-- Little-endian fixed-width packing of small natural numbers. -/
+def packFixed (width : Nat) : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + (1 <<< width) * packFixed width xs
+
+/-- Little-endian fixed-width unpacking. -/
+def unpackFixed (width count packed : Nat) : List Nat :=
+  (List.range count).map fun i => (packed >>> (width * i)) % (1 <<< width)
+
+/-- Packed split certificate colors: four bits per completion line in deterministic order. -/
+def splitPackedRowCertificateOK
+    (order targetBlocks certBlocks : List Nat) (packedColors : Nat) : Bool :=
+  let count := (completionLines 12 certBlocks).length
+  splitRowCertificateOK order targetBlocks certBlocks (unpackFixed 4 count packedColors)
+
+/-- Packed distinguished split certificate. -/
+def splitPackedRowCertificateDistinguishedOK
+    (order targetBlocks certBlocks : List Nat) (packedColors distinguished : Nat) : Bool :=
+  let count := (completionLines 12 certBlocks).length
+  splitRowCertificateDistinguishedOK order targetBlocks certBlocks
+    (unpackFixed 4 count packedColors) distinguished
+
+
 end SplitCert
