@@ -958,3 +958,24 @@ deterministic tie-order pathologies remain.  It also suggests a round-robin/list
 pair graph is `K13` minus the internal pairs of linear large cliques; each incident triple removes exactly two
 potential edge-color incidences at a vertex, which is precisely where the inverse degree/palette relation comes
 from.  Strict cyclic closure is still false, but flexible list-edge recoloring remains plausible.
+
+## Support12 static exceptions and permutation format
+
+R1's two cyclic-static failures are independently validated in Lean.  For rows987960 and1056236, the supplied
+full-permutation witnesses make `staticPortfolioSplitColors` return some colors, and the complete
+`splitPackedPermRowCertificateOK` chain evaluates true for both.  Thus the failures are cyclic-order artifacts,
+not mathematical obstructions.
+
+Format consequence: the static solver itself needs only the relabeled certificate blocks.  A compressed witness
+can still use cyclic rotations as the default low-entropy hint, with a tiny exception table of full permutations
+for the two rows.  It should not be reinterpreted as requiring full permutation entropy for every row.  Packed
+`w` currently uses65 bits per row, while a permutation-index encoding of residual permutations would need only
+about29 bits plus the missing vertex; but because there are only two exceptions, this optimization is minor.
+
+## ExactFive static Lean audit caveat
+
+`ExactFiveStaticGreedyReflective.lean` compiles rc0 and its ordering/mode/fallback semantics match the scanner.
+However the C++ full scan computes large colors with a backtracking MRV solver, while the Lean compressed
+specification uses deterministic large greedy.  Therefore the reported static-pair success rate is not yet a
+joint large-greedy+static-pair rate.  A joint census is required to determine whether the54,150 large-fallback
+rows need explicit packedLarge patches or exact reproduction of the backtracking solver.
