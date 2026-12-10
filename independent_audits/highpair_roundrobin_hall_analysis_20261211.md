@@ -258,3 +258,25 @@ This is strong evidence that Hindman support12 colorings are broadly available, 
 hard five-colorable high-pair lane.  It is still not a trusted-chain closure: the solver is not
 kernelized, the certificates are not yet Lean-checked, and random STS success is not a completeness
 theorem for residual reduced12 spaces.
+
+## R1 support13 enlarged-Hindman and case-split audit inputs
+
+Independent compile checks here:
+
+- `HindmanEnlargedLineExtension.lean`: sha256
+  `bcdeb08daa6a6be568aa65bc1725c602f678784881ea49388925d55a9b9850f2`, rc0, axioms three.
+  Semantic audit: the enlarged-line theorem is sound as an interface.  Important boundary: it proves
+  only properness, not split preservation; `A0` must not itself be present in the extended family;
+  new-point blocks other than the enlarged line must be star pairs avoiding `A0`; and the explicit
+  side condition is `shiftColor n A0 (f A0)=n`.  Positive one-based color0 is sufficient but not the
+  stated general hypothesis.
+- `LowcliqueSupport13HighPairCases.lean`: sha256
+  `b955d0dbe7918654c6d86566076a672731b8e72196cfbe543a2482d66790de86`, rc0, axioms three.
+  Semantic audit: support13 indeed excludes r0 because every vertex is in the large support; the
+  trichotomy therefore leaves r1/r2.  Unique r1 block extraction is correct.  No hidden support12 or
+  colorability assumption is introduced.
+
+R1's experimental results are consistent with our independent support12 experiments: r1 forced
+color0 split CSP solved 1165/1165 sampled rows, while exact-five r2 pair-edge MRV solved
+35,214/35,214 scanned canonical rows.  These remain computational evidence, not kernel/completeness
+certificates.
