@@ -3,13 +3,14 @@
 ## Scope
 
 Audited artifact: `highclique_proofcert_full.tar.gz`, sha256
-`9d49fab0357075a3f0e029246f2052687006be7b33bcf806504cd1460f5ea188`
-for the later full-artifact attachment supplied by the kernel/proofcert session (local extraction at
-`/tmp/highfullnew`). The source tree contains 1,211 Lean files.
+`a2c4b201c9d2f6a2566f411320ef6b160e604f995f88be9e8257b34f78524096`
+for the current full-artifact attachment supplied by the kernel/proofcert session (local extraction at
+`/tmp/highfullfinal`). The source tree contains 1,213 Lean files: 1,212 under `E19m/` plus the
+top-level `E19m.lean`.
 
 ## Mechanical scan
 
-A scan of all 1,211 extracted `.lean` files found zero occurrences of:
+A scan of all 1,213 extracted `.lean` files found zero occurrences of:
 
 - `sorry`
 - `native_decide`
