@@ -49,3 +49,10 @@ The file now also formalizes the generator's degree-potential prune: `blockInter
 ## Proper-prefix colorability invariant
 
 `CriticalGeneratorInvariants.colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical` is now formalized and independently compiled rc0/clean. It proves that every proper subfamily of a vertex-critical block core is five-colorable. This is the semantic soundness theorem behind the forward generator's strict-prefix colorability invariant, complementing the previously proved replication and degree-potential pruning invariants.
+
+
+## Consolidated forward-prefix invariant
+
+`CriticalGeneratorInvariants.forwardPrefixInvariant_of_proper_subset_critical` is now formalized and independently compiled rc0/clean. It packages linearity, target composition, cost ceiling, five-colorability, degree-potential, and replication≤5 into `ForwardPrefixInvariant`, and proves every proper subfamily of a vertex-critical target core satisfies all of them simultaneously.
+
+Consequence for completeness: no special ordering of a final critical core is needed on the semantic side. Any enumeration order survives every one of these necessary pruning rules. Therefore the remaining generator-completeness burden is concentrated in exact layer merging/isomorphism transport, not in the soundness of these individual invariants.

@@ -138,6 +138,8 @@ theorem colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical
   apply Subtype.ext
   exact congrArg (fun z : C => z.1) heq
 
+
+
 #print axioms colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical
 
 #print axioms degree_finsetBlockIntersectionGraph_eq_blockIntersectionDegree
@@ -197,5 +199,64 @@ theorem five_le_prefix_degree_add_remaining_of_critical
 
 #print axioms blockIntersectionDegree_le_prefix_add_remaining
 #print axioms five_le_prefix_degree_add_remaining_of_critical
+
+/-- Cost of a generator state, using the true large-block cost `choose2-1`. -/
+def generatorCost {n : Nat} (P : Finset (Finset (Fin n))) : Nat :=
+  ∑ a ∈ P, (a.card.choose 2 - 1)
+
+theorem generatorCost_mono {n : Nat} {P C : Finset (Finset (Fin n))}
+    (hsub : P ⊆ C) : generatorCost P ≤ generatorCost C := by
+  exact Finset.sum_le_sum_of_subset_of_nonneg hsub (fun x _ _ => Nat.zero_le _)
+
+/-- The forward-generator invariants for a strict prefix of a target-depth critical core.
+`allowed` is the target composition predicate (for example triple-only or triples plus a
+controlled quadruple).  The important point is that all these conditions are necessary
+simultaneously for every proper prefix, independently of the order in which the final core
+blocks are enumerated. -/
+structure ForwardPrefixInvariant {n : Nat} (allowed : Finset (Fin n) → Prop)
+    (costCap depth : Nat) (P : Finset (Finset (Fin n))) : Prop where
+  linear : ∀ a ∈ P, ∀ b ∈ P, a ≠ b → (a ∩ b).card ≤ 1
+  composition : ∀ b ∈ P, allowed b
+  cost_le : generatorCost P ≤ costCap
+  colorable5 : (finsetBlockIntersectionGraph P).Colorable 5
+  degree_potential : ∀ b ∈ P,
+    5 ≤ blockIntersectionDegree P b + (depth - P.card)
+  replication_le5 : ∀ v : Fin n,
+    (P.filter fun b => v ∈ b).card ≤ 5
+
+/-- Consolidated completeness-side invariant theorem.  Every proper subfamily `P` of a
+vertex-critical target core `C` satisfies all forward-generator invariants.  Thus no special
+ordering of the final core is needed for the semantic side of completeness: any enumeration
+order survives colorability, degree-potential, cost, composition, linearity, and replication
+pruning.  The remaining generator-specific burden is only the exactness of layer merging. -/
+theorem forwardPrefixInvariant_of_proper_subset_critical
+    {n : Nat} {allowed : Finset (Fin n) → Prop} {costCap depth : Nat}
+    {P C : Finset (Finset (Fin n))}
+    (hsub : P ⊆ C) (hproper : P ≠ C)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5)
+    (hfree : (finsetBlockIntersectionGraph C).CliqueFree 6)
+    (hlinC : ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcompC : ∀ b ∈ C, allowed b)
+    (hcostC : generatorCost C ≤ costCap)
+    (hcardC : C.card = depth) :
+    ForwardPrefixInvariant allowed costCap depth P := by
+  classical
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro a ha b hb hab
+    exact hlinC a (hsub ha) b (hsub hb) hab
+  · intro b hb
+    exact hcompC b (hsub hb)
+  · exact le_trans (generatorCost_mono hsub) hcostC
+  · exact colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical hsub hproper hcrit
+  · intro b hb
+    have hdeg := five_le_prefix_degree_add_remaining_of_critical hsub hb hcrit
+    simpa [hcardC] using hdeg
+  · intro v
+    have hrepC := replication_card_le_five_of_cliqueFree6 C hfree v
+    have hfilter : (P.filter fun b => v ∈ b) ⊆ (C.filter fun b => v ∈ b) := by
+      exact Finset.filter_subset_filter (p := fun b : Finset (Fin n) => v ∈ b) hsub
+    exact le_trans (Finset.card_le_card hfilter) hrepC
+
+#print axioms forwardPrefixInvariant_of_proper_subset_critical
 
 end CriticalGeneratorInvariants
