@@ -138,7 +138,35 @@ The `8<m` branch remains the separate raw-min cost21 obstruction. The 355 lowcli
 
 ## Remaining integration gaps / caveats
 
-- The scalar kernel scan and recursive semantic reflection are independently verified. `Order8ScalarRecursiveReflection.lean` compiles rc0 locally; all six `no_completion_scalarTree0..5` theorems have clean axioms `[propext, Classical.choice, Quot.sound]`, and the six exec-valid leaf theorems have `[propext]`. Thus end-to-end scalar exact-cover exclusion is closed. Geometric weighted-sum glue is now the remaining scalar-specific interface.
+- The scalar kernel scan and recursive semantic reflection are independently verified. `Order8ScalarRecursiveReflection.lean` compiles rc0 locally; all six `no_completion_scalarTree0..5` theorems have clean axioms `[propext, Classical.choice, Quot.sound]`, and the six exec-valid leaf theorems have `[propext]`. Thus end-to-end scalar exact-cover exclusion is closed. Geometric weighted-sum glue has also been supplied and independently verified: `Order8ScalarWeightReflection`, `Order8ScalarShapeReindexing`, `Order8ScalarCompletionIntegration`, `Order8ScalarExactSupportObstruction`, and `Order8ScalarLowcliqueCaseSplit` all compile rc0 locally. The final scalar-route `no_embedded_geometry_order8_of_relabelled_alignment_full` has clean axioms `[propext, Classical.choice, Quot.sound]`. The erroneous standalone `Order8ScalarGeometricBridge.lean` does not compile (`unknown scalarOrder8Problem`, `sorryAx` in its completion theorem) and must not be used; it is superseded by the rowIndexed scalar-only chain.
 - `candScalarShape` reflection is currently verified externally but not exposed as a Lean theorem. This is the main new geometric-glue obligation.
 - The scalar-only semantic instance is now correct, but it must not be merged back into the packed `shapeVec/auxVec` framework.
 - Canonical adjacency alignment remains the dominant upstream gap for the 355 cases. Independent external census evidence supports the finite uniqueness route: among exactly-23-edge 8-vertex graphs satisfying min-degree≥5/no-K6/not-5-colorable/vertex-critical, there are exactly 672 labeled graphs, all isomorphic to `C5 join K3`; `8!/60=672`. This is computational evidence, not yet a Lean certificate.
+
+
+## Follow-up verification of full scalar chain
+
+Independent compile results after the missing dependencies were supplied:
+
+- `Order8ScalarWeightReflection.lean`: rc0; row-level `candScalarShape` reflection is correct.
+- `Order8ScalarShapeReindexing.lean`: rc0; fiber polynomial and six target instantiations are correct.
+- `Order8ScalarRecursiveReflection.lean`: rc0; all six scalar tree exclusions clean.
+- `Order8ScalarCompletionIntegration.lean`: rc0; `rowIndexed_scalar_completion` and unified exceptional exclusion clean.
+- `Order8ScalarExactSupportObstruction.lean`: rc0; exact-support obstruction clean.
+- `Order8ScalarLowcliqueCaseSplit.lean`: rc0; final relabelled full obstruction clean.
+
+Semantic audit conclusion: the scalar lowclique indexed-core obstruction is closed modulo its explicit geometric inputs. It no longer depends on packed incidence viability. The edgeSet transport through `rowIndexedFamily` is sound because packed and scalar problems use the same `edgeSetOfMask candEdges`; the target argument does not affect edge sets.
+
+The dominant remaining upstream burden is instantiation of the geometric inputs for the 355 cases, especially canonical adjacency alignment.
+
+## Complement-matching route for canonical alignment
+
+Independent structural analysis suggests a much simpler canonical-graph proof. Let `G` be the order-8 intersection graph with exactly23 edges, minimum degree at least5, and no 5-coloring. Let `H` be its complement. Then `H` has exactly5 edges and maximum degree at most2.
+
+A 5-coloring of `G` is a cover of the vertices of `H` by at most five cliques. If `H` contains a triangle, that triangle is a whole component; using it as one clique and any one remaining edge as another clique covers enough vertices to give a 5-clique-cover, so `G` is 5-colorable. Hence a non-5-colorable `G` forces `H` triangle-free.
+
+When `H` is triangle-free, its cliques have size at most2. A 5-coloring of `G` is then exactly a matching of size3 in `H` (three matched pairs plus two singleton color classes). Thus non-5-colorability forces maximum degree≤2, triangle-free, and matching number≤2.
+
+Classifying the nine possible component signatures of an 8-vertex, 5-edge, max-degree-2 graph shows that the unique triangle-free signature with matching number≤2 is `C5 + 3K1`. Therefore `H` is a 5-cycle plus three isolates, and `G` is canonically `complement(C5)` joined to `K3`, i.e. the target order-8 graph up to permutation. External enumeration confirms 672 labeled instances, matching `8!/60`.
+
+Consequence: canonical alignment may not need vertex-criticality, K6-freeness, or a general coloring certificate. It may suffice to formalize a small complement matching/component argument. The only required upstream graph properties are exactly23 edges, minimum degree≥5, and non-5-colorability.
