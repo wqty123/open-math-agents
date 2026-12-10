@@ -1,0 +1,8 @@
+totalcovers 720
+n8 one5 catalogkeys 1 realized 1 hit 1
+n8 two4 catalogkeys 1 realized 1 hit 1
+n9 one4 catalogkeys 2 realized 2 hit 2
+n10 all3 catalogkeys 5 realized 5 hit 5
+n10 one4 catalogkeys 137 realized 137 hit 137
+n11 all3 catalogkeys 173 realized 173 hit 173
+total realizedkeys 319 missing 0 extra 0
