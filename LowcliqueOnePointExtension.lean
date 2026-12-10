@@ -67,6 +67,34 @@ theorem r0_one_point_support_package
   simp
 
 
+/-- In the `r=0` case every block through `v` is automatically a star pair: it cannot be large,
+and the minimum block-size hypothesis forces it to have exactly two points. -/
+theorem exists_star_pair_of_largeRep_zero
+    (L : Finset (Finset (Fin 13))) (v : Fin 13)
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hrep0 : largeRep L v = 0)
+    {A : Finset (Fin 13)} (hA : A ∈ L) (hvA : v ∈ A) :
+    ∃ x : Fin 13, x ≠ v ∧ A = {v, x} := by
+  classical
+  have hnotlarge : ¬ 3 ≤ A.card := by
+    intro hlarge
+    have hinc : A ∈ largeIncident L v := by
+      simp [largeIncident, hA, hlarge, hvA]
+    have hpos : 0 < largeRep L v := Finset.card_pos.mpr ⟨A, hinc⟩
+    omega
+  have hge2 : 2 ≤ A.card := hsize A hA
+  have hcard2 : A.card = 2 := by omega
+  rcases Finset.card_eq_two.mp hcard2 with ⟨x, y, hxy, rfl⟩
+  have hvxy : v = x ∨ v = y := by
+    simpa [Finset.mem_insert, Finset.mem_singleton] using hvA
+  rcases hvxy with rfl | rfl
+  · refine ⟨y, ?_, ?_⟩
+    · exact hxy.symm
+    · rfl
+  · refine ⟨x, ?_, ?_⟩
+    · exact hxy
+    · rw [Finset.pair_comm]
+
 /-- Generic one-point extension interface.  If all blocks through `v` are star pairs
 `{v,x}`, the blocks avoiding `v` already have a proper coloring, and each outside vertex `x`
 carries a color `m x` missing from every residual block through `x`, then injectivity of `m`
@@ -187,6 +215,7 @@ theorem exists_r0_highPair_vertex_of_largeSupport_card12
 
 #print axioms exists_r0_highPair_vertex_of_largeSupport_card12
 
+#print axioms exists_star_pair_of_largeRep_zero
 #print axioms exists_coloring_onePointExtension
 
 #print axioms largeSupport_eq_univ_erase_of_largeRep_zero_of_twelve_le

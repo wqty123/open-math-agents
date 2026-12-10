@@ -201,3 +201,12 @@ The completeness side still needs a certified enumeration of the relevant exact-
 families up to vertex relabeling, plus raw→canonical isomorphism witnesses as in the 355-row lane.
 Thus this format does not solve completeness, but it avoids the memory blowup of explicit pairwise
 `certB` certificates and fits the already audited Hindman extension theorem exactly.
+
+## Automatic star-pair structure in r0
+
+`exists_star_pair_of_largeRep_zero` has been added to `LowcliqueOnePointExtension.lean`: under the
+minimum block-size hypothesis, every block through an r0 vertex is automatically a pair.  Thus the
+star-pair hypothesis required by both the missing-color constructor and the Hindman one-point
+extension is not an extra mathematical assumption in the support-12 lane; it follows directly from
+`largeRep=0`.  Updated sha256 `1c6a24a8b7011f5b75595937c665e0f51c333fb243f4f9e69923b2bd48a92fc0`,
+rc0, axioms `propext`, `Classical.choice`, `Quot.sound`.
