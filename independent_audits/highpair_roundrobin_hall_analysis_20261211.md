@@ -662,3 +662,16 @@ the minimal row witness is target row regeneration plus missing/rotation data, w
 The main residual caveat is kernel feasibility, not semantics: the precise MRV solver must be reproduced
 bit-for-bit if rotation-only certificates are used, because a rotation that is greedy for one deterministic
 solver need not be greedy for another.
+
+## Split12 Lean reflective greedy prototype
+
+`SplitReflectiveSolverCompute.lean` compiles rc0.  It implements a deterministic no-backtracking MRV solver,
+recomputes certificate blocks from packedperm rows, and validates reconstructed colors with the ordinary
+`splitCertificateOK`; therefore no solver-soundness theorem is required.  On the supplied sample100 it produced
+valid kernel-checkable colorings for 90/100 rows.  Ten failures are hard rows for this greedy solver, not bad
+colorings.
+
+Important qualification: this Lean solver is **not yet certified bit-for-bit identical** to the external C++
+scanner.  That is not a soundness problem, but rotation streams must ultimately be generated or rechecked
+against the exact Lean solver that will be kernelized.  The prototype nevertheless demonstrates the compressed
+certificate shape and exposes the correct reflection boundary.
