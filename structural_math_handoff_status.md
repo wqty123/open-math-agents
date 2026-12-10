@@ -71,8 +71,9 @@ intended for the main session's collection pass.
 3. The universal-star reduction is structurally real but does not bypass generalized Vizing; it
    isolates a correlated list-edge-coloring problem.
 4. Kernel session reports `incidence_types_census` rc0: arbitrary six-block linear/pairwise
-   families are S6 relabelings of the ten canonical exact-cover types.  This closes the census
-   completeness gap, pending independent artifact audit here.
+   families are S6 relabelings of the ten canonical exact-cover types.  Exact terminal rows align
+   directly and in order with padding `designOf 0..9` (`PBD6ExactTypeAlignment.lean`), so the
+   census→padding type-index interface is closed.
 5. Padding action direction is subtle: `imageMask` is forward but `actPad` is pullback.  Final
    transport must explicitly invert or interpret it as pullback; see `padding_action_direction_audit.md`.
 
