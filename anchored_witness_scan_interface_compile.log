@@ -1,0 +1,6 @@
+'E19AnchoredWitnessScanInterface.legalStepProp_highclique_of_witnessScan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19AnchoredWitnessScanInterface.candidateRestrictedCanonicalStepProp_of_witnessScan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
