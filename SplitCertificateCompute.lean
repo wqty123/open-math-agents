@@ -25,12 +25,10 @@ def completionLines (n : Nat) (blocks : List Nat) : List Nat :=
 def positions1 (n m : Nat) : List Nat :=
   ((List.range n).filter fun i => m.testBit i).map (· + 1)
 
-def minPos1 (n m : Nat) : Nat := (positions1 n m).foldl min (n + 1)
-def maxPos1 (n m : Nat) : Nat := (positions1 n m).foldl max 0
-
-/-- Pointwise Hindman splitness of a nonempty line, with vertices encoded as `1,...,n`. -/
+/-- Pointwise Hindman splitness, with vertices encoded as positive positions `1,...,n`. -/
 def splitMask (n m c : Nat) : Bool :=
-  decide (maxPos1 n m ≤ c) || decide (c < minPos1 n m)
+  ((positions1 n m).all fun x => decide (x ≤ c)) ||
+    ((positions1 n m).all fun x => decide (c < x))
 
 /-- Properness: distinct intersecting lines must receive distinct colors.  The quadratic
 check is retained because it has a simple soundness proof and is still small for n=12/13
@@ -51,10 +49,12 @@ palette, and every line is pointwise Low/High for its assigned color. -/
 def splitCertificateOK (n ncolors : Nat) (blocks colors : List Nat) : Bool :=
   let lines := completionLines n blocks
   decide (colors.length = lines.length) &&
-  colors.all fun c => decide (c < ncolors) &&
+  decide lines.Nodup &&
+  (lines.all fun m => decide (m < 2 ^ n)) &&
+  (colors.all fun c => decide (c < ncolors)) &&
   largeBlocksOK n blocks &&
   properColoring ncolors (lines.zip colors) &&
-  (lines.zip colors).all fun mc => splitMask n mc.1 mc.2
+  ((lines.zip colors).all fun mc => splitMask n mc.1 mc.2)
 
 
 /-- Color assigned to a line in deterministic order, if present. -/
@@ -69,5 +69,41 @@ def splitCertificateDistinguishedOK (n ncolors : Nat) (blocks colors : List Nat)
   splitCertificateOK n ncolors blocks colors &&
   decide (distinguished ∈ completionLines n blocks) &&
   decide (colorAtLine (completionLines n blocks) colors distinguished = some 0)
+
+/-- Union bit mask of a list of block masks. -/
+def unionMask (blocks : List Nat) : Nat := blocks.foldr (· ||| ·) 0
+
+/-- Bit mask of a vertex list. -/
+def maskOfList (xs : List Nat) : Nat := xs.foldr (fun x acc => acc ||| (1 <<< x)) 0
+
+/-- Relabel target vertices into certificate positions.  `order[k]` is the target vertex
+at positive Hindman position `k+1`; certificate bit `k` encodes that position. -/
+def relabelMaskByOrder (order : List Nat) (b : Nat) : Nat :=
+  (List.range 13).foldl
+    (fun acc v => if b.testBit v then acc ||| (1 <<< order.idxOf v) else acc) 0
+
+/-- A twelve-vertex Hindman order on the thirteen target vertices. -/
+def orderOK (order : List Nat) : Bool :=
+  decide (order.length = 12) && decide order.Nodup && (order.all fun v => decide (v < 13))
+
+/-- Row identity for support-twelve certificates: the target large support is exactly the
+ordered twelve vertices, and relabeling every target large block yields exactly the certified
+large-block list in the same order. -/
+def rowIdentityOK (order targetBlocks certBlocks : List Nat) : Bool :=
+  orderOK order &&
+  decide (unionMask targetBlocks = maskOfList order) &&
+  decide (targetBlocks.map (relabelMaskByOrder order) = certBlocks)
+
+/-- Full support-twelve split certificate with row identity. -/
+def splitRowCertificateOK (order targetBlocks certBlocks colors : List Nat) : Bool :=
+  rowIdentityOK order targetBlocks certBlocks &&
+  splitCertificateOK 12 12 certBlocks colors
+
+/-- Support-thirteen r1 variant: in addition, a distinguished residual line has color zero. -/
+def splitRowCertificateDistinguishedOK
+    (order targetBlocks certBlocks colors : List Nat) (distinguished : Nat) : Bool :=
+  rowIdentityOK order targetBlocks certBlocks &&
+  splitCertificateDistinguishedOK 12 12 certBlocks colors distinguished
+
 
 end SplitCert

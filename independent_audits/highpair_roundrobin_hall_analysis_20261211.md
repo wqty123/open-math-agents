@@ -369,3 +369,32 @@ link the relabeled masks back to the original lowclique rows; the permutation/or
 soundness theorem are required before trusted use.  The attached converter script appears stale or
 truncated for reproduction because its final loop emits only the first five evals, while the test
 file itself correctly contains 215 entries.
+
+## Row-linked split certificates and soundness audit
+
+Updated artifacts independently compiled here:
+
+- `SplitCertificateCompute.lean` sha256
+  `bc948bf3818a0a1392e1728ffad9ffa72a9186db2121a0f8a362c94f39cfd8b8`, rc0.
+- `SplitCertificateSoundness.lean` sha256
+  `98bc2ecda4584d2b63eafa3c282a34b7f15d673f1de1485e7c1dd31f35c7e664`, rc0, axioms three.
+- `TestSplitRowCert215.lean` sha256
+  `a73f0dc0336372f961a2917abdbdaf686b22314f80806b13541d1cdaa421c2c2`, `#eval` true.
+
+Audit conclusions:
+
+1. The lambda-binding bug fix is semantically correct.  The checker now also validates `lines.Nodup`
+   and in-range completion masks, closing the duplicate/out-of-range escapes present in the first draft.
+2. `exists_splitColoring_of_splitCertificateOK` is a genuine semantic soundness theorem for the
+   certificate completion family: it yields palette-bound, pointwise split, proper coloring.  The
+   proof's decode/encode use is legitimate because all completion masks are checker-bounded.
+3. `rowIdentityOK` is the right computational linkage shape: exact support mask equality plus exact
+   ordered relabeling of target large blocks.  This rules out the earlier unlinked-permutation problem.
+4. `emit_rowcert215.py` is now a plausible exact reproducer for the 215-row test artifact, although it
+   still depends on a local `/home/ubuntu/convert_splitcert_test.py` helper rather than being fully
+   self-contained.
+
+Remaining trusted gap is exactly the semantic transport layer: interpret the Fin12 completion-family
+coloring back on the Fin13 support-twelve residual large/pair family using the stored order, then apply
+Hindman one-point extension.  Lowclique 215 rows are only the lowclique support12 subset, not all rows
+needed by `HindmanSupport12Endpoint`.
