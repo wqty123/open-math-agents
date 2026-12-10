@@ -105,6 +105,20 @@ D0,D1,D2,D3,D4,D5,D6,D7,D8,D9.
 This replaces the353-labeled exact-cover computation by a short structural proof.  The computation
 remains useful as an independent check, but is no longer the mathematical completeness bottleneck.
 
+### Minimum-cost prefilter
+
+Before padding, each design type already forces a minimum block size `max(3,d_i)` at index `i`.
+The resulting minimum costs are:
+
+```text
+D0 54   D1 42   D2 26   D3 31   D4 19
+D5 21   D6 30   D7 18   D8 12   D9 12
+```
+
+Hence `D0,D1,D2,D3,D6` cannot satisfy total cost≤23, regardless of private padding.  Only
+`D4,D5,D7,D8,D9` enter the filler table.  This is a proof-level arithmetic elimination, not a
+search heuristic.
+
 ## 3. Incidence vectors and finite padding search space
 
 For each type, `q` is the number of intersection points/design blocks and `d` its incidence vector
