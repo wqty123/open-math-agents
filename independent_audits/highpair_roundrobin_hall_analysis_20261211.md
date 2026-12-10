@@ -1189,3 +1189,29 @@ The consistent absence of critical vertices of degree at least two is explained 
 The main unresolved mathematical lemma is degree-demand: excluding undercovered deg9/10 vertices.  Puleo's inequality implies such a vertex would have mostly saturated neighbors (`D=5`).  Tight valid examples do occur with all residual neighbors saturated when `D=3` and two missing colors, so the proof must use the sharper threshold `D≤2` with three or four missing colors, plus the exact linear-space geometry.  This “saturation neighborhood impossible” counting lemma is now the central obstruction.
 
 Important implementation observation: the already accepted `R_Erdos19_erdos_19_R2_H2_R1_H1_R1.lean` file contains extensive Vizing fan/Kempe machinery (`vizing_insert_edge`) and the Fournier proof.  The needed list/capacitated Puleo theorem should be built by adapting that machinery rather than starting fan proofs from scratch.
+
+## StrongLowMatching refinement and exact-three-color obstruction
+
+The mainline endpoint has now sharpened to a strong low-matching requirement: choose a proper large five-coloring and a partial low-edge list-coloring so that every vertex has low incidence at least `pairdeg-7` (deg10 demand3, deg9 demand2, deg8 demand1), hence residual maximum degree at most seven and the forest condition is vacuous.
+
+Independent reconstruction confirms very strong computational evidence:
+
+- exact CP-SAT five-color strong model: depth11 mixed support13 rows first 200/200 feasible;
+- randomized greedy five-color strong model: depth11 first 300/300 feasible; first single-pass attempt already succeeds about 96%;
+- solution abundance is high: in 30 sampled depth11 rows, CP-SAT enumeration hit the cap of 100 solutions in every row;
+- uncolored degree-demand alone is extremely easy: randomized maxdegree-three greedy succeeded in depth11 first 1000/1000 rows.
+
+However, a natural compression is false.  It is **not** always possible to use only three global low colors/three matching layers.  Enumerating all ten three-color subsets in depth11 mixed rows 1–100 gave 86 rows with some feasible three-color subset and 14 rows with none.  All 14 remaining rows were feasible with some four-color subset.  Explicit row with no three-color subset but feasible in five colors:
+```
+[7, 25, 224, 290, 268, 580, 1538, 1160, 1060, 2113, 4168]
+```
+Thus the correct structural target is at most “maxdegree-three low subgraph list-edge-colored using up to four/five shared colors,” not literally three matchings.
+
+The uncolored layer has a clean independent graph-theoretic reduction.  In complement form: if `C` is a 13-vertex simple graph of minimum degree at least two and is not 2-regular, then its complement should contain a spanning subgraph `H` of maximum degree at most three such that every vertex with `deg_C=2,3,4` receives H-degree `3,2,1` respectively.  The all-2-regular case is a genuine parity obstruction: it would require a 3-regular graph on 13 vertices.  In the exact-five geometry that case is impossible because it would require the size-three large blocks to partition 13 vertices.  This is now a clean candidate for a specialized `(g,f)`-factor or constructive exchange proof, but no Lean proof yet.
+
+The inverse-correlation identity is central: for high vertices `pairdeg+excess=12`, so strong demand is `pairdeg-7 = 5-excess`.  Since `excess` is the sum of `size-1` over incident large blocks and `largeRep=f`, one has `excess≥2f`, hence demand `≤5-2f`, strictly below the `5-f` colors not forbidden at that vertex.  This slack is the main reason strong certificates are abundant.  The hardest vertices are deg10 triple vertices: demand3 with exactly four available colors, slack one.
+
+Current precise gaps:
+1. prove the uncolored complement `(g,f)`-factor theorem or a specialized 13-vertex constructive version;
+2. prove/jointly construct the list-edge-coloring layer; separating uncolored H first may be insufficient because many useful edges have list size only one or two;
+3. do not assume three global colors suffice—the explicit obstruction above rules that out.
