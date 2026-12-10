@@ -447,4 +447,88 @@ theorem largeBlock_card_le_five_of_card6_core_cost23
 
 #print axioms largeBlock_card_le_five_of_card6_core_cost23
 
+
+lemma cost_ge_five_of_card4 {n : Nat} {a : Finset (Fin n)} (ha : 4 ≤ a.card) :
+    5 ≤ a.card * (a.card - 1) / 2 - 1 := by
+  have hchoose : 6 ≤ a.card.choose 2 := by
+    have hbase : (4 : ℕ).choose 2 = 6 := by decide
+    rw [← hbase]
+    exact Nat.choose_le_choose 2 ha
+  rw [← Nat.choose_two_right a.card]
+  omega
+
+/-- In a card-eleven core under the cost-23 budget, every core block is a triple:
+one size-four-or-larger member would already force cost at least `5+10*2=25`. -/
+theorem largeBlock_card_eq_three_of_card11_core_cost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 11)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23)
+    {a : Finset (Fin n)} (haC : a ∈ C) :
+    a.card = 3 := by
+  classical
+  have haLarge := hsub haC
+  have hge3 := (Finset.mem_filter.mp haLarge).2
+  by_contra hne3
+  have hge4 : 4 ≤ a.card := by omega
+  let cost : Finset (Fin n) → Nat := fun x => x.card * (x.card - 1) / 2 - 1
+  have hca : 5 ≤ cost a := cost_ge_five_of_card4 hge4
+  have hsuberase : C.erase a ⊆ (largeBlocks L).erase a := by
+    intro x hx
+    rw [Finset.mem_erase] at hx ⊢
+    exact ⟨hx.1, hsub hx.2⟩
+  have hsumCge : 2 * (C.erase a).card ≤ ∑ x ∈ C.erase a, cost x := by
+    have hs : (∑ x ∈ C.erase a, (2 : Nat)) = 2 * (C.erase a).card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub (Finset.mem_erase.mp hx).2)).2
+  have hcarderase : (C.erase a).card = 10 := by
+    rw [Finset.card_erase_of_mem haC, hcard]
+  have hsumsub : (∑ x ∈ C.erase a, cost x) ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsuberase (fun x _ _ => Nat.zero_le _)
+  have hersum : 20 ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by omega
+  have haInLarge : a ∈ largeBlocks L := hsub haC
+  have hsplit := Finset.add_sum_erase (largeBlocks L) cost haInLarge
+  have htot : 25 ≤ ∑ x ∈ largeBlocks L, cost x := by omega
+  have hcost' : (∑ x ∈ largeBlocks L, cost x) ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+/-- In a card-eleven core under the cost-23 budget there are no additional large blocks:
+the eleven core triples already consume at least cost 22, while any additional large block
+costs at least 2. -/
+theorem largeBlocks_eq_of_card11_core_cost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 11)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23) :
+    largeBlocks L = C := by
+  classical
+  apply Eq.symm
+  apply Finset.Subset.antisymm hsub
+  intro a haLarge
+  by_contra haNotC
+  let cost : Finset (Fin n) → Nat := fun x => x.card * (x.card - 1) / 2 - 1
+  have hca : 2 ≤ cost a := cost_ge_two_of_large (Finset.mem_filter.mp haLarge).2
+  have hsuberase : C ⊆ (largeBlocks L).erase a := by
+    intro x hx
+    rw [Finset.mem_erase]
+    exact ⟨fun h => haNotC (h ▸ hx), hsub hx⟩
+  have hsumCge : 2 * C.card ≤ ∑ x ∈ C, cost x := by
+    have hs : (∑ x ∈ C, (2 : Nat)) = 2 * C.card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub hx)).2
+  have hsumsub : (∑ x ∈ C, cost x) ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsuberase (fun x _ _ => Nat.zero_le _)
+  have hersum : 22 ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by omega
+  have hsplit := Finset.add_sum_erase (largeBlocks L) cost haLarge
+  have htot : 24 ≤ ∑ x ∈ largeBlocks L, cost x := by omega
+  have hcost' : (∑ x ∈ largeBlocks L, cost x) ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+#print axioms largeBlock_card_eq_three_of_card11_core_cost23
+#print axioms largeBlocks_eq_of_card11_core_cost23
+
 end Order8LowcliqueH4Bridge

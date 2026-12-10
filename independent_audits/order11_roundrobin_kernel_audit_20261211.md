@@ -29,4 +29,7 @@ It does not yet prove completeness/canonical classification of an arbitrary orde
 core as one of these rows. The final post-classification transport is now closed:
 `Order11RoundRobinH4Interface.color_of_order11_certified_row_reached` (rc0/clean axioms) turns any
 vertex-relabelled copy of a certified row into the upstream proper 13-coloring of the full family,
-including pair blocks.
+including pair blocks. Cost arithmetic in `Order8LowcliqueH4Bridge` has also been sharpened:
+for a card-eleven core under cost23, every core block is a triple and `largeBlocks L = C` exactly
+(`largeBlock_card_eq_three_of_card11_core_cost23`, `largeBlocks_eq_of_card11_core_cost23`, both rc0/clean).
+Thus order11 has no extra-large-block extension problem; only canonical row classification remains.
