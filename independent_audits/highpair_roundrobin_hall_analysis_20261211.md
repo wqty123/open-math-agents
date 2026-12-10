@@ -1230,3 +1230,20 @@ Moreover, enumerating exact solutions in rows 1–50 found a **forest** solution
 This sharpening is important for two reasons.  First, tree edge-coloring can use leaf induction rather than general subcubic list-edge-coloring.  Second, the inverse-correlation slack is exact at deg10/r1 vertices: degree three against four nonforbidden large colors leaves one spare color at every branch vertex.  The remaining mathematical problem is to construct such a forest while avoiding local Hall defects in the edge lists.  This is now a plausible finite local obstruction classification target.
 
 High-degree count types in the first 2000 depth11 mixed rows are limited; the dominant types are `(n10,n8)=(2,4),(2,5),(1,6),(3,3)`, with no deg9 vertices observed in this sample.  The maximum total strong demand was 15.  These few count types may make a geometric case analysis feasible.
+
+### Uniform four-degree factor reduction
+
+The strongest simplification currently supported by computation is a uniform uncolored factor.  In depth11 highpair rows 1–500, CP-SAT finds a subgraph `H` of the pair graph with maximum degree at most four and with **every** high vertex (`pairdeg≥8`) having degree exactly four.  No low-vertex demand is needed.
+
+This uniform condition is stronger than the strengthened demand `q+largeRep`, but it makes the deletion argument especially simple.  After any proper five-edge-coloring of `H`, delete edges whose color is forbidden at an endpoint.  A high vertex loses at most `largeRep` incident edges, so:
+
+* deg10/r1-triple: remaining at least 3, exactly the strong demand;
+* deg9/r1-size4: remaining at least 3, while demand is 2;
+* deg8/r2-two-triples: remaining at least 2, while demand is 1;
+* deg8/r1-size5: remaining at least 3, while demand is 1.
+
+Thus residual pair degree is at most seven.  This eliminates list-edge-coloring and reduces the problem to ordinary edge-coloring plus one pure uncolored factor theorem.
+
+The factor theorem may not need any exact-five geometry.  Candidate pure statement: if `G` is a 13-vertex simple graph and `X` is a set of vertices of degree at least eight, then `G` has a maximum-degree-four subgraph in which every vertex of `X` has degree four.  Random dense and adversarial complement tests (1000+1000 instances, plus 200 adversarial instances for each possible `|X|`) found no counterexample.  In exact depth11 rows, a simple deterministic greedy algorithm—process high vertices in increasing pair degree and choose neighbors with largest residual capacity—succeeded in 500/500 cases; randomized greedy succeeded within four attempts in all rows and on the first attempt in 477/500.
+
+A proof skeleton is visible but incomplete.  For `|X|≥11`, the induced graph on `X` has minimum degree at least `|X|-5 ≥ |X|/2`, so the Katerinis–Egawa–Enomoto dense `k`-factor theorem applies directly with `k=4`.  For `|X|≤4` the statement is trivial because low vertices cannot be overused by more than four high vertices.  The remaining cases `5≤|X|≤10` should use low vertices as flexible capacity; individual slack is large, since a high vertex with small internal degree necessarily has many low neighbors.
