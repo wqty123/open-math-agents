@@ -93,6 +93,29 @@ theorem petalUnion_eq_univ_erase_of_sharp
   rw [Finset.card_erase_of_mem (Finset.mem_univ x), Finset.card_univ, hn]
   omega
 
+
+/-- Outside vertices not covered by any petal of the maximum star. -/
+def uncoveredPetals (E : Finset (Finset V)) (x : V) : Finset V :=
+  ((Finset.univ : Finset V).erase x) \ petalUnion E x
+
+/-- Quantitative near-universal-star slack: the number of uncovered outside vertices is
+`n−1−2z`, independently of any structural assumption beyond linear triple edges. -/
+theorem card_uncoveredPetals
+    {E : Finset (Finset V)}
+    (hlin : ∀ e ∈ E, ∀ f ∈ E, e ≠ f → (e ∩ f).card ≤ 1)
+    (h3 : ∀ e ∈ E, e.card = 3)
+    (x : V) {z n : ℕ}
+    (hz : (starEdges E x).card = z)
+    (hn : Fintype.card V = n) :
+    (uncoveredPetals E x).card = n - 1 - 2*z := by
+  rw [uncoveredPetals, Finset.card_sdiff]
+  have hinter : petalUnion E x ∩ (Finset.univ : Finset V).erase x = petalUnion E x := by
+    rw [Finset.inter_eq_left]
+    exact petalUnion_subset_univ_erase E x
+  rw [hinter]
+  rw [Finset.card_erase_of_mem (Finset.mem_univ x), Finset.card_univ, hn]
+  rw [card_petalUnion hlin h3 x, hz]
+
 /-- Linearity forces every non-center triple to use at most one endpoint from each star petal. -/
 theorem not_two_mem_same_petal_of_linear
     {E : Finset (Finset V)}
