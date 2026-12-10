@@ -225,6 +225,48 @@ def certificateOfPayload
     rw [← hcp, ← hcB]
     exact hv
 
+
+/-- Additional kernel-decidable bitwise facts needed for semantic transport. -/
+def exactFiveSideOK (blocks : List Nat) : Bool :=
+  (blocks.all fun b => decide (b < 2 ^ 13)) &&
+  (blocks.all fun b => decide (3 ≤ count b)) &&
+  ((pairLines 13 blocks).all fun p => decide (p < 2 ^ 13)) &&
+  ((pairLines 13 blocks).all fun p => decide (count p = 2))
+
+/-- Combined payload checker used for semantic soundness. -/
+def exactFiveKernelCertificateOK (blocks largeColors pairColors : List Nat) : Bool :=
+  exactFiveCertificateOK 13 blocks largeColors pairColors && exactFiveSideOK blocks
+
+/-- Soundness directly from the combined computational checker. -/
+theorem certificateOfKernelPayload
+    (blocks largeColors pairColors : List Nat)
+    (h : exactFiveKernelCertificateOK blocks largeColors pairColors = true) :
+    Nonempty (ExactFivePairCertificate (exactFiveFamily 13 blocks)) := by
+  rw [exactFiveKernelCertificateOK, Bool.and_eq_true] at h
+  obtain ⟨hmain, hside⟩ := h
+  simp only [exactFiveCertificateOK, Bool.and_eq_true, decide_eq_true_eq] at hmain
+  obtain ⟨hmain7, hmixed⟩ := hmain
+  obtain ⟨hmain6, hproperpair⟩ := hmain7
+  obtain ⟨hmain5, hproperlarge⟩ := hmain6
+  obtain ⟨hmain4, _hlargeOK⟩ := hmain5
+  obtain ⟨hmain3, hpairpalB⟩ := hmain4
+  obtain ⟨hmain2, hlargepalB⟩ := hmain3
+  obtain ⟨hlenlarge, hlenpair⟩ := hmain2
+  simp only [exactFiveSideOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hside
+  obtain ⟨hside3, hcountpair⟩ := hside
+  obtain ⟨hside2, hpairbound⟩ := hside3
+  obtain ⟨hblockbound, hcountlarge⟩ := hside2
+  have hlargepalette : ∀ c ∈ largeColors, c < 5 := by
+    intro c hc
+    exact of_decide_eq_true ((List.all_eq_true.mp hlargepalB) c hc)
+  have hpairpalette : ∀ c ∈ pairColors, c < 13 := by
+    intro c hc
+    exact of_decide_eq_true ((List.all_eq_true.mp hpairpalB) c hc)
+  exact ⟨certificateOfPayload blocks largeColors pairColors hlenlarge hlenpair
+    hlargepalette hpairpalette hproperlarge hproperpair hmixed
+    hblockbound hpairbound hcountlarge hcountpair⟩
+
 #print axioms certificateOfPayload
+#print axioms certificateOfKernelPayload
 
 end ExactFiveCertSoundness

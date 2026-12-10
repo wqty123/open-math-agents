@@ -456,3 +456,10 @@ It does not yet construct the extended family or prove row identity with a targe
 R1 reports 9319/9319 highclique support12 row-linked certificates emitted and validated; the packed
 payload is archived compressed here for reproduction, but independent revalidation of row linkage was
 not repeated in this audit because the row-linked JSONL itself was not attached.
+
+Update: exact-five soundness is now packaged as a single computational checker.
+`ExactFiveCertSoundness.exactFiveKernelCertificateOK` conjoins R1's payload checker with finite
+bit-count/bound checks, and `certificateOfKernelPayload` proves `Nonempty` of the semantic
+`ExactFivePairCertificate` directly from `checker=true`.  The first emitted full payload row evaluates
+`true` in Lean.  This removes the need for ad hoc manually separated side hypotheses; generated row
+certificates now only need kernel-check the combined Boolean plus row identity/completeness.
