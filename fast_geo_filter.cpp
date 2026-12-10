@@ -45,6 +45,12 @@ struct Solver{
    }
   };
   gen2(0,0,(1<<11)-1);
+  // reject shadow K6 in G: six pairwise-intersecting primal blocks belong to high-clique branch
+  for(int a=0;a<11;a++)for(int b=a+1;b<11;b++)for(int c=b+1;c<11;c++)for(int d=c+1;d<11;d++)for(int e=d+1;e<11;e++)for(int f=e+1;f<11;f++){
+   int vs[6]={a,b,c,d,e,f};bool k6=true;
+   for(int x=0;x<6&&k6;x++)for(int y=x+1;y<6;y++)if(!(adj[vs[x]]>>vs[y]&1))k6=false;
+   if(k6)return false;
+  }
   if(ne==0)return false;
   uint64_t full=(1ULL<<ne)-1;
   unsigned char deg[11]={};
