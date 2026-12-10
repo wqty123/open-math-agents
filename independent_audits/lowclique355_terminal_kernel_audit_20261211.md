@@ -19,3 +19,7 @@ R1's normalized package was independently cross-checked here:
 ## Status
 
 The terminal constructive half for all 355 canonical lowclique rows is now kernel-checked and has upstream transport interfaces. Remaining gaps are canonical completeness/classification kernelization and the master upstream case split that maps an arbitrary terminal large-block family to one of these canonical row catalogs.
+
+## Unified transport layer
+
+`Lowclique355RoundRobinCertificates.lean` defines `IsLowclique355Row` as membership in one of the four already kernel-checked catalogs and proves `colored_of_mem_lowclique355Rows` rc0/clean. `Lowclique355RoundRobinH4Interface.color_of_lowclique355_certified_row_reached` gives one post-classification endpoint for all355 rows. Both independently compiled rc0 and print only `[propext, Classical.choice, Quot.sound]` for the endpoint.
