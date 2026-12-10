@@ -551,3 +551,10 @@ linear-space pair-completion argument must connect.
 from every large block, the residual lines of a linear space are exactly the large blocks plus all
 uncovered pairs inside the punctured vertex set.  This is independent of masks and certificates, and
 is the linear-space pair-completion ingredient needed for the final `hres` transport equality.
+
+## Residual-image packaging
+
+`HindmanResidualImageTransport.lean` compiles rc0/three axioms.  It proves the missing-vertex filter
+commutes with the injective positive-natural image and packages the full one-row theorem
+`exists_fin13SubtypeColoring_of_certificate_of_embedded_completion`.  The only remaining row-specific
+input is equality of the embedded punctured completion with `natCompletionFamily blocks`.
