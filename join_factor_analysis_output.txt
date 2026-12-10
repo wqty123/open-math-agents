@@ -1,0 +1,11 @@
+n 8 factor sig distribution
+  ((5, 3, True),) 1
+n 9 factor sig distribution
+  ((7, 4, True),) 2
+n 10 factor sig distribution
+  ((9, 5, True),) 85
+  ((5, 3, True), (5, 3, True)) 1
+  ((8, 4, True),) 1
+n 11 factor sig distribution
+  ((11, 6, True),) 159
+  ((10, 5, True),) 8
