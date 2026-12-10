@@ -1,4 +1,5 @@
 import Order8LowcliqueOMAAdapter
+import CriticalSmallOrder
 
 /-!
 # Finite H4-side cost/support transport for the order-eight lowclique adapter
@@ -205,5 +206,29 @@ theorem false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
 #print axioms largeBlock_cost_le_23_of_card55
 #print axioms largeBlock_support_eq_12_or_13
 #print axioms false_of_largeFamily_order8_noncolorable_of_criticalCard8_of_h4finite
+
+
+/-- An order-six five-critical block-intersection core is a pairwise-intersecting six-clique of
+large blocks.  This is the exact finset-level input shape of the highclique terminal artifact. -/
+theorem pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph
+    {n : Nat} (C : Finset (Finset (Fin n))) (hcard : C.card = 6)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5) :
+    ∀ a ∈ C, ∀ b ∈ C, a ≠ b → (a ∩ b).Nonempty := by
+  classical
+  have hcardv : Fintype.card C = 6 := by simp [hcard]
+  have htop := E19CriticalSmallOrder.eq_top_of_isVertexCritical_five_card6
+    (finsetBlockIntersectionGraph C) hcardv hcrit
+  intro a ha b hb hab
+  let x : C := ⟨a,ha⟩
+  let y : C := ⟨b,hb⟩
+  have hxyv : x ≠ y := by
+    intro hxy
+    exact hab (congrArg Subtype.val hxy)
+  have hadj : (finsetBlockIntersectionGraph C).Adj x y := by
+    rw [htop]
+    exact hxyv
+  exact hadj.2
+
+#print axioms pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph
 
 end Order8LowcliqueH4Bridge
