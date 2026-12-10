@@ -154,15 +154,39 @@ extension triples, its support size is `3+3t`.  The outside set therefore has
 
 ```text
 t=0: 10
-t=1:  7
+t=1:  6
 t=2:  4
-t=3:  1
+t=3:  0
 ```
 
 (up to parity corrections).  Since there are only five extension triples total,
 total capacity is usually much larger than the maximum demand16.  The real
 issue is not global capacity but the geometry of which low vertices are outside
 which supports, plus simultaneous matching realization.
+
+### Computational max-flow checkpoint
+
+I tested this first allocation layer on all 4,613 dominant five-triple star rows.
+For each row I computed a proper six-coloring of the block-intersection graph,
+built the demand graph with demands `3/1/0`, allowed a demand vertex only at
+colors whose support avoids it, and imposed the parity-corrected color
+incidence capacities above.  Result:
+
+```text
+allocation feasible: 4611/4611 with a six-coloring found
+coloring backtrack failures: 2 total rows in the quick solver
+max-flow failures among colored rows: 0
+demand distribution: 9..16, mean about 11.68
+capacity profiles: total capacity 38..44
+```
+
+The two quick-solver coloring failures should not be interpreted as
+non-six-colorability; the solver was intentionally simple and did not use the
+full exact coloring oracle.  The important structural observation is that the
+capacity margin is large: total capacity is about 2.5-4 times total demand.
+Thus a pure global-counting obstruction is unlikely.  Any proof must instead
+control Hall cuts and then realize allocated incidences by actual matchings.
+
 
 A useful extreme case is when all five triples receive different colors.  Then
 one color has support9/capacity1 and four have support6/capacity4, while one
