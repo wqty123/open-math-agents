@@ -72,6 +72,8 @@ intended for the main session's collection pass.
    isolates a correlated list-edge-coloring problem.
 4. The finite 15-core census completeness artifact remains the main missing finite component.  The
    padding/reflection/type-alignment/transport pieces are ready for it.
+5. Padding action direction is subtle: `imageMask` is forward but `actPad` is pullback.  Final
+   transport must explicitly invert or interpret it as pullback; see `padding_action_direction_audit.md`.
 
 ## Suggested priority for main session
 
