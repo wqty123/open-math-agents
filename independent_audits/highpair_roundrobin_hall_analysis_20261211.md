@@ -727,3 +727,45 @@ Two new rc0/three-standard-axiom files close the semantic transport:
 Thus exact-five compressed witnesses may indeed be canonical row + permutation + rotation/color-regeneration
 data.  This is a correctness prerequisite for using the nauty-canonical census; it does not itself solve
 canonical row no-omission or kernel cost.
+
+## Canonical allrows generation audit
+
+`gen_biglines_allrows.cpp` has the following exact semantics:
+
+1. It enumerates unordered large-block sets recursively by depth.  A block is any 3/4/5-subset;
+   intersecting blocks may share at most one vertex because all previously covered pairs are forbidden.
+2. Cost is additive and correctly uses size3/4/5 costs 2/5/9, so the `cost≤23` pruning is sound.
+3. The support pruning `current support + 5*(remaining depth) < 12` is sound because each additional
+   block can add at most five new vertices.
+4. Blocks are vertices in an incidence graph with one point cell (0..12) and one block cell.  Consequently
+   nauty isomorphism is exactly incidence-preserving vertex relabeling; block order is quotiented out.
+   Block sizes are preserved because block-vertex degree is an isomorphism invariant.
+5. `colorableK` is evaluated only for statistics.  Despite the variable name `chrompruned`, a failing or
+   non-exact colorability result is not used to prune or emit; later scans perform the actual Colorable5
+   filtering.
+6. At each depth the generator canonicalizes all children and keeps one representative per nauty key.
+   Therefore output rows are isomorphism representatives, never a labeled-row census.  This semantic fact is
+   now reflected in the exact-five permutation-transport interface.
+
+The abstract no-omission argument is simple and valid **if every canonical merge is sound**: every depth-d
+configuration is a one-block extension of a depth-(d−1) configuration; inductively the parent isomorphism
+class is represented; applying the parent isomorphism to the missing block gives an isomorphic child that the
+extension loop generates; deduplication then keeps some representative of the child's class.  Cost and support
+pruning cannot remove a configuration that satisfies the terminal bounds.
+
+The kernel obstruction is the trusted nauty merge.  A proof cannot simply assume that equal canonical keys
+imply isomorphism.  Witnessing every discarded duplicate is not credible at current scale: the partial run log
+already shows 3,318,374 duplicates against 263,034 canonical depth-eight rows, and deeper layers are larger.
+Even one witness per generated child would be much larger than the terminal census.  Thus a naive
+generation-tree replay certificate is not a feasible route.
+
+Important implications:
+
+- Canonical row + permutation is the right row interface, but canonical row no-omission remains the hard
+  mathematical/kernel gap.
+- SIMD color verification can only remove the coloring-check cost; it does not address enumeration
+  completeness.
+- A kernel-feasible solution likely needs either a structural coloring theorem or a much more compressed
+  isomorph-pruning/no-omission certificate, not merely a bitpacked replay of this generator.
+- Splitting by the twenty possible size multisets under `m=6..11,cost≤23` may help expose structure, but the
+  census size itself is evidence against treating row enumeration as a small finite check.
