@@ -1185,3 +1185,17 @@ The same method handles 7-cliques. Exact-cover enumeration of PBDs on7 row-label
   - one private vertex on each of two lines, cost20/union9 = core1.
 
 Thus the four observed 7-clique cores are also independently explained. The unified classification theorem is now just a finite PBD exact-cover lemma for n=6,7 plus elementary cost/support arithmetic.
+
+### Per-core extension arithmetic and the star case
+
+Cost sharply stratifies the anchor-core extension problem:
+
+- cost21–22 cores admit at most one additional triple, or none;
+- cost18–19 cores admit at most two triples (or one quadruple in a few cases);
+- the only genuinely deep cases are the low-cost cores: Fano-minus-line core0 (cost12/union7), pure star core13 (cost12/union13), and one-private Fano core9 (cost15/union8). These also dominate the independent anchored census.
+
+Thus reports that cost21 cores3/6/12 have tens of thousands of quotiented extension classes are inconsistent with cost arithmetic and indicate a numbering/counting artifact. Exact anchored isomorphism data instead has dominant core0/core9/core13.
+
+The pure star core13 has a useful exact normal form. Write the six core triples as `{z,a_i,b_i}`, with disjoint outer pairs. No additional block can contain z: if it also contains any outer vertex in petal i, it meets the i-th core triple in two vertices. Hence every extension block is a transversal choosing at most one outer vertex from each petal. The uncovered pair graph before accounting for extensions is exactly the complete 6-partite graph on the six outer pairs, while z is isolated.
+
+This suggests a non-enumerative construction. Arrange the six outer pairs as pairs of nonzero residues modulo13 whose pair-sums are distinct, e.g. `(1,2),(3,4),(5,6),(7,8),(9,10),(11,12)` with sums `3,7,11,2,6,10`. In the cyclic round-robin coloring, the covered intra-petal edge color is absent at both outer vertices, so the six core blocks can receive these six distinct colors. The center vertex imposes no further constraint because every edge incident to it is already covered. The unresolved part is the additional transversals: their internal covered edges create extra absent colors, but a fixed explicit pairing need not cover all transversals. This is now a narrow algebraic/combinatorial problem rather than general enumeration.
