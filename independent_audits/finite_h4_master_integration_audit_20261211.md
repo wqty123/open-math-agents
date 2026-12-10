@@ -116,3 +116,12 @@ Consequence for highclique adapter audit: it is sufficient for the original proo
 `coverProperColoring_highclique_exact_support` to instantiate `HighcliqueExactSupport13Endpoint`;
 because the proofcert theorem is T-general and the support13 endpoint adds `T=13`, the only arithmetic
 step needed is `T=13 → 12≤T`.
+
+## Support12 highclique/no-six-core architecture refinement
+
+`FiniteH4SupportSplitHighclique12.lean` compiles rc0 with the three standard axioms.  It uses the
+original T-general `HighcliqueExactSupportEndpoint` inside the support12 branch whenever a
+pairwise-six large-block core exists, and sharpens the Hindman obligation to
+`HindmanSupport12NoSixCoreEndpoint` for the remaining support12 families.  This directly addresses
+the coverage mismatch that highclique TermC*T12 split rows are not all support12 exact-H4 families.
+The support13 branch is unchanged.
