@@ -118,3 +118,10 @@ The fixed-order 74,547-node pruning tree is semantically sound in design, but no
 - It connects a three-way complement census outcome, canonical permutation, or labelled `C5+3K1` decomposition directly to the positive exact-cover lowclique obstruction, bypassing scalar exceptional arithmetic.
 - It also includes `complement_degree_le_two_of_vertexCritical_five` and `no_embedded_geometry_order8_of_vertexCritical_outcome_positive_lower`.
 - Remaining scan-specific obligation is only the kernelized maxdeg≤2 complement decision tree and its semantic reflection.
+
+## External audit of first complement scan certificate (2026-12-11)
+
+- Parsed the 715KB `Order8ComplementScanCert.lean` tree independently: 36,035 nodes and 18,018 leaves, matching reported counts (independent 3,513; cover 7,680; canonical 672; invalid 6,153).
+- Reimplemented the executable validator in Python: root validation is true.
+- Enumerated all 152,219 max-degree-at-most-two 8-vertex bitmasks externally and simulated the adaptive tree. Outcomes: 9,073 independent-six, 142,474 five-cover, 672 canonical, zero invalid, zero bad leaves.
+- Therefore the logical tree is very likely correct; the observed Lean failure is a nested-constructor kernel/elaboration memory problem, not evidence of a logical false leaf. Single-file kernel validation should not be rerun; use a depth-limited forest or flat/sharded certificate.
