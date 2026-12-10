@@ -1202,15 +1202,18 @@ This suggests a non-enumerative construction. Arrange the six outer pairs as pai
 
 ### Gallai decomposition route for order-9 critical exceptions
 
-The two observed order9 critical-core graphs both have two universal vertices. This is probably not accidental. A classical Gallai decomposition theorem for color-critical graphs says that a `k`-critical graph on fewer than `2k` vertices is a nontrivial join of smaller critical graphs. Apply it twice:
+The two observed order9 critical-core graphs both have two universal vertices. This is probably not accidental. A classical Gallai decomposition theorem for color-critical graphs says that a `k`-critical graph on fewer than `2k-1` vertices is a nontrivial join of smaller critical graphs. Apply it twice:
 
-1. a6-critical graph on9 vertices (9<12) decomposes as a join of smaller critical graphs;
-2. if a5-critical factor on8 vertices occurs, it also decomposes (8<10).
+1. a6-critical graph on9 vertices (9<11) decomposes as a join of smaller critical graphs;
+2. if a5-critical factor on8 vertices occurs, it also decomposes (8<9).
 
 Since the only2-critical graph is `K2`, 3-critical graphs are odd cycles (whose order is odd), and order/chromaticity budgets are tight, the expected shape is
 
 `G = K2 join H`
 
 where `H` is a4-critical graph on7 vertices. The two universal vertices observed in both order9 cores are exactly the `K2` factor. Thus classification of order9 exception cores reduces to the much smaller classification/realizability analysis of4-critical graphs on7 vertices, plus a proof that hypergraph incidence constraints realize only the two observed types.
+
+
+Independent computational cross-check: exhaustive enumeration over the `2^21` simple graphs on7 vertices gives exactly **7 unlabeled vertex-critical 4-chromatic graphs**, with labeled counts `840,630,1260,2520,2520,1260,360` (total9390). This agrees with the published/computer-classification folklore that there are exactly seven4-critical graphs on7 vertices. Corrected canonical representatives are `FBn^?`, `FJa^O`, `FJa}o`, `FJemo`, `FJe~O`, `FJnVG`, `FLvn_`. The two hypergraph-realized residual types are exactly `FBn^?` and `FJa^O`, the two sparsest/lowest-triangle types. Thus the order9 exception problem is reduced further to excluding the five denser4-critical7 types under linear-hypergraph cost/support/incidence constraints.
 
 This is a promising non-enumerative structural lemma. It also explains why order10/11 cores proliferate: the Gallai small-order join constraint becomes weaker as slack `2k-n` increases.
