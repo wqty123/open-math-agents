@@ -77,6 +77,47 @@ theorem exists_criticalBlockCore_cardCases_or_highPairDegree
     exact ⟨C, hsub, hcrit, hcases⟩
   · exact Or.inr hhigh
 
+/-- The peeled-core package exactly as it appears in the reduced H4 leaf. -/
+def IsH4PeeledCore (L S : Finset (Finset (Fin 13))) : Prop :=
+  S ⊆ L ∧
+  (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
+  (∀ a ∈ S, 13 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
+  20 ≤ S.card ∧
+  (∃ e ∈ S, e.card = 2) ∧
+  ¬ H4PackagedColoringExists L S
+
+/-- Exact-H4 master dichotomy.  Either the non-five-colorable lane yields a vertex-critical
+large-block core of order `6/8/9/10/11`, or the five-colorable lane yields a peeled core and a
+vertex of pair-degree at least eight in that same core. -/
+theorem criticalCardCases_or_h4PeeledHighPair_of_exactH4
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (_hmax5 : ∀ b ∈ L, b.card ≤ 5)
+    (hcard55 : 55 ≤ L.card)
+    (_hm6 : 6 ≤ (L.filter fun b => 3 ≤ b.card).card)
+    (_hm11 : (L.filter fun b => 3 ≤ b.card).card ≤ 11)
+    (_hsupport12 : 12 ≤ ((L.filter fun b => 3 ≤ b.card).biUnion id).card)
+    (hcore : ∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
+      (∀ a ∈ S, 13 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
+      20 ≤ S.card ∧
+      (∃ e ∈ S, e.card = 2) ∧
+      ¬ H4PackagedColoringExists L S)
+    (_hpairdeg : ∃ v : Fin 13, 4 ≤ (L.filter fun a => a.card = 2 ∧ v ∈ a).card) :
+    (∃ C : Finset (Finset (Fin 13)), C ⊆ largeBlocks L ∧
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 ∧
+      (C.card = 6 ∨ C.card = 8 ∨ C.card = 9 ∨ C.card = 10 ∨ C.card = 11)) ∨
+    (∃ S : Finset (Finset (Fin 13)), IsH4PeeledCore L S ∧
+      ∃ v : Fin 13, 8 ≤ (S.filter fun e => e.card = 2 ∧ v ∈ e).card) := by
+  obtain ⟨S, hSL, hlargeS, hdeg13, hcard20, hp2, hneg⟩ := hcore
+  rcases exists_criticalBlockCore_cardCases_or_highPairDegree
+    L S hsize hlin hcov hcard55 hneg with hcrit | hhigh
+  · exact Or.inl hcrit
+  · exact Or.inr ⟨S, ⟨hSL, hlargeS, hdeg13, hcard20, hp2, hneg⟩, hhigh⟩
+
+#print axioms criticalCardCases_or_h4PeeledHighPair_of_exactH4
+
 #print axioms exists_criticalBlockCore_cardCases_or_highPairDegree
 
 #print axioms colorable5_finsetBlockIntersectionGraph_iff_exists_coloring

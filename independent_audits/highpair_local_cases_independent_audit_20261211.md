@@ -14,3 +14,12 @@ Audit findings:
 3. `LowcliqueCriticalOrHighPairDichotomy` now connects function-style five-colorings to graph `Colorable 5`, extracts a vertex-critical block core in the non-five-colorable lane, and strengthens the core order to `6/8/9/10/11` using exact-H4 cost arithmetic. The alternative lane is a vertex with peeled pair-degree at least eight.
 
 These are semantic master-split interfaces only; they do not solve the high-pair constructive coloring lane.
+
+## Exact-H4 packaging update
+
+`criticalCardCases_or_h4PeeledHighPair_of_exactH4` is now also formalized rc0/clean. It consumes the exact reduced-H4 peeled-core existential and returns either:
+
+- a vertex-critical large-block core of order `6/8/9/10/11`; or
+- the same peeled core packaged as `IsH4PeeledCore`, together with a vertex of pair-degree at least eight.
+
+This is the clean master case split that upstream can instantiate before invoking highclique/lowclique355 catalog completeness or high-pair constructive coloring.
