@@ -1171,3 +1171,17 @@ Arithmetic consequences:
 - Type J has1, exactly pure star core13.
 
 Thus `8+2+1+3+1=15`, precisely the reconstructed census. This is no longer just agreement with terminal rows: it is a small independent combinatorial derivation of why these are the only possible reduced-leaf 6-clique cores. The proof obligation is now the finite exact-cover enumeration of the10 PBD6 types plus the small private-placement orbit analysis, both suitable for kernel-checkable certificates or handwritten case analysis.
+
+### Seven-clique PBD classification
+
+The same method handles 7-cliques. Exact-cover enumeration of PBDs on7 row-labels, pruned by dual degree≤5 and at most13 non-private vertices, gives 5666 labeled solutions but only **11 isomorphism types**. Private-vertex arithmetic then eliminates almost all:
+
+- types A–G/I/K have no feasible completion satisfying row sizes3–5, cost≤23, union≤13;
+- type H has exactly one arithmetic completion, but it has cost23 and union9, so it cannot occur in the reduced leaf: with no additional block support≤9<12, while any additional block costs at least2 and exceeds total cost23;
+- type J is the Fano plane. Its automorphism group has order168 and there are6 private-placement orbits satisfying the raw arithmetic bounds. The two cost23/union10 orbits are impossible by the same support/cost argument; the remaining four are exactly:
+  - no private vertices, cost14/union7 = core0;
+  - one private vertex on one line, cost17/union8 = core3;
+  - two private vertices on one line, cost21/union9 = core2;
+  - one private vertex on each of two lines, cost20/union9 = core1.
+
+Thus the four observed 7-clique cores are also independently explained. The unified classification theorem is now just a finite PBD exact-cover lemma for n=6,7 plus elementary cost/support arithmetic.
