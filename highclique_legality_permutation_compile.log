@@ -1,0 +1,1 @@
+'E19HighcliqueLegalityPermutation.legalHighclique_image_perm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -45,4 +45,18 @@ theorem rawCoreMaskFamily_eq_coreCanonicalFamily (ci : Fin 15) :
 
 #print axioms rawCoreMaskFamily_eq_coreCanonicalFamily
 
+
+/-- Semantic state represented by a proofcert trie node: fixed core plus its extension family. -/
+def stateOfExtensions (ci : Fin 15) (ext : Finset (Finset (Fin 13))) :
+    Finset (Finset (Fin 13)) :=
+  rawCoreMaskFamily ci ∪ ext
+
+/-- The empty trie node is exactly the anchored representative root required by `hanchors`. -/
+theorem stateOfExtensions_empty_eq_coreCanonicalFamily (ci : Fin 15) :
+    stateOfExtensions ci ∅ = coreCanonicalFamily ci := by
+  rw [stateOfExtensions, Finset.union_empty]
+  exact rawCoreMaskFamily_eq_coreCanonicalFamily ci
+
+#print axioms stateOfExtensions_empty_eq_coreCanonicalFamily
+
 end E19AnchoredCoreFamilyBridge

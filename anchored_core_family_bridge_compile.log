@@ -1,3 +1,6 @@
 'E19AnchoredCoreFamilyBridge.rawCoreMaskFamily_eq_coreCanonicalFamily' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'E19AnchoredCoreFamilyBridge.stateOfExtensions_empty_eq_coreCanonicalFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
