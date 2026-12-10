@@ -105,8 +105,50 @@ def HighPairColorableSupport13Endpoint : Prop :=
     (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →
     (∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →
     ((largeBlocks L).biUnion id).card = 13 →
+    (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 →
     (∃ v : Fin 13, 8 ≤ (S.filter fun e => e.card = 2 ∧ v ∈ e).card) →
     ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B
+
+/-- Strengthened exact-H4 dichotomy: the high-pair branch carries the fact that the large-block
+intersection graph is five-colorable.  This avoids mixing the constructive high-pair endpoint with
+non-five-colorable critical rows. -/
+theorem criticalCardCases_or_h4PeeledHighPairColorable_of_exactH4
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (hcard55 : 55 ≤ L.card)
+    (hcore : ∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
+      (∀ a ∈ S, 13 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card) ∧
+      20 ≤ S.card ∧
+      (∃ e ∈ S, e.card = 2) ∧
+      ¬ H4PackagedColoringExists L S) :
+    (∃ C : Finset (Finset (Fin 13)), C ⊆ largeBlocks L ∧
+      E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5 ∧
+      (C.card = 6 ∨ C.card = 8 ∨ C.card = 9 ∨ C.card = 10 ∨ C.card = 11)) ∨
+    (∃ S : Finset (Finset (Fin 13)), IsH4PeeledCore L S ∧
+      (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 ∧
+      ∃ v : Fin 13, 8 ≤ (S.filter fun e => e.card = 2 ∧ v ∈ e).card) := by
+  classical
+  obtain ⟨S, hSL, hlargeS, hdeg13, hcard20, hp2, hneg⟩ := hcore
+  by_cases h5fun : ∃ c3 : ↑(L.filter fun b => 3 ≤ b.card) → Fin 5,
+    ∀ A B, A ≠ B → (A.1 ∩ B.1).Nonempty → c3 A ≠ c3 B
+  · right
+    have hcol : (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 :=
+      (colorable5_finsetBlockIntersectionGraph_iff_exists_coloring (largeBlocks L)).mpr h5fun
+    obtain ⟨c3, hc3⟩ := h5fun
+    have hhigh := exists_pairDegree_ge_eight_of_fiveColorable_of_not_h4Packaged
+      L S hneg c3 hc3
+    exact ⟨S, ⟨hSL, hlargeS, hdeg13, hcard20, hp2, hneg⟩, hcol, hhigh⟩
+  · left
+    have hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 := by
+      intro hc
+      exact h5fun ((colorable5_finsetBlockIntersectionGraph_iff_exists_coloring
+        (largeBlocks L)).mp hc)
+    obtain ⟨C, hsub, hcrit⟩ := exists_vertexCriticalBlockCore_of_largeNoncolorable L hnot5
+    have hcost := largeBlock_cost_le_23_of_card55 L hsize hlin hcov hcard55
+    have hcases := critical_core_card_cases_of_largeCost23_no7 L C hsub hcrit hcost
+    exact ⟨C, hsub, hcrit, hcases⟩
 
 /-- The support of a large-block family in the thirteen-point universe is at most thirteen. -/
 theorem largeSupport_card_le_13 (L : Finset (Finset (Fin 13))) :
@@ -136,8 +178,8 @@ theorem color_of_exactH4Input_of_supportSplitEndpoints
     · obtain ⟨C,hsub,hcard,hpair⟩ := h6
       exact color_of_pairwiseSixCore_of_highcliqueSupport13Endpoint
         hhighclique L C hsub hcard hpair h.hsize h.hmax5 h.hlin h.hcov h.hcard55 hs13
-    · have hdich := criticalCardCases_or_h4PeeledHighPair_of_exactH4
-        L h.hsize h.hlin h.hcov h.hmax5 h.hcard55 h.hm6 h.hm11 h.hsupport12 h.hcore h.hpairdeg4
+    · have hdich := criticalCardCases_or_h4PeeledHighPairColorable_of_exactH4
+        L h.hsize h.hlin h.hcov h.hcard55 h.hcore
       rcases hdich with hcritlane | hhighlane
       · obtain ⟨C,hsub,hcrit,hcases⟩ := hcritlane
         rcases hcases with h6card | h8card | h9card | h10card | h11card
@@ -159,8 +201,8 @@ theorem color_of_exactH4Input_of_supportSplitEndpoints
           obtain ⟨wiso,raw,can,hmemiso,eraw,hreached⟩ :=
             hforward L h.hsize h.hmax5 h.hlin h.hcov h.hcard55 h.hm6 h.hm11 hs13 h6 hnot5
           exact color_of_lowclique355_generator_row_reached L h.hsize h.hlin hmemiso eraw hreached
-      · obtain ⟨S,hpeeled,hhigh⟩ := hhighlane
-        exact hhighpair L S hpeeled h.hsize h.hmax5 h.hlin h.hcov hs13 hhigh
+      · obtain ⟨S,hpeeled,hcol,hhigh⟩ := hhighlane
+        exact hhighpair L S hpeeled h.hsize h.hmax5 h.hlin h.hcov hs13 hcol hhigh
 
 #print axioms color_of_exactH4Input_of_supportSplitEndpoints
 
