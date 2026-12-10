@@ -43,3 +43,11 @@ The terminal/extension split above assumes all arithmetic signatures are scanned
 lower cost (d8 all3/one4 and d9 all3) were omitted from an earlier summary only because they do
 not occur in the catalog; independent scans give zero geometric positives, so the conclusion is
 unchanged. A formal certificate should include those zero-scan results explicitly.
+
+## Realization-level semantic clarifications
+
+1. The seven low-cost cores have no direct terminal leaves in the terminal layer because every
+   one has a nonempty valid one-triple extension list; any terminal occurrence is therefore
+   analyzed through those extensions.
+2. Excluding extension triples that create a shadow K6 is a branch split, not a claim that
+   such configurations are invalid: those configurations belong to the high-clique H1 branch.
