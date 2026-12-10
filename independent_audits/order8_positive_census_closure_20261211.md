@@ -80,7 +80,9 @@ certificate theorems print only `[propext]`.
     turns `55≤|L|` into cost≤23, support≥12 into support=12∨13, and bounds critical-core order to
     6–11; it correctly leaves only non-5-colorability and exact order classification exposed. The order-six
     case is now formally characterized: `pairwise_intersect_of_card6_isVertexCritical_finsetBlockGraph`
-    proves the core is a pairwise-intersecting six-clique in exactly the highclique input shape. R1's
+    proves the core is a pairwise-intersecting six-clique in exactly the highclique input shape. Order seven is now formally excluded by
+    `not_isVertexCritical_five_fin7` in `CriticalSmallOrder` (pure graph-theoretic proof, rc0/clean
+    axioms), replacing the previous external-enumeration-only status. R1's
     corrected existential order-eight interface is merged into the handoff: upstream should use
     `color_of_largeFamily_order8_existsCriticalCore_of_exactH4`, not the stronger legacy
     `∀ critical C, C.card=8` shape.
