@@ -51,3 +51,21 @@ unchanged. A formal certificate should include those zero-scan results explicitl
    analyzed through those extensions.
 2. Excluding extension triples that create a shadow K6 is a branch split, not a claim that
    such configurations are invalid: those configurations belong to the high-clique H1 branch.
+
+## Critical coordinate-alignment correction
+
+`extension_cert_realization.jsonl` mixed coordinate systems: `key` is canonical, but the
+original `extensions` were enumerated in the witness-cover labeling.  The canonical full
+configuration count is invariant and the raw mathematical content was correct, but pairing
+`key` directly with those unaligned masks is invalid.
+
+Use `extension_cert_aligned.jsonl` instead.  It contains:
+
+- `coreblocks`: the canonical core block list, exactly matching `key`;
+- `extensions`: extension triples transported into canonical core coordinates;
+- `witness_extensions`: original witness-label triples, retained only for audit.
+
+Verification: `cores7 extensions416 bad0` in both coordinate systems.  Canonicalizing all
+aligned core+extension configurations gives exactly `114` unique terminal noncritical states,
+matching the independent exact-iso audit.  Naively combining the canonical key with the old
+unaligned masks gives a spurious count and must not be used.
