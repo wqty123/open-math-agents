@@ -17,7 +17,6 @@ def IsFactorCritical (G : SimpleGraph V) : Prop :=
   ∀ v : V, ∃ M : ((⊤ : G.Subgraph).deleteVerts {v}).coe.Subgraph, M.IsPerfectMatching
 
 /-- Tutte reformulation of one deletion step in factor-criticality. -/
-omit in
 theorem exists_perfectMatching_deleted_iff_no_tutte_violator
     (G : SimpleGraph V) (v : V) :
     (∃ M : ((⊤ : G.Subgraph).deleteVerts {v}).coe.Subgraph, M.IsPerfectMatching) ↔
