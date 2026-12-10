@@ -1,0 +1,21 @@
+'ExactCoverTreeReflection.bitwise_nib_eq_anib' depends on axioms: [propext, Classical.choice, Quot.sound]
+.tmp_ectr_modules/ExactCoverTreeReflection.lean:378:0: warning: automatically included section variable(s) unused in theorem `ExactCoverTreeReflection.anib_finset_sum_of_digitwise_bounded`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ExactCoverTreeReflection.anib_finset_sum_of_digitwise_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactCoverTreeReflection.step_aux_digit_eq_of_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.step_shape_digit_le_target_of_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactCoverTreeReflection.step_aux_digit_le_bound_of_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactCoverTreeReflection.completion_candidate_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.completion_erase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.treeSoundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoverTreeReflection.no_completion_of_certifiedTree' depends on axioms: [propext, Classical.choice, Quot.sound]

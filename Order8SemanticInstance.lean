@@ -26,7 +26,27 @@ def edgeSetOfMask (mask : Nat) : Finset (Fin 23) :=
 def order8Problem (target : Nat) : Problem (Fin 23) (Fin 79) where
   edgeSet c := edgeSetOfMask (candEdges.getD c.val 0)
   shape c := candShapeAdd.getD c.val 0
+  shapeVec c i := anib (candShapeAdd.getD c.val 0) i
+  targetVec i := anib target i
+  shapeVec_eq_digit := by
+    intro c i
+    rfl
+  targetVec_eq_digit := by
+    intro i
+    rfl
+  targetVec_lt_base := by
+    intro i
+    exact Nat.mod_lt _ (by decide)
   aux c := candIncAdd.getD c.val 0
+  auxVec c i := anib (candIncAdd.getD c.val 0) i
+  auxBound _ := 5
+  auxVec_eq_digit := by
+    intro c i
+    rfl
+  auxBound_lt_base := by
+    intro i
+    decide
+  auxValid x := incOk x = true ∧ lcost x ≤ 23
   target := target
   edge_nonempty := by
     intro c
@@ -393,6 +413,150 @@ def order8Viable (target : Nat) (st : State (Fin 23)) (c : Fin 79) : Bool :=
   let sh' := st.shapeAcc + candShapeAdd.getD c.val 0
   incOk inc' && lcost inc' ≤ 23 && TreeScan.shapeLe sh' target
 
+theorem shapeNib_eq_anib (x i : Nat) :
+    TreeScan.shapeNib x i = anib x i := by
+  unfold TreeScan.shapeNib
+  exact bitwise_nib_eq_anib x i
+
+theorem incNib_eq_anib (x i : Nat) :
+    Order8BitDFS.nib x i = anib x i := by
+  unfold Order8BitDFS.nib
+  exact bitwise_nib_eq_anib x i
+
+/-- Shape pruning is sound for every candidate of a semantic completion. -/
+theorem shapeLe_step_of_completion
+    (target : Nat) (st : State (Fin 23)) (T : Finset (Fin 79)) (c : Fin 79)
+    (hcomp : Completion (order8Problem target) st T) (hcT : c ∈ T) :
+    TreeScan.shapeLe (st.shapeAcc + candShapeAdd.getD c.val 0) target = true := by
+  have hd (i : Nat) :
+      TreeScan.shapeNib (st.shapeAcc + candShapeAdd.getD c.val 0) i ≤
+        TreeScan.shapeNib target i := by
+    rw [shapeNib_eq_anib, shapeNib_eq_anib]
+    exact step_shape_digit_le_target_of_completion
+      (order8Problem target) st T c hcomp hcT i
+  unfold TreeScan.shapeLe
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨⟨⟨⟨⟨⟨⟨hd 0, hd 1⟩, hd 2⟩, hd 3⟩, hd 4⟩, hd 5⟩, hd 6⟩, hd 7⟩, hd 8⟩
+
+#print axioms shapeLe_step_of_completion
+
+/-- Incidence-cap pruning is sound for every candidate of a semantic completion. -/
+theorem incOk_step_of_completion
+    (target : Nat) (st : State (Fin 23)) (T : Finset (Fin 79)) (c : Fin 79)
+    (hcomp : Completion (order8Problem target) st T) (hcT : c ∈ T) :
+    incOk (st.auxAcc + candIncAdd.getD c.val 0) = true := by
+  have hd (i : Nat) :
+      Order8BitDFS.nib (st.auxAcc + candIncAdd.getD c.val 0) i ≤ 5 := by
+    rw [incNib_eq_anib]
+    exact step_aux_digit_le_bound_of_completion
+      (order8Problem target) st T c hcomp hcT i
+  unfold incOk
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨⟨⟨⟨⟨⟨hd 0, hd 1⟩, hd 2⟩, hd 3⟩, hd 4⟩, hd 5⟩, hd 6⟩, hd 7⟩
+
+#print axioms incOk_step_of_completion
+
+theorem costNib_mono {a b : Nat} (h : a ≤ b) : costNib a ≤ costNib b := by
+  by_cases ha3 : a ≤ 3
+  · have ha : costNib a = 2 := by
+      unfold costNib
+      rw [if_pos ha3]
+    have hb : 2 ≤ costNib b := by
+      unfold costNib
+      by_cases hb3 : b ≤ 3
+      · rw [if_pos hb3]
+      · rw [if_neg hb3]
+        split <;> omega
+    omega
+  · by_cases ha4 : a = 4
+    · have ha : costNib a = 5 := by
+        unfold costNib
+        rw [if_neg ha3, if_pos ha4]
+      have hb : 5 ≤ costNib b := by
+        unfold costNib
+        by_cases hb3 : b ≤ 3
+        · rw [if_pos hb3]
+          omega
+        · rw [if_neg hb3]
+          split <;> omega
+      omega
+    · have ha5 : 5 ≤ a := by omega
+      have hb5 : 5 ≤ b := le_trans ha5 h
+      have ha : costNib a = 9 := by
+        unfold costNib
+        rw [if_neg ha3, if_neg ha4]
+      have hbne4 : ¬ b = 4 := by omega
+      have hb3 : ¬ b ≤ 3 := by omega
+      have hb : costNib b = 9 := by
+        unfold costNib
+        rw [if_neg hb3, if_neg hbne4]
+      omega
+
+/-- Each incidence digit of a partial step is below the corresponding final completion digit. -/
+theorem step_aux_digit_le_total_digit_of_completion
+    (target : Nat) (st : State (Fin 23)) (T : Finset (Fin 79)) (c : Fin 79)
+    (hcomp : Completion (order8Problem target) st T) (hcT : c ∈ T) (i : Nat) :
+    Order8BitDFS.nib (st.auxAcc + candIncAdd.getD c.val 0) i ≤
+      Order8BitDFS.nib (st.auxAcc + ∑ x ∈ T, candIncAdd.getD x.val 0) i := by
+  rw [incNib_eq_anib, incNib_eq_anib]
+  let P := order8Problem target
+  have hauxvec : ∀ i, anib st.auxAcc i + (∑ c ∈ T, P.auxVec c i) ≤ P.auxBound i := by
+    rcases hcomp with ⟨_,_,_,_,_,_,hauxvec⟩
+    exact hauxvec
+  have hstep := step_aux_digit_eq_of_completion P st T c hcomp hcT i
+  have htotal := anib_finset_sum_of_digitwise_bounded
+    P.aux P.auxVec P.auxVec_eq_digit P.auxBound P.auxBound_lt_base st.auxAcc T hauxvec i
+  have hsplit : P.auxVec c i + (∑ x ∈ T.erase c, P.auxVec x i) =
+      ∑ x ∈ T, P.auxVec x i :=
+    Finset.add_sum_erase T (fun x => P.auxVec x i) hcT
+  change anib (st.auxAcc + P.aux c) i ≤
+    anib (st.auxAcc + ∑ x ∈ T, P.aux x) i
+  rw [hstep, htotal]
+  omega
+
+/-- Packed incidence cost is monotone along a semantic completion. -/
+theorem lcost_step_le_total_of_completion
+    (target : Nat) (st : State (Fin 23)) (T : Finset (Fin 79)) (c : Fin 79)
+    (hcomp : Completion (order8Problem target) st T) (hcT : c ∈ T) :
+    lcost (st.auxAcc + candIncAdd.getD c.val 0) ≤
+      lcost (st.auxAcc + ∑ x ∈ T, candIncAdd.getD x.val 0) := by
+  have hd (i : Nat) := costNib_mono
+    (step_aux_digit_le_total_digit_of_completion target st T c hcomp hcT i)
+  have h0 := hd 0
+  have h1 := hd 1
+  have h2 := hd 2
+  have h3 := hd 3
+  have h4 := hd 4
+  have h5 := hd 5
+  have h6 := hd 6
+  have h7 := hd 7
+  unfold lcost
+  omega
+
+/-- Cost pruning is sound for every candidate of a semantic completion. -/
+theorem lcost_step_le23_of_completion
+    (target : Nat) (st : State (Fin 23)) (T : Finset (Fin 79)) (c : Fin 79)
+    (hcomp : Completion (order8Problem target) st T) (hcT : c ∈ T) :
+    lcost (st.auxAcc + candIncAdd.getD c.val 0) ≤ 23 := by
+  have hcosttotal : lcost (st.auxAcc + ∑ x ∈ T, candIncAdd.getD x.val 0) ≤ 23 := by
+    rcases hcomp with ⟨_,_,_,_,hauxValid,_,_⟩
+    exact hauxValid.2
+  exact le_trans (lcost_step_le_total_of_completion target st T c hcomp hcT) hcosttotal
+
+#print axioms lcost_step_le23_of_completion
+
+/-- Full viability soundness for the order-8 exact-cover arithmetic filter. -/
+theorem order8ViableSound (target : Nat) :
+    ViableSound (order8Problem target) (order8Viable target) := by
+  intro st T c hcomp hcT
+  unfold order8Viable
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨incOk_step_of_completion target st T c hcomp hcT,
+    lcost_step_le23_of_completion target st T c hcomp hcT⟩,
+    shapeLe_step_of_completion target st T c hcomp hcT⟩
+
+#print axioms order8ViableSound
+
 /-- Any bit at or above position 23 is clear in a mask bounded by `fullEdges`. -/
 theorem testBit_false_of_le_fullEdges_of_ge23 {x i : Nat}
     (hx : x ≤ fullEdges) (hi : 23 ≤ i) :
@@ -636,7 +800,7 @@ def order8ViableSoundObligation (target : Nat) : Prop :=
 
 /-- Convert an executable search tree to the semantic tree type, using bounded recursion just
 as in the executable validator. -/
-def treeOfONode : Nat → TreeScan.ONode → Tree (Fin 79)
+def treeOfONode : Nat → TreeScan.ONode → ExactCoverTreeReflection.Tree (Fin 79)
   | 0, _ => .mk []
   | fuel+1, node =>
       .mk (node.children.map fun ch => (fin79OfNat ch.1, treeOfONode fuel ch.2))
@@ -853,25 +1017,22 @@ theorem tree0_exec_valid :
     order8ExecValid TreeScan.target0 32 initialBitState TreeScan.tree0 = true := by
   decide +kernel
 
-/-- Certified reflection of the first exceptional tree, parameterized only by the remaining
-viability-soundness proof. -/
-def certifiedTree0
-    (hviable : ViableSound (order8Problem TreeScan.target0) (order8Viable TreeScan.target0)) :
+/-- Certified reflection of the first exceptional tree, using the proved viability-soundness theorem. -/
+def certifiedTree0 :
     CertifiedTree (order8Problem TreeScan.target0) (order8Viable TreeScan.target0)
       chooseLeastUncovered BitState TreeScan.ONode where
   fuel := 32
   tree := TreeScan.tree0
   exec := order8ExecutableReflection TreeScan.target0
-  viable_sound := hviable
+  viable_sound := order8ViableSound TreeScan.target0
   choose_sound := chooseLeastUncovered_sound
   initial := initialBitState
   initial_reflect := reflect_initialBitState
   exec_valid := tree0_exec_valid
 
-theorem no_completion_tree0
-    (hviable : ViableSound (order8Problem TreeScan.target0) (order8Viable TreeScan.target0)) :
+theorem no_completion_tree0 :
     ¬ ∃ T, Completion (order8Problem TreeScan.target0) ⟨∅,0,0⟩ T :=
-  no_completion_of_certifiedTree _ _ _ (certifiedTree0 hviable)
+  no_completion_of_certifiedTree _ _ _ certifiedTree0
 
 #print axioms tree0_exec_valid
 #print axioms certifiedTree0
@@ -882,24 +1043,22 @@ theorem tree1_exec_valid :
     order8ExecValid TreeScan.target1 32 initialBitState TreeScan.tree1 = true := by
   decide +kernel
 
-/-- Certified reflection of exceptional tree 1, parameterized only by viability soundness. -/
-def certifiedTree1
-    (hviable : ViableSound (order8Problem TreeScan.target1) (order8Viable TreeScan.target1)) :
+/-- Certified reflection of exceptional tree 1, using the proved viability-soundness theorem. -/
+def certifiedTree1 :
     CertifiedTree (order8Problem TreeScan.target1) (order8Viable TreeScan.target1)
       chooseLeastUncovered BitState TreeScan.ONode where
   fuel := 32
   tree := TreeScan.tree1
   exec := order8ExecutableReflection TreeScan.target1
-  viable_sound := hviable
+  viable_sound := order8ViableSound TreeScan.target1
   choose_sound := chooseLeastUncovered_sound
   initial := initialBitState
   initial_reflect := reflect_initialBitState
   exec_valid := tree1_exec_valid
 
-theorem no_completion_tree1
-    (hviable : ViableSound (order8Problem TreeScan.target1) (order8Viable TreeScan.target1)) :
+theorem no_completion_tree1 :
     ¬ ∃ T, Completion (order8Problem TreeScan.target1) ⟨∅,0,0⟩ T :=
-  no_completion_of_certifiedTree _ _ _ (certifiedTree1 hviable)
+  no_completion_of_certifiedTree _ _ _ certifiedTree1
 
 #print axioms tree1_exec_valid
 #print axioms no_completion_tree1
@@ -910,24 +1069,22 @@ theorem tree2_exec_valid :
     order8ExecValid TreeScan.target2 32 initialBitState TreeScan.tree2 = true := by
   decide +kernel
 
-/-- Certified reflection of exceptional tree 2, parameterized only by viability soundness. -/
-def certifiedTree2
-    (hviable : ViableSound (order8Problem TreeScan.target2) (order8Viable TreeScan.target2)) :
+/-- Certified reflection of exceptional tree 2, using the proved viability-soundness theorem. -/
+def certifiedTree2 :
     CertifiedTree (order8Problem TreeScan.target2) (order8Viable TreeScan.target2)
       chooseLeastUncovered BitState TreeScan.ONode where
   fuel := 32
   tree := TreeScan.tree2
   exec := order8ExecutableReflection TreeScan.target2
-  viable_sound := hviable
+  viable_sound := order8ViableSound TreeScan.target2
   choose_sound := chooseLeastUncovered_sound
   initial := initialBitState
   initial_reflect := reflect_initialBitState
   exec_valid := tree2_exec_valid
 
-theorem no_completion_tree2
-    (hviable : ViableSound (order8Problem TreeScan.target2) (order8Viable TreeScan.target2)) :
+theorem no_completion_tree2 :
     ¬ ∃ T, Completion (order8Problem TreeScan.target2) ⟨∅,0,0⟩ T :=
-  no_completion_of_certifiedTree _ _ _ (certifiedTree2 hviable)
+  no_completion_of_certifiedTree _ _ _ certifiedTree2
 
 #print axioms tree2_exec_valid
 #print axioms no_completion_tree2
@@ -938,24 +1095,22 @@ theorem tree3_exec_valid :
     order8ExecValid TreeScan.target3 32 initialBitState TreeScan.tree3 = true := by
   decide +kernel
 
-/-- Certified reflection of exceptional tree 3, parameterized only by viability soundness. -/
-def certifiedTree3
-    (hviable : ViableSound (order8Problem TreeScan.target3) (order8Viable TreeScan.target3)) :
+/-- Certified reflection of exceptional tree 3, using the proved viability-soundness theorem. -/
+def certifiedTree3 :
     CertifiedTree (order8Problem TreeScan.target3) (order8Viable TreeScan.target3)
       chooseLeastUncovered BitState TreeScan.ONode where
   fuel := 32
   tree := TreeScan.tree3
   exec := order8ExecutableReflection TreeScan.target3
-  viable_sound := hviable
+  viable_sound := order8ViableSound TreeScan.target3
   choose_sound := chooseLeastUncovered_sound
   initial := initialBitState
   initial_reflect := reflect_initialBitState
   exec_valid := tree3_exec_valid
 
-theorem no_completion_tree3
-    (hviable : ViableSound (order8Problem TreeScan.target3) (order8Viable TreeScan.target3)) :
+theorem no_completion_tree3 :
     ¬ ∃ T, Completion (order8Problem TreeScan.target3) ⟨∅,0,0⟩ T :=
-  no_completion_of_certifiedTree _ _ _ (certifiedTree3 hviable)
+  no_completion_of_certifiedTree _ _ _ certifiedTree3
 
 #print axioms tree3_exec_valid
 #print axioms no_completion_tree3
@@ -966,24 +1121,22 @@ theorem tree4_exec_valid :
     order8ExecValid TreeScan.target4 32 initialBitState TreeScan.tree4 = true := by
   decide +kernel
 
-/-- Certified reflection of exceptional tree 4, parameterized only by viability soundness. -/
-def certifiedTree4
-    (hviable : ViableSound (order8Problem TreeScan.target4) (order8Viable TreeScan.target4)) :
+/-- Certified reflection of exceptional tree 4, using the proved viability-soundness theorem. -/
+def certifiedTree4 :
     CertifiedTree (order8Problem TreeScan.target4) (order8Viable TreeScan.target4)
       chooseLeastUncovered BitState TreeScan.ONode where
   fuel := 32
   tree := TreeScan.tree4
   exec := order8ExecutableReflection TreeScan.target4
-  viable_sound := hviable
+  viable_sound := order8ViableSound TreeScan.target4
   choose_sound := chooseLeastUncovered_sound
   initial := initialBitState
   initial_reflect := reflect_initialBitState
   exec_valid := tree4_exec_valid
 
-theorem no_completion_tree4
-    (hviable : ViableSound (order8Problem TreeScan.target4) (order8Viable TreeScan.target4)) :
+theorem no_completion_tree4 :
     ¬ ∃ T, Completion (order8Problem TreeScan.target4) ⟨∅,0,0⟩ T :=
-  no_completion_of_certifiedTree _ _ _ (certifiedTree4 hviable)
+  no_completion_of_certifiedTree _ _ _ certifiedTree4
 
 #print axioms tree4_exec_valid
 #print axioms no_completion_tree4
@@ -994,24 +1147,22 @@ theorem tree5_exec_valid :
     order8ExecValid TreeScan.target5 32 initialBitState TreeScan.tree5 = true := by
   decide +kernel
 
-/-- Certified reflection of exceptional tree 5, parameterized only by viability soundness. -/
-def certifiedTree5
-    (hviable : ViableSound (order8Problem TreeScan.target5) (order8Viable TreeScan.target5)) :
+/-- Certified reflection of exceptional tree 5, using the proved viability-soundness theorem. -/
+def certifiedTree5 :
     CertifiedTree (order8Problem TreeScan.target5) (order8Viable TreeScan.target5)
       chooseLeastUncovered BitState TreeScan.ONode where
   fuel := 32
   tree := TreeScan.tree5
   exec := order8ExecutableReflection TreeScan.target5
-  viable_sound := hviable
+  viable_sound := order8ViableSound TreeScan.target5
   choose_sound := chooseLeastUncovered_sound
   initial := initialBitState
   initial_reflect := reflect_initialBitState
   exec_valid := tree5_exec_valid
 
-theorem no_completion_tree5
-    (hviable : ViableSound (order8Problem TreeScan.target5) (order8Viable TreeScan.target5)) :
+theorem no_completion_tree5 :
     ¬ ∃ T, Completion (order8Problem TreeScan.target5) ⟨∅,0,0⟩ T :=
-  no_completion_of_certifiedTree _ _ _ (certifiedTree5 hviable)
+  no_completion_of_certifiedTree _ _ _ certifiedTree5
 
 #print axioms tree5_exec_valid
 #print axioms no_completion_tree5

@@ -1,0 +1,9 @@
+'E19CensusCoreTransport.census_reindexed_incTypes_exact_design' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CensusCoreTransport.exists_padding_witness_of_indexed_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CensusCoreTransport.exists_representative_transport_of_census_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
