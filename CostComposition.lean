@@ -48,3 +48,42 @@ theorem composition_order7 {n3 n4 n5 : Nat}
   omega
 
 end LowcliqueCost
+
+namespace LowcliqueCost
+
+/-- Cost of one block of size `s`, namely `choose(s,2)-1` for `s∈{3,4,5}`. -/
+def blockCost : Nat → Nat
+  | 3 => 2
+  | 4 => 5
+  | 5 => 9
+  | _ => 0
+
+theorem blockCost_three : blockCost 3 = 2 := rfl
+theorem blockCost_four : blockCost 4 = 5 := rfl
+theorem blockCost_five : blockCost 5 = 9 := rfl
+
+/-- If a core already costs at least20 and the total cap is23, no size-4
+or size-5 block can be added. -/
+theorem no_size4_extension {coreCost : Nat}
+    (hcore : 20 ≤ coreCost) (h : coreCost + blockCost 4 ≤ 23) : False := by
+  rw [blockCost_four] at h
+  omega
+
+theorem no_size5_extension {coreCost : Nat}
+    (hcore : 20 ≤ coreCost) (h : coreCost + blockCost 5 ≤ 23) : False := by
+  rw [blockCost_five] at h
+  omega
+
+/-- Two triple extensions already cost at least4, so they cannot fit after a
+cost20 core under the cap23. -/
+theorem no_two_triple_extensions {coreCost : Nat}
+    (hcore : 20 ≤ coreCost) (h : coreCost + 2*blockCost 3 ≤ 23) : False := by
+  rw [blockCost_three] at h
+  omega
+
+/-- Thus the residual extension budget after a cost20-or-more core is at most3. -/
+theorem extension_budget_le_three {coreCost : Nat}
+    (hcore : 20 ≤ coreCost) (htotal : coreCost ≤ 23) : 23-coreCost ≤ 3 := by
+  omega
+
+end LowcliqueCost
