@@ -543,3 +543,11 @@ Consequently the only remaining row-transport hypothesis is the residual complet
 `hres`: after permutation, the blocks avoiding the missing vertex must equal the certificate's
 positive-position completion family.  This is exactly where packed-permutation rowIdentity and the
 linear-space pair-completion argument must connect.
+
+## Geometric punctured-completion theorem
+
+`LinearSpacePuncturedCompletion.lean` compiles rc0/three axioms.  Its theorem
+`residual_eq_completionIn_erase` proves the key geometric equality: after deleting a vertex absent
+from every large block, the residual lines of a linear space are exactly the large blocks plus all
+uncovered pairs inside the punctured vertex set.  This is independent of masks and certificates, and
+is the linear-space pair-completion ingredient needed for the final `hres` transport equality.
