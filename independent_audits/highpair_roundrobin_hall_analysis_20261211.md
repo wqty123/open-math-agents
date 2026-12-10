@@ -398,3 +398,17 @@ Remaining trusted gap is exactly the semantic transport layer: interpret the Fin
 coloring back on the Fin13 support-twelve residual large/pair family using the stored order, then apply
 Hindman one-point extension.  Lowclique 215 rows are only the lowclique support12 subset, not all rows
 needed by `HindmanSupport12Endpoint`.
+
+## Exact-five computational certificate checker
+
+`ExactFivePairCertificateCompute.lean` now compiles rc0.  It checks the exact payload shape needed by
+the exact-five r2 lane:
+
+- large masks valid size3–5, nodup, pairwise linear;
+- one `Fin5` color per large block, proper on intersecting large blocks;
+- deterministic uncovered pair lines, one `Fin13` color each, proper on intersecting pairs;
+- mixed large/pair intersection colors differ, using the numeric embedding of the five palette.
+
+This matches the sound constructive logic audited in R1's solver.  The remaining trusted step is a
+semantic soundness theorem transporting this computational checker into `ExactFivePairCertificateGlue`,
+plus row identity/completeness for the input large-block list.
