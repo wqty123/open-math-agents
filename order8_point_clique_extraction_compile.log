@@ -1,0 +1,11 @@
+'E19Order8CoverCounting.pointCliqueCover_exactCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.pointCliqueCover_exact_cover_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.pointCliqueCover_shape_count_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19Order8CoverCounting.exactCover_card_eq_sum_edgesOfIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.graph_edge_type_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.graphAA_edgesOfIn_eq_powerset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.clique_contribution_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.exactCover_aggregate_fiber_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19Order8CoverCounting.exactCover_shape_count_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
