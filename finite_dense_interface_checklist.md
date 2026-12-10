@@ -31,7 +31,7 @@ Status after independent audits in this session.
 
 6. `PaddingClassification.lean`
    - semantic reflected orbit witness for viable padding vectors;
-   - caveat: `imageMask` forward on incidence masks, `actPad` pullback on private counts.
+   - superseded by `PaddingClassificationForward.lean`: witness permutations and `actPad` now use the true forward action; mixed pullback direction is historical only.
 
 7. `NatPermFin6Equiv.lean`
    - natural permutation list → genuine `Fin 6` equivalence, with index alignment.
@@ -39,19 +39,38 @@ Status after independent audits in this session.
 8. `UniversalStarGeometry.lean` / signed-compatibility artifacts
    - reusable structural interface summarized in `universal_star_interface_summary.md`.
 
+9. `CliqueCoreRepresentatives.lean`
+   - all 15 anchored cores kernel-checked for linearity, pairwise intersection, sizes3–5;
+   - direct canonical block reindexing semantics validated;
+   - incidence types, private vectors, exact `ty/rep index`, size/support/cost accounting all match;
+   - standard forward `Fin 6` equivalence interface included.
+
+10. `CorePaddingBridge.lean`
+   - independently module-compiled here through temporary `E19m` wrappers;
+   - block size `deg+private` and support `design length+sum private` interfaces verified.
+
+11. `Order8CoverCounting.lean`
+   - generic exact-cover edge counting;
+   - order8 graph type totals and clique contribution coefficients;
+   - end-to-end `exactCover_shape_count_equations` yielding the nine aggregate equations.
+
+12. `Order8PointCliqueExtraction.lean`
+   - point-clique family satisfies `ExactCover graphEdges` under linearity and intersection/adjacency alignment;
+   - hcap removed by finite reflection `card_le_five_of_isOrder8Clique`;
+   - end-to-end geometric extraction to aggregate equations verified.
+
+13. `LinearPointCliqueIncidence.lean` and `CriticalSubgraph.lean`
+   - incidence/private/cost/support semantic interfaces;
+   - vertex-critical induced core existence and minimum-degree lower bound verified.
+
 ## Remaining composition obligations
 
-These are integration/proofcert obligations rather than missing classification mathematics:
-
-1. Convert canonical design incidence counts `(D.filter fun q => e i ∈ q).card` into the list-valued
-   `deg (designOf ty)` coordinate used by `PaddingClassification`.
-2. Package the six private cardinalities as the canonical-order padding vector, with explicit
-   permutation direction (`e` input→canonical; use `e.symm` or pullback where appropriate).
-3. Feed the resulting vector and viability hypotheses into
-   `exists_padding_witness_semantic`.
-4. Map the resulting representative row to the corresponding finite core/proofcert input.
-5. Complete high-clique proofcert/transport for all fifteen cores; the kernel session owns the
-   packed-transform/membership soundness side.
+1. Complete high-clique proofcert/transport for all fifteen cores; the kernel session owns the
+   packed-transform/membership soundness side.  Representative-side validation is now closed.
+2. Order8: connect critical-core structural classification (`C5 join K3`) to the finite graph
+   instance used by extraction.
+3. Order8: reflect the six exceptional search trees semantically back to geometric covers.
+4. Order8/dense lowclique: package the final contradiction into the completeness reduction.
 
 ## Independent verification status
 

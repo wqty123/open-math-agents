@@ -1,3 +1,4 @@
+'E19Order8CoverCounting.card_le_five_of_isOrder8Clique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19Order8CoverCounting.pointCliqueCover_exactCover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19Order8CoverCounting.pointCliqueCover_exact_cover_package' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19Order8CoverCounting.pointCliqueCover_shape_count_equations' depends on axioms: [propext,

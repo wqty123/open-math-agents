@@ -478,6 +478,14 @@ theorem exactCover_aggregate_fiber_equations
 
 
 
+
+/-- The order-8 graph has clique number at most five, verified by finite reflection over all
+vertex subsets. -/
+theorem card_le_five_of_isOrder8Clique (C : Finset (Fin 8)) (h : IsOrder8Clique C) :
+    C.card ≤ 5 := by
+  revert C
+  decide
+
 section PointCliqueExtraction
 
 variable {α : Type*} [DecidableEq α]
@@ -597,35 +605,41 @@ theorem pointCliqueCover_all_clique
   rw [← hpC]
   exact isOrder8Clique_pointMask B adj_iff p
 
-/-- Sizes of point-cliques are in the required `2..5` range, given the lowclique cap. -/
+/-- Every point mask is automatically at most five vertices, because it is an order-8 clique
+and the order-8 clique number is five. -/
+theorem pointMask_card_le_five
+    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true))
+    (p : α) :
+    (pointMask B p).card ≤ 5 :=
+  card_le_five_of_isOrder8Clique (pointMask B p) (isOrder8Clique_pointMask B adj_iff p)
+
+/-- Sizes of point-cliques are in the required `2..5` range. -/
 theorem pointCliqueCover_sizes
-    (hcap : ∀ p : α, (pointMask B p).card ≤ 5) :
+    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true)) :
     ∀ C ∈ pointCliqueCover B, 2 ≤ C.card ∧ C.card ≤ 5 := by
   intro C hC
   obtain ⟨p,hp,hpC⟩ := Finset.mem_image.mp hC
   have hpshared := (Finset.mem_filter.mp hp).2
   rw [← hpC]
-  exact ⟨hpshared,hcap p⟩
+  exact ⟨hpshared,pointMask_card_le_five B adj_iff p⟩
 
 /-- Packaged extraction theorem: geometric point-cliques form an exact order-8 clique cover
 satisfying all hypotheses of the counting theorem. -/
 theorem pointCliqueCover_exact_cover_package
     (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
-    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true))
-    (hcap : ∀ p : α, (pointMask B p).card ≤ 5) :
+    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true)) :
     ExactCover graphEdges (pointCliqueCover B) ∧
     (∀ C ∈ pointCliqueCover B, IsOrder8Clique C) ∧
     (∀ C ∈ pointCliqueCover B, 2 ≤ C.card ∧ C.card ≤ 5) :=
   ⟨pointCliqueCover_exactCover B linear adj_iff,
    pointCliqueCover_all_clique B adj_iff,
-   pointCliqueCover_sizes B hcap⟩
+   pointCliqueCover_sizes B adj_iff⟩
 
 /-- End-to-end geometric bridge: the extracted point-clique cover satisfies the nine-variable
 aggregate equations of the order-8 kernel certificate. -/
 theorem pointCliqueCover_shape_count_equations
     (linear : ∀ i j : Fin 8, i ≠ j → (B i ∩ B j).card ≤ 1)
-    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true))
-    (hcap : ∀ p : α, (pointMask B p).card ≤ 5) :
+    (adj_iff : ∀ i j : Fin 8, i ≠ j → ((B i ∩ B j).Nonempty ↔ adjacent i j = true)) :
     countAA (pointCliqueCover B) + countAAB (pointCliqueCover B) +
       countAABB (pointCliqueCover B) + countAABBB (pointCliqueCover B) = 5 ∧
     countBB (pointCliqueCover B) + countABB (pointCliqueCover B) +
@@ -637,8 +651,9 @@ theorem pointCliqueCover_shape_count_equations
   exact exactCover_shape_count_equations (pointCliqueCover B)
     (pointCliqueCover_exactCover B linear adj_iff)
     (pointCliqueCover_all_clique B adj_iff)
-    (pointCliqueCover_sizes B hcap)
+    (pointCliqueCover_sizes B adj_iff)
 
+#print axioms card_le_five_of_isOrder8Clique
 #print axioms pointCliqueCover_exactCover
 #print axioms pointCliqueCover_exact_cover_package
 #print axioms pointCliqueCover_shape_count_equations
