@@ -1,0 +1,89 @@
+# Lowclique kernel obligations: current precise proof skeleton
+
+## Critical-core existence
+
+Any full configuration whose large-block intersection graph is not 5-colorable contains an
+induced vertex-critical subgraph of chromatic number at least6: repeatedly delete vertices whose
+deletion does not reduce the chromatic number.  In the present arithmetic range the critical
+core has chromatic number exactly6; higher chromatic cases are excluded separately by cost/order
+arithmetic.
+
+Pair-edge blocks are not needed in this core: a coloring of all blocks restricts to a proper
+coloring of the large-block intersection graph, so large-block non5colorability already implies
+the desired obstruction.
+
+## Cost and order bounds
+
+Block sizes are3–5.  A size6 block costs14, and even with five further minimum-cost triples the
+total is at least24, above the cap23.  Since every block has positive cost and a triple costs2,
+order at most11 follows from cost≤23.  Order6 is the excluded high-clique `K6` case; order7 is
+structurally empty.
+
+Cost composition is kernelized in `CostComposition.lean`:
+
+```text
+order11: all3
+order10: all3 or one4
+order9:  all3 or one4
+order8:  all3, one4, two4, or one5
+```
+
+## Two generation-prune justifications
+
+### Minimum degree
+
+Every vertex-critical 6-chromatic graph has minimum degree at least5.  Indeed, if `deg(v)≤4`,
+criticality gives a5-coloring of `G−v`; at most four colors occur on the neighbors of `v`, so one
+of the five colors is absent and can be assigned to `v`, giving a5-coloring of `G`, contradiction.
+
+Therefore a partial block whose intersection degree cannot reach5 after adding the remaining
+blocks can be rejected.  This is a forward feasibility rule, not a claim that intermediate cores
+are already critical.
+
+### Replication cap
+
+If six blocks share one primal point, those six blocks pairwise intersect and form a shadow K6.
+The lowclique branch excludes that case, so every primal point has replication at most5.  This is
+not an additional geometric restriction.
+
+## Layer-closure induction
+
+The exact-iso generator keeps one representative for every isomorphism class at each depth.  For
+completeness, take any final configuration and delete blocks one at a time.  Every monotone
+necessary condition (linearity, cost bound, no shadow K6, replication≤5) remains true in the
+predecessor.  The forward minimum-degree/cost feasibility checks also remain true because the
+deleted blocks that witness final feasibility are exactly among the remaining allowance.
+
+By induction the predecessor is isomorphic to a stored representative.  The generator tries every
+size3–5 block addition on that representative.  Transporting the deleted block through the
+isomorphism gives one tried addition whose result is isomorphic to the original child.  Exact-iso
+dedup therefore either already contains a representative or adds this child representative.
+Canonical labels are never needed for soundness.
+
+## Support rule
+
+No support pruning is sound at core-generation time.  Terminal-only support bounds would discard
+low-support exact-critical cores that later acquire support through extension blocks.  Support is
+computed only after exact clique-cover reconstruction:
+
+```text
+support = sum block sizes - sum over nonsingleton shared-point cliques (clique_size - 1)
+```
+
+Equivalently, private padded points contribute zero excess.  The terminal constraint is
+support12/13; core support may be10/11.
+
+## Extension completeness
+
+Every catalog critical core has cost at least20.  Under the terminal cost cap23:
+
+- a size4/5 extension is impossible;
+- two triple extensions are impossible;
+- the only possible nonzero extension is one triple.
+
+The fixed13-universe enumeration over all `C(13,3)` triples includes triples passing through old
+intersection points and triples adding private support.  Excluding triples that create shadow K6
+is a branch split only: those configurations belong to the high-clique branch.
+
+Use `extension_cert_aligned.jsonl`: its `extensions` are transported to canonical core
+coordinates.  The older realization-labeled coordinate mixing must not be used.
