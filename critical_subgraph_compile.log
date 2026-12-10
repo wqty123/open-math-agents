@@ -1,4 +1,11 @@
+'E19CriticalSubgraph.colorable_delete_in_induced_of_colorable_erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CriticalSubgraph.isVertexCritical_of_minimal_induced_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'E19CriticalSubgraph.degree_ge_of_isVertexCritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CriticalSubgraph.exists_vertex_critical_induced_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19CriticalSubgraph.exists_minimal_noncolorable_induced_subgraph' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

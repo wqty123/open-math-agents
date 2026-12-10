@@ -1,0 +1,9 @@
+'E19CorePaddingBridge.incidentTypes_card_eq_deg_of_incTypes_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CorePaddingBridge.block_card_eq_deg_add_private_of_incTypes_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CorePaddingBridge.support6_card_eq_design_length_add_sum_private_of_incTypes_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Card
+import Mathlib.Combinatorics.SimpleGraph.Clique
 
 namespace E19LinearPointClique
 
@@ -12,6 +13,29 @@ variable {α : Type*} [DecidableEq α]
 core intersection graph. -/
 def pointClique (C : Finset (Finset α)) (p : α) : Finset (Finset α) :=
   C.filter fun B => p ∈ B
+
+/-- The intersection/line graph of a core family: vertices are core blocks, adjacent iff the
+distinct blocks intersect. -/
+def blockIntersectionGraph (C : Finset (Finset α)) : SimpleGraph C where
+  Adj A B := A ≠ B ∧ (A.1 ∩ B.1).Nonempty
+  symm := ⟨fun A B h => ⟨h.1.symm, by simpa [Finset.inter_comm] using h.2⟩⟩
+  loopless := ⟨fun A h => h.1 rfl⟩
+
+/-- The point-clique represented as vertices of `blockIntersectionGraph`. -/
+def pointCliqueVertices (C : Finset (Finset α)) (p : α) : Finset C :=
+  Finset.univ.filter fun B => p ∈ B.1
+
+/-- Every point-clique is literally a clique of the core intersection graph. -/
+theorem isClique_pointCliqueVertices (C : Finset (Finset α)) (p : α) :
+    (blockIntersectionGraph C).IsClique ↑(pointCliqueVertices C p) := by
+  intro A hA B hB hne
+  change A ∈ pointCliqueVertices C p at hA
+  change B ∈ pointCliqueVertices C p at hB
+  simp [pointCliqueVertices] at hA hB
+  refine ⟨hne,⟨p,?_⟩⟩
+  exact Finset.mem_inter.mpr ⟨hA,hB⟩
+
+#print axioms isClique_pointCliqueVertices
 
 /-- Non-private/shared points of a core block: points lying in at least two core blocks. -/
 def sharedPointsInBlock (C : Finset (Finset α)) (B : Finset α) : Finset α :=

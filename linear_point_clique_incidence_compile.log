@@ -1,3 +1,4 @@
+'E19LinearPointClique.isClique_pointCliqueVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19LinearPointClique.private_points_card_ge_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19LinearPointClique.incidence_min_cost_le_block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E19LinearPointClique.block_card_eq_incidence_add_private' depends on axioms: [propext, Classical.choice, Quot.sound]
