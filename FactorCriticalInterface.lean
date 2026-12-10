@@ -10,14 +10,14 @@ critical-cover argument that every relevant vertex-deleted complement has no Tut
 
 namespace SimpleGraph
 
-variable {V : Type*} [Finite V] [DecidableEq V]
+variable {V : Type*} [Finite V]
 
 /-- A graph is factor-critical when deleting any vertex leaves a perfect matching. -/
 def IsFactorCritical (G : SimpleGraph V) : Prop :=
   ∀ v : V, ∃ M : ((⊤ : G.Subgraph).deleteVerts {v}).coe.Subgraph, M.IsPerfectMatching
 
 /-- Tutte reformulation of one deletion step in factor-criticality. -/
-omit [DecidableEq V] in
+omit in
 theorem exists_perfectMatching_deleted_iff_no_tutte_violator
     (G : SimpleGraph V) (v : V) :
     (∃ M : ((⊤ : G.Subgraph).deleteVerts {v}).coe.Subgraph, M.IsPerfectMatching) ↔
