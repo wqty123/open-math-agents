@@ -34,6 +34,8 @@ def HighPairColorableSupport13ColorableEndpoint : Prop :=
     (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →
     (∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →
     ((largeBlocks L).biUnion id).card = 13 →
+    6 ≤ (largeBlocks L).card →
+    (largeBlocks L).card ≤ 11 →
     (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 →
     (∃ v : Fin 13, 8 ≤ (S.filter fun e => e.card = 2 ∧ v ∈ e).card) →
     ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B
@@ -66,7 +68,7 @@ theorem color_of_exactH4Input_of_sharpenedSupportSplitEndpoints
           (largeBlocks L)).mp hcol5
         have hhigh := exists_pairDegree_ge_eight_of_fiveColorable_of_not_h4Packaged
           L S hneg c5 hc5
-        exact hhighpair L S hpeeled h.hsize h.hmax5 h.hlin h.hcov hs13 hcol5 hhigh
+        exact hhighpair L S hpeeled h.hsize h.hmax5 h.hlin h.hcov hs13 h.hm6 h.hm11 hcol5 hhigh
       · have hnot5 : ¬ (finsetBlockIntersectionGraph (largeBlocks L)).Colorable 5 := hcol5
         obtain ⟨C,hsub,hcrit⟩ := exists_vertexCriticalBlockCore_of_largeNoncolorable L hnot5
         have hcost := largeBlock_cost_le_23_of_card55 L h.hsize h.hlin h.hcov h.hcard55

@@ -592,3 +592,11 @@ identity required by `PackedPermPuncturedEquiv`, and the endpoint-shaped theorem
 
 Thus the Hindman support12 chain is closed modulo one precise row-completeness input: `targetBlocks` must be a
 mask representation of `L`'s large blocks.  No semantic gap remains in the packed certificate transport itself.
+
+## Highpair endpoint large-count strengthening
+
+The sharpened highpair endpoint now carries `6 ≤ largeBlocks.card ≤ 11`, both immediate fields of
+`ExactH4Input`.  This is not a semantic weakening of the master theorem: the endpoint is only instantiated
+inside exact-H4 input where those bounds are already assumed.  It removes the apparent need to enumerate
+support13 rows with large-count outside the d6--d11 range.  Updated sharpened integration, highpair case
+architecture, and highclique12 integration all compile rc0 with the three standard axioms.

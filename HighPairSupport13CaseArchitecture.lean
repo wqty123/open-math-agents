@@ -69,8 +69,10 @@ high-pair endpoint. -/
 theorem highPairColorableSupport13ColorableEndpoint_of_r1Hindman_of_r2ExactFiveCertificate
     (hr1 : HindmanR1HighPairEndpoint)
     (hr2 : ExactFiveR2CertificateEndpoint) :
-    FiniteH4SupportSplitSharpened.HighPairColorableSupport13ColorableEndpoint :=
-  highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificate hr1 hr2
+    FiniteH4SupportSplitSharpened.HighPairColorableSupport13ColorableEndpoint := by
+  intro L S hpeeled hsize hle5 hlin hcov hsupport13 _hm6 _hm11 hcolor hp
+  exact highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificate hr1 hr2
+    L S hpeeled hsize hle5 hlin hcov hsupport13 hcolor hp
 
 #print axioms highPairColorableSupport13Endpoint_of_r1Hindman_of_r2ExactFiveCertificate
 #print axioms highPairColorableSupport13ColorableEndpoint_of_r1Hindman_of_r2ExactFiveCertificate
