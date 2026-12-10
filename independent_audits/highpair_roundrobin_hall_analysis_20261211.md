@@ -558,3 +558,12 @@ is the linear-space pair-completion ingredient needed for the final `hres` trans
 commutes with the injective positive-natural image and packages the full one-row theorem
 `exists_fin13SubtypeColoring_of_certificate_of_embedded_completion`.  The only remaining row-specific
 input is equality of the embedded punctured completion with `natCompletionFamily blocks`.
+
+## Completion map commutation audit
+
+R1's `CompletionMapCommute.lean` sha256
+`657e54a1cea7689b4d8d262e185e3c15f8f99129a9b82417af03bebc2d6dbcef` independently compiles rc0 with
+the three standard axioms.  The proof direction and subset/cardinality transport are correct.  Important
+interface constraint: it currently requires both vertex types to be `Fintype`, so it cannot be applied
+directly with codomain `ℕ`.  The correct use is the finite intermediate certificate type `Fin 12`;
+positively embedded natural coordinates should be introduced only after the finite completion equality.
