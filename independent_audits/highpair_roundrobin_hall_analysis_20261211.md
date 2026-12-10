@@ -917,7 +917,7 @@ all geometric split constraints (which exactFive does not have):
 
 - input pair order + minimum available color: 73/100;
 - endpoint degree-sum descending + minimum color: 95/100;
-- more constrained endpoint-availability-sum first + minimum color: **99/100**;
+- larger endpoint-availability-sum first + minimum color: **99/100**;
 - same ordering + low-max color: 98/100;
 - an eight-ordering/five-priority static portfolio: **100/100**.
 
@@ -927,9 +927,9 @@ smaller demand.  The sign of the greedy heuristic is important: high-first is ba
 minimum/low-max is strong.  Thus the mechanism is not merely spending universally safe colors; it is using
 locally available low colors early and preserving high colors as global slack.
 
-Caveat: with large colors recomputed by a simple input-order large greedy rather than taken from the certificate,
-the same slack/min pair greedy succeeded on 96/100 rows (large greedy itself 98/100).  The interaction of large
-color choice with downstream list-edge feasibility is still open.
+Correction: the 99/100 ordering is **descending** endpoint availability-sum (larger palettes/slack first), not
+ascending or more-constrained-first.  R1 independently confirmed that sample100 packedLarge equals deterministic
+large-greedy output, so the fixed-certificate caveat disappears on the sample.
 
 The strict cyclic closure route is therefore retired.  The best structural target is now a list-edge-coloring
 lemma driven by the inverse relation, probably with a small amount of local recoloring rather than a single
