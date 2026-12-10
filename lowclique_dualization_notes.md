@@ -106,3 +106,26 @@ blocks and immediately create K6.  Hence all extensions live in five binary
 petal columns plus two outside vertices.  Terminal support only requires using
 at least one of the two outside vertices.  This special structure should be
 exploited rather than running generic saturation.
+
+## Canonical triangle-free superset artifact
+
+A canonical-label `graph6` superset of the connected triangle-free
+factor-critical complement graphs has been exported as
+`fc_trianglefree_g11.graph6`.
+
+```text
+graphs:       17,734
+size:         212,808 bytes
+edge range:   14..25
+min degree:   >=2 (enforced)
+max degree:   <=5 (enforced)
+format:       standard canonically-labelled graph6, n=11
+```
+
+All126 triangle-free catalog complements canonicalize into this file:
+126/126 hits, representing120 distinct canonical abstract graphs.  Six of the
+126 catalog rows therefore share canonical complement type with another row.
+This file is only213KB, so the triangle-free abstract branch is small enough
+for a direct kernel data payload once the enumeration completeness proof is
+formalized.  It is currently a computational superset artifact, not yet a
+kernel certificate.
