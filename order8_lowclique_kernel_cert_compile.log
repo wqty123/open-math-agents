@@ -2,5 +2,7 @@
 'Order8BitDFS.candidate_clique_table_valid' depends on axioms: [propext]
 'Order8BitDFS.edge_candidate_lists_valid' depends on axioms: [propext]
 'Order8BitDFS.aggregate_certificate_data' depends on axioms: [propext]
+'Order8BitDFS.exceptional_aggregate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8BitDFS.exceptional_aggregate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Order8BitDFS.TreeScan.exception_tree_node_counts' does not depend on any axioms
 'Order8BitDFS.TreeScan.order8_exception_tree_scans_valid' depends on axioms: [propext]

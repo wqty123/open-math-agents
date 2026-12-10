@@ -1,6 +1,6 @@
 # Order8 lowclique kernel certificate report
 
-Artifact: `Order8LowcliqueKernelCert.lean` (530 lines, 45,829 bytes), standalone core-Lean file with no imports.
+Artifact: `Order8LowcliqueKernelCert.lean` (623 lines, 49,913 bytes), standalone core-Lean file with no imports.
 
 ## Kernel result
 
@@ -15,8 +15,8 @@ Result:
 
 ```text
 rc: 0
-TIME 19.54 seconds
-RSS 1,198,624 KiB (about 1.20 GiB)
+TIME 13.76 seconds
+RSS 1,281,912 KiB (about 1.28 GiB)
 ```
 
 Axiom output:
@@ -24,6 +24,8 @@ Axiom output:
 ```text
 'Order8BitDFS.candidate_clique_table_valid' depends on axioms: [propext]
 'Order8BitDFS.aggregate_certificate_data' depends on axioms: [propext]
+'Order8BitDFS.exceptional_aggregate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order8BitDFS.exceptional_aggregate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Order8BitDFS.edge_candidate_lists_valid' depends on axioms: [propext]
 'Order8BitDFS.TreeScan.exception_tree_node_counts' does not depend on any axioms
 'Order8BitDFS.TreeScan.order8_exception_tree_scans_valid' depends on axioms: [propext]
@@ -46,7 +48,10 @@ No `sorry`, no `native_decide`, no added axioms.
    - replays the bounded integer enumeration of aggregate shape-count vectors;
    - confirms exactly 63 solutions of the AA/BB/AB edge-count equations;
    - confirms every listed vector satisfies the equations;
-   - applies the combined-incidence arithmetic filter and confirms exactly six exceptional vectors survive.
+   - applies the combined-incidence arithmetic filter and confirms exactly six exceptional vectors survive;
+   - `mem_enumAggregates_of_valid` proves that every nonnegative integer solution of the three exact edge equations occurs in the bounded enumeration;
+   - `exceptional_aggregate_complete` lifts this to a quantified theorem: every valid shape-count vector passing the arithmetic filter is one of the six explicit exceptions;
+   - `exceptional_aggregate_iff` makes the classification exact: membership in the six-vector exception list is equivalent to the three equations plus the arithmetic filter.
 
    The arithmetic filter is a sound relaxation: exact split A/B incidence implies the combined incidence filter. Its cost analysis uses the fact that cost≤23 permits only `(n4,n5) = (0,0),(1,0),(2,0),(0,1)` for incidence-4/5 counts. This relaxation still leaves exactly the same six cases as the sharper split calculation.
 
@@ -72,7 +77,7 @@ No `sorry`, no `native_decide`, no added axioms.
 
 This is a kernel certificate for the finite computation, not yet a fully integrated mathematical proof inside the Erdos19 development. The remaining gaps are interfaces rather than further enumeration:
 
-1. prove in Lean that every geometric clique cover induces the AA/BB/AB aggregate equations and the stated shape counts;
+1. prove in Lean that every geometric clique cover induces the AA/BB/AB aggregate equations and the stated shape counts (the integer-solution side of those equations is now quantified-complete);
 2. prove the extraction from linear block intersections to exact edge clique covers;
 3. connect the order-8 graph structural classification (`C5 join K3`) to this finite certificate;
 4. justify externally in the proof text why incidence≤5 and cost≤23 are valid in the lowclique branch (they are the standing branch constraints, not derived inside this file);
@@ -84,4 +89,4 @@ The artifact uses no imports at all: every type is core `Nat`/lists. Replacing t
 
 ## Cost comparison
 
-The earlier direct bit-DFS replay of the unseparated scan did not finish within 120 seconds and exceeded 17 GiB RSS before timeout. The aggregate/tree certificate completes all six exceptional scans and the arithmetic layer in 19.54 seconds with about 1.20 GiB RSS.
+The earlier direct bit-DFS replay of the unseparated scan did not finish within 120 seconds and exceeded 17 GiB RSS before timeout. The aggregate/tree certificate completes all six exceptional scans and the arithmetic layer in 13.76 seconds with about 1.28 GiB RSS.

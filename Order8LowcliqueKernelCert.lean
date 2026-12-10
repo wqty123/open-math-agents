@@ -375,6 +375,55 @@ def exceptionalData : List (List Nat) := [
   [1, 3, 0, 3, 0, 0, 0, 0, 1],
   [2, 3, 0, 0, 0, 0, 3, 0, 0]]
 
+/-- Semantic completeness of the bounded aggregate enumeration: every nonnegative integer
+solution of the three exact edge equations occurs in `enumAggregates`. -/
+theorem mem_enumAggregates_of_valid
+    (aa ab bb aab abb bbb aabb abbb aabbb : Nat)
+    (h1 : aa + aab + aabb + aabbb = 5)
+    (h2 : bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3)
+    (h3 : ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15) :
+    [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ enumAggregates := by
+  have hb := aggregate_bounds aa ab bb aab abb bbb aabb abbb aabbb h1 h2 h3
+  rw [enumAggregates]
+  rw [List.mem_flatMap]
+  refine ⟨aa, ?_, ?_⟩
+  · change aa ∈ List.range 6
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨aab, ?_, ?_⟩
+  · change aab ∈ List.range 6
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨aabb, ?_, ?_⟩
+  · change aabb ∈ List.range 4
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨bb, ?_, ?_⟩
+  · change bb ∈ List.range 4
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨abb, ?_, ?_⟩
+  · change abb ∈ List.range 4
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨bbb, ?_, ?_⟩
+  · change bbb ∈ List.range 2
+    rw [List.mem_range]; omega
+  rw [List.mem_flatMap]
+  refine ⟨abbb, ?_, ?_⟩
+  · change abbb ∈ List.range 2
+    rw [List.mem_range]; omega
+  dsimp only
+  have hs : aa + aab + aabb ≤ 5 := by omega
+  rw [if_pos hs]
+  have ht : 2*aab + 2*abb + 4*aabb + 3*abbb + 6*(5 - (aa+aab+aabb)) ≤ 15 := by omega
+  rw [if_pos ht]
+  have hbbeq : bb + abb + 3*bbb + aabb + 3*abbb + 3*(5 - (aa+aab+aabb)) = 3 := by omega
+  rw [if_pos hbbeq]
+  have haabbb : aabbb = 5 - (aa + aab + aabb) := by omega
+  have hab : ab = 15 - (2*aab + 2*abb + 4*aabb + 3*abbb + 6*(5 - (aa+aab+aabb))) := by omega
+  simp [haabbb, hab]
+
 end Aggregate
 
 open Aggregate in
@@ -386,6 +435,48 @@ theorem aggregate_certificate_data :
     aggregateData.filter permitsArithmetic = exceptionalData ∧
     exceptionalData.length = 6 := by
   decide +kernel
+
+
+/-- Quantified arithmetic compression: every valid aggregate shape-count vector passing the
+combined cost/support arithmetic filter is one of the six explicit exceptional vectors. -/
+theorem exceptional_aggregate_complete
+    (aa ab bb aab abb bbb aabb abbb aabbb : Nat)
+    (h1 : aa + aab + aabb + aabbb = 5)
+    (h2 : bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3)
+    (h3 : ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15)
+    (hperm : Aggregate.permitsArithmetic [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] = true) :
+    [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.exceptionalData := by
+  have hm : [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.enumAggregates :=
+    Aggregate.mem_enumAggregates_of_valid aa ab bb aab abb bbb aabb abbb aabbb h1 h2 h3
+  have hmdata : [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.aggregateData := by
+    rwa [aggregate_certificate_data.1] at hm
+  have hf : [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈
+      Aggregate.aggregateData.filter Aggregate.permitsArithmetic := by
+    rw [List.mem_filter]
+    exact ⟨hmdata, hperm⟩
+  rwa [aggregate_certificate_data.2.2.2.1] at hf
+
+
+/-- Exact arithmetic classification: the six exceptional vectors are precisely the valid
+aggregate solutions passing the combined arithmetic filter. -/
+theorem exceptional_aggregate_iff
+    (aa ab bb aab abb bbb aabb abbb aabbb : Nat) :
+    [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] ∈ Aggregate.exceptionalData ↔
+      (aa + aab + aabb + aabbb = 5 ∧
+       bb + abb + 3*bbb + aabb + 3*abbb + 3*aabbb = 3 ∧
+       ab + 2*aab + 2*abb + 4*aabb + 3*abbb + 6*aabbb = 15) ∧
+      Aggregate.permitsArithmetic [aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb] = true := by
+  constructor
+  · intro hm
+    simp [Aggregate.exceptionalData] at hm
+    rcases hm with hvec|hvec|hvec|hvec|hvec|hvec
+    all_goals
+      obtain ⟨haa,hab,hbb,haab,habb,hbbb,haabb,habbb,haabbb⟩ := hvec
+      subst aa; subst ab; subst bb; subst aab; subst abb; subst bbb; subst aabb; subst abbb; subst aabbb
+      decide +kernel
+  · intro h
+    exact exceptional_aggregate_complete aa ab bb aab abb bbb aabb abbb aabbb
+      h.1.1 h.1.2.1 h.1.2.2 h.2
 
 
 namespace TreeScan
@@ -524,6 +615,8 @@ end TreeScan
 #print axioms candidate_clique_table_valid
 #print axioms edge_candidate_lists_valid
 #print axioms aggregate_certificate_data
+#print axioms exceptional_aggregate_complete
+#print axioms exceptional_aggregate_iff
 #print axioms TreeScan.exception_tree_node_counts
 #print axioms TreeScan.order8_exception_tree_scans_valid
 
