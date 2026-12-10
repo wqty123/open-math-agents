@@ -241,6 +241,19 @@ def bCount (C : Finset (Fin 8)) : ℕ := C.card - aCount C
 /-- Aggregate shape key `(number of A vertices, number of B vertices)`. -/
 def shapeKey (C : Finset (Fin 8)) : ℕ × ℕ := (aCount C, bCount C)
 
+/-- The nine shape keys possible in an order-8 clique, in the certificate order
+`(aa,ab,bb,aab,abb,bbb,aabb,abbb,aabbb)`. -/
+def shapeKeys : Finset (ℕ × ℕ) :=
+  {(2,0),(1,1),(0,2),(2,1),(1,2),(0,3),(2,2),(1,3),(2,3)}
+
+/-- Finite reflection of the structural fact that order-8 cliques have at most two A vertices
+(and of course at most three B vertices), hence exactly one of the nine certificate shapes. -/
+theorem shapeKey_mem_shapeKeys_of_clique (C : Finset (Fin 8)) (h : IsOrder8Clique C)
+    (hsize : 2 ≤ C.card ∧ C.card ≤ 5) :
+    shapeKey C ∈ shapeKeys := by
+  revert C
+  decide
+
 def shapeFiber (F : Finset (Finset (Fin 8))) (key : ℕ × ℕ) : Finset (Finset (Fin 8)) :=
   F.filter fun C => shapeKey C = key
 
@@ -264,6 +277,82 @@ theorem sum_aaContribution_eq_fiber_coefficients
     have hca : aCount C = key.1 := congrArg Prod.fst hkey
     have hcoeff := (clique_contribution_coefficients C).1
     rwa [hca] at hcoeff
+
+theorem sum_aaContribution_eq_fixed_fiber_coefficients
+    (F : Finset (Finset (Fin 8)))
+    (hclique : ∀ C ∈ F, IsOrder8Clique C)
+    (hsize : ∀ C ∈ F, 2 ≤ C.card ∧ C.card ≤ 5) :
+    ∑ key ∈ shapeKeys,
+        (key.1 * (key.1 - 1) / 2) * (shapeFiber F key).card =
+      ∑ C ∈ F, aaContribution C := by
+  have hfib := Finset.sum_fiberwise_of_maps_to
+    (s := F) (t := shapeKeys) (g := shapeKey)
+    (fun C hC => shapeKey_mem_shapeKeys_of_clique C (hclique C hC) (hsize C hC)) aaContribution
+  rw [← hfib]
+  apply Finset.sum_congr rfl
+  intro key hk
+  symm
+  unfold shapeFiber
+  rw [Finset.sum_const_nat]
+  · rw [Nat.mul_comm]
+  · intro C hC
+    have hkey : shapeKey C = key := (Finset.mem_filter.mp hC).2
+    have hca : aCount C = key.1 := congrArg Prod.fst hkey
+    have hcoeff := (clique_contribution_coefficients C).1
+    rwa [hca] at hcoeff
+
+theorem sum_abContribution_eq_fixed_fiber_coefficients
+    (F : Finset (Finset (Fin 8)))
+    (hclique : ∀ C ∈ F, IsOrder8Clique C)
+    (hsize : ∀ C ∈ F, 2 ≤ C.card ∧ C.card ≤ 5) :
+    ∑ key ∈ shapeKeys,
+        (key.1 * key.2) * (shapeFiber F key).card =
+      ∑ C ∈ F, abContribution C := by
+  have hfib := Finset.sum_fiberwise_of_maps_to
+    (s := F) (t := shapeKeys) (g := shapeKey)
+    (fun C hC => shapeKey_mem_shapeKeys_of_clique C (hclique C hC) (hsize C hC)) abContribution
+  rw [← hfib]
+  apply Finset.sum_congr rfl
+  intro key hk
+  symm
+  unfold shapeFiber
+  rw [Finset.sum_const_nat]
+  · rw [Nat.mul_comm]
+  · intro C hC
+    have hkey : shapeKey C = key := (Finset.mem_filter.mp hC).2
+    have hca : aCount C = key.1 := congrArg Prod.fst hkey
+    have hcb : bCount C = key.2 := congrArg Prod.snd hkey
+    have hcoeff := (clique_contribution_coefficients C).2.1
+    unfold bCount at hcb
+    have hcb' : C.card - key.1 = key.2 := by
+      rwa [hca] at hcb
+    rw [hca] at hcoeff
+    rw [hcb'] at hcoeff
+    exact hcoeff
+
+theorem sum_bbContribution_eq_fixed_fiber_coefficients
+    (F : Finset (Finset (Fin 8)))
+    (hclique : ∀ C ∈ F, IsOrder8Clique C)
+    (hsize : ∀ C ∈ F, 2 ≤ C.card ∧ C.card ≤ 5) :
+    ∑ key ∈ shapeKeys,
+        (key.2 * (key.2 - 1) / 2) * (shapeFiber F key).card =
+      ∑ C ∈ F, bbContribution C := by
+  have hfib := Finset.sum_fiberwise_of_maps_to
+    (s := F) (t := shapeKeys) (g := shapeKey)
+    (fun C hC => shapeKey_mem_shapeKeys_of_clique C (hclique C hC) (hsize C hC)) bbContribution
+  rw [← hfib]
+  apply Finset.sum_congr rfl
+  intro key hk
+  symm
+  unfold shapeFiber
+  rw [Finset.sum_const_nat]
+  · rw [Nat.mul_comm]
+  · intro C hC
+    have hkey : shapeKey C = key := (Finset.mem_filter.mp hC).2
+    have hcb : bCount C = key.2 := congrArg Prod.snd hkey
+    have hcoeff := (clique_contribution_coefficients C).2.2
+    unfold bCount at hcb
+    rwa [hcb] at hcoeff
 
 theorem sum_abContribution_eq_fiber_coefficients
     (F : Finset (Finset (Fin 8))) :
@@ -314,6 +403,60 @@ theorem sum_bbContribution_eq_fiber_coefficients
     unfold bCount at hcb
     rwa [hcb] at hcoeff
 
+def countAA (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (2,0)).card
+def countAB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (1,1)).card
+def countBB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (0,2)).card
+def countAAB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (2,1)).card
+def countABB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (1,2)).card
+def countBBB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (0,3)).card
+def countAABB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (2,2)).card
+def countABBB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (1,3)).card
+def countAABBB (F : Finset (Finset (Fin 8))) : ℕ := (shapeFiber F (2,3)).card
+
+theorem aa_fixed_fiber_expansion (F : Finset (Finset (Fin 8))) :
+    (∑ key ∈ shapeKeys, (key.1 * (key.1 - 1) / 2) * (shapeFiber F key).card) =
+      countAA F + countAAB F + countAABB F + countAABBB F := by
+  norm_num [shapeKeys, countAA, countAAB, countAABB, countAABBB]
+  omega
+
+theorem bb_fixed_fiber_expansion (F : Finset (Finset (Fin 8))) :
+    (∑ key ∈ shapeKeys, (key.2 * (key.2 - 1) / 2) * (shapeFiber F key).card) =
+      countBB F + countABB F + 3 * countBBB F + countAABB F +
+        3 * countABBB F + 3 * countAABBB F := by
+  norm_num [shapeKeys, countBB, countABB, countBBB, countAABB, countABBB, countAABBB]
+  omega
+
+theorem ab_fixed_fiber_expansion (F : Finset (Finset (Fin 8))) :
+    (∑ key ∈ shapeKeys, (key.1 * key.2) * (shapeFiber F key).card) =
+      countAB F + 2 * countAAB F + 2 * countABB F + 4 * countAABB F +
+        3 * countABBB F + 6 * countAABBB F := by
+  norm_num [shapeKeys, countAB, countAAB, countABB, countAABB, countABBB, countAABBB]
+  omega
+
+/-- Exact nine-variable aggregate equations induced by a geometric exact clique cover.
+These equations are precisely the input validity conditions of `mem_enumAggregates_of_valid`
+in the order-8 kernel certificate. -/
+theorem exactCover_shape_count_equations
+    (F : Finset (Finset (Fin 8))) (h : ExactCover graphEdges F)
+    (hclique : ∀ C ∈ F, IsOrder8Clique C)
+    (hsize : ∀ C ∈ F, 2 ≤ C.card ∧ C.card ≤ 5) :
+    countAA F + countAAB F + countAABB F + countAABBB F = 5 ∧
+    countBB F + countABB F + 3 * countBBB F + countAABB F +
+      3 * countABBB F + 3 * countAABBB F = 3 ∧
+    countAB F + 2 * countAAB F + 2 * countABB F + 4 * countAABB F +
+      3 * countABBB F + 6 * countAABBB F = 15 := by
+  have haaFixed := sum_aaContribution_eq_fixed_fiber_coefficients F hclique hsize
+  rw [aa_fixed_fiber_expansion F] at haaFixed
+  have haaTotal := exactCover_aa_sum_contribution F h hclique
+  have hbbFixed := sum_bbContribution_eq_fixed_fiber_coefficients F hclique hsize
+  rw [bb_fixed_fiber_expansion F] at hbbFixed
+  have hbbTotal := exactCover_bb_sum_contribution F h hclique
+  have habFixed := sum_abContribution_eq_fixed_fiber_coefficients F hclique hsize
+  rw [ab_fixed_fiber_expansion F] at habFixed
+  have habTotal := exactCover_ab_sum_contribution F h hclique
+  exact ⟨haaFixed.trans haaTotal.symm, hbbFixed.trans hbbTotal.symm,
+    habFixed.trans habTotal.symm⟩
+
 /-- Fiber-level AA/AB/AB aggregate equations induced by every exact clique cover.  This is the
 semantic input to the bounded integer aggregation certificate. -/
 theorem exactCover_aggregate_fiber_equations
@@ -339,5 +482,6 @@ theorem exactCover_aggregate_fiber_equations
 #print axioms E19Order8CoverCounting.graphAA_edgesOfIn_eq_powerset
 #print axioms E19Order8CoverCounting.clique_contribution_coefficients
 #print axioms E19Order8CoverCounting.exactCover_aggregate_fiber_equations
+#print axioms E19Order8CoverCounting.exactCover_shape_count_equations
 
 end E19Order8CoverCounting

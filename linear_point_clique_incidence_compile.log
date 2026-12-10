@@ -1,0 +1,13 @@
+'E19LinearPointClique.private_points_card_ge_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearPointClique.incidence_min_cost_le_block_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearPointClique.block_card_eq_incidence_add_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearPointClique.pointClique_inter_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearPointClique.exists_unique_intersection_point_of_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19LinearPointClique.exists_unique_pointClique_of_block_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19LinearPointClique.pointClique_injOn_shared_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearPointClique.incidenceCliques_card_eq_sharedPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19LinearPointClique.incidenceCliques_card_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
