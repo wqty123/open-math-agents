@@ -65,6 +65,77 @@ theorem r0_one_point_support_package
   rw [hs]
   simp
 
+
+/-- Generic one-point extension interface.  If all blocks through `v` are star pairs
+`{v,x}`, the blocks avoiding `v` already have a proper coloring, and each outside vertex `x`
+carries a color `m x` missing from every residual block through `x`, then injectivity of `m`
+is exactly sufficient to color the star pairs and hence the whole family. -/
+theorem exists_coloring_onePointExtension
+    (L : Finset (Finset (Fin 13))) (v : Fin 13)
+    (c0 cstar : Finset (Fin 13) → Fin 13)
+    (m : Fin 13 → Fin 13)
+    (hstar : ∀ A ∈ L, v ∈ A → ∃ x : Fin 13, x ≠ v ∧ A = {v, x})
+    (hcstar : ∀ x : Fin 13, x ≠ v → cstar {v, x} = m x)
+    (hminj : ∀ x y : Fin 13, x ≠ v → y ≠ v → m x = m y → x = y)
+    (hproper0 : ∀ a ∈ L, ∀ b ∈ L, v ∉ a → v ∉ b →
+      a ≠ b → (a ∩ b).Nonempty → c0 a ≠ c0 b)
+    (hmissing : ∀ x : Fin 13, x ≠ v → ∀ B ∈ L, v ∉ B → x ∈ B → c0 B ≠ m x) :
+    ∃ c : Finset (Fin 13) → Fin 13,
+      ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b := by
+  classical
+  use fun A => if v ∈ A then cstar A else c0 A
+  intro a ha b hb hne hmeet
+  change (if v ∈ a then cstar a else c0 a) ≠ (if v ∈ b then cstar b else c0 b)
+  by_cases hva : v ∈ a
+  · by_cases hvb : v ∈ b
+    · rw [if_pos hva, if_pos hvb]
+      rcases hstar a ha hva with ⟨x, hxv, rax⟩
+      rcases hstar b hb hvb with ⟨y, hyv, rby⟩
+      subst a; subst b
+      rw [hcstar x hxv, hcstar y hyv]
+      intro hxy
+      have hxyv : x = y := hminj x y hxv hyv hxy
+      subst y
+      exact hne rfl
+    · rw [if_pos hva, if_neg hvb]
+      rcases hstar a ha hva with ⟨x, hxv, rax⟩
+      subst a
+      rw [hcstar x hxv]
+      obtain ⟨z, hz⟩ := hmeet
+      have hza : z ∈ ({v, x} : Finset (Fin 13)) := (Finset.mem_inter.mp hz).1
+      have hzb : z ∈ b := (Finset.mem_inter.mp hz).2
+      have zval : z = v ∨ z = x := by
+        simpa [Finset.mem_insert, Finset.mem_singleton] using hza
+      have hzx : z = x := by
+        rcases zval with hzv | hzx
+        · subst z
+          exact False.elim (hvb hzb)
+        · exact hzx
+      subst z
+      have hm := hmissing x hxv b hb hvb hzb
+      exact hm.symm
+  · by_cases hvb : v ∈ b
+    · rw [if_neg hva, if_pos hvb]
+      rcases hstar b hb hvb with ⟨y, hyv, rby⟩
+      subst b
+      rw [hcstar y hyv]
+      obtain ⟨z, hz⟩ := hmeet
+      have hza : z ∈ a := (Finset.mem_inter.mp hz).1
+      have hzb : z ∈ ({v, y} : Finset (Fin 13)) := (Finset.mem_inter.mp hz).2
+      have zval : z = v ∨ z = y := by
+        simpa [Finset.mem_insert, Finset.mem_singleton] using hzb
+      have hzy : z = y := by
+        rcases zval with hzv | hzy
+        · subst z
+          exact False.elim (hva hza)
+        · exact hzy
+      subst z
+      exact hmissing y hyv a ha hva hza
+    · rw [if_neg hva, if_neg hvb]
+      exact hproper0 a ha b hb hva hvb hne hmeet
+
+#print axioms exists_coloring_onePointExtension
+
 #print axioms largeSupport_eq_univ_erase_of_largeRep_zero_of_twelve_le
 #print axioms r0_one_point_support_package
 

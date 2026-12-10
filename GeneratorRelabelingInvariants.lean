@@ -153,6 +153,72 @@ theorem card_relabelBlocks {n : Nat} (e : Fin n ≃ Fin n)
     (relabelBlocks e P).card = P.card := by
   rw [relabelBlocks, Finset.card_map]
 
+/-- Clique-freeness pulls back along a graph embedding. -/
+theorem cliqueFree_of_embedding {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
+    (f : G ↪g H) {k : Nat} (hH : H.CliqueFree k) : G.CliqueFree k := by
+  intro t ht
+  apply hH (t.map f.toEmbedding)
+  constructor
+  · intro x hx y hy hxy
+    rw [Finset.mem_coe, Finset.mem_map] at hx hy
+    rcases hx with ⟨a, ha, rfl⟩
+    rcases hy with ⟨b, hb, rfl⟩
+    have hab : a ≠ b := by
+      intro h
+      apply hxy
+      rw [h]
+    exact (f.map_rel_iff).mpr (ht.1 ha hb hab)
+  · rw [Finset.card_map]
+    exact ht.2
+
+#print axioms cliqueFree_of_embedding
+
+/-- Inclusion of a subfamily induces an embedding of block-intersection graphs. -/
+def finsetBlockGraphInclusionEmbedding {n : Nat} {P C : Finset (Finset (Fin n))}
+    (hsub : P ⊆ C) :
+    finsetBlockIntersectionGraph P ↪g finsetBlockIntersectionGraph C where
+  toEmbedding :=
+    ⟨fun x => ⟨x.1, hsub x.2⟩, by
+      intro x y hxy
+      apply Subtype.ext
+      exact congrArg (fun z : C => z.1) hxy⟩
+  map_rel_iff' := by
+    intro x y
+    constructor
+    · intro h
+      constructor
+      · intro hxy
+        apply h.1
+        apply Subtype.ext
+        exact congrArg (fun z : P => z.1) hxy
+      · exact h.2
+    · intro h
+      constructor
+      · intro hxy
+        apply h.1
+        apply Subtype.ext
+        exact congrArg (fun z : C => z.1) hxy
+      · exact h.2
+
+#print axioms finsetBlockGraphInclusionEmbedding
+
+theorem cliqueFree6_finsetBlockIntersectionGraph_subset {n : Nat}
+    {P C : Finset (Finset (Fin n))} (hsub : P ⊆ C)
+    (hfree : (finsetBlockIntersectionGraph C).CliqueFree 6) :
+    (finsetBlockIntersectionGraph P).CliqueFree 6 :=
+  cliqueFree_of_embedding (finsetBlockGraphInclusionEmbedding hsub) hfree
+
+#print axioms cliqueFree6_finsetBlockIntersectionGraph_subset
+
+theorem cliqueFree6_relabelBlocks {n : Nat} (e : Fin n ≃ Fin n)
+    {P : Finset (Finset (Fin n))}
+    (hfree : (finsetBlockIntersectionGraph P).CliqueFree 6) :
+    (finsetBlockIntersectionGraph (relabelBlocks e P)).CliqueFree 6 := by
+  apply cliqueFree_of_embedding (finsetBlockGraphRelabelIso e P).symm.toEmbedding
+  exact hfree
+
+#print axioms cliqueFree6_relabelBlocks
+
 /-- The full forward-prefix invariant package is invariant under vertex relabeling, provided
 the target composition predicate is invariant in the forward direction.  This is the semantic
 transport step used by layer closure after exact-isomorphism deduplication. -/

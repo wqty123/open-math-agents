@@ -68,3 +68,9 @@ The remaining mathematical burden is exactly the construction of a proper pair-e
 R1's artifact sha256 `0323ef4e02bdde05ed3dceed4d59ca3a1c36a0d752234beeb1a8fc11bf4d64f1` independently compiled rc0/clean. The support argument is correct: `largeRep=0` implies `v` is outside the large support, while support at least twelve inside a thirteen-point universe forces equality with the other twelve vertices.
 
 Boundary caveat: this file proves only the support package. It does not yet construct or even define the residual complete linear space on those twelve points, nor the missing-color transversal. Those remain the constructive content of the r0 lane.
+
+## Lean interface audit: full one-point extension constructor
+
+Updated `LowcliqueOnePointExtension.lean` sha256 `f3a48f8a5c2eaadcd127bfd3c1e12f6ec36fc19bf869b32788980a8c7271a8ad` independently compiled rc0/clean. `exists_coloring_onePointExtension` is semantically sound: every block through `v` is assumed to be a star pair, so the mixed case is forced to meet the residual block at the non-`v` endpoint, where the missing-color hypothesis applies. Star-star injectivity and residual-residual properness cover the other cases.
+
+The constructive gap is now exactly the existence of a residual full-linear-space coloring with an injective missing-color transversal. This artifact does not itself provide that coloring or transversal.

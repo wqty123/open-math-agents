@@ -53,3 +53,7 @@ The prototype does not reject non-five-colorable intermediate states. That is no
 - most importantly, `forwardPrefixInvariant_relabelBlocks` transports the entire consolidated `ForwardPrefixInvariant` package through a vertex permutation, assuming only forward invariance of the target composition predicate.
 
 This removes the main semantic transport burden from layer-closure induction. What remains is implementation-specific: exact incidence-isomorphism merge soundness and proof that the extension loop tests every candidate block.
+
+## Clique-free transport update
+
+`GeneratorRelabelingInvariants.lean` now also proves generic clique-freeness pullback along graph embeddings, subset inheritance for block-intersection graphs, and `cliqueFree6_relabelBlocks`. Thus the explicit `K6`-free pruning used by the prototype is also vertex-relabeling invariant, in addition to the consolidated prefix invariant package.
