@@ -58,3 +58,19 @@ The upstream critical-core assumptions exclude both witness types (no primal `K6
 ## Obsolete scalar artifacts
 
 The separately circulated `Order8ScalarTreeReflection.lean`, `Order8ScalarGeometricBridge.lean`, and `Order8ScalarGeometricContradiction.lean` are an obsolete packed-state branch. Independent compilation fails because `Order8ScalarExecutableReflection` is missing and `scalarOrder8Problem` is unknown in the bridge; `completion_candidateCover_empty` prints `sorryAx`. They must not be used as evidence. The correct scalar baseline is the scalar-only rowIndexed chain already audited in `order8_scalar_route_audit_20261211.md`.
+
+## Follow-up interface verification
+
+The following artifacts now compile independently with clean axioms:
+
+- `Order8ComplementCliqueCover.lean`: exact `Colorable k ↔ IndexedCliqueCover Gᶜ k` duality.
+- `Order8CanonicalComplementAlignment.lean`: labelled `C5+3K1` decomposition implies canonical lowclique adjacency.
+- `Order8ScalarCriticalCoreInstantiation.lean`: geometric critical-core obstruction from either a decomposition or directly from a permutation-level canonical-complement isomorphism.
+- `Order8CanonicalDecompositionFromPerm.lean`: permutation-level canonical mask isomorphism converted to a labelled decomposition.
+- `Order8ComplementWitnessReflection.lean`: complement independent-six reflected as primal `K6`; complement five-clique-cover reflected as primal five-coloring.
+- `Order8ComplementCensusOutcome.lean`: exact three-way scan-target interface.
+- `Order8ScalarCriticalOutcomeInstantiation.lean`: final geometric contradiction from geometric facts plus no-`K6`, non-five-colorability, and a three-way census outcome.
+
+No permutation-direction or complement-polarity inversion was found. `coreIntersectionGraph` includes the distinctness conjunct in adjacency, and the wrapper correctly strips it when transporting to the exact-cover alignment.
+
+The scan target can therefore be exactly: given the complement of `coreIntersectionGraph A embed`, produce either an independent-six witness, a five-clique-cover witness, or a canonical permutation witness. A raw unrestricted degree-cap-two edge-decision tree has 610,275 nodes and 152,219 leaves. Reachable DP states indexed by edge position plus degree vector number 31,131, so a memoized/dynamic certificate may be substantially smaller if kernel cost is an issue.
