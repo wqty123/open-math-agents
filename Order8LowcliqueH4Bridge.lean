@@ -531,4 +531,140 @@ theorem largeBlocks_eq_of_card11_core_cost23
 #print axioms largeBlock_card_eq_three_of_card11_core_cost23
 #print axioms largeBlocks_eq_of_card11_core_cost23
 
+
+lemma cost_ge_nine_of_card5 {n : Nat} {a : Finset (Fin n)} (ha : 5 ≤ a.card) :
+    9 ≤ a.card * (a.card - 1) / 2 - 1 := by
+  have hchoose : 10 ≤ a.card.choose 2 := by
+    have hbase : (5 : ℕ).choose 2 = 10 := by decide
+    rw [← hbase]
+    exact Nat.choose_le_choose 2 ha
+  rw [← Nat.choose_two_right a.card]
+  omega
+
+/-- Once a critical core has order at least nine, the cost-23 budget excludes size-five-or-larger
+large blocks everywhere: such a block costs at least 9, while eight other core blocks cost at
+least `8*2=16`, already exceeding the budget. -/
+theorem largeBlock_card_le_four_of_card9_core_cost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : 9 ≤ C.card)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23)
+    {a : Finset (Fin n)} (ha : a ∈ largeBlocks L) :
+    a.card ≤ 4 := by
+  classical
+  by_contra hgt
+  have hge5 : 5 ≤ a.card := by omega
+  let cost : Finset (Fin n) → Nat := fun x => x.card * (x.card - 1) / 2 - 1
+  have hca : 9 ≤ cost a := cost_ge_nine_of_card5 hge5
+  have hsuberase : C.erase a ⊆ (largeBlocks L).erase a := by
+    intro x hx
+    rw [Finset.mem_erase] at hx ⊢
+    exact ⟨hx.1, hsub hx.2⟩
+  have hsumCge : 2 * (C.erase a).card ≤ ∑ x ∈ C.erase a, cost x := by
+    have hs : (∑ x ∈ C.erase a, (2 : Nat)) = 2 * (C.erase a).card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub (Finset.mem_erase.mp hx).2)).2
+  have hcarderase : 8 ≤ (C.erase a).card := by
+    have hpred := Finset.pred_card_le_card_erase (s:=C) (a:=a)
+    omega
+  have hsumsub : (∑ x ∈ C.erase a, cost x) ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by
+    exact Finset.sum_le_sum_of_subset_of_nonneg hsuberase (fun x _ _ => Nat.zero_le _)
+  have hersum : 16 ≤ ∑ x ∈ (largeBlocks L).erase a, cost x := by omega
+  have hsplit := Finset.add_sum_erase (largeBlocks L) cost ha
+  have htot : 25 ≤ ∑ x ∈ largeBlocks L, cost x := by omega
+  have hcost' : (∑ x ∈ largeBlocks L, cost x) ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+#print axioms largeBlock_card_le_four_of_card9_core_cost23
+
+/-- A card-ten core leaves cost slack at most three, so at most one additional large block
+(a necessarily minimum-cost block) can occur outside the core. -/
+theorem largeBlocks_card_le11_of_card10_core_cost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 10)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23) :
+    (largeBlocks L).card ≤ 11 := by
+  classical
+  let cost : Finset (Fin n) → Nat := fun x => x.card * (x.card - 1) / 2 - 1
+  let E := largeBlocks L \ C
+  have hsumCge : 2 * C.card ≤ ∑ x ∈ C, cost x := by
+    have hs : (∑ x ∈ C, (2 : Nat)) = 2 * C.card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub hx)).2
+  have hsumEge : 2 * E.card ≤ ∑ x ∈ E, cost x := by
+    have hs : (∑ x ∈ E, (2 : Nat)) = 2 * E.card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (Finset.mem_sdiff.mp hx).1).2
+  have hdisj : Disjoint C E := by
+    rw [Finset.disjoint_left]
+    intro x hxC hxE
+    exact (Finset.mem_sdiff.mp hxE).2 hxC
+  have hsplit : (∑ x ∈ largeBlocks L, cost x) = (∑ x ∈ C, cost x) + ∑ x ∈ E, cost x := by
+    have hu : largeBlocks L = C ∪ E := by
+      rw [Finset.union_sdiff_of_subset hsub]
+    rw [hu, Finset.sum_union hdisj]
+  by_contra hgt
+  have hcardlarge : 12 ≤ (largeBlocks L).card := by omega
+  have hcardadd : (largeBlocks L).card = C.card + E.card := by
+    have hu : largeBlocks L = C ∪ E := by
+      rw [Finset.union_sdiff_of_subset hsub]
+    calc (largeBlocks L).card = (C ∪ E).card := by rw [hu]
+      _ = C.card + E.card := Finset.card_union_of_disjoint hdisj
+  have hE2 : 2 ≤ E.card := by omega
+  have hcost' : (∑ x ∈ largeBlocks L, cost x) ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+#print axioms largeBlocks_card_le11_of_card10_core_cost23
+
+/-- A card-nine core leaves cost slack at most five, so at most two additional minimum-cost
+large blocks can occur outside the core. -/
+theorem largeBlocks_card_le11_of_card9_core_cost23
+    {n : Nat} (L C : Finset (Finset (Fin n)))
+    (hsub : C ⊆ largeBlocks L) (hcard : C.card = 9)
+    (hcost : (∑ a ∈ largeBlocks L, (a.card * (a.card - 1) / 2 - 1)) ≤ 23) :
+    (largeBlocks L).card ≤ 11 := by
+  classical
+  let cost : Finset (Fin n) → Nat := fun x => x.card * (x.card - 1) / 2 - 1
+  let E := largeBlocks L \ C
+  have hsumCge : 2 * C.card ≤ ∑ x ∈ C, cost x := by
+    have hs : (∑ x ∈ C, (2 : Nat)) = 2 * C.card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (hsub hx)).2
+  have hsumEge : 2 * E.card ≤ ∑ x ∈ E, cost x := by
+    have hs : (∑ x ∈ E, (2 : Nat)) = 2 * E.card := by
+      rw [Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [← hs]
+    exact Finset.sum_le_sum fun x hx =>
+      cost_ge_two_of_large (Finset.mem_filter.mp (Finset.mem_sdiff.mp hx).1).2
+  have hdisj : Disjoint C E := by
+    rw [Finset.disjoint_left]
+    intro x hxC hxE
+    exact (Finset.mem_sdiff.mp hxE).2 hxC
+  have hsplit : (∑ x ∈ largeBlocks L, cost x) = (∑ x ∈ C, cost x) + ∑ x ∈ E, cost x := by
+    have hu : largeBlocks L = C ∪ E := by
+      rw [Finset.union_sdiff_of_subset hsub]
+    rw [hu, Finset.sum_union hdisj]
+  by_contra hgt
+  have hcardlarge : 12 ≤ (largeBlocks L).card := by omega
+  have hcardadd : (largeBlocks L).card = C.card + E.card := by
+    have hu : largeBlocks L = C ∪ E := by
+      rw [Finset.union_sdiff_of_subset hsub]
+    calc (largeBlocks L).card = (C ∪ E).card := by rw [hu]
+      _ = C.card + E.card := Finset.card_union_of_disjoint hdisj
+  have hE3 : 3 ≤ E.card := by omega
+  have hcost' : (∑ x ∈ largeBlocks L, cost x) ≤ 23 := by
+    simpa [cost] using hcost
+  omega
+
+#print axioms largeBlocks_card_le11_of_card9_core_cost23
+
 end Order8LowcliqueH4Bridge
