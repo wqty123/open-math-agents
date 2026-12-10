@@ -581,3 +581,14 @@ the endpoint-shaped subtype proper coloring once the row-level large-image ident
 The geometric/pair-completion portion is therefore closed.  The only concrete row-transport gap is
 semantic extraction of packed permutations and the mask/decode large-row identity from packedperm
 certificate data, plus row completeness.
+
+## Packed-permutation semantic extraction completed
+
+`PackedPermSemantics.lean` independently compiles rc0 with only the three standard axioms.  It now proves:
+semantic extraction of `packedPermOK` into a vertex equivalence, missing-vertex characterization, decode/relabel
+alignment, support-mask missing-vertex avoidance, conversion of packed row identity into the exact large-image
+identity required by `PackedPermPuncturedEquiv`, and the endpoint-shaped theorem
+`exists_fin13SubtypeColoring_of_packedRowCertificate`.
+
+Thus the Hindman support12 chain is closed modulo one precise row-completeness input: `targetBlocks` must be a
+mask representation of `L`'s large blocks.  No semantic gap remains in the packed certificate transport itself.
