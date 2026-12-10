@@ -241,3 +241,20 @@ pointwise split in Hindman's sense.  If `x+y<13`, the color is above both endpoi
 `x+y≥13`, the wrapped color is below both endpoints (a High line).  The file compiles rc0 with
 axioms `propext`, `Classical.choice`, `Quot.sound`, sha256
 `102204138b656fa8e338a1ae1efa59530debfe38e17f24ae452958d8f525ac5a`.
+
+## Highclique support12 terminal rows and STS high-pair random tests
+
+The split-CSP experiment extends far beyond the 215 lowclique rows:
+
+1. Parsing the compressed `TermC*T12` data in the packaged highclique proofcert, all **9319/9319**
+   exact support12 terminal rows have a split coloring for at least one cyclic rotation.  See
+   `split_csp_highclique9319.py` and `split_csp_highclique9319_summary.txt`.
+2. In 1000 random subsets of the 20 cyclic STS(13) triples avoiding vertex 0 — precisely a large
+   five-colorable high-pair family not represented by terminal-row catalogs — **1000/1000** had a
+   split coloring after some cyclic rotation.  Counts were uniform across sizes6–11; see
+   `split_csp_sts_random1000_summary.txt`.
+
+This is strong evidence that Hindman support12 colorings are broadly available, including in the
+hard five-colorable high-pair lane.  It is still not a trusted-chain closure: the solver is not
+kernelized, the certificates are not yet Lean-checked, and random STS success is not a completeness
+theorem for residual reduced12 spaces.
