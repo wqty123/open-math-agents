@@ -1,16 +1,16 @@
-# Order-9 exact5 catalog generated through odd ears
+# Connected-complement order9 exact5 catalog generated through odd ears
 
 ## Result
 
-The order9 exact5 abstract catalog has been independently regenerated using the
-factor-critical/odd-ear route.  (The file `exactcrit_n9_r5.graph6` was already present in the
+The connected-complement/indecomposable order9 exact5 catalog has been independently regenerated
+using the factor-critical/odd-ear route.  (The file `exactcrit_n9_r5.graph6` was already present in the
 artifact handoff branch, although absent from some peer VMs.  The new odd-ear output matches it
 228/228 up to exact graph isomorphism, so this is an independent structural validation rather
 than merely restoration of a missing file.)
 
 ```text
 factor-critical maxdeg4 order9 exact-iso types: 4,717
-exact5-critical complement types:                 228
+connected-complement exact5 types:              228
 triangle-count distribution:
   0 triangles: 170
   1 triangle:   43
@@ -21,7 +21,8 @@ edge-count distribution:
   9:1, 10:5, 11:23, 12:55, 13:70, 14:50, 15:18, 16:4, 17:2
 ```
 
-This exactly matches the handoff census `exactcrit_n9_r5.graph6` row-for-row up to isomorphism;
+Within the connected-complement layer, this exactly matches the handoff census
+`exactcrit_n9_r5.graph6` row-for-row up to isomorphism;
 the triangle distribution also matches the previously reported census.
 Artifacts:
 
@@ -65,7 +66,7 @@ Every one of the4,717 final types was independently verified factor-critical (`f
 
 ## Exact5 filter
 
-For a factor-critical order9 graph `H`, a perfect matching of `H−v` is a four-clique cover, so
+For a connected factor-critical order9 graph `H`, a perfect matching of `H−v` is a four-clique cover, so
 `G−v` is4-colorable.  Adding back `v` as a singleton gives a five-clique cover of `H`, hence
 `χ(G)≤5`.  Therefore exact5-criticality is equivalent to the absence of a four-clique cover of
 `H`.  The filter brute-force checks this cover obstruction and yields exactly228 types.
@@ -74,8 +75,12 @@ For a factor-critical order9 graph `H`, a perfect matching of `H−v` is a four-
 
 - The graph6 rows are representative labelings, not nauty canonical forms; uniqueness was
   established by exact graph-isomorphism deduplication.
-- This independently validates the existing order9 catalog source, but completeness still depends
-  on the odd ear theorem and on correctness of the skeleton+chord separation argument.
+- This is **not** an unrestricted order9 exact5 census.  It is only the
+  connected-complement/indecomposable layer used by join-factor decomposition.  For example,
+  `G = K1 join W7` is exact5-critical but has disconnected complement and is outside this catalog.
+- This independently validates the existing connected-complement order9 catalog source, but
+  completeness still depends on the odd ear theorem and on correctness of the skeleton+chord
+  separation argument.
 - Chord closure is much smaller than the order11 problem but still not a kernel-sized proof by
   itself.  The structural theorem chain is the important compression.
 
@@ -86,7 +91,7 @@ The same odd-ear/chord closure method was run at order7 with maximum complement 
 ```text
 skeleton counts: order3=1, order5=2, order7=6
 factor-critical maxdeg3 types after chord closure: 15
-exact4-critical complement types:                  7
+connected-complement exact4 types:               7
 ```
 
 All7 match `exactcrit_n7_r4.graph6` up to exact graph isomorphism in both directions
