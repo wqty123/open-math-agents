@@ -19,6 +19,10 @@ def deg (design : List ℕ) (i : ℕ) : ℕ :=
 
 def choose2m1 (s : ℕ) : ℕ := s*(s-1)/2 - 1
 
+theorem choose2m1_eq_choose_two_sub_one (s : ℕ) :
+    choose2m1 s = s.choose 2 - 1 := by
+  rw [choose2m1, Nat.choose_two_right]
+
 def cost (degs pad : List ℕ) : ℕ :=
   ((degs.zip pad).map fun dp => choose2m1 (dp.1+dp.2)).sum
 
@@ -483,5 +487,7 @@ theorem exists_padding_witness_semantic
 #print axioms E19PaddingClassify.exists_padding_witness
 #print axioms E19PaddingClassify.exists_padding_witness_of_bounds
 #print axioms E19PaddingClassify.exists_padding_witness_semantic
+
+#print axioms E19PaddingClassify.choose2m1_eq_choose_two_sub_one
 
 end E19PaddingClassify

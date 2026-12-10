@@ -1,0 +1,7 @@
+'E19CriticalSubgraph.degree_ge_of_isVertexCritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E19CriticalSubgraph.exists_minimal_noncolorable_induced_subgraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'E19CriticalSubgraph.colorable_of_delete_colorable_of_degree_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

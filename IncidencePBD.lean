@@ -768,4 +768,28 @@ theorem incTypes_reindex
 
 #print axioms E19IncidencePBD.incTypes_reindex
 
+
+/-- Private vertices are unchanged as vertex sets when only block coordinates are reindexed. -/
+theorem privateVertices_reindex
+    (A : Fin 6 → Finset (Fin 13)) (e : Fin 6 ≃ Fin 6) (i : Fin 6) :
+    privateVertices (fun j => A (e.symm j)) i = privateVertices A (e.symm i) := by
+  ext z
+  simp [privateVertices, incSet_reindex, Finset.card_map]
+
+#print axioms E19IncidencePBD.privateVertices_reindex
+
+
+theorem support6_reindex
+    (A : Fin 6 → Finset (Fin 13)) (e : Fin 6 ≃ Fin 6) :
+    support6 (fun j => A (e.symm j)) = support6 A := by
+  ext z
+  simp [support6]
+  constructor
+  · rintro ⟨j, hj⟩
+    exact ⟨e.symm j, hj⟩
+  · rintro ⟨i, hi⟩
+    exact ⟨e i, by simpa using hi⟩
+
+#print axioms E19IncidencePBD.support6_reindex
+
 end E19IncidencePBD
