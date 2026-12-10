@@ -180,3 +180,24 @@ here only as a warning.  If `H0 ⊆ H`, it is false that `completion(H) ⊆ comp
 blocks of `H` are not lines of `completion(H0)`; only their internal pair edges appear there.  Thus a
 split/proper coloring of `completion(H0)` does not restrict to colors for the extra large blocks.
 Any salvage would require a genuine merge/recolor lemma, not monotonicity.
+
+## Proposed targeted split-certificate format
+
+A kernel-checkable support-12 certificate can be compact even if the targeted census is large.  For
+each canonical large-block family on twelve residual points it suffices to store:
+
+1. the large-block masks and the vertex permutation giving the split labeling;
+2. one 4-bit color for every completion line (large blocks plus residual pair lines), in a fixed
+   deterministic line order.
+
+Since cost `≤23` implies at least 43 completion lines but typically not many more, the coloring
+payload is only a few hundred bits per row.  Properness does not require quadratic pair checks in
+the trusted mathematical specification: it means exactly that each color class is a matching.
+Operationally a checker can verify disjointness by accumulating vertex masks per color.  Splitness
+is pointwise: for every line `A` and color `c`, either every labelled endpoint is `>c` or every
+labelled endpoint is `≤c`.
+
+The completeness side still needs a certified enumeration of the relevant exact-H4 support-12 large
+families up to vertex relabeling, plus raw→canonical isomorphism witnesses as in the 355-row lane.
+Thus this format does not solve completeness, but it avoids the memory blowup of explicit pairwise
+`certB` certificates and fits the already audited Hindman extension theorem exactly.
