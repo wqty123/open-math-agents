@@ -155,3 +155,20 @@ shift: low lines keep their color, high color-zero lines move to the new top col
 lines drop by one.  The three proved lemmas cover shifted splitness, old-old properness, and
 old-new-pair exclusion.  This is only the arithmetic core; the remaining family-level theorem must
 still construct the extended family, define colors of new star pairs, and close star-star cases.
+
+## Full Hindman one-point-extension audit
+
+The updated `HindmanSplitColoring.lean` sha256
+`a65d9ff49b3a090bda132872299c7181f74493aede60268c6a7d4659dcc1080a` independently compiles rc0 with
+axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+Audit verdict: `exists_hindman_onePointExtension` is semantically sound.  Its input family is the
+full extended family; blocks through `n+1` are required to be star pairs, while residual blocks are
+those avoiding `n+1`.  The proof correctly separates star-star, star-residual, and residual-residual
+intersections.  Star pairs are split because every point of `{x,n+1}` is strictly above `x-1` when
+`1≤x≤n`.  Residual lines preserve splitness by the arithmetic shift lemma.
+
+Important boundary: this theorem does **not** produce the initial split coloring of the residual
+reduced space.  Thus the Hindman route's entire remaining trusted gap is now exactly existence or
+certification of split colorings for the relevant residual 12-point spaces.  No large-block coloring,
+recoloring, or missing-color transversal is needed after such an initial split coloring is supplied.

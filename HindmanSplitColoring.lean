@@ -136,6 +136,98 @@ theorem shiftColor_ne_pred_of_mem
         omega
       · exact False.elim (hlow hlow')
 
+
+/-- Full abstract Hindman one-point extension, packaged in the same style as the finite
+one-point interfaces.  Residual blocks are exactly those avoiding the new point `n+1`; every
+block through `n+1` is assumed to be a star pair.  The construction keeps low lines, moves
+high zero-lines to `n`, drops other high lines by one, and colors `{x,n+1}` by `x-1`. -/
+theorem exists_hindman_onePointExtension
+    (L : Finset (Finset ℕ)) (n : ℕ)
+    (f cstar : Finset ℕ → ℕ)
+    (hstar : ∀ A ∈ L, n + 1 ∈ A →
+      ∃ x : ℕ, 1 ≤ x ∧ x ≤ n ∧ A = {x, n + 1})
+    (hcstar : ∀ x : ℕ, 1 ≤ x → x ≤ n → cstar {x, n + 1} = x - 1)
+    (hpalette : ∀ A ∈ L, n + 1 ∉ A → f A < n)
+    (hproper0 : ∀ a ∈ L, ∀ b ∈ L, n + 1 ∉ a → n + 1 ∉ b →
+      a ≠ b → (a ∩ b).Nonempty → f a ≠ f b)
+    (hsplit0 : ∀ A ∈ L, n + 1 ∉ A → Split A (f A))
+    (hpoints : ∀ A ∈ L, n + 1 ∉ A → ∀ x ∈ A, x ≤ n) :
+    ∃ c : Finset ℕ → ℕ,
+      (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b) ∧
+      ∀ A ∈ L, Split A (c A) := by
+  classical
+  use fun A => if n + 1 ∈ A then cstar A else shiftColor n A (f A)
+  constructor
+  · intro a ha b hb hne hmeet
+    by_cases hna : n + 1 ∈ a
+    · by_cases hnb : n + 1 ∈ b
+      · rw [if_pos hna, if_pos hnb]
+        rcases hstar a ha hna with ⟨x, hxpos, hxn, rax⟩
+        rcases hstar b hb hnb with ⟨y, hypos, hyn, rby⟩
+        subst a; subst b
+        rw [hcstar x hxpos hxn, hcstar y hypos hyn]
+        intro hxy
+        have hxyeq : x = y := by omega
+        subst y
+        exact hne rfl
+      · rw [if_pos hna, if_neg hnb]
+        rcases hstar a ha hna with ⟨x, hxpos, hxn, rax⟩
+        subst a
+        rw [hcstar x hxpos hxn]
+        obtain ⟨z, hz⟩ := hmeet
+        have hza : z ∈ ({x, n + 1} : Finset ℕ) := (Finset.mem_inter.mp hz).1
+        have hzb : z ∈ b := (Finset.mem_inter.mp hz).2
+        have zval : z = x ∨ z = n + 1 := by
+          simpa [Finset.mem_insert, Finset.mem_singleton] using hza
+        have hzx : z = x := by
+          rcases zval with hzx | hzn
+          · exact hzx
+          · subst z
+            exact False.elim (hnb hzb)
+        subst z
+        exact (shiftColor_ne_pred_of_mem hzb hxpos hxn (hsplit0 b hb hnb)).symm
+    · by_cases hnb : n + 1 ∈ b
+      · rw [if_neg hna, if_pos hnb]
+        rcases hstar b hb hnb with ⟨y, hypos, hyn, rby⟩
+        subst b
+        rw [hcstar y hypos hyn]
+        obtain ⟨z, hz⟩ := hmeet
+        have hza : z ∈ a := (Finset.mem_inter.mp hz).1
+        have hzb : z ∈ ({y, n + 1} : Finset ℕ) := (Finset.mem_inter.mp hz).2
+        have zval : z = y ∨ z = n + 1 := by
+          simpa [Finset.mem_insert, Finset.mem_singleton] using hzb
+        have hzy : z = y := by
+          rcases zval with hzy | hzn
+          · exact hzy
+          · subst z
+            exact False.elim (hna hza)
+        subst z
+        have hm := shiftColor_ne_pred_of_mem hza hypos hyn (hsplit0 a ha hna)
+        exact hm
+      · rw [if_neg hna, if_neg hnb]
+        obtain ⟨z, hz⟩ := hmeet
+        have hza : z ∈ a := (Finset.mem_inter.mp hz).1
+        have hzb : z ∈ b := (Finset.mem_inter.mp hz).2
+        exact shiftColor_ne_of_intersect_of_ne_of_split
+          (hpalette a ha hna) (hpalette b hb hnb)
+          (hproper0 a ha b hb hna hnb hne ⟨z, hz⟩)
+          (hsplit0 a ha hna) (hsplit0 b hb hnb) hza hzb
+  · intro A hA
+    by_cases hnA : n + 1 ∈ A
+    · rw [if_pos hnA]
+      rcases hstar A hA hnA with ⟨x, hxpos, hxn, rx⟩
+      subst A
+      rw [hcstar x hxpos hxn]
+      left
+      intro z hz
+      have zval : z = x ∨ z = n + 1 := by
+        simpa [Finset.mem_insert, Finset.mem_singleton] using hz
+      rcases zval with rfl | rfl <;> omega
+    · rw [if_neg hnA]
+      exact split_shiftColor (hpoints A hA hnA) (hsplit0 A hA hnA)
+
+#print axioms exists_hindman_onePointExtension
+
 #print axioms split_shiftColor
 #print axioms shiftColor_ne_of_intersect_of_ne_of_split
 #print axioms shiftColor_ne_pred_of_mem
