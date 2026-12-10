@@ -74,4 +74,70 @@ theorem agreement_count_le_one_of_linear
   intro i j hij h
   exact no_two_agreements_of_linear A B hlin hij h.1 h.2
 
+theorem petalVertex_lo_ne_hi (i : Fin 6) :
+    petalVertex i false ≠ petalVertex i true := by
+  fin_cases i <;> simp [petalVertex, petalLo, petalHi]
+
+theorem eq_of_same_coord_of_transversal
+    (A : Finset (Fin 13))
+    (htrans : ∀ i : Fin 6, ¬ (petalLo i ∈ A ∧ petalHi i ∈ A))
+    {i : Fin 6} {s t : Bool}
+    (hs : petalVertex i s ∈ A) (ht : petalVertex i t ∈ A) :
+    petalVertex i s = petalVertex i t := by
+  cases s <;> cases t
+  · rfl
+  · have hp : petalLo i ∈ A ∧ petalHi i ∈ A := ⟨hs, ht⟩
+    exact False.elim ((htrans i) hp)
+  · have hp : petalLo i ∈ A ∧ petalHi i ∈ A := ⟨ht, hs⟩
+    exact False.elim ((htrans i) hp)
+  · rfl
+
+/-- Full logical compatibility interface at cardinality level: if blocks avoid the center and
+are petal-transversal, then linearity is equivalent to the absence of two distinct same-sign
+agreement coordinates.  The forward direction is the theorem above; this is the converse. -/
+theorem linear_of_no_two_agreements
+    (A B : Finset (Fin 13))
+    (hA0 : (0 : Fin 13) ∉ A)
+    (hAtrans : ∀ i : Fin 6, ¬ (petalLo i ∈ A ∧ petalHi i ∈ A))
+    (hagree : ∀ i j : Fin 6, i ≠ j →
+      ¬ ((∃ s : Bool, petalVertex i s ∈ A ∧ petalVertex i s ∈ B) ∧
+         (∃ s : Bool, petalVertex j s ∈ A ∧ petalVertex j s ∈ B))) :
+    (A ∩ B).card ≤ 1 := by
+  rw [Finset.card_le_one]
+  intro a ha b hb
+  rcases Finset.mem_inter.mp ha with ⟨haA, haB⟩
+  rcases Finset.mem_inter.mp hb with ⟨hbA, hbB⟩
+  by_contra hab
+  have ha0 : a ≠ 0 := fun h => hA0 (h ▸ haA)
+  have hb0 : b ≠ 0 := fun h => hA0 (h ▸ hbA)
+  obtain ⟨ia, sa, hsa⟩ := exists_petal_vertex_of_ne_zero ha0
+  obtain ⟨ib, sb, hsb⟩ := exists_petal_vertex_of_ne_zero hb0
+  have hia : ∃ s : Bool, petalVertex ia s ∈ A ∧ petalVertex ia s ∈ B := by
+    refine ⟨sa, ?_, ?_⟩ <;> rwa [← hsa]
+  have hib : ∃ s : Bool, petalVertex ib s ∈ A ∧ petalVertex ib s ∈ B := by
+    refine ⟨sb, ?_, ?_⟩ <;> rwa [← hsb]
+  by_cases hcoord : ia = ib
+  · subst ib
+    have hpa : petalVertex ia sa ∈ A := by rwa [← hsa]
+    have hpb : petalVertex ia sb ∈ A := by rwa [← hsb]
+    have heq := eq_of_same_coord_of_transversal A hAtrans hpa hpb
+    exact hab (by rw [hsa, hsb, heq])
+  · exact hagree ia ib hcoord ⟨hia, hib⟩
+
+/-- Boolean-vector compatibility iff, stated directly at the linear-hypergraph cardinality
+interface. -/
+theorem linear_iff_no_two_agreements
+    (A B : Finset (Fin 13))
+    (hA0 : (0 : Fin 13) ∉ A)
+    (hAtrans : ∀ i : Fin 6, ¬ (petalLo i ∈ A ∧ petalHi i ∈ A)) :
+    (A ∩ B).card ≤ 1 ↔
+      ∀ i j : Fin 6, i ≠ j →
+        ¬ ((∃ s : Bool, petalVertex i s ∈ A ∧ petalVertex i s ∈ B) ∧
+           (∃ s : Bool, petalVertex j s ∈ A ∧ petalVertex j s ∈ B)) := by
+  constructor
+  · intro hlin
+    exact agreement_count_le_one_of_linear A B hlin
+  · intro hagree
+    exact linear_of_no_two_agreements A B hA0 hAtrans hagree
+
 end E19Core13SignedCompat

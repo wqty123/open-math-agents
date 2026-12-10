@@ -1,20 +1,23 @@
-# Core13 signed-compatibility prototype audit
+# Core13 signed compatibility audit
 
-`Core13SignedCompatibility.lean` compiles locally with `lake env lean` rc0.  After appending
-`#print axioms`, the key theorems report exactly the official allowed axioms:
+`Core13SignedCompatibility.lean` now contains the full cardinality-level compatibility
+equivalence for signed-transversal blocks:
 
-```text
-'E19Core13SignedCompat.agreement_count_le_one_of_linear' depends on axioms:
-[propext, Classical.choice, Quot.sound]
-'E19Core13SignedCompat.exists_petal_vertex_of_ne_zero' depends on axioms:
-[propext, Classical.choice, Quot.sound]
+```lean
+theorem linear_iff_no_two_agreements
+    (A B : Finset (Fin 13))
+    (hA0 : (0 : Fin 13) ∉ A)
+    (hAtrans : ∀ i : Fin 6, ¬ (petalLo i ∈ A ∧ petalHi i ∈ A)) :
+    (A ∩ B).card ≤ 1 ↔
+      ∀ i j : Fin 6, i ≠ j →
+        ¬ ((∃ s : Bool, petalVertex i s ∈ A ∧ petalVertex i s ∈ B) ∧
+           (∃ s : Bool, petalVertex j s ∈ A ∧ petalVertex j s ∈ B))
 ```
 
-The file kernelizes the essential forward direction of signed compatibility: two same-sign
-agreements at distinct petal coordinates produce two distinct shared vertices, contradicting
-linearity.  It also proves that every nonzero vertex has a petal coordinate/sign representation,
-which is the shared-vertex-to-agreement direction.
+Thus, after the center-avoidance/transversal hypotheses supplied by
+`Core13SignedPrototype.lean`, pairwise linear compatibility is exactly the signed-vector rule:
+two distinct petal coordinates cannot both have same-sign agreements.
 
-Still missing for a literally packaged iff theorem is the cardinality-level statement
-`#agreements = #(A∩B)` or its Boolean/checker equivalent.  Mathematically it follows from
-unique petal coordinates, but the current artifact only proves the logical ingredients.
+This closes the logical gap previously noted in the prototype audit.  It is still a fixed
+six-petal/core13 component; the universal-star generalization needs a variable number of petals
+and a generalized finite-type interface.
