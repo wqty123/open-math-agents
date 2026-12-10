@@ -38,3 +38,7 @@ Additional glue formalized independently in this session:
 - `Lowclique355GeneratorRowH4Interface.color_of_lowclique355_generator_row_reached` composes raw-row reachability, isomorphism certificates, cross-catalog join, and round-robin transport. rc0, clean three axioms.
 
 Thus upstream no longer needs canonical labels: it suffices to identify the large-block family with a raw forward-generator row up to vertex relabeling. The remaining proof obligation is completeness of the raw forward-generator terminal catalog, not canonicalization or terminal coloring.
+
+## Forward-generator invariant formalization started
+
+`CriticalGeneratorInvariants.replication_card_le_five_of_cliqueFree6` is now formalized and independently compiled rc0/clean: in a `K6`-free block-intersection graph, at most five blocks can pass through any ambient point. This is one of the explicit remaining proof obligations for kernelizing forward critical-core generation. Minimum degree at least five was already available generally as `E19CriticalSubgraph.degree_ge_of_isVertexCritical`.
