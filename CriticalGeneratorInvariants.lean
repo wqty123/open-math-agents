@@ -108,6 +108,38 @@ theorem degree_finsetBlockIntersectionGraph_eq_blockIntersectionDegree
           rw [Finset.card_map]
     _ = blockIntersectionDegree C b := by rw [hmap]; rfl
 
+/-- Every proper subfamily of a vertex-critical block core is five-colorable.  This is the
+semantic soundness theorem behind the forward generator's invariant that every strict prefix
+must remain colorable: choose one omitted block, apply criticality to its deletion, and restrict
+the resulting coloring to the smaller family. -/
+theorem colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical
+    {n : Nat} {P C : Finset (Finset (Fin n))}
+    (hsub : P ⊆ C) (hproper : P ≠ C)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5) :
+    (finsetBlockIntersectionGraph P).Colorable 5 := by
+  classical
+  have hss : P ⊂ C := (Finset.ssubset_iff_subset_ne).2 ⟨hsub, hproper⟩
+  obtain ⟨x, hxC, hxP⟩ := Finset.exists_of_ssubset hss
+  have hdel := hcrit.2 ⟨x, hxC⟩
+  obtain ⟨col⟩ := hdel
+  refine ⟨SimpleGraph.Coloring.mk
+    (fun a : P => col ⟨⟨a.1, hsub a.2⟩, by
+      intro hax
+      apply hxP
+      have hval : x = a.1 := (congrArg (fun z : C => z.1) hax).symm
+      exact hval ▸ a.2⟩)
+    ?_⟩
+  intro a b hab
+  apply col.valid
+  change (finsetBlockIntersectionGraph C).Adj ⟨a.1, hsub a.2⟩ ⟨b.1, hsub b.2⟩
+  refine ⟨?_, hab.2⟩
+  intro heq
+  apply hab.1
+  apply Subtype.ext
+  exact congrArg (fun z : C => z.1) heq
+
+#print axioms colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical
+
 #print axioms degree_finsetBlockIntersectionGraph_eq_blockIntersectionDegree
 
 end CriticalGeneratorInvariants

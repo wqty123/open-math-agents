@@ -44,3 +44,8 @@ Thus upstream no longer needs canonical labels: it suffices to identify the larg
 `CriticalGeneratorInvariants.replication_card_le_five_of_cliqueFree6` is now formalized and independently compiled rc0/clean: in a `K6`-free block-intersection graph, at most five blocks can pass through any ambient point. This is one of the explicit remaining proof obligations for kernelizing forward critical-core generation. Minimum degree at least five was already available generally as `E19CriticalSubgraph.degree_ge_of_isVertexCritical`.
 
 The file now also formalizes the generator's degree-potential prune: `blockIntersectionDegree` is proved equal to the actual block-intersection-graph degree, and `five_le_prefix_degree_add_remaining_of_critical` shows that any critical completion `C` of a prefix `P` must satisfy `5 ≤ prefixDegree + (|C|-|P|)`. Thus a prefix violating that inequality cannot extend to a critical core. All four theorems compile rc0 with clean three axioms and no warnings.
+
+
+## Proper-prefix colorability invariant
+
+`CriticalGeneratorInvariants.colorable_finsetBlockIntersectionGraph_of_proper_subset_of_critical` is now formalized and independently compiled rc0/clean. It proves that every proper subfamily of a vertex-critical block core is five-colorable. This is the semantic soundness theorem behind the forward generator's strict-prefix colorability invariant, complementing the previously proved replication and degree-potential pruning invariants.
