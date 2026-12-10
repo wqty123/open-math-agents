@@ -72,8 +72,7 @@ lsup(q,x) = q + Σ max(0,3-x_v)
 ```
 
 where `cost(3)=2`, `cost(4)=5`, `cost(5)=9`.  Since incidences only increase downward, `lcost` is
-monotone; nodes with `lcost>23` are status1/pruned.  Leaves are full edge covers before pruning.
-The verifier recomputes depth `q` from the tree depth and checks the leaf statistics.
+monotone; nodes with `lcost>23` are status1/pruned.  A node is first tested for `lcost>23`; such a node is PRUNED whether partial or complete.  Thus LEAF means a full edge cover satisfying `lcost≤23`.  The verifier recomputes depth `q` from the tree depth and checks the leaf statistics.
 
 ## Current artifact measurements
 

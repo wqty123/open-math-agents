@@ -1,6 +1,30 @@
 import struct
 from itertools import combinations
-from make_order8_scan_cert import build_graph, cost_size, lower_cost, STATUS_DEAD, STATUS_PRUNED, STATUS_LEAF, STATUS_BRANCH
+STATUS_DEAD = 0
+STATUS_PRUNED = 1
+STATUS_LEAF = 2
+STATUS_BRANCH = 3
+
+def build_graph():
+    n = 8
+    h = [0] * n
+    for i in range(5):
+        h[i] |= 1 << ((i + 1) % 5)
+        h[(i + 1) % 5] |= 1 << i
+    g = [0] * n
+    for i in range(n):
+        for j in range(i + 1, n):
+            if not (h[i] >> j) & 1:
+                g[i] |= 1 << j
+                g[j] |= 1 << i
+    edges = [(i, j) for i in range(n) for j in range(i + 1, n) if (g[i] >> j) & 1]
+    return n, g, edges
+
+def cost_size(s):
+    return s * (s - 1) // 2 - 1
+
+def lower_cost(deg):
+    return sum(cost_size(max(3, x)) for x in deg)
 
 class Reader:
     def __init__(self, data):
