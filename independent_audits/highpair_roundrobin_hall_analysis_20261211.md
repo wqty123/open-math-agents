@@ -1138,3 +1138,16 @@ Consequently the exact-five finite terminal payload needs no factor subset or pe
 Counting all120 assignments of fixed factors0–4 to color labels gives an unexpectedly large success margin. Across the35,214 r2 exact-five rows, every row succeeds; the number of successful assignments per row ranges from12 to120, with average88.4791/120 (about73.7%). Total successful row/assignment pairs are3,115,702.
 
 This distribution strongly supports a structural averaging proof: a random factor/color assignment succeeds with high probability for every observed row, and even the worst row retains12 successful assignments. The remaining mathematical task is to turn the local hit/failure geometry into a rigorous lower bound, including the small critical-forest allowance.
+
+## Full-forest fixed-factor assignment distribution and Lean interface
+
+Using the exact induced-forest criterion (critical vertices have zero low incidence, hence critical residual adjacency is just original pair adjacency), the120 fixed-factor assignments per row give:
+
+- all35,214 rows solved;
+- minimum12 successful assignments in a row;
+- mean89.6673 successful assignments per row;
+- total successful pairs3,157,545.
+
+This exactly matches the independent full-forest recount and replaces the earlier conservative count.
+
+`FixedFactorStructuralReduction.lean` now records the proposition-level interface: factor membership, two-endpoint color avoidance, uncoveredness, canonical fixed-factor low assignment, and the exact matching/degree/forest certificate obligation.  Its composition with the concrete Fournier chain and `Large5PairListCertificate` compiles with axioms only `propext`, `Classical.choice`, and `Quot.sound`.  The remaining mathematical theorem is precisely `FixedFactorStructuralSolution`: existence of a proper large-block coloring satisfying that certificate.
