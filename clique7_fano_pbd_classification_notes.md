@@ -37,6 +37,11 @@ Here “Fano design” means that the seven intersection-point cliques are the s
 Fano plane on the seven block indices.  Type B is exactly the Fano plane: seven triple blocks,
 seven intersection points, cost14, support7.
 
+For the two cost23/support10 padded-Fano types F/G, the distinction is the Fano geometry of the
+three padded block indices: in solution5 the padded indices `{4,5,6}` are noncollinear, while in
+solution6 the padded indices `{2,4,5}` form a Fano line.  They are therefore different
+`(design,private)` joint orbits even though all size/support/cost statistics agree.
+
 ## Terminal-viability filter
 
 As in the six-clique classification, the rooted reduction has the ambient large-block support≥12
