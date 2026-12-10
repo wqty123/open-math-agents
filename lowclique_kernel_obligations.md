@@ -157,3 +157,19 @@ a necessary-condition prune unsound.
 
 This unified generation reproduces the full319-key abstract critical-core catalog, unlike the
 terminal-relevant245 compression.  The two interfaces should remain distinct.
+
+## Extension-cost census closure
+
+The unified smart terminal census rules out low-cost exact-critical cores:
+
+```text
+d8:  cost22/23
+d9:  cost21
+d10: cost20 or23
+d11: cost22
+```
+
+Therefore every extension-capable critical core has cost20 or21.  Under terminal cost cap23 a
+quadruple costs5 and two triples cost4, so neither can occur; the only possible nonzero terminal
+extension is exactly one triple.  This closes the remaining cost-composition gap independently of
+the explicit114-state extension isomorphism audit.
