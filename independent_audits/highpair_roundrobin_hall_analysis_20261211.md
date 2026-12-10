@@ -85,3 +85,27 @@ A relevant structural mechanism in Hindman-style EFL proofs is the *split colori
 This is not the same as the missing-color-transversal formulation. It may be more promising because the pair-only point is handled by a uniform color-shifting construction rather than by solving an SDR afterward. The hard computational/contentious part is still existence of split colorings for the relevant reduced 12-point spaces. However exact-H4 cost `≤23`, at most eleven large blocks, block sizes at most five, and peeled-core conditions are far more restrictive than the class of all reduced 12-point linear spaces. A targeted proof or enumeration of split colorings under those constraints may be feasible where the unrestricted census is not.
 
 This observation is informed by the public Hindman/EFL literature; no external proof or certificate is being copied into the formal artifact chain.
+
+## Independent audit of support-12 refinement
+
+`exists_r0_highPair_vertex_of_largeSupport_card12` has been independently compiled from sha256
+`cca73578a001c71871f584daaeba12ec6704c409935ac89e2341e4c9fca57722`; it is rc0 with axioms
+`propext`, `Classical.choice`, and `Quot.sound`.
+
+The theorem is mathematically sound: a twelve-point large support in the thirteen-point universe
+has exactly one outside vertex `v`; since no large block contains `v`, the exact partner identity
+forces `pairDeg L v = 12`. Hence support-12 instances are automatically in the r0/one-point lane.
+The docstring's word "unique" is justified by cardinality of the complement, although the formal
+theorem returns only the existential package and does not separately state a uniqueness proposition.
+
+This sharpens the case split:
+
+- support exactly 12: Hindman/split-coloring or one-point-extension lane;
+- support 13: no r0 vertex can occur, so any high-pair witness is necessarily in the r1/r2 local lanes.
+
+Unrestricted enumeration experiment context: generating all linear large-block systems on twelve
+vertices with sizes 3–5 and cost at most 23, without criticality/colorability pruning, already has
+exact-isomorphism layer sizes 3, 12, 56, 223, 1034, 4823, 22745, 88232, 156964 through depths 1–9.
+This is far smaller than the unrestricted 12-point linear-space census, but still large enough that
+split-coloring certification needs cost/support/peeled-aware pruning or reuse rather than naive
+per-row witnesses.

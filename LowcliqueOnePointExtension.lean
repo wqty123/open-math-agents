@@ -14,6 +14,7 @@ namespace LowcliqueOnePointExtension
 open Finset
 open scoped Classical
 open LowcliqueHighPairLocalCases
+open LowcliqueColorableMasterSplit
 
 /-- Union of all large blocks. -/
 def largeSupport (L : Finset (Finset (Fin 13))) : Finset (Fin 13) :=
@@ -133,6 +134,58 @@ theorem exists_coloring_onePointExtension
       exact hmissing y hyv a ha hva hza
     · rw [if_neg hva, if_neg hvb]
       exact hproper0 a ha b hb hva hvb hne hmeet
+
+
+/-- If the large support has exactly twelve points in the thirteen-point universe, its unique
+outside point is an `r=0,p=12` high-pair vertex.  Thus every support-12 exact-H4 instance is
+in the one-point-extension lane; the `r=1/2` local cases can occur only in support-13 instances. -/
+theorem exists_r0_highPair_vertex_of_largeSupport_card12
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hlin : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcov : ∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e)
+    (hsupport12 : (largeSupport L).card = 12) :
+    ∃ v : Fin 13, v ∉ largeSupport L ∧ largeRep L v = 0 ∧ pairDeg L v = 12 := by
+  classical
+  have hcomp_card : ((Finset.univ \ largeSupport L) : Finset (Fin 13)).card = 1 := by
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _)]
+    simp [hsupport12]
+  obtain ⟨v, hvcomp⟩ := Finset.card_eq_one.mp hcomp_card
+  have hvcompmem : v ∈ (Finset.univ \ largeSupport L : Finset (Fin 13)) := by
+    rw [hvcomp]; simp
+  have hvnot : v ∉ largeSupport L := (Finset.mem_sdiff.mp hvcompmem).2
+  refine ⟨v, hvnot, ?_, ?_⟩
+  · rw [largeRep, Finset.card_eq_zero]
+    ext B
+    simp [largeIncident]
+    intro hBlin hBlarge hvB
+    have hBlarge' : B ∈ L.filter fun b => 3 ≤ b.card := Finset.mem_filter.mpr ⟨hBlin, hBlarge⟩
+    have hvsupp : v ∈ largeSupport L := by
+      rw [largeSupport, Finset.mem_biUnion]
+      exact ⟨B, hBlarge', hvB⟩
+    exact hvnot hvsupp
+  · have hid0 := pairDegree_add_large_excess_eq_twelve L hsize hlin hcov v
+    have hid : pairDeg L v + largeExcess L v = 12 := by
+      simpa [pairDeg, largeExcess, largeIncident] using hid0
+    have hrep0 : largeRep L v = 0 := by
+      rw [largeRep, Finset.card_eq_zero]
+      ext B
+      simp [largeIncident]
+      intro hBlin hBlarge hvB
+      have hBlarge' : B ∈ L.filter fun b => 3 ≤ b.card := Finset.mem_filter.mpr ⟨hBlin, hBlarge⟩
+      have hvsupp : v ∈ largeSupport L := by
+        rw [largeSupport, Finset.mem_biUnion]
+        exact ⟨B, hBlarge', hvB⟩
+      exact hvnot hvsupp
+    have hincEmpty : largeIncident L v = ∅ := by
+      rw [← Finset.card_eq_zero]
+      exact hrep0
+    have hex0 : largeExcess L v = 0 := by
+      rw [largeExcess, hincEmpty]
+      simp
+    omega
+
+#print axioms exists_r0_highPair_vertex_of_largeSupport_card12
 
 #print axioms exists_coloring_onePointExtension
 
