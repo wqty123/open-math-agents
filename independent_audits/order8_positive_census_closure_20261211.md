@@ -1,0 +1,73 @@
+# Order-8 positive census closure audit (2026-12-11)
+
+## Status
+
+The order-8 lowclique positive-census chain is closed in this session up to the following theorem:
+
+```lean
+Order8PositiveComplementScanCompositionInterface.
+  no_embedded_geometry_order8_of_vertexCritical_complementScan_positive_lower
+```
+
+It proves `False` from only the natural geometric/critical-core inputs:
+
+- an injective embedding `embed : Fin 8 → Fin m`;
+- linear intersections for the eight embedded core blocks;
+- `(coreIntersectionGraph A embed).CliqueFree 6`;
+- `IsVertexCritical (coreIntersectionGraph A embed) 5`;
+- ambient block size lower bound `3 ≤ card`;
+- global true pair-cost budget `≤ 23`;
+- exact ambient support cardinality 12 or 13.
+
+No scalar exceptional-shape chain, no manual scan mask, and no separate complement-degree input remain.
+
+## Independently compiled components
+
+All final modules below compiled locally with `lake env lean` and printed only the official axioms
+`[propext, Classical.choice, Quot.sound]` unless noted otherwise:
+
+- `Order8PositiveComplementScanCompositionInterface.lean`
+- `Order8GraphMaskRepresentation.lean`
+- `Order8PositiveComplementScanInterface.lean`
+- `Order8ComplementScanReflection.lean`
+- `Order8ComplementScanComposition.lean`
+- `Order8ComplementScanLightHeavyBridge.lean`
+- `Order8PositiveCriticalCoreInstantiation.lean`
+
+The scan kernel certificates are pure kernel certificates: all 74 `Order8ComplementScanShard*.lean`
+files and `Order8ComplementScanPrefix.lean` independently compiled with rc0 in this session; shard/prefix
+certificate theorems print only `[propext]`.
+
+## Semantic closure steps audited
+
+1. The monolithic scan tree was too large for direct kernel validation, but external audit validated
+   the exact tree shape and outcomes. R1 then supplied exact-fuel sharded certificates.
+2. External dispatcher audit checked all 74 shard `(fuel,decided,present)` states against the shard
+   theorem statements and prefix state table. There were no mismatches.
+3. Exact remaining fuel was verified as `29 - popcount(decided)` for every shard.
+4. `Order8ComplementScanComposition.lean` recursively expands the enhanced prefix and dispatches to
+   the 74 exact-fuel shard kernel theorems. It compiled independently rc0.
+5. Light/heavy validator equivalence compiled rc0 after forcing recompilation of the exact-fuel
+   `Order8ComplementScanLightCommon` (an earlier stale `.olean` initially caused a false mismatch).
+6. Semantic reflection of invalid/independent/cover/canonical leaves is closed in
+   `Order8ComplementScanReflection.lean`.
+7. The invalid-leaf bridge is fully formalized: incident scan positions inject into graph neighbors,
+   hence `degreeMask emask v ≤ graphOfMask.degree v`; pointwise adjacency equivalence transfers the
+   ordinary complement degree cap to the scan-side cap.
+8. `Order8GraphMaskRepresentation.lean` proves that every `SimpleGraph (Fin 8)` has a canonical
+   28-bit edge-mask representation satisfying
+   `(graphOfMask (maskOfGraph G)).Adj u v ↔ G.Adj u v` for all `u v`.
+9. Therefore the final positive theorem no longer takes `full` or `hmask` as inputs.
+10. Vertex-criticality supplies both non-5-colorability and complement degree at most 2 through the
+    already compiled critical-graph bridge.
+
+## Caveats
+
+- This is not yet the final upstream Erdos19 integration theorem: a caller still must construct the
+  order-8 critical core, prove its `CliqueFree 6` and 5-vertex-critical facts, and provide the ambient
+  geometric linear/budget/support hypotheses.
+- The handoff copy is a source artifact collection, not a Lake package; consume it by copying the
+  files into the formal-conjectures source root or reproducing the import environment.
+- The highclique proofcert lane was structurally audited separately; no semantic flaw was found in
+  its census alias patch or finite tagged-union terminal packaging, but this session did not rebuild
+  its full 1211-file import closure.

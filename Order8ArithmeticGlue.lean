@@ -161,6 +161,28 @@ theorem permitsCombinedArithmetic_of_profile
     simp [permitsCombinedArithmetic]
     omega
 
+
+/-- The combined filter follows directly when the four possible size-excess cases are already
+known.  Here `a` and `b` are the numbers of size-4 and size-5 geometric blocks; the lower
+bound `12 ≤ x` is the exact-cover edge/incidence bound. -/
+theorem permitsCombinedArithmetic_of_size_profile
+    (q x a b : Nat)
+    (hcases :
+      (a = 0 ∧ b = 0) ∨ (a = 1 ∧ b = 0) ∨
+        (a = 2 ∧ b = 0) ∨ (a = 0 ∧ b = 1))
+    (hxlo : 12 ≤ x)
+    (hxhi : x ≤ 24 + a + 2 * b)
+    (hsupport : 12 ≤ q + 24 + a + 2 * b - x) :
+    permitsCombinedArithmetic q x = true := by
+  rcases hcases with ⟨ha,hb⟩|⟨ha,hb⟩|⟨ha,hb⟩|⟨ha,hb⟩
+  all_goals
+    subst a
+    subst b
+    simp [permitsCombinedArithmetic]
+    omega
+
+#print axioms permitsCombinedArithmetic_of_size_profile
+
 #print axioms permitsCombinedArithmetic_of_profile
 
 end E19Order8ArithmeticGlue
