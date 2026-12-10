@@ -769,3 +769,25 @@ Important implications:
   isomorph-pruning/no-omission certificate, not merely a bitpacked replay of this generator.
 - Splitting by the twenty possible size multisets under `m=6..11,cost≤23` may help expose structure, but the
   census size itself is evidence against treating row enumeration as a small finite check.
+
+## Reflective row-completeness interfaces
+
+`ReflectiveRowEndpointInterfaces.lean` now isolates the reduced certificate data after deterministic color
+regeneration:
+
+- exact-five: canonical row + explicit vertex permutation + rotation; large and pair colors are recomputed
+  and then validated by `exactFivePackedKernelCertificateOK`;
+- support-twelve split: canonical target row plus the permutation/rotation coded in `w`; split colors are
+  recomputed and validated by `splitPackedPermRowCertificateOK`.
+
+Both reductions back to the packed row-completeness propositions compile rc0 with only the standard three
+axioms.  They are semantic interfaces, not kernel-production implementations.
+
+Regression on independent sample100:
+
+- exact-five integrated reflective checker at rotation zero: **100/100 true**;
+- support-twelve integrated reflective checker using the existing sample permutations: **90/100 true**, with
+  the ten false rows consistent with rows requiring a different/best rotation under the deterministic solver.
+
+These tests validate the interface semantics.  They do not establish canonical row no-omission or production
+kernel cost.
