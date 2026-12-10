@@ -1060,3 +1060,13 @@ All318,416 labeled colorable4 pair graphs in the witness file are distinct as la
 deduplication is impossible.  Isomorphism-class sharing may still compress data, and if coloring transport is proved
 propositionally through the row isomorphism rather than recomputed rowwise, it could also reduce kernel cost.  This
 needs a canonical pair-graph census and does not solve row completeness by itself.
+
+## Colorable4 residual exclusion and restricted high-nine exact-five interface
+
+Two semantic audit results substantially simplify the highpair r2 lane.
+
+First, colorable4 rows cannot occur in the residual H4 endpoint when their completed pair graph has maximum degree at most eight.  `IsH4PeeledCore` contains `¬ H4PackagedColoringExists L S`; but a large-block four-coloring plus `corePairDeg(v)≤8` gives `4+corePairDeg(v)+1≤13`, exactly the packaged witness.  Since `S⊆L`, an ambient/full pair-degree cap of eight implies the core cap.  Thus the318,416-row colorable4 finite scan is an overapproximation of rows already excluded from the residual endpoint.  The compiled arithmetic exclusion theorem is `HighPairColorable4ArithmeticExclusion.not_isH4PeeledCore_of_largeColorable4_pairDeg_le_eight`, with standard axioms only.
+
+Second, a full35,214-row exact-five experiment found a stronger pair-coloring pattern than the mixed thirteen-color list-edge problem: every row has a proper pair-edge coloring using only actual colors `4,...,12`, where color4 is forbidden at vertices belonging to color4 large blocks and colors5–12 are unrestricted.  The scan used backtracking/MRV and succeeded for35,214/35,214 rows; random output witnesses were independently range/avoidance/properness validated.  If structurally proven, this eliminates the exact-five finite pair-coloring certificates.  Even if not, certificates only need one restricted low color rather than all five low colors.
+
+The exact reduction interface is compiled in `HighPairRestrictedHigh9Reduction.exists_coloring_of_large5_restrictedHigh9`, again with standard axioms only.  `SimpleGraphVizing.lean` is a standalone extraction of the previously verified simple-graph Vizing proof and compiles in about5 seconds; `HighPairVizingEdge9.lean` instantiates it for maxdeg8 pair graphs.  These Vizing artifacts are now backup/direct-region infrastructure rather than the residual colorable4 mainline.
