@@ -824,3 +824,29 @@ Consequences and obstacles:
 
 This does not yet yield a theorem, but it gives a concrete target: prove a nine-high-color or thirteen-color
 list-edge-coloring lemma for complements of mostly-triple linear hypergraphs with the above degree sequences.
+
+## Static span-descending split solver audit
+
+R1's static scanner is semantically aligned with the Lean split domain.  For bit positions `0..11`
+(positive positions `1..12`) it uses exactly `{0..mn} ∪ {mx+1..11}`, matching pointwise splitness.
+Residual rotation and completion pair order also match the packedpermutation/converter semantics.
+Variable order is stable span-descending; there is no MRV, backtracking, or forward checking.  The only
+constraint propagation is the trivial exclusion of colors already used at neighboring assigned lines.
+
+Independent Python replication of mode0 (`highmin`, then `lowmax`) on split sample100:
+
+- at least one successful rotation: **99/100**;
+- every successful assignment independently passed splitness and properness validation: **99/99**;
+- first successful rotation distribution: rot0 77, rot1 7, rot2 4, rot3 3, rot4 3, rot5 1, rot6 2,
+  rot8 1, rot9 1.
+
+This confirms that the scanner is not merely a malformed heuristic.  However static mode0 is not universal
+(R1 reports 692 full-census failures), and the attached scanner only defines mode0.  The five-mode static
+portfolio still needs exact audit of its remaining color priorities.  Even if universal, it solves only color
+regeneration, not canonical row completeness.
+
+A structural observation from successful assignments: colors tend to be boundary-adjacent.  Lines reaching
+the right endpoint often use a low-index high-side color determined by their minimum endpoint, while inner
+lines often use the low-side color just beyond their maximum endpoint.  This is the correct direction for a
+proof, but a naive universal boundary rule is already invalid because intersecting large blocks and missing
+pair lines create conflicts.
