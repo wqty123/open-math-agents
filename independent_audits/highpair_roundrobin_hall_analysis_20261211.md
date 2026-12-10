@@ -871,3 +871,24 @@ itself.  Given kernel cost, storing rotation may still be worthwhile, but the ce
 content is approaching canonical row alone.
 
 This still does not address canonical row completeness.
+
+### Correction and cyclic baseline observation
+
+The first independent portfolio replication incorrectly used arithmetic `sum` instead of bitwise union to
+compute the missing support vertex.  Corrected sample100 statistics are stronger: success still **100/100**,
+valid **100/100**, rotation histogram rot0 **90**, rot1 **9**, rot2 **1**; mode histogram mode0 **84**,
+mode1 **4**, mode2 **6**, mode3 **3**, mode4 **3**.  This correction does not affect R1's C++ census.
+
+A key structural baseline: on the pair-only complete graph `K12`, all static modes reproduce the cyclic
+round-robin edge coloring
+
+\[
+  c(i,j) \equiv i+j+1 \pmod {12}
+\]
+
+for zero-based vertices.  Thus the static solver is not an arbitrary heuristic; on the pure pair backbone it
+recovers the canonical cyclic coloring.  For completion instances, large blocks perturb that backbone.  A
+triple of consecutive positive positions `{x,x+1,x+2}` is exactly closed under the reflection associated
+with the cyclic color of its endpoints, so cyclic-safe large blocks and arithmetic-progression structure are
+natural proof targets.  Sample assignments are not uniformly cyclic after perturbation, so this is not yet a
+theorem, but it gives a precise explanation for why span/boundary ordering is effective.
