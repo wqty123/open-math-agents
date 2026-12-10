@@ -125,3 +125,20 @@ The file compiles rc0 with axioms `propext` and `Quot.sound`, sha256
 `2f18c3c29cad52bd7c3f96c7055fa391bbb0e6ab77a596fe0bcc91c921ff6b61`. This is only the pair-edge
 backbone; it does not yet assign colors to large blocks or prove the required recoloring/transversal
 step.
+
+## Exact cyclic-safety glue
+
+`LowcliqueCyclicRoundRobinGlue.lean` now formalizes the precise fixed-backbone reduction.  A large
+block `B` is safe for cyclic color `c` when every `x∈B` has its cyclic partner `c-x` either equal
+to `x` or inside `B`.  The file proves that if:
+
+- residual pair blocks are colored by the cyclic rule,
+- every large block receives a safe cyclic color,
+- intersecting large blocks receive distinct colors, and
+- no residual pair has both endpoints inside a large block,
+
+then the union of large and pair blocks is properly colored.  This is exact glue only; it does not
+show that safe colors exist.  In particular the correction stands: fixed cyclic backbone plus this
+glue does not by itself solve large-block assignment or recoloring.
+
+The artifact compiles rc0 with axioms `propext`, `Classical.choice`, and `Quot.sound`.
