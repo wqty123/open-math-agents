@@ -1,0 +1,5 @@
+G edges 23 cliques 79 bysize {2: 23, 3: 31, 4: 20, 5: 5}
+all3 covers_all_positions 0 qdist {} supportdist {}
+one4 covers_all_positions 0 qdist {} supportdist {}
+two4 covers_all_positions 30 qdist {9: 30} supportdist {11: 30}
+one5 covers_all_positions 30 qdist {10: 30} supportdist {10: 30}
