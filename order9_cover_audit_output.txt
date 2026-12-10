@@ -1,0 +1,8 @@
+graph H??_g[w exactcritH True Gedges 27
+ cliques 86 bysize {2: 27, 3: 35, 4: 20, 5: 4}
+  all3 covers 0 qdist {} supportdist {}
+  one4 covers 6 qdist {10: 6} supportdist {11: 6}
+graph H@GO_[M exactcritH True Gedges 26
+ cliques 82 bysize {2: 26, 3: 33, 4: 19, 5: 4}
+  all3 covers 0 qdist {} supportdist {}
+  one4 covers 4 qdist {9: 4} supportdist {12: 4}
