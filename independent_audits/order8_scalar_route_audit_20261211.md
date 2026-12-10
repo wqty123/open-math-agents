@@ -198,3 +198,5 @@ R1's `Order8ScalarLowerSizeAdapter.lean` and `Order8ScalarCriticalOutcomeLowerAd
 - `Order8CriticalGraphBridge.lean` now includes `five_le_degree_of_isVertexCritical_five`, rc0 and axioms `[propext, Classical.choice, Quot.sound]`.
 - This is the standard unused-color reinsertion proof: a degree-at-most-four vertex could be added back to a five-coloring of its deletion, contradicting non-five-colorability.
 - The theorem closes the upstream bridge from 5-vertex-criticality to complement maximum degree at most two for the census scan.
+- `Order8CostSlackExtraBlocks.lean` closes the extra-large-block half of the cost-slack argument, rc0/axioms-three: core incidence cost at least 22 plus global true-pair-cost at most 23 leaves no slack for any ambient block outside the embedded core eight, since such a block costs at least 2. Consequently `m=8` exactly.
+- `Order8PositiveScanArithmetic.lean` now also includes candidate edge nonemptiness, vector/cost monotonicity for viability reflection, and a lower-size-only positive-leaf contradiction.
