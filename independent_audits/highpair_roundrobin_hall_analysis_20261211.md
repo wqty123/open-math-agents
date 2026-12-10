@@ -487,3 +487,15 @@ Family-level integration: `exists_subtype_coloring_of_kernelPayload_of_family_eq
 endpoint's subtype proper-coloring conclusion whenever the target family is propositionally equal to
 `exactFiveFamily 13 blocks`.  Thus exact-five r2 row integration is reduced to kernel-checking the
 combined Boolean certificate plus proving this family equality/row completeness.
+
+## Independent regeneration/validation of highclique 9319 split row certificates
+
+The emitter was rerun locally from `/tmp/hcproof`; it reproduced exactly sha256
+`bccdf05427f6edeee203a65928046367e5e9ecdbefe1df247509b67acbc59328` with 9319 rows.  Independent
+validation of every row checked: order shape, exact support mask, exact ordered relabeling, certificate
+block shape/linearity/nodup, deterministic completion length, palette, pointwise splitness, and
+properness.  Result: **9319/9319 valid, 0 bad**.  Rotation distribution: 0:7458, 1:1465, 2:231,
+3:75, 4:70, 5:12, 6:3, 7:5.
+
+This is strong validated certificate data.  It still requires semantic rowIdentity transport and a
+completeness connection from the highclique terminal enumeration to the exact-H4 support12 lane.
