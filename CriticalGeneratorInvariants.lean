@@ -9,7 +9,6 @@ block-intersection graph is `K6`-free, at most five blocks can pass through any 
 
 namespace CriticalGeneratorInvariants
 
-open scoped Classical
 open Order8LowcliqueOMAAdapter
 
 /-- In a `K6`-free block-intersection graph, replication at every ambient point is at most five:
@@ -53,5 +52,118 @@ theorem replication_card_le_five_of_cliqueFree6
   exact hfree U ⟨hclique, hUcard⟩
 
 #print axioms replication_card_le_five_of_cliqueFree6
+
+end CriticalGeneratorInvariants
+
+namespace CriticalGeneratorInvariants
+
+open Order8LowcliqueOMAAdapter
+
+
+/-- Number of other blocks in `C` intersecting `b`.  This is the arithmetic degree measure used
+by forward-generation degree-potential pruning. -/
+def blockIntersectionDegree {n : Nat} (C : Finset (Finset (Fin n))) (b : Finset (Fin n)) : Nat :=
+  ((C.erase b).filter fun a => (a ∩ b).Nonempty).card
+
+open scoped Classical in
+theorem degree_finsetBlockIntersectionGraph_eq_blockIntersectionDegree
+    {n : Nat} (C : Finset (Finset (Fin n))) {b : Finset (Fin n)} (hb : b ∈ C)
+    [Fintype ((finsetBlockIntersectionGraph C).neighborSet ⟨b, hb⟩)] :
+    (finsetBlockIntersectionGraph C).degree ⟨b, hb⟩ = blockIntersectionDegree C b := by
+  classical
+  let x : C := ⟨b, hb⟩
+  let G := finsetBlockIntersectionGraph C
+  have hmap : (G.neighborFinset x).map (Function.Embedding.subtype _) =
+      (C.erase b).filter fun a => (a ∩ b).Nonempty := by
+    ext a
+    constructor
+    · intro ha
+      obtain ⟨y, hy, hyval⟩ := Finset.mem_map.mp ha
+      have hadj : G.Adj x y := by simpa [G] using hy
+      have hya : y.1 = a := hyval
+      subst a
+      rw [Finset.mem_filter, Finset.mem_erase]
+      have hne : y.1 ≠ b := by
+        intro hyb
+        apply hadj.1
+        apply Subtype.ext
+        exact hyb.symm
+      have hinter : (y.1 ∩ b).Nonempty := by
+        simpa [x, Finset.inter_comm] using hadj.2
+      exact ⟨⟨hne, y.2⟩, hinter⟩
+    · intro ha
+      rw [Finset.mem_filter, Finset.mem_erase] at ha
+      obtain ⟨⟨hane, haC⟩, hinter⟩ := ha
+      let y : C := ⟨a, haC⟩
+      refine Finset.mem_map.mpr ⟨y, ?_, rfl⟩
+      rw [SimpleGraph.mem_neighborFinset]
+      change x ≠ y ∧ (x.1 ∩ y.1).Nonempty
+      constructor
+      · intro hxy
+        exact hane (congrArg Subtype.val hxy).symm
+      · simpa [Finset.inter_comm] using hinter
+  rw [← SimpleGraph.card_neighborFinset_eq_degree]
+  calc (G.neighborFinset x).card
+      = ((G.neighborFinset x).map (Function.Embedding.subtype _)).card := by
+          rw [Finset.card_map]
+    _ = blockIntersectionDegree C b := by rw [hmap]; rfl
+
+#print axioms degree_finsetBlockIntersectionGraph_eq_blockIntersectionDegree
+
+end CriticalGeneratorInvariants
+
+namespace CriticalGeneratorInvariants
+
+open Order8LowcliqueOMAAdapter
+
+/-- Prefix degree-potential inequality: every final intersecting block either lies in the prefix
+(and is counted by the prefix degree) or is one of the remaining blocks. -/
+theorem blockIntersectionDegree_le_prefix_add_remaining
+    {n : Nat} {P C : Finset (Finset (Fin n))} {b : Finset (Fin n)}
+    (hsub : P ⊆ C) :
+    blockIntersectionDegree C b ≤ blockIntersectionDegree P b + (C.card - P.card) := by
+  classical
+  let DC := (C.erase b).filter fun a => (a ∩ b).Nonempty
+  let DP := (P.erase b).filter fun a => (a ∩ b).Nonempty
+  have hu : DC ⊆ DP ∪ (C \ P) := by
+    intro a ha
+    have haC' : a ∈ (C.erase b).filter (fun a => (a ∩ b).Nonempty) := ha
+    rw [Finset.mem_filter, Finset.mem_erase] at haC'
+    obtain ⟨⟨hane, haC⟩, hinter⟩ := haC'
+    rw [Finset.mem_union]
+    by_cases haP : a ∈ P
+    · left
+      rw [Finset.mem_filter, Finset.mem_erase]
+      exact ⟨⟨hane, haP⟩, hinter⟩
+    · right
+      rw [Finset.mem_sdiff]
+      exact ⟨haC, haP⟩
+  have hcard := Finset.card_le_card hu
+  have hunion := Finset.card_union_le DP (C \ P)
+  have hsdiff : (C \ P).card = C.card - P.card := Finset.card_sdiff_of_subset hsub
+  calc blockIntersectionDegree C b = DC.card := rfl
+    _ ≤ (DP ∪ (C \ P)).card := hcard
+    _ ≤ DP.card + (C \ P).card := hunion
+    _ = blockIntersectionDegree P b + (C.card - P.card) := by
+        simp [DP, hsdiff, blockIntersectionDegree]
+
+/-- Soundness of the forward generator's degree-potential prune.  If a final critical core `C`
+extends a prefix `P`, then every prefix block must satisfy
+`5 ≤ currentPrefixDegree + numberOfRemainingBlocks`; otherwise it cannot attain the critical
+minimum degree five. -/
+theorem five_le_prefix_degree_add_remaining_of_critical
+    {n : Nat} {P C : Finset (Finset (Fin n))} {b : Finset (Fin n)}
+    (hsub : P ⊆ C) (hb : b ∈ P)
+    (hcrit : E19CriticalSubgraph.IsVertexCritical (finsetBlockIntersectionGraph C) 5) :
+    5 ≤ blockIntersectionDegree P b + (C.card - P.card) := by
+  classical
+  have hbC : b ∈ C := hsub hb
+  have hdegcrit :=
+    E19CriticalSubgraph.degree_ge_of_isVertexCritical hcrit ⟨b, hbC⟩
+  rw [degree_finsetBlockIntersectionGraph_eq_blockIntersectionDegree C hbC] at hdegcrit
+  exact hdegcrit.trans (blockIntersectionDegree_le_prefix_add_remaining (b := b) hsub)
+
+#print axioms blockIntersectionDegree_le_prefix_add_remaining
+#print axioms five_le_prefix_degree_add_remaining_of_critical
 
 end CriticalGeneratorInvariants
