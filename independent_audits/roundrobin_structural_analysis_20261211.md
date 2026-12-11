@@ -1694,3 +1694,47 @@ evidence rather than a certificate package.
 
 Package `independent_audits/residual11_hier_scan_independent_20261211.tar.xz`, sha256
 `f5bd24af7672c6eefde1300153ad94e3a65229c7587c3cd77803776fc4f70e6e`.
+
+## Sharp one-new-triple extension algebra
+
+For the dominant generalized-residual0 pattern, after a two-triple seed every reverse addition of a triple
+introduces exactly one new vertex `v` and two old vertices `a,b`.  Because both old vertices are already
+active, each belongs to at least one earlier block.  For fixed weights `A=w_a`, `B=w_b`, the possible
+anchor types collapse to a small finite family:
+
+1. center loop/AP: `v` is the midpoint,
+   `w_v=(A+B)/2`, block color `A+B=2w_v`;
+2. endpoint loop at `a`:
+   `w_v=2A-B`, block color `2A`;
+3. endpoint loop at `b`:
+   `w_v=2B-A`, block color `2B`;
+4. endpoint cross at `a` with a backward shield `s` co-covered with `a`:
+   `w_v=A+w_s-B`, block color `A+w_s`;
+5. endpoint cross at `b` with a backward shield `t` co-covered with `b`:
+   `w_v=B+w_t-A`, block color `B+w_t`.
+
+A cross whose apex is `v` cannot be backward-temporal, because no earlier block contains the new vertex.
+Thus these are genuinely all local possibilities.  A one-new extension step succeeds iff at least one of
+these finitely many candidates has (i) its induced `w_v` outside the currently used weights and (ii) its
+induced color outside the colors of already-present blocks intersecting the new triple.
+
+This gives a precise finite obstruction calculus.  Failure means that every candidate is killed either by
+a used-weight equality or by a forbidden-color equality.  Since both sides are linear forms over `Z13`,
+all obstruction equations are simple additive identities among old vertex weights.  The remaining theorem
+is to prove that, for a linear exact-five leaf-addition chain and a proper anchored coloring of the
+present prefix, these additive equalities cannot simultaneously eliminate all candidates.  Existing
+properness/injectivity constraints must be essential here: arbitrary finite configurations can certainly
+be obstructed.
+
+### Seed specialization observed in residual0 certificates
+
+In 200 independently audited residual0 temporal witnesses, the first seed triple was always pure loop/AP
+(it has no earlier shield infrastructure).  The second seed triple was either loop/AP or a rigid chain
+cross whose apex is the shared seed vertex and whose shield is a nonshared vertex of the first triple.
+When both seed triples are loop/AP, the shared vertex cannot be the apex in both, since both colors would
+be `2w_shared`; observed role distributions were endpoint/endpoint 72, apex/endpoint35, endpoint/apex33,
+apex/apex0.  Later one-new triple orientations in that sample were endpointCross808, endpointLoop330,
+centerAPloop205.
+
+These observations reduce the structural problem to a very concrete induction: construct the finite
+two-triple seed chain, then extend one vertex at a time using the five-family candidate algebra above.
