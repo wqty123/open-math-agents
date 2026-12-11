@@ -1594,3 +1594,26 @@ Files in `independent_audits/aligned_terminal_certificates_20261211.tar.xz` sha2
 Thus the terminal certificates are now directly compatible with the aligned parent-prefix
 construction backbone.  This is still a finite certificate layer, not a structural proof, but it
 removes the row-order/isomorphism transport gap for depth11/support13.
+
+## Anchored weight certificates for all residual≤8 leaf-core types
+
+Using an independently written CP-SAT model for the anchored loop/cross semantics, all
+**122/122** canonical residual types of size at most8 have explicit anchored weight certificates.
+Every certificate independently audits clean for injective weights, homogeneous loop/cross equations,
+shield coverage, canonical endpoint-sum colors, and properness on intersecting residual blocks.
+
+```
+types by residual size: m4=1, m5=1, m6=2, m7=13, m8=105
+status: 122/122 OPTIMAL
+cross-count distribution: 0:1, 3:6, 4:10, 5:30, 6:44, 7:18, 8:13
+audit errors: 0
+runtime: 5.3 seconds total
+```
+
+The unique residual4/Pasch type42 has a pure loop/AP (`0-cross`) solution, supporting the dual-K4
+structural observation.  Package:
+`independent_audits/residual_le8_anchor_weight_certs_20261211.tar.xz`, sha256
+`9804ec03235358b33bca0356144d809c7b7c34c290443cf9829d49827e5a43c3`.
+
+This is finite type-level evidence, not yet a leaf-extension proof.  It is precisely the finite-core
+input needed by the proposed “residual nullity2 + reverse peel fills weight holes” induction route.
