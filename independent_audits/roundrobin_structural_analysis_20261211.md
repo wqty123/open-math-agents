@@ -174,3 +174,46 @@ This is currently the best precise mathematical formulation of the remaining exi
 The proper-coloring step remains nontrivial, but the successful lists have size only 1–3 and color
 reuse on disjoint blocks is essential.
 
+
+## Exact-five critical-core split
+
+The exact-five chromatic hypothesis is essential.  In the reduced all-geometric scan, cyclic
+round-robin is not universally necessary: rare non-exact rows fail even large finite template
+libraries.  Thus a structural proof must use the exact-five/critical core, not merely linearity and
+support.
+
+For depth11/support13 pure-triple rows, the block-intersection graph is always exactly
+5-chromatic.  In a 200-row sample, 122 contained a `K5` block-intersection clique and 78 had clique
+number 4 with a larger 5-critical core.  In another 100-row sample, minimum 5-chromatic core sizes
+were:
+
+```text
+size5: 61
+size7: 11
+size8:  8
+size9:  13
+size10:  6
+size11:  1
+```
+
+The size5 cores have only two observed replication types, and both appear structurally rigid:
+
+1. star type `(5,1^10)`: all five triples share one vertex;
+2. nonstar type `(3,3,2,2,2,2,1)`: all sampled examples canonically reduce to the unique pattern
+
+```text
+{0,1,2}, {0,3,4}, {0,5,6}, {1,3,5}, {1,4,6}.
+```
+
+This gives a promising case split:
+
+* prove anchorability for K5-containing rows by exploiting the rigid star/nonstar core and the
+  absence of K6;
+* classify the larger 5-critical cores in the K4-only branch; their orders are only 7–11.
+
+A caution: once a K5 core exists, exact five-chromaticity imposes little on the remaining blocks.
+Every additional block must miss at least one core block (otherwise K6), so it can reuse that core
+block's color in the abstract intersection-graph coloring.  Therefore the anchor proof cannot rely
+on additional chromatic constraints outside the core; it must use the core as an algebraic hub and
+treat attachments flexibly.
+
