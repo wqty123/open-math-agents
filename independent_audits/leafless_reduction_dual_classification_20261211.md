@@ -543,9 +543,19 @@ contain a 7-clique, consistent with order-seven/Fano-type obstructions.  In supp
 q6 classes have maximum clique only five; the rest of the high-q rows are clique-six forced.
 
 For no-omission certification, raw legal-extension closure is too large: in K10/support13,
-2,006,722 legal extensions from the reverse catalog have only 429,271 children already in the
+2,006,722 legal extensions from the nonterminal reverse catalog have only 429,271 children already in the
 catalog.  A deterministic canonical deletion parent reduces this to 163,021 parent obligations,
 and simple degree viability leaves only 4,777 viable missing children.  For support12 the same
 filters leave 1,795.  These residual rows are concentrated near the terminal levels (mostly
 k7/k8; k9 has zero viable missing rows).  This is strong evidence for a compact certificate
 combining canonical-parent obligations with exact-cover/forced-move arithmetic dead-end proofs.
+
+
+Correction and closure update: the reverse catalog totals quoted earlier counted only nonterminal
+states.  Including terminal states, K10 reverse catalogs contain 30,306 support13 states and
+36,895 support12 states.  A least fixed-point experiment then showed that parent obligations can
+be closed by simply retaining viable missing children instead of proving them dead.  Under the
+canonical-last parent rule, the support13 catalog closes with 36,171 states and the support12
+catalog with 39,680 states.  This is only a proof of concept because the parent rule still uses
+nauty's canonical ordering; the corresponding invariant-max/tie-expansion experiment is the
+kernel-relevant version.
