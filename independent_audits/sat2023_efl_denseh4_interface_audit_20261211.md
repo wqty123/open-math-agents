@@ -76,6 +76,26 @@ The encoding’s SMS symmetry group is row/column permutation of the incidence m
 Consequently any independent certificate audit must justify transport across hypergraph
 isomorphism and vertex relabeling, not merely check one canonical representative.
 
+## Encoding-level observations
+
+The v1/paper-era `encodings/efl.py` encoding matches the linear-space semantics closely:
+
+- intersection variables are equivalent to the existence of a shared vertex;
+- clauses forbid two hyperedges sharing two vertices, enforcing linearity;
+- common-hyperedge variables plus one clause per vertex pair enforce coverage;
+- hyperedge size at least 2 is enforced.  Duplicate hyperedges need no separate ban:
+  two duplicates of size at least 2 would violate linearity;
+- the encoding also requires every vertex to lie in at least two hyperedges.  This is
+  redundant in the dense range: if a vertex occurred in only one hyperedge, coverage would
+  force that hyperedge to be universal, after which no other hyperedge of size at least 2
+  could coexist linearly.  Hence such a linear space has only one hyperedge, contradicting
+  `m≥55`.
+
+The `--selectCriticalSubgraph 13` encoding for `n=13` requires at least 13 selected
+hyperedges, forces every large hyperedge to be selected, and requires every selected
+hyperedge to have at least 12 selected intersection neighbors.  This is exactly the
+(nonempty) `12`-reduced restriction.
+
 ## Certificate/DRAT caveats
 
 The paper explicitly states the following limitations:
