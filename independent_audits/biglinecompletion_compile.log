@@ -1,0 +1,17 @@
+'SAT2023EFLInterface.linearSpace13_biglineCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.biglineCompletion_bigLinesOf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.card_add_biglineCost_eq_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.denseBiglineInput_bigLinesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.edgeColorable13_of_completionColorable_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SAT2023EFLInterface.finiteDenseH4_of_biglineCompletionSAT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.big_uncovered_pair_inter_iff_exactly_one_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SAT2023EFLInterface.exists_classified_conflict_of_not_completionColorable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SAT2023EFLInterface.exists_encoding_conflict_of_not_completionColorable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
