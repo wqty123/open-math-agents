@@ -1414,3 +1414,63 @@ colors directly; the third uses non-canonical safe-list colors, demonstrating wh
 list-coloring layer is necessary.
 
 Builder/auditor: `independent_audits/build_exception_certificates.py`.
+
+## Degree-one leaf minor recurrence (matrix-tree route)
+
+The leaf step can now be stated as an exact algebraic recurrence.  Suppose the leaf triple is
+`{v,a,b}` and it is oriented with leaf `v` as apex, so its row is
+
+```
+R_leaf = e_a + e_b - 2e_v.
+```
+
+Let `A` be the full 11×13 wedge matrix and let `M` be the reduced 10-row matrix after deleting this
+leaf row.  Write `A[S]` for the square minor on a column set `S`, and write `R={r,s}` for the two
+deleted columns.
+
+### Nondeleted-leaf case
+
+If `v ∉ R`, column `v` is present in the minor and has only the single nonzero entry `-2` in the
+leaf row.  Laplace expansion therefore gives, up to a sign depending only on row/column ordering,
+
+```
+det A[V\R] = ± 2 det M[(V\{v})\R].
+```
+
+Consequently every minor with `v` nondeleted is nonzero exactly when the corresponding reduced
+10×10 minor is nonzero.  No forest argument is needed here; this is exact linear algebra.
+
+### Deleted-leaf case
+
+If `R={v,q}`, define two bordered reduced minors `B_a(q)` and `B_b(q)`: rows are the ten reduced
+wedge rows plus one boundary row `e_a` or `e_b`; columns are `V\{v,q}`.  Since the restricted leaf
+row is `e_a+e_b`, multilinearity/Laplace expansion gives, again up to a single global ordering sign,
+
+```
+det A[V\{v,q}] = ± (B_a(q) + B_b(q)).
+```
+
+For reference row0 orientation17951 this was audited numerically with the exact sign `+` in the
+chosen ordering: for every `q≠v`, `full = B_a(q)+B_b(q) mod13`.  Examples include `q=1`:
+`full=12=2+10`, and `q=7`: `full=6=12+7`.  Audit:
+`independent_audits/audit_leaf_minor_recurrence.py`.
+
+### Forest meaning
+
+By Cauchy–Binet, each wedge row is a sum of two directed edge-incidence rows.  The ordinary
+incidence terms are signed two-component forests in which the two deleted vertices lie in different
+components.  The bordered minors have the same interpretation except that the component not
+containing deleted root `q` is rooted/marked at the boundary vertex `u∈{a,b}`.  Thus the two terms
+`B_a(q)` and `B_b(q)` are exactly the two possible leaf-edge choices `v-a` and `v-b`.  This is the
+promised leaf-peeling recurrence: nondeleted minors reduce directly, while deleted-leaf minors
+reduce to a sum of two rooted-forest enumerators of the peeled hypergraph.
+
+Relevant literature found: Chaiken, “A Combinatorial Proof of the All Minors Matrix Tree Theorem”
+(SIAM 1982, DOI `10.1137/0603033`), which enumerates minors by signed forests/linkings, and the
+oriented-hypergraph all-minors matrix-tree literature (notably DOI `10.1007/s10801-018-0831-5` and
+`10.1016/j.laa.2021.10.023`).  These references support the signed-forest interpretation; the
+two displayed recurrences above are independently justified directly by Laplace expansion.
+
+This turns leaf-peeling into a genuine structural induction problem on signed rooted forest
+enumerators.  The remaining hard mathematical content is to control cancellation in
+`B_a(q)+B_b(q)` modulo13; exact-five density/linearity must enter there.
