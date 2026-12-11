@@ -1,0 +1,9 @@
+status x chromatic
+OPTIMAL Counter({5: 57, 6: 1})
+INFEASIBLE Counter({5: 4})
+hard candidates detail
+((1, 9, 12), 'INFEASIBLE', 5)
+((2, 6, 10), 'INFEASIBLE', 5)
+((3, 5, 11), 'INFEASIBLE', 5)
+((4, 5, 7), 'INFEASIBLE', 5)
+chrom5 feasible count 57 of 61

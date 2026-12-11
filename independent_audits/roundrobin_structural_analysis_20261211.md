@@ -1030,3 +1030,62 @@ blocks in which a vertex is midpoint rises with incidence degree (about `0.196` 
 `0.445` at degree five, versus `1/3` under random orientation).  The mechanism is therefore real in
 aggregate, although actual witnesses are not pure one-center stars; mixed intersections and low-rank
 dependencies still need a full theory.
+
+## Rare pure-AP counterexamples and nearly-AP backbone (2026-12-11)
+
+The pure-AP embedding conjecture is false in full generality.  The three reported rows were
+independently rechecked with an exact CP-SAT model here and all are `INFEASIBLE`:
+
+```
+7 25 98 392 1568 2177 2320 577 5121 4132 2088
+7 25 98 392 1568 2177 2320 577 5121 4132 4610
+7 25 98 140 800 1344 2177 5152 2568 4240 2068
+```
+
+Deleting any one block makes every one of the three rows AP-feasible (33/33 deletion tests), so
+they are block-deletion-minimal obstructions rather than containers of a smaller fixed forbidden
+subconfiguration.
+
+The first two rows share a ten-block prefix.  There are exactly 62 linearly compatible candidate
+triples completing that prefix.  Exact CP-SAT classification gives 58 feasible completions and only
+four infeasible completions:
+
+```
+(1,9,12), (2,6,10), (3,5,11), (4,5,7)
+```
+
+This is a very narrow exceptional family.  Relative to the natural center-0 star matching
+
+```
+A=(1,2), B=(3,4), C=(7,11), D=(6,9), E=(10,12), F=(5,8),
+```
+
+the fixed noncenter blocks have pair types `ADF, BCF, DEF, BCF, AEF`, while the hard candidates have
+pair types `ADE, ADE, BCF, BCF`.  Thus the first two complete the fourth face of an
+`ADEF` sign-tetrahedron, and the last two complete a triple of same-pair `BCF` sign faces.  Exhaustive
+finite algebraic checks confirm that the corresponding sign-tetrahedron configurations cannot have
+all required faces simultaneously AP.  This is currently the best candidate obstruction invariant,
+although it only explains the center-star branch; nonstar embedding branches still need a complete
+classification.
+
+A second, possibly more important phenomenon appeared in exhaustive max-distinct scans.  For all
+three infeasible rows, the best pure loop-AP labeling has exactly twelve distinct labels and exactly
+one colliding noncovered pair:
+
+```
+ex1 collision (0,8), ex2 collision (1,3), ex3 collision (2,10)
+```
+
+Thus the exceptional rows are only one collision away from a pure AP permutation.  This motivates
+the new Lean interface `nearlyInjectiveLoopAPEmbeddingStatement`: every exact-five row should have a
+pure loop orientation whose labeling has at most one colliding pair.  If pure AP fails, one local
+alteration may separate that collision.  The strict shielded hybrid scanner independently found
+rank-ten one-cross witnesses for the first two counterexamples, but found no zero/one-cross witness
+for the third under the strict coverage-shield semantics; whether the third needs two strict crosses
+or whether the main-session CP-SAT cross model allows a weaker cross equation must be resolved.
+
+A separate scanning experiment shows that all hundred random pure-AP rows have at least one
+full-star-centered AP witness (some vertex is midpoint in every incident block), with highest
+full-star center degree distribution `5:32, 4:56, 3:11, 1:1`.  However this is not a necessary
+property of AP embeddings: CP-SAT explicitly finds no-full-star witnesses for several rows.  Hence
+full-star compression is a useful sufficient branch/family, not a complete classification.

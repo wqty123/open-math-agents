@@ -916,6 +916,35 @@ def arithmeticProgressionEmbeddingStatement : Prop :=
     depth11Support13ExactFiveRow L →
     pureLoopAPRow L
 
+/-- A labeling has at most one colliding unordered pair.  Since there are thirteen vertices and
+thirteen labels, a nonzero collision count of one means exactly one repeated label and exactly one
+missing label. -/
+def atMostOneLabelCollision13 (x : Fin 13 → ZMod 13) : Prop :=
+  ∀ a b c d : Fin 13,
+    a < b → c < d →
+    x a = x b → x c = x d →
+    a = c ∧ b = d
+
+/-- A pure loop/AP system whose labeling is injective except for at most one forced collision.
+The rare pure-AP-infeasible rows currently attain exactly this nearly-injective form. -/
+def nearlyInjectiveLoopAPWitness
+    (L : Finset (Finset (Fin 13)))
+    (anchor : Finset (Fin 13) → AnchorShape13)
+    (x : Fin 13 → ZMod 13) : Prop :=
+  atMostOneLabelCollision13 x ∧
+  (∀ B ∈ L, validAnchorShape L B (anchor B)) ∧
+  (∀ B ∈ L, anchorShapeIsCross (anchor B) = false) ∧
+  ∀ B ∈ L, evalLinearForm13 (anchorShapeForm (anchor B)) x = 0
+
+/-- Nearly-AP backbone target.  This is weaker than AP13 but is the precise backbone needed by the
+one-cross repair route for exceptional rows. -/
+def nearlyInjectiveLoopAPEmbeddingStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    ∃ anchor : Finset (Fin 13) → AnchorShape13,
+      ∃ x : Fin 13 → ZMod 13,
+        nearlyInjectiveLoopAPWitness L anchor x
+
 /-- Combined structural target: pure rows are handled by the AP-list-coloring theorem, while every
 remaining row has a one-cross hybrid triangular witness. -/
 def pureOrOneCrossHybridArchitectureStatement : Prop :=
