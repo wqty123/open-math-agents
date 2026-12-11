@@ -1,0 +1,133 @@
+# Round-robin structural analysis, 2026-12-11
+
+This note isolates the mathematical structure behind the round-robin terminal lane.  It is an
+analysis artifact, not a completeness proof.
+
+## Correct terminal semantics
+
+The terminal large-block coloring problem is **ordinary proper list coloring**, not injective
+SDR.  Large blocks may share a color when they are disjoint.  This matters quantitatively:
+
+* random depth11/support13 rows: ordinary round-robin hit within 300 random templates in
+  100/100 sampled rows, mean first hit 3.01, max 18;
+* injective-SDR hit in the same experiment: 99/100 rows, mean first hit about 53.8.
+
+Thus injective SDR is a strong sufficient compression mode, but should not be the mathematical
+target.
+
+## Vertex-safe-color reformulation
+
+Fix the cyclic round-robin coloring of pairs, where the cyclic partner of `x` in color `c` is
+`c-x`.  A vertex `x` is safe for color `c` when either:
+
+1. `x` is the loop/fixed vertex of color `c`, so `c-x=x`; or
+2. the pair `{x,c-x}` is covered inside some large block.
+
+For a large block `B`, color `c` is allowable exactly when every `x∈B` is safe for `c`.
+Equivalently, if `S(x)` denotes the set of safe colors at `x`, the block list is
+
+```text
+L(B) = ⋂_{x∈B} S(x).
+```
+
+For pure-triple rows, if `rep(x)` is the number of large triples through `x`, then
+
+```text
+S(x) = {2x} ∪ {x+y : y is a covered neighbor of x},
+|S(x)| = 1 + 2 rep(x).
+```
+
+For depth11 pure-triple rows and depth10 rows with nine triples plus one quadruple, there are 33
+covered pairs.  Hence the total vertex/color safe-incidence budget is
+
+```text
+13 loop incidences + 2*33 covered-pair incidences = 79.
+```
+
+This is a compact exact-cover/list-coloring formulation of the terminal problem.
+
+## Generalized Lean glue
+
+`LowcliqueCyclicRoundRobinGlue.lean` now contains the exact cross-block shielding interface:
+
+* `cyclicCoveredSafeColor L B c` allows the partner `c-x` to be covered together with `x` in
+  **any** large block, not necessarily in `B`;
+* `exists_coloring_of_cyclicCoveredSafe_largeColors` proves the full proper-coloring glue under
+  ordinary proper large-block coloring;
+* the file compiles with axioms `[propext, Classical.choice, Quot.sound]`.
+
+The older `cyclicSafeColor` same-block condition is strictly stronger.  It is insufficient as a
+universal terminal form: in a 100-row sample, ideal/same-block-only ordinary list coloring found
+no successful template within 300 random templates for any row.
+
+## Anchor-restricted algebraic form
+
+For a triple `T={x,y,z}`, choose one vertex `z` as the apex and use the internal pair `x,y` as an
+anchor.  Its candidate cyclic color is `x+y` (in the vertex labeling).  The third vertex is safe
+exactly when
+
+```text
+w := x+y-z
+```
+
+is either `z` itself (the arithmetic-progression/ideal case) or a covered neighbor of `z` (the
+cross-block shielding case).  Thus each triple has at most three anchor candidates, one per apex.
+
+Computational evidence on depth11/support13 pure-triple rows:
+
+* restricting the lists to these anchor candidates still gave hits for 100/100 random rows within
+  200 random templates;
+* mean first hit was 26.16 templates, max 153;
+* in a 2000 row-template sample, 127 templates were fully colorable;
+* every successful template had minimum anchor-list size exactly 1;
+* 1592/2000 failing templates had at least one empty anchor list, and only 281 failed with all
+  anchor lists nonempty.
+
+The successful colorings are usually **not injective**.  In 50/50 sampled first-hit colorings,
+some colors were reused on disjoint blocks.  Typical color-class size patterns were dominated by
+pairs and triples, so a proof must exploit reuse and cannot be reduced to injective orientation.
+
+This is currently the strongest structural compression: existence of a labeling in which every
+triple has a valid apex anchor, followed by ordinary proper coloring of a tiny three-choice list
+problem.
+
+## Minimal obstruction statistics
+
+For unrestricted ordinary list coloring, inclusion-minimal failing subsets up to size 4 had the
+following approximate expectation per random row-template in one depth11 sample:
+
+```text
+size1 empty list:       0.770
+size2 obstruction:      0.177
+size3 obstruction:      0.125
+size4 obstruction:      0.095
+total size≤4:           1.167
+```
+
+Templates with no size≤4 obstruction were colorable in 181/198 sampled cases (about 91%).  The
+remaining failures are sparse size≥5 interactions.  This supports a finite-local-obstruction plus
+LLL/alteration proof strategy, but a bare first-moment argument is not yet sufficient.
+
+## Negative/control results
+
+* Completion to a full Steiner triple system is not a universal route: only 29/100 sampled
+  depth11 pure-triple rows were completable to STS(13) in a quick exact-cover test.
+* Same-block ideal shielding alone is far too strong; it misses nearly all successful terminal
+  assignments.
+* Fixed balanced class-uniform coloring is also too strong: in a 100-row test, no row found a
+  class-uniform solution within 30 random templates.
+
+## Recommended proof route
+
+1. Use the vertex-safe-color/common-color formulation as the structural interface.
+2. Prove existence of apex anchors.  The key algebraic unit is the parallelogram relation
+   `x+y=z+w`, with the degenerate AP case `x+y=2z`.
+3. Treat large-block coloring as an ordinary proper coloring of a hypergraph intersection graph
+   with lists of size at most 3 in the anchor-restricted model.  Reuse on disjoint blocks is
+   essential.
+4. Analyze empty-anchor avoidance and singleton conflicts probabilistically.  LLL/alteration is
+   more plausible than a direct expectation `<1` proof because the unconditional defect
+   expectation is near or above 1.
+5. Keep ordinary proper coloring as the kernel/checker semantics; injective SDR is only optional
+   compression metadata.
+
