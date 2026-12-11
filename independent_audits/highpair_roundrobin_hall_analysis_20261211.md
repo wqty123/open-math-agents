@@ -1360,3 +1360,21 @@ The two rep1 vertices `11,12` both forbid color1, are nonadjacent, and have the 
 and any two of them collide in at least one column.  Since both rep1 vertices share the same rep2 endpoints, no proper compatible high-only coloring exists.  Thus the dense high-only split cannot include all h6 rows; h7 is the first plausible uniform dense threshold, while h6 requires a finite obstruction/connector classification.
 
 The Juvan–Mohar–Škrekovski Proposition3.3 route is potentially well matched to rep2 degree<=2 supports, but several interface conditions are strict: ordinary F edges need list width4, ordinary H edges width3, halfedges width2, the graph must be reduced/subcubic, and a degree-two rep2 vertex creates two halfedges with a distinct-color constraint rather than two independent halfedges.  Width1 edges must be excluded completely.  The proposition's bad/potentially-bad path-cycle language looks like the right general language for row214-style twin-list obstructions, but the transformation of degree-two rep2 vertices into constrained halfedge pairs must be written explicitly before claiming the theorem applies.
+
+### Leaf-factor decomposition, width caveats, and recoloring freedom (2026-12-11)
+
+The most promising current compatible-coloring decomposition is a two-layer subcubic factor: `H0` gives every rep1/A vertex degree2 with all vertices cap2; residual `R` gives each A its third incident edge and covers rep2/B vertices to total degree1–2.  Joint decomposition is experimentally feasible in h>=7 samples.  The exact stronger final shape `A exactly3, B degree1–2` is also widely feasible.
+
+However, requiring every selected edge to have width at least2 is too strong under the lexicographic large coloring.  Rows986/992 (`h=8/q=1` and `h=7/q=1`) are CP-infeasible for that shape because a rep2 vertex has only width1 high-core incident edges.  These are not endpoint counterexamples: both rows are rescued immediately by a different proper large coloring.  Even the h6 row214 twin-list obstruction disappears after random proper recoloring.  Therefore all fixed-lex obstructions must be reinterpreted as constraints on the **choice** of large coloring; the endpoint only requires existence of one proper large five-coloring.
+
+A full census of the 884,441 mixed depth11 rows shows that rep1/A missing graphs are usually empty or one edge, but exceptional cluster shapes exist.  In particular triples of three pairwise missing rep1 vertices occur in 33 rows at h4, 98 at h5, 58 at h6, and 7 at h7.  One h7 example is
+
+```
+ms=[7,25,224,290,74,545,146,321,7168,784,52]
+```
+
+For such a triangle with `q=3,n2=4`, an H0 with B capacity1 is impossible: three independent A vertices need six A-B incidences but four B endpoints provide capacity only four.  Allowing internal B vertices of degree2 rescues this case through alternating paths such as `B-A-B-A-B-A-B`.
+
+The resulting path-cover formulation is promising: after closing pure-A cycles, noncycle A-paths can be connected through shared connector B vertices.  A chain of `p` paths costs roughly `p+1` distinct B vertices.  The connector condition is stronger than ordinary endpoint Hall: a connector joining endpoints `x,y` must lie in the intersection of their B-neighborhoods, and all connector/leaf vertices must be distinct.
+
+For the degree-choosability route, current audit is cautious.  Vanilla Borodin–Erdos–Rubin–Taylor degree-choosability does not directly apply because many useful edges have list width below their line-graph degree: different-color A-A edges can have width3 versus line degree4, and A-B width2 edges have line degree3 whenever the B endpoint has degree2.  These deficient edges are not rare artifacts; they arise exactly at degree-two B vertices.  This is why the Juvan–Mohar–Škrekovski halfedge machinery, especially alpha-constrained halfedge pairs, currently looks more faithful to the problem than direct degree-choosability.
