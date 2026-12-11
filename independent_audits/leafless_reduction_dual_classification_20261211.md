@@ -908,3 +908,57 @@ big lines as a partial step, but that does not address the difficult pair/triple
 edge-coloring problem; the restriction construction also requires care about labeled parallel
 singleton edges versus simple-hypergraph degree.  Consequently this route should not replace
 finite terminal certificates or enumeration completeness.
+
+## 32. Why fixed-permutation greedy terminal replay is strong
+
+Independent sampling supports the main session's greedy-terminal phenomenon, but also shows that it
+is not explained by a generic greedy graph-coloring bound.  For 200 pure `K=11` terminal rows, the
+eligible line-intersection graphs had maximum degree about 25–27 and degeneracy about 15–16, well
+above 13.  Thus a universal degree or degeneracy ordering theorem cannot be the explanation.
+
+A simple prototype of the proposed `D13G0001` order was nevertheless very strong:
+
+* relabel vertices by one fixed permutation;
+* sort relabeled big masks numerically;
+* append uncovered pair masks numerically;
+* first-fit colors `0..12`.
+
+Across independent 1000-row samples from `(11,0,0)` and `(9,1,0)` at supports 12/13, plus
+`(8,1,0)` and `(6,2,0)` at support 13, the union of only 20 arbitrary random permutations colored
+every sampled row.  The mean number of successful permutations per row was about 13–16 out of 20.
+In a smaller 300-row pure-K11 sample, success counts ranged from 8 to 20 out of 20, with median
+about 15.  Therefore individual orders fail often enough that this is not a fixed-order theorem,
+but the ensemble diversifies the line order sufficiently that simultaneous failure is rare.
+
+The right interpretation is finite covering/search compression, not a new structural coloring
+theorem: hard rows are those where many vertex relabelings induce bad greedy orders, and a small
+number of exceptional rows may still need explicit fallback certificates.  For the kernel this is
+nevertheless useful because the certificate stores the successful permutation index; replay runs
+exactly one deterministic greedy pass and does not search over the 20/32 possibilities.  Using all
+32 values representable in five bits is strictly preferable to using only 20, since the row-index
+cost and kernel replay cost are unchanged while fallback frequency can only decrease.
+
+## 33. Labeled-DAG enumeration certificates
+
+A major certificate compression follows from observing that canonical state identity is not part
+of the mathematical completeness semantics.  Canonicalization is needed externally to deduplicate
+isomorphic states, but the kernel certificate can instead be a labeled transition DAG:
+
+1. the root is the empty labeled family;
+2. a first incoming transition defines the labeled masks of each nonroot state;
+3. later incoming transitions are checked against that already-defined labeled family;
+4. states are processed in topological order by line count, so every state is defined before its
+   outgoing candidates are scanned.
+
+Consequently the certificate need not store the roughly 120 MB raw 13-bit mask table for the
+7,256,375 unified direct states.  Moreover, states can be renumbered within each level by first
+discovery order.  Then a definition edge implicitly has the next child index and may use the
+identity permutation, so almost no per-edge data is needed for it.  Only extra reference edges need
+a child index and a nontrivial permutation.  The filtered pass count is also redundant because the
+kernel scan itself computes how many transition records must be consumed.
+
+Thus the enumeration stream can in principle be reduced to one definition/reference bit per edge
+plus data only for non-tree reference edges.  Duplicate isomorphic states would not harm
+completeness, though the construction naturally deduplicates them externally.  This removes
+canonical-key comparison and most permutation data from the kernel proof obligation and is a
+strong candidate format for the unified direct route.
