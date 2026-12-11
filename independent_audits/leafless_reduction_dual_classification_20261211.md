@@ -1014,3 +1014,59 @@ freedom, while pair lines are numerous but individually easier to insert.  It al
 replay simpler than a global sort, because only at most 11 big masks need sorting; uncovered pairs
 can then be generated in fixed ascending order.  The `D13G0001` draft already uses this
 big-lines-first order.
+
+## 36. Exact unified direct forward-closure measurements
+
+The unified direct maxsig2 closure over all variable-size linear configurations with cost at most
+23 has now been measured exactly.  State counts match the independent composition census after
+adding the empty root:
+
+```
+states including root:  7,256,376
+eligible k>=6 rows:     7,254,409
+layers k=0..11:         1, 3, 12, 60, 285, 1606, 8666, 52828,
+                        263034, 552113, 3647787, 2729981
+cost<=21 scan states:   1,147,085
+candidate tests:        398,250,710
+illegal candidates:     312,700,181
+legal candidates:        85,550,529
+sig2 not-max:            77,101,374
+sig2 edges:               8,449,155
+```
+
+Since every state is reachable, the labeled-DAG edge decomposition is exact for this filter:
+
+```
+definition edges:       7,256,375
+reference edges:        1,192,780
+reference fraction:        14.12%
+```
+
+The scan used second-order signatures (`sig2`), not the simpler degree-sum signature recommended
+for kernel arithmetic.  Degree-sum edge counts may be higher and are being measured separately.
+Nevertheless, the key compression principle is already visible: most edges can be definition
+edges with implicit child indices and identity permutations.
+
+## 37. Cost-at-most-10 labeled-DAG miniature
+
+A complete independent Python generator and validator for the `DVFEC0002` topology was built for
+cost at most 10.  It uses exact degree-sum maximum-or-tied filtering, variable line sizes 3/4/5,
+canonical keys only for external deduplication, first-discovery definition edges, and explicit
+reference permutations.  The validator checks level ordering, implicit next-index definitions,
+exact filtered-sequence alignment, forward-reference exclusion, permutation bijectivity, mapped
+set equality, and final definedness.
+
+```
+states:                    92
+edges:                   6271
+definition edges:          91
+reference edges:         6180
+identity references:         3
+levels:                  1,3,6,12,16,54
+validation:              passed
+```
+
+The miniature validates the format mechanics, but its edge distribution is not representative of
+the full problem: shallow low-cost configurations have extremely symmetrical alternative insertion
+paths and degree-sum filtering is weak there.  It should be used as an executable semantics test,
+not as a compression estimate.
