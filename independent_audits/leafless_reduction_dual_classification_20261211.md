@@ -1105,3 +1105,50 @@ reference share:      52.3%
 Thus degree-sum is much easier to arithmeticize but substantially weaker as a compression filter.
 This tradeoff is now quantitative rather than speculative.  A stronger but still arithmetic
 invariant would be valuable.
+
+## 39. Signature-compression frontier
+
+Several exact deletion signatures were rescanned over the same unified catalog.  Counts are edges
+(passing transitions), before labeled-DAG compression:
+
+```
+plain degree-sum:                         15,214,695
+best linear degree+size weight:           12,662,046
+quartic additive endpoint weight:         12,088,328
+codeg multiset:                            8,807,234
+(deg,codeg) pair multiset:                 8,699,183
+lexicographic degree-sum then pair multiset: 8,817,315
+full second-order sig2:                    8,449,155
+theoretical minimum if strict/perfect:     7,256,375
+```
+
+Here `codeg[x]` is the sum, over lines incident to `x`, of the degrees of the other endpoints of
+those lines.  The `(deg,codeg)` pair-multiset signature is therefore much simpler than full sig2,
+which stores a nested multiset of coendpoint degrees separately for every incident line, yet it
+loses only about 250k edges (3%).  It is a promising intermediate correctness/compression point.
+
+Linear signatures of the form `sum endpoint degrees + w(size)` preserve the especially simple
+constant-increment hitmax rule: adding a line raises an intersecting existing line's degree-sum by
+exactly one and does not change its size.  A small grid over `w(4),w(5)` bottomed out near
+12.662m edges, so this kernel-simple family cannot reach the 8–9m range.  Nonlinear additive
+weights improve only to about 12.1m because their increment depends on the shared vertex degree.
+
+The full sig2 transition distribution by child level is:
+
+```
+k1 2,288      k2 3,205      k3 5,042      k4 9,064
+k5 19,176     k6 41,210     k7 130,559    k8 432,528
+k9 718,811    k10 4,092,163 k11 2,995,109
+```
+
+and its reference-edge distribution is obtained by subtracting the state count at the same level:
+
+```
+k1 2,285   k2 3,193   k3 4,982   k4 8,779   k5 17,570  k6 32,544
+k7 77,731  k8 169,494 k9 166,698 k10 444,376 k11 265,128
+```
+
+Although shallow levels have very high reference share, most reference payloads occur at levels
+9–11.  At levels 10/11 the reference share is only about 11%/9% for sig2.  Since even an ideal
+strict deletion order cannot go below one incoming edge per nonroot state, sig2 is already within
+about 16% of the theoretical edge-count minimum.
