@@ -56,6 +56,43 @@ theorem cyclicPartner13_involutive (c x : Fin 13) :
   rw [cyclicPartner13, cyclicPartner13]
   omega
 
+theorem cyclicPartner13_eq_left_of_cycColor13 (x y : Fin 13) :
+    cyclicPartner13 (cycColor13 x y) x = y := by
+  rw [cyclicPartner13, cycColor13]
+  omega
+
+theorem cyclicPartner13_eq_right_of_cycColor13 (x y : Fin 13) :
+    cyclicPartner13 (cycColor13 x y) y = x := by
+  rw [cyclicPartner13, cycColor13]
+  omega
+
+/-- The apex-anchor sufficient condition for a triple.  If the anchor edge `x,y` determines the
+cyclic color, and the apex `z` is either the loop vertex of that color or is covered together
+with its partner in some large block, then the whole triple is safe for that color.  The covering
+block for `z` may be different from the triple itself. -/
+theorem cyclicCoveredSafeColor_triple_anchor
+    (L : Finset (Finset (Fin 13))) {x y z : Fin 13}
+    (hB : ({x, y, z} : Finset (Fin 13)) ∈ L)
+    (hzsafe : cyclicPartner13 (cycColor13 x y) z = z ∨
+      ∃ D : Finset (Fin 13), D ∈ L ∧ z ∈ D ∧
+        cyclicPartner13 (cycColor13 x y) z ∈ D) :
+    cyclicCoveredSafeColor L ({x, y, z} : Finset (Fin 13)) (cycColor13 x y) := by
+  intro v hv
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hv
+  rcases hv with hvx | hvy | hvz
+  · subst v
+    right
+    refine ⟨{x, y, z}, hB, by simp, ?_⟩
+    rw [cyclicPartner13_eq_left_of_cycColor13 x y]
+    simp
+  · subst v
+    right
+    refine ⟨{x, y, z}, hB, by simp, ?_⟩
+    rw [cyclicPartner13_eq_right_of_cycColor13 x y]
+    simp
+  · subst v
+    exact hzsafe
+
 theorem eq_pair_of_card_two_of_mem_of_mem {e : Finset (Fin 13)} (he : e.card = 2)
     {x y : Fin 13} (hxy : x ≠ y) (hx : x ∈ e) (hy : y ∈ e) :
     e = {x, y} := by
