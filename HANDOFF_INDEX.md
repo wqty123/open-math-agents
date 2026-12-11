@@ -116,3 +116,12 @@ Four explicit 13-coloring certificates for the four canonical K10 support13 pure
 
 ### LeaflessQ5Closure.lean (2026-12-12)
 sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — compiled rc0; all printed theorems have clean axioms `[propext, Classical.choice, Quot.sound]`.  Generalizes the q5 closure from pure triples to all support-full leafless mixed-size cores using only `pairDeg + largeExcess = 12` and the inequality `2r ≤ largeExcess`.  Main theorem `exists_coloring_leafless_supportfull_of_largeColorable5`.
+
+## Weighted-primary dense-H4 certificate lane (2026-12-12)
+
+- `independent_audits/DVWM0004_weighted_candidate_major.md`: frozen weighted-primary candidate-major enumeration stream specification. Raw stream sha256 `ac37d9f40f13b290bb00bc934862f72f90b0c9e91c552acae34a8c43fc5ef3e5`; replay `VALID states 7256376 edges 12666227 types 7256375,1604216,3805636 scanstates 1147086 candidates 398250710 legal 85550529`.
+- `independent_audits/WeightedFinalReduction.lean`: final dense-H4 reduction instantiated at weighted primary-only scan semantics; compiled rc0 with only `[propext, Classical.choice, Quot.sound]`. `DVFECCorrectness.lean` is included for dependency closure.
+- `independent_audits/WSBB001_weighted_scan_microbatch.md`: real fixed-candidate scan microbatch aligned to DVWM0004. Stream cross-check `streamaccepts 465 mismatches 0`.
+- `independent_audits/RMB001_dvwm_reference_microbatch.md`: first 4096 level-10 nonidentity reference edges aligned to DVWM0004.
+- `independent_audits/D13MP_dvwm_cyclic_spec.md`: full cyclic terminal certificates regenerated on DVWM first-discovery representatives. Both D13MP002 and fixed-stride D13MP003 independently validate `7157240/7157240` rows with no greedy failures.
+- `independent_audits/ctmb001_dvwm_k6_first4096.bin` and `ctmb001_dvwm_k11_first4096.bin`: weighted-stream cyclic terminal microbatches for kernel bitplane prototypes.
