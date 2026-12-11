@@ -21,7 +21,7 @@ for z,ms in enumerate(rows):
             if m>>v&1:
                 data.append(1);ri.append(i);cj.append(v)
     mat=sp.csr_matrix((data,(ri,cj)),shape=(11,13))
-    match=cg.maximum_bipartite_matching(mat,perm_type='row')
+    match=cg.maximum_bipartite_matching(mat,perm_type='column')
     if sum(x>=0 for x in match)<11:
         bad.append(z)
 print(f'rows {len(rows)} sdr {len(rows)-len(bad)} bad {len(bad)} time {time.time()-st:.3f}')

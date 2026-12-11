@@ -875,3 +875,37 @@ The Lean interface file now states the sharp propositions directly:
 
 These are interfaces, not proved theorems, but they now exactly match the experimentally isolated
 architecture and compile cleanly.
+
+## Rank-ten pure-loop completion and corrected SDR audit (2026-12-11)
+
+The rank-11 restriction was too strong.  Because the anchor equations are homogeneous, rank ten
+(nullity three) leaves a larger solution space that can still contain injective permutations.  An
+exhaustive nullspace enumeration up to dimension four was run for the four rows that had no
+rank-11 pure-loop witness in the independent hundred-row sample:
+
+```
+707425, 161663, 610770, 308900
+```
+
+All four rows have rank-ten pure loop-AP injective labelings, and all four have colorable
+generalized safe-color lists.  Therefore the independent random-hundred sample currently gives:
+
+```
+100/100 rows have a pure loop-AP injective, safe-list-colorable witness
+```
+
+when rank ten is allowed.  Row `707425`, orientation code `3775`, was independently re-audited in
+Python: rank ten, nullity three, all AP equations, injective labeling, safe lists, and proper list
+coloring all pass (`ap_lowrank_example_audit.txt`).
+
+This materially simplifies the structural target: cross anchors may not be needed as an exception
+branch at all.  The central pure proposition is now exactly `apListColoringTheoremStatement`,
+while the one-cross hybrid theorem remains a stronger/backup structural route and a compact
+certificate format.
+
+The vertex-sumset Lean interface was also sharpened: `closedCoverageNeighborhood`,
+`vertexColorSumset`, `vertexColorSumsetCardinalityStatement`, and
+`vertexColorSumsetMembershipCorrect` now expose the exact incidence/cardinality structure.  The
+apex-SDR computational audit script was corrected to use the proper scipy matching orientation;
+the corrected audit still confirms `915889/915889` rows have an apex-SDR, matching the independent
+counting proof.

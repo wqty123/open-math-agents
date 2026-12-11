@@ -1,2 +1,2 @@
-rows 915889 sdr 915889 bad 0 time 85.873
+rows 915889 sdr 915889 bad 0 time 81.957
 badfirst []

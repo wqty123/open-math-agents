@@ -693,6 +693,38 @@ def labeledVertexSafeColor
     c = x u + x v ∧
     (v = u ∨ coveredTogether L u v)
 
+/-- Closed coverage neighborhood of a vertex: the vertex itself plus every vertex sharing a
+large block with it. -/
+def closedCoverageNeighborhood
+    (L : Finset (Finset (Fin 13))) (v : Fin 13) : Finset (Fin 13) :=
+  insert v (((L.filter fun B => v ∈ B).biUnion id))
+
+/-- Finite vertex sumset generating all locally safe colors at `v`. -/
+def vertexColorSumset
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
+    (v : Fin 13) : Finset (ZMod 13) :=
+  (closedCoverageNeighborhood L v).image fun u => x v + x u
+
+/-- Exact cardinality interface for the vertex sumset in a linear triple family.  Linearity makes
+the blocks through `v` disjoint outside `v`, so the closed neighborhood has `2r+1` vertices when
+`v` has incidence `r`; injectivity of the labeling preserves that cardinality exactly. -/
+def vertexColorSumsetCardinalityStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    linearTripleFamily L →
+    ∀ x : Fin 13 → ZMod 13,
+      Function.Injective x →
+      ∀ v : Fin 13,
+        (vertexColorSumset L x v).card =
+          2 * ((L.filter fun B => v ∈ B).card) + 1
+
+/-- Finite membership form of the vertex-factorization interface. -/
+def vertexColorSumsetMembershipCorrect : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    ∀ x : Fin 13 → ZMod 13,
+      ∀ v : Fin 13,
+        ∀ c : ZMod 13,
+          c ∈ vertexColorSumset L x v ↔ labeledVertexSafeColor L x v c
+
 /-- Generalized safety of a cyclic color for a large block under a vertex labeling. -/
 def labeledCoveredSafeColor
     (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
