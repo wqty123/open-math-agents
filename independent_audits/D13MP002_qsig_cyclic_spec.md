@@ -90,3 +90,29 @@ Thus no new terminal-coloring mathematical theorem is needed. The kernel obligat
 ## Composition-level batching note
 
 True-terminal compositions are concentrated in a very small set (notably pure-triple K11 and high-cost mixed K10). This certificate already removes the generic greedy bottleneck, but composition-aware batching may further reduce kernel cost by specializing the allowed-color/greedy oracle for the few composition lanes.
+
+## Candidate-major aligned variant
+
+A parallel certificate aligned to the candidate-major enumeration stream `DVCM0006` has also been generated and independently validated:
+
+- rows source `/tmp/target_rows_qscm0006.bin`, raw sha256 `39cd4e6b3e32f674a77fab10ac72ddf8e44c0950a494135554d5cb3e029234ec`
+- certificate `/tmp/d13mp002_qscm_cyclic.bin`
+- raw size `7,175,216` bytes
+- raw sha256 `9b100c468303667e0b5a9985eb712cafc77a797a5d2a89c3729b0ad458a2478d`
+- xz size about `4.8 MB`; sha256 `b7a6792beb9b748014fb85f8fe8422770bf37ef250e89afdeba88f34d6202d94`
+- independent validator result `VALID rows 7157240 valid 7157240 greedyfail 0`
+
+The candidate-major variant cannot be obtained by merely permuting the parent-major certificate, because first-discovery representatives are labeled differently. It was regenerated directly on the candidate-major rows with the same 1,264 permutations and the same input-order deterministic oracle.
+
+In both parent-major and candidate-major extraction, target-row ordinal ranges by cardinality are contiguous:
+
+```
+K6 0..6764        6,765 rows
+K7 6765..53424    46,660 rows
+K8 53425..300476  247,052 rows
+K9 300477..831393 530,917 rows
+K10 831394..4442676 3,611,283 rows
+K11 4442677..7157239 2,714,563 rows
+```
+
+Exact-composition contiguous runs are much fewer in candidate-major order (`14,399`) than parent-major order (`125,325`), another reason candidate-major is preferable for batched terminal reflection.

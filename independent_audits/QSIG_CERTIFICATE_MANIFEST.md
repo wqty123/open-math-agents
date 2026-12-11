@@ -119,3 +119,5 @@ The two dominant lanes (`K10 T9Q1`, `K11 T11`) are 5,854,901 rows, about 81.8%. 
 - xz size about 4.5MB; sha256 `6bcd1636bd5d141b39fb2e490bf99fd6e99b70a5000c33e98c55dbb6ebe7d7c5`
 - independent validator result `VALID rows 7157240 valid 7157240 greedyfail 0`
 
+Candidate-major terminal alignment is also closed: `/tmp/d13mp002_qscm_cyclic.bin` has raw sha256 `9b100c468303667e0b5a9985eb712cafc77a797a5d2a89c3729b0ad458a2478d`, size `7,175,216`, and independent validation `VALID rows 7157240 valid 7157240 greedyfail 0` against candidate-major target rows sha256 `39cd4e6b3e32f674a77fab10ac72ddf8e44c0950a494135554d5cb3e029234ec`.
+
