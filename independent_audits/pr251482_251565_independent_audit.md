@@ -1,0 +1,53 @@
+# Independent audit: PRs 251482–251565 (watcher batch)
+
+Audit date: 2026-12-11.  Scope: exact-path reductions/proofs requested by the main session.
+
+## Verdict
+
+All eleven audited PRs pass the independent checks available locally:
+
+- target file absent from upstream `main` (GitHub blob URL returned 404);
+- exact-title open-PR search found only the audited PR, no earlier exact duplicate;
+- batch PR diffs 184640/185987/224600 do not contain the exact target path;
+- no `/api/solved` hit for the reduction/proof id;
+- lint passed;
+- official checker returned `accepted`, kernel accepted, axioms only `propext`, `Classical.choice`, `Quot.sound`;
+- semantic case split/routing inspected and found coherent.
+
+CI at audit time:
+
+| PR | state | CI | semantic notes |
+|---|---|---|---|
+| 251482 | open | success | finite near-block residue split into n7/n8/n9 cases; coverage coherent |
+| 251488 | open | success | alternate H1/H2/H3 near-block case split; coverage coherent |
+| 251508 | open | success | proof target is disjoint-pair matching endpoint; Tutte–Berge/spectral route coherent |
+| 251513 | open | success | n8–10 critical finite family split; stronger subgoals may omit parent h3meet |
+| 251521 | open | success | analytic u4/u5/u6 routing plus maximal peeled-core/Vizing/H2/H3/H4 split; coverage coherent |
+| 251526 | open | success | exact five-way n13 disjunction routing; coverage coherent |
+| 251532 | open | no check visible at query time | linear huge-block/dual König split; inequalities and final H1/H2 routing coherent |
+| 251542 | open | no check visible at query time | sparse/dense large-count split; low-degree/high-slack/Theorem-C closures routed to residual H1/H2 coherently |
+| 251551 | open | success | small-order H1/H2/H3 split; analytic closures and pairwise-intersecting large-block condition routed coherently |
+| 251558 | open | in progress at query time | large/small-block asymptotic split; external cardinality/degree obstructions propagated coherently |
+| 251565 | open | in progress at query time | packing-obstruction reduction; quadratic/ratio/NCS/T1/group-pack branches cover uniform and nonuniform residue coherently |
+
+## Checker evidence
+
+Local checker output strings were exactly of the form:
+
+```text
+accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound
+```
+
+for every one of:
+
+`251482, 251488, 251508, 251513, 251521, 251526, 251532, 251542, 251551, 251558, 251565`.
+
+## Semantic caveats
+
+- These are Lean-kernel soundness audits plus manual routing inspection, not independent mathematical rederivation of every long analytic theorem in the large files.
+- `mergeable` was often `UNKNOWN` in the GitHub API immediately after creation; this is not a semantic failure.
+- `/api/problems/<reduction-id>` returns not_found for reduction nodes, so absence of an API solution was checked through `/api/solved`; the proof node for 251508 had `solved:false`/`solution:null` at audit time.
+
+## Cross-session witness serialization warning
+
+Independent of the PR audit, the depth11 row-file hashes differ across sessions even though counts agree (`1127335` lines, `915889` support13 rows). Therefore support13 occurrence indices are not portable across sessions. The keyed witness format that stores the normalized row and colors in sorted block order is the correct comparison unit; direct index reuse is unsafe.
