@@ -260,3 +260,27 @@ completed the attachment ordinary proper list coloring within 500 trials for **2
 is not yet a proof, but the sparse six-block attachment system now looks like the right place for a
 probabilistic/alteration argument or a small structural lemma.
 
+
+### Star attachment statistics
+
+For the finite star-core construction, a random choice of residue case/table pairing, assignment of
+label pairs to the five core blocks, orientation within pairs, and swap of the two outsider labels
+had the following behavior in one 24-row star sample (100 trials/row):
+
+```text
+per-trial success probability range: 8%–39%
+mean over rows: about 20%
+rows with zero observed successes: 0/24
+```
+
+Thus star attachments are empirically easy, but a bare first-moment obstruction argument is still
+insufficient.  In a second sample, the expectation of empty attachment lists plus singleton color
+conflicts was about `1.32` per trial, and even defect-free trials succeeded only about half the
+time.  The correct proof likely needs to use the sparse six-block attachment intersection graph
+directly (pre-colouring extension/degeneracy), not just local empty-list avoidance.
+
+A key structural restriction may help: no attachment triple can contain both leaves of any star
+core pair, because then it would intersect that core triple in two vertices and violate linearity.
+Hence the six attachment triples form a sparse linear triple system on twelve vertices that is a
+partial transversal of the leaf-pair matching.
+
