@@ -217,3 +217,46 @@ block's color in the abstract intersection-graph coloring.  Therefore the anchor
 on additional chromatic constraints outside the core; it must use the core as an algebraic hub and
 treat attachments flexibly.
 
+
+## Star-K5 finite pairing construction
+
+The star case has a concrete finite algebraic reduction.  Let the common center of the five core
+triples have label `0` after affine normalization.  The two vertices outside the star core receive
+nonzero labels; by scaling, call them `1` and `r` with `r∈{2,…,12}`.  The ten star-leaf labels are
+therefore exactly `X=Z13\{0,1,r}`.
+
+If the five star-leaf pairs can be labeled so that each pair sum either is `0` or lies in `X`, and
+the five sums are distinct, then every core triple is safely apex-anchored at the center:
+
+* sum `0` is the ideal loop case at the center;
+* a sum in `X` is itself the label of a leaf, hence the center's partner is covered with the
+  center in that leaf's core block;
+* distinct sums give proper colors on the pairwise intersecting core.
+
+All eleven residue cases have explicit solutions:
+
+| r | five leaf-label pairs and sums mod 13 |
+|---:|---|
+| 2 | 3+4≡7; 5+6≡11; 7+9≡3; 8+10≡5; 11+12≡10 |
+| 3 | 2+4≡6; 5+6≡11; 7+8≡2; 9+11≡7; 10+12≡9 |
+| 4 | 2+3≡5; 5+6≡11; 7+8≡2; 9+10≡6; 11+12≡10 |
+| 5 | 2+4≡6; 3+6≡9; 7+9≡3; 8+12≡7; 10+11≡8 |
+| 6 | 2+3≡5; 4+5≡9; 7+9≡3; 8+12≡7; 10+11≡8 |
+| 7 | 2+3≡5; 4+5≡9; 6+10≡3; 8+9≡4; 11+12≡10 |
+| 8 | 2+3≡5; 4+5≡9; 6+7≡0; 9+10≡6; 11+12≡10 |
+| 9 | 2+3≡5; 4+6≡10; 5+7≡12; 8+12≡7; 10+11≡8 |
+| 10 | 2+3≡5; 4+5≡9; 6+7≡0; 8+11≡6; 9+12≡8 |
+| 11 | 2+3≡5; 4+5≡9; 6+7≡0; 8+12≡7; 9+10≡6 |
+| 12 | 2+3≡5; 4+5≡9; 6+7≡0; 8+9≡4; 10+11≡8 |
+
+Thus the five star-core blocks are no longer obstruction-theoretic: they have a finite constructive
+round-robin coloring.  This argument uses no randomness and no properties of the attachment blocks.
+
+The remaining star-case problem is the six attachment triples.  They never contain the center
+(otherwise they would intersect all five core blocks and form `K6`), so they lie on the twelve
+noncenter vertices.  Computational evidence is encouraging: in a sample of 27 star rows, fixing the
+core colors by the table above and then randomly assigning the finite label-pair/orientation choices
+completed the attachment ordinary proper list coloring within 500 trials for **27/27 rows**.  This
+is not yet a proof, but the sparse six-block attachment system now looks like the right place for a
+probabilistic/alteration argument or a small structural lemma.
+
