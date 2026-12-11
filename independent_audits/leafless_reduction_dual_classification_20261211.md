@@ -487,3 +487,18 @@ at almost every support vertex; equivalently their big-line color classes cover 
 the twelve support vertices.  Such colors are large parallel-class-like matchings.  Thus the
 remaining hard support12 cases should split into (i) generic spread colorings and (ii) rigid
 high-coverage parallel-class configurations, rather than arbitrary list-coloring instances.
+
+## 15. Independent certificate validation and composition component
+
+The R1 cyclic split certificates were independently rechecked here: both the 3.1MB plaintext
+artifact and the 1,046,738-byte `DSPC0001` binary artifact validate all 19,555 K9/K10 pure
+leafless rows with zero failures.  The binary validator also checks the dual-to-primal pure
+triple, linearity, and leafless support incidence conditions.  This makes terminal coloring a
+small finite-checking problem rather than the main mathematical bottleneck.
+
+For the structural rainbow-star route, a first Lean composition component is now compiled:
+`LowCertificateUnion.lowMatchingCertificate_lowUnion` proves that two partial low-matching
+certificates compose whenever every edge colored by one certificate is vertex-disjoint from
+every edge colored by the other.  It is rc0 and uses only the standard three axioms.  This is
+the composition step needed to combine rainbow-star deletions with an internal maximal
+matching in a support12 or low-replication Fournier adapter.
