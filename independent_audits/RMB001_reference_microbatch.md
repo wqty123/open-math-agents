@@ -59,3 +59,15 @@ Each 80-byte record:
 | 70 | 10 bytes | zero padding |
 
 Validation semantics: apply the 4-bit permutation to every endpoint of every unpermuted inserted child line mask, sort the resulting line masks numerically, and compare exactly with the expected child representative masks.
+
+## Bitplane-friendly validation note
+
+Sorting the mapped lines is not mathematically necessary. Since the permutation is valid and therefore preserves distinctness, it is enough to check set membership: every mapped input line must equal at least one expected child line. For a bit-sliced implementation,
+
+```
+mapped[i][y] = OR_x (bit(cm[i],x) AND [perm[x] = y])
+hit[i] = OR_j eq16(mapped[i], child[j])
+valid = AND_i hit[i]
+```
+
+where `i,j` range over the child line count and zero-padded slots are masked inactive. This avoids an 11-element sorting network at the cost of at most 121 sixteen-bit equality tests per lane, and inactive slots can be forced valid. For mixed batches, an active-lane mask is again required.
