@@ -39,6 +39,52 @@ theorem curd_zero {q i : ℕ} (h : i ≤ q) : curd (q-i) 0 i = q := by
   rw [pow_zero, Nat.div_one, Nat.one_mul]
   exact Nat.add_sub_of_le h
 
+/-- Cardinality form of the gap property of a strictly increasing finite
+sequence of natural positions: moving from index `i` to `j` consumes at least
+`j-i` natural positions. -/
+theorem strictMono_gap {m : ℕ} {q : Fin m → ℕ} (hq : StrictMono q)
+    {i j : Fin m} (hij : i ≤ j) :
+    j.val - i.val ≤ q j - q i := by
+  have hmono : Monotone q := hq.monotone
+  have hqiqj : q i ≤ q j := hmono hij
+  let s := Finset.Icc i j
+  let t := Finset.Icc (q i) (q j)
+  have hsub : s.image q ⊆ t := by
+    rw [Finset.image_subset_iff]
+    intro x hx
+    rw [Finset.mem_Icc] at hx ⊢
+    exact ⟨hmono hx.1, hmono hx.2⟩
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_image_of_injective s hq.injective, Fin.card_Icc, Nat.card_Icc] at hc
+  omega
+
+/-- Every accepted position is at least its rank. -/
+theorem strictMono_index_le {m : ℕ} {q : Fin m → ℕ} (hq : StrictMono q) (i : Fin m) :
+    i.val ≤ q i := by
+  let z : Fin m := ⟨0, Nat.pos_of_ne_zero (by
+    intro hm
+    exact Fin.elim0 (by simpa [hm] using i))⟩
+  have hg := strictMono_gap hq (show z ≤ i from Nat.zero_le i.val)
+  have hz : z.val = 0 := rfl
+  omega
+
+/-- The displacement `q_i-i` is nondecreasing in rank order.  This is the exact
+ordering invariant needed by the low-to-high bit-clearing network. -/
+theorem strictMono_delta_mono {m : ℕ} {q : Fin m → ℕ} (hq : StrictMono q)
+    {i j : Fin m} (hij : i ≤ j) :
+    q i - i.val ≤ q j - j.val := by
+  have hgap := strictMono_gap hq hij
+  have hqi := strictMono_index_le hq i
+  have hqj := strictMono_index_le hq j
+  have hijv : i.val ≤ j.val := hij
+  have hqiqj : q i ≤ q j := hq.monotone hij
+  have hz : ((q i - i.val : ℕ) : ℤ) ≤ ((q j - j.val : ℕ) : ℤ) := by
+    rw [Nat.cast_sub hqi, Nat.cast_sub hqj]
+    have hgapz : ((j.val - i.val : ℕ) : ℤ) ≤ ((q j - q i : ℕ) : ℤ) := by exact_mod_cast hgap
+    rw [Nat.cast_sub hijv, Nat.cast_sub hqiqj] at hgapz
+    omega
+  exact_mod_cast hz
+
 /-- Positions remain strictly increasing, hence collision-free, after every
 low-bit stage.  The hypothesis is precisely monotonicity of the displacement
 `q_i-i`, which holds for positions listed in rank order. -/
@@ -63,10 +109,26 @@ theorem curd_final {d k i : ℕ} (h : d < 2^k) : curd d k i = i := by
   unfold curd
   rw [Nat.div_eq_of_lt h, Nat.mul_zero, add_zero]
 
+/-- Position specialization of stage-wise strict monotonicity: only sortedness
+of the original accepted positions is required. -/
+theorem curd_strictMono_positions {m : ℕ} {q : Fin m → ℕ} (hq : StrictMono q) (k : ℕ) :
+    StrictMono fun i : Fin m => curd (q i - i.val) k i.val :=
+  curd_strictMono k (fun _ _ hij => strictMono_delta_mono hq hij)
+
+/-- Position specialization of collision-freeness. -/
+theorem curd_injective_positions {m : ℕ} {q : Fin m → ℕ} (hq : StrictMono q) (k : ℕ) :
+    Function.Injective fun i : Fin m => curd (q i - i.val) k i.val :=
+  (curd_strictMono_positions hq k).injective
+
 #print axioms curd_step
 #print axioms curd_zero
 #print axioms curd_strictMono
 #print axioms curd_injective
 #print axioms curd_final
+#print axioms strictMono_gap
+#print axioms strictMono_index_le
+#print axioms strictMono_delta_mono
+#print axioms curd_strictMono_positions
+#print axioms curd_injective_positions
 
 end E19DeltaBitCompaction
