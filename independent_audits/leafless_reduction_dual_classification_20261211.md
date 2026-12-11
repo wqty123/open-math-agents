@@ -995,3 +995,22 @@ The remaining proof burden is implementation-level: show that the packed arithme
 computes the same filtered sequence as the mathematical definition, and that the bitstream parser
 consumes exactly one record per pass candidate.  These are local finite arithmetic lemmas, unlike
 the global canonical-generation correctness proof required by a catalog-replay approach.
+
+## 35. Big-lines-first ordering is the important greedy heuristic
+
+A direct ordering comparison on 300 pure-K11 support13 rows shows that the prototype's strong
+coverage is not merely due to vertex permutations.  If all big and pair blocks are globally sorted
+by relabeled mask value before first-fit coloring, success counts over the same 20 permutations
+are much lower:
+
+```
+big-lines-first successes/row: median about 15/20, minimum 8/20, union failures 0/300
+global-mask-order successes/row: median about 6/20, minimum 1/20,  union failures 0/300
+```
+
+Thus coloring the constrained big lines before the flexible pair lines is a major part of the
+heuristic.  This is structurally reasonable: big lines have more intersection constraints and less
+freedom, while pair lines are numerous but individually easier to insert.  It also makes kernel
+replay simpler than a global sort, because only at most 11 big masks need sorting; uncovered pairs
+can then be generated in fixed ascending order.  The `D13G0001` draft already uses this
+big-lines-first order.
