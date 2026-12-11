@@ -140,3 +140,5 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `d13mp002_sicm_cyclic.bin.xz`: SI-aligned cyclic terminal certificate on candidate-major first-discovery rows; independently validated `7157240/7157240` rows, no greedy failures.
 - `SIExactKey.lean`, `SICorrectness.lean`, `SIFinalReduction.lean`: direct generalized maximal-invariant instantiation and final dense-H4 reduction. All compile rc0 with only `[propext, Classical.choice, Quot.sound]`.
 - `validate_dvfec_sizeinter.cpp`: independently rewritten validator for the original parent-major `DVFECSI01`; replay gives exactly `states7256376 trans12664768 defs7256375 refs5408393 bad0 extra0`.
+- `independent_audits/SIPP0001_parent_planes.md`: `(lev,sz)` prefiltered parent-row/plane artifact. Exactly `661684` parent rows cover all `231703329` SI scan lanes; bitplane inverse validation errors0. This removes dynamic parent gather from scan dataflow.
+- `independent_audits/SISB001_scan_microbatch.md`: canonical SI scan microbatch for level10 triple mask145; `illegal3134 reject497 accept465`, exactly matching SICM first4096 accepted positions.
