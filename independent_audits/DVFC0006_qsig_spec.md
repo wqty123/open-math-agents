@@ -124,7 +124,7 @@ codeg'(x) = c[x] + a[x]               if x notin S
 
 Thus qsec can be evaluated using only parent `(d,c,p)`, line intersections with `S`, and the small arrays of at most 13 vertices / 11 lines. No child-wide degree or codegree recomputation is needed.
 
-An independent scalar validator using this direct exact incremental comparison (with no weighted-hitmax prefilter) replays the same stream as `VALID` in about `3.4 s`, faster than the weighted-primary baseline despite producing fewer edges. The formulas were also compared against direct child recomputation for all `85,550,529` legal candidates across all scan states; there were zero mismatches and exactly `9,255,517` acceptances.
+An independent scalar validator using this direct exact incremental comparison (with no weighted-hitmax prefilter) replays the same stream as `VALID` in about `3.4 s`, faster than the weighted-primary baseline despite producing fewer edges. The formulas were also compared against direct child recomputation for all `85,550,529` legal candidates across all scan states; there were zero mismatches and exactly `9,255,517` acceptances. They are now formally proved in `QSIGIncremental.lean` (`qprimary_insert_line`, `qprimary_insert_candidate`, and `qsec_insert_line_parentside`) with clean axioms.
 
 ## Terminal row extraction
 
