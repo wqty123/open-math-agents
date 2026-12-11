@@ -816,3 +816,36 @@ enumerated as independent primitive objects at all.  The enumeration no-omission
 pushed back to 643,999 cores, while the insertion relation is object-level and local.  This is
 currently the strongest structural compression available.  Its cost is that terminal colorability
 must either be lifted through insertion or handled by explicit insertion-aware witnesses.
+
+## 28. A possible bit-parallel VFEC verifier
+
+The naive VFEC candidate loop can in principle be replaced by SIMD-in-Nat arithmetic.  For pure
+triples the 286 candidates are fixed.  If `P_{xy}` is the precomputed 286-bit mask of candidates
+containing both vertices `x,y`, then the candidates conflicting with an existing triple
+`{x,y,z}` are just `P_xy ∪ P_xz ∪ P_yz`.  Thus the legal-candidate mask of a state costs only
+about three big-Nat ORs per existing line, not `286×K` intersection tests.
+
+Relaxed viability also simplifies more than the original formulation suggested.  In the
+optional-support setting a positive-degree vertex has deficit exactly one iff its degree is one,
+and zero otherwise.  For a candidate triple `t`, if `w0` is the zero-degree vertex mask and `w1`
+the degree-one mask, then
+
+```
+deficit(t) = |w1| + |t∩w0| - |t∩w1|.
+```
+
+The pointwise remaining-line condition is redundant: each positive vertex has deficit at most
+one, while a zero remaining budget is already excluded by the total-deficit inequality.  Hence
+viability is a single small weighted-sum threshold.  Since candidate containment bitvectors are
+fixed, all per-candidate values of `|t∩w0|` and `|t∩w1|` can be computed in parallel with a
+small carry-save bit-sliced adder over only 13 vertex bitplanes.  This turns the inner loop from
+286 scalar candidate iterations into a constant number of 286-bit Nat operations.
+
+The remaining hard part is max-signature filtering.  A degree-sum signature is especially
+attractive because, for a legal added triple `t`, every existing line either is disjoint from
+`t` or intersects it in exactly one vertex; therefore its child degree-sum is either unchanged
+or increased by one.  The increment mask is a union of fixed candidate-containment vectors.
+This suggests that even degree-sum maximality can be evaluated by bit-sliced comparisons.  A
+nested second-order signature is much less attractive and probably should not be the kernel
+format.  The right tradeoff may be more transition data with degree-sum ties versus much cheaper
+bit-parallel filtering; this tradeoff should be measured before rejecting VFEC entirely.
