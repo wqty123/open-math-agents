@@ -183,3 +183,20 @@ level    size3   size4   size5
 ```
 
 Thus level10 is triple-only and size5 disappears after level7. With candidate multiplicities `C(13,3)=286`, `C(13,4)=715`, `C(13,5)=1287`, total scan lane evaluations are exactly 398,250,710: 328,066,596 triple, 67,588,235 quadruple, and 2,595,879 quintuple. Padding each `(level,size,candidate)` batch independently to 4096 lanes gives about 114,543 batches with average occupancy about 85%.
+
+## Type2 references by parent level
+
+```
+parent level  type2 references
+0             2,285
+1             3,193
+2             5,171
+3             9,632
+4             23,187
+5             53,432
+6             134,747
+7             307,648
+8             319,747
+9             829,809
+10            189,004
+```
