@@ -171,7 +171,9 @@ theorem exists_hindman_onePointExtension
     ∃ c : Finset ℕ → ℕ,
       (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b) ∧
       (∀ A ∈ L, Split A (c A)) ∧
-      ∀ A ∈ L, c A < n + 1 := by
+      (∀ A ∈ L, c A < n + 1) ∧
+      (∀ A ∈ L, n + 1 ∉ A → c A = shiftColor n A (f A)) ∧
+      (∀ x : ℕ, 1 ≤ x → x ≤ n → c {x, n + 1} = x - 1) := by
   classical
   use fun A => if n + 1 ∈ A then cstar A else shiftColor n A (f A)
   constructor
@@ -243,15 +245,23 @@ theorem exists_hindman_onePointExtension
       rcases zval with rfl | rfl <;> omega
     · rw [if_neg hnA]
       exact split_shiftColor (hpoints A hA hnA) (hsplit0 A hA hnA)
-  · intro A hA
-    by_cases hnA : n + 1 ∈ A
-    · rw [if_pos hnA]
-      rcases hstar A hA hnA with ⟨x, hxpos, hxn, rx⟩
-      subst A
-      rw [hcstar x hxpos hxn]
-      omega
-    · rw [if_neg hnA]
-      exact shiftColor_lt_succ_of_lt (hpalette A hA hnA)
+  · constructor
+    · intro A hA
+      by_cases hnA : n + 1 ∈ A
+      · rw [if_pos hnA]
+        rcases hstar A hA hnA with ⟨x, hxpos, hxn, rx⟩
+        subst A
+        rw [hcstar x hxpos hxn]
+        omega
+      · rw [if_neg hnA]
+        exact shiftColor_lt_succ_of_lt (hpalette A hA hnA)
+    · constructor
+      · intro A hA hnA
+        rw [if_neg hnA]
+      · intro x hxpos hxn
+        have hmem : n + 1 ∈ ({x, n + 1} : Finset ℕ) := by simp
+        rw [if_pos hmem]
+        exact hcstar x hxpos hxn
 
 #print axioms exists_hindman_onePointExtension
 

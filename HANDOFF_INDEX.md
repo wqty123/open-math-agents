@@ -83,3 +83,10 @@ The packaged `highclique_proofcert_full.tar.gz` evidence indicates the highcliqu
 - `LeaflessStructuralInterface.lean`: rc0/three-axiom structural interface. Proves pure-triple linear big-incidence at most six and the exact leafless list-size/average-pair-degree identity; sha256 `d6590d830dbd97c03bb41a1e69d1770cfbd23037d9c5d9a324f1de4a4ba448fb`.
 - `independent_audits/leafless_reduction_dual_classification_20261211.md`: audit of leaf stripping/insertion semantics, literature boundaries, the list-edge-coloring reduction, and the dual degree-three/C4-free incidence classification. Mixed positional size4/5 counts are explicitly retracted; pure-triple K8/K9/K10 analysis remains valid.
 - Critical open points: exact endpoint-clearing insertion lemma; support/K drift under stripping; K11 arithmetic gives 23 candidate degree types versus circulated 22; mixed-size enumeration must use permutation-invariant cost/count constraints.
+
+## Hindman color-zero insertion (2026-12-11 late)
+
+- `HindmanSplitColoring.lean`: strengthened `exists_hindman_onePointExtension` so the constructed coloring is exposed definitionally on old lines and star pairs; still rc0/three-axiom clean.
+- `HindmanColorZeroInsertion.lean`: abstract rc0 theorem `exists_coloring_mergeIntoLine_of_hindman_colorZero`. If a residual line `A` has color zero in the Hindman split input, the shifted coloring lets endpoint star pairs be merged back into `A`, with the enlarged line using the new top color. sha256 `608fd469b1d3202dba16d60f88364ff6e85d2730f97cc8b285d4f8d26a802c13`.
+- This closes the mechanical insertion step, but not the existence theorem: one must still show some leaf admits some restriction split coloring whose shrunken edge is color zero, or repair other colors by fan/Kempe recoloring.
+- R1 audit warning: support≥12 leafless enumeration is not the complete leaf-stripping terminal set; explicit support9 leafless examples exist. The induction/coverage statement must handle low-support terminals or prove stripping can stop at support12.
