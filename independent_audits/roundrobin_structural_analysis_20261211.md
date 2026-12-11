@@ -1887,3 +1887,50 @@ strictly overfull.  General high-degree/overfull theorems do not cover degree8 o
 one-factorization conjecture is only known asymptotically/for small orders below14.  Thus this finite
 extension statement is either a small independent computational theorem or must use the special geometry
 of the five prescribed matchings.
+
+## Matching-first endpoint witnesses independently audited
+
+R1's matching-first pipeline is currently the cleanest certificate-generation route:
+
+1. fix a proper5-coloring of the large blocks;
+2. sequentially choose edge-disjoint coverage-graph matchings `M_c` by weighted matching, allowing at
+   most one uncovered vertex of `U_c` (the forced color-`c` hole);
+3. preassign those edges color `c` and complete all78 `K13` edges properly with compatibility.
+
+Stratified evidence is very strong: greedy simultaneous matching succeeded with deficit≤1 in1800/1800
+samples across residual0,4,5,6,7,8,9,10,11 (only five color classes needed deficit1), and completion
+succeeded900/900.  I independently audited all900 stratified witnesses plus another100 random witnesses
+under the exact Lean endpoint semantics: full `K13` properness, proper large-block colors, and the exact
+compatibility condition.  Result: **1000/1000 audit clean** (`audit_matchingfirst_exact_endpoint.py`).
+
+The correct general saturation statement must allow one hole per color.  Strict outside-hole saturation
+for every `U_c` is false already for fixed large colorings; e.g. a size9 union whose maximum coverage
+matching covers only8 vertices.  This is not a problem: near-one-factorization has exactly one hole per
+color anyway.
+
+### Kernel/certificate significance
+
+A complete endpoint witness is small and regular:
+
+- large colors: one 3-bit value per large block (or fewer bits if canonicalized);
+- pair colors:78 4-bit values per row, i.e.39 bytes before compression/bitplane packing.
+
+Thus row-level semantic content is simple, even though generation uses CP.  If finite terminal closure is
+the goal, this is much more kernel-friendly than cyclic anchor/orientation witnesses.  A kernel checker
+need only evaluate boolean edge predicates and finite conjunctions; no modular arithmetic, anchors, or
+weight equations are required.  The remaining mathematical/computational issues are compression,
+compilation cost, and connecting terminal-row indexing to the forward-scan artifact.
+
+### Remaining theoretical compression
+
+The route isolates two precise lemmas:
+
+**(A) simultaneous almost-saturation.**  For every fixed proper large5-coloring, there exist
+edge-disjoint coverage matchings `M_c` covering all but at most one vertex of each union `U_c`.
+
+**(B) matching extension.**  These preassigned low-color matchings extend to a proper13-edge-coloring
+of `K13`; equivalently, after adding hole edges to an infinity vertex, five prescribed perfect matchings
+extend to a one-factorization of `K14`.
+
+Even if(B) is difficult as a general theorem, the highly structured matchings from(A) may make it easier;
+and for the finite prize problem explicit certificate generation may bypass a general proof.
