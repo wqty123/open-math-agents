@@ -2,6 +2,16 @@
 
 Current branch head: see git log. This file indexes the most reusable recent artifacts and the remaining trusted gaps.
 
+
+## Dense qsig finite-certificate route (2026-12-12, current preferred dense route)
+
+- `independent_audits/DVFC0006_qsig_spec.md`: frozen byte-level enumeration certificate format. Exact-child lexicographic qsig key, first-discovery implicit definitions, identity-reference omission. Full stream externally validated: 7,256,376 states, 9,255,517 edges, raw 28,384,608 bytes, xz about 5.34 MB.
+- `independent_audits/D13GQSIG0006_spec.md`: terminal greedy/fallback certificate aligned directly to DVFC0006 first-discovery representatives and row order. All 7,157,240 dense target rows valid, 4 explicit fallbacks.
+- `independent_audits/QSIGFinalReduction.lean`: final compiled reduction. `finiteDenseH4_of_qsig_certificates` is rc0 with only `[propext, Classical.choice, Quot.sound]`. The dense branch is reduced exactly to executable extraction of enumeration `hscan` and terminal `hterm`.
+- `independent_audits/QSIGDVFECCorrectness.lean`: enumeration-only reduction conditional on `hscan`.
+- `independent_audits/validate_dvfec0006_incdirect.cpp`: fastest independent scalar replay, using parent-side incremental exact qsig arithmetic in about 3.4 s.
+- Important negative result: fixed-external-color line splitting is false; do not use it as an induction lemma.
+
 ## Lowclique terminal/completeness chain
 
 - `Lowclique355RoundRobinCertificates.lean`: unified kernel certificates for all 355 terminal rows.
