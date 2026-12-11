@@ -1018,10 +1018,10 @@ Numerically:
 ```
 r=1  1
 r=2  11/9       ≈ 1.222
-r=3  250/??     ≈ 1.921
-r=4               ≈ 4.225
-r=5               ≈ 15.493
-r=6               ≈ 170.424
+r=3  121/63      ≈ 1.921
+r=4  1331/315    ≈ 4.225
+r=5  14641/945   ≈ 15.493
+r=6  161051/945  ≈ 170.424
 ```
 
 Thus shared-midpoint star constraints are strongly mutually reinforcing rather than independent.
