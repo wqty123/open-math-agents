@@ -47,6 +47,20 @@ Cost tightly constrains block-size multisets.  For depths 6–11 the possibiliti
 
 This is a strong structural compression hook that should be exploited in any decision-tree or reflective enumeration certificate.
 
+
+Measured support13 type distributions sharpen this hook:
+
+| depth | dominant block-size types (counts) |
+|---|---|
+| 6 | mixed small cases; only 57 rows total |
+| 7 | `(4 triples,3 quads)`: 1232 of 1809 |
+| 8 | `(6 triples,2 quads)`: 11272 of 15919 |
+| 9 | `(8 triples,1 quad)`: 43286; all-triples: 3276 |
+| 10 | `(9 triples,1 quad)`: 798285; all-triples: 62908 |
+| 11 | all-triples: 915889 |
+
+Thus the dominant high-depth enumeration lane is not generic size-3–5 hypergraph systems: it is almost entirely triple systems with at most one quad.  A decision tree or structural proof should split first by this much smaller type universe.
+
 ## Highpair r1/r2 scope caveat
 
 Depth11 support13 rows have many large-repetition-one vertices: `886,934/915,889` rows have at least one rep1 vertex, while only `28,955` have none.  Across all support13 depths, only `35,214` rows have no rep1 vertex.
