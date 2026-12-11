@@ -1290,3 +1290,57 @@ alternative protected safe color.  This supports treating labeling extension and
 extension as separate but interacting steps.
 
 Audit script: `independent_audits/analyze_leaf_row0.py`.
+
+## Exact min-cross optimization for all three counterexamples (2026-12-11 latest)
+
+An independent CP-SAT optimization model (all-different labels; each block chooses exactly one loop
+or shielded-cross anchor equation; minimize number of cross blocks) now proves for **all three**
+pure-AP counterexamples:
+
+```
+counterexample 1: OPTIMAL objective 1
+counterexample 2: OPTIMAL objective 1
+counterexample 3: OPTIMAL objective 1
+```
+
+Thus “loop-AP plus at most one cross-shield anchor” is exact at the labeling/linear-system layer for
+all currently known exceptions, not only the first two.  Witnesses were independently decoded and
+audited: in each row exactly one block lacks a loop-AP anchor, and that block has valid shielded
+cross anchors.  The third row's witness uses a cross in block `[2,3,7]` and has mixed-equation
+rank10.
+
+Crucial caveat: the CP-SAT model proves labeling/anchor existence only; it does not optimize or
+enforce safe-list coloring.  For the particular first-returned witnesses:
+
+```
+counterexample 1: generalized safe lists colorable
+counterexample 2: generalized safe lists NOT colorable
+counterexample 3: generalized safe lists colorable
+```
+
+The counterexample-2 negative is not a row-level obstruction: earlier strict hybrid scans already
+found a different proper one-cross witness for that row.  It does show that “min-cross=1” alone is
+not a terminal proof and witness selection must include list-colorability.
+
+The counterexample-3 witness is an especially clear demonstration of why generalized safe-list
+coloring is essential.  Its first canonical anchor colors are
+
+```
+[8,4,1,12,12,12,7,1,4,6,8]
+```
+
+with four intersecting canonical-color conflicts, yet its generalized safe lists are still properly
+colorable with assignment
+
+```
+[4,12,8,1,7,12,7,1,4,0,8].
+```
+
+Therefore the correct theorem is not “canonical anchor colors are proper”; it is “the induced safe
+lists are list-colorable”.  This matches the already proved Lean terminal glue.
+
+Artifacts:
+`independent_audits/cpsat_mincross_ex.py`,
+`independent_audits/mincross_ex{0,1,2}_out`,
+`independent_audits/mincross_witness_audit.txt`,
+`independent_audits/mincross_safelist_audit.txt`.
