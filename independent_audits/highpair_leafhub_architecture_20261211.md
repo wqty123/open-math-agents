@@ -204,3 +204,12 @@ For the aaCount2 AA-path tree, leaf width at least two alone does not imply list
 - both leaves at each endpoint have list `{1,2}`.
 
 The endpoint leaves force both core edges into `{3,4}`, while the center leaf consumes one of those colors, leaving only one color for two adjacent core edges.  Thus the tree finite lemma needs an additional leaf-list diversity hypothesis or must use the geometric freedom in leaf allocation to avoid such repeated/complementary lists.
+
+### C4 core finite coloring theorem
+
+Exhaustive verification of all 810000 minimal structured cases shows that a 4-cycle core with one pendant leaf at each vertex is list-edge-colorable whenever:
+
+- each core edge `(i,j)` has list `C5\{f_i,f_j\}` for singleton endpoint forbidden colors `f_i`;
+- each pendant leaf list has size two and avoids its endpoint's forbidden color.
+
+Larger leaf lists only make the problem easier.  The verifier is archived as `independent_audits/test_c4_leaf_finite.py`.  Consequently, the coloring layer of h8/q4 canonical C4 constructions is already closed at the finite abstract level.  For h7/q4 the only additional color-sensitive input is diversity of the single low filler.
