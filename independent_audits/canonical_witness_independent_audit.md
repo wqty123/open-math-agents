@@ -29,3 +29,9 @@ This independently reproduces R1's small-sample claims. R1's q4 full log reports
 - The h7/q4 low filler may have width1. Width2-only filler is false in 32/2082 independent h7/q4 rows.
 - q3 adj0 (seven rows) and q5 ten rows are outside this generator so far.
 - The witness format does not yet include a kernel-oriented canonical serialization, but the verifier logic is simple enough to port to Lean as a finite checker.
+
+## q5 ten-row completion (this session)
+
+I independently extracted the ten depth11 h>=7/q5 rows. All are h7 with exactly two rep2/B vertices. I implemented a canonical `AA C5 + one leaf at each A` generator and verifier: the two B vertices are leaves, and the other three leaf slots are distinct low vertices. All ten rows generate witnesses verified by the same exact degree/color semantics. Notably, all ten use the deterministic lexicographic large coloring (`colorindex=0`), so no random recoloring is needed. Compact witness data is in `q5_c5_witnesses.json`; generator script is `scan_q5_c5_witnesses.py`.
+
+This closes the q5 branch as a finite constructive certificate family, assuming the census/proof that these are the only q5 rows and that the A-induced graph is complete enough to contain the recorded C5. It remains a finite certificate route rather than a uniform q5 theorem.
