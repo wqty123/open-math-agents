@@ -126,6 +126,25 @@ Thus qsec can be evaluated using only parent `(d,c,p)`, line intersections with 
 
 An independent scalar validator using this direct exact incremental comparison (with no weighted-hitmax prefilter) replays the same stream as `VALID` in about `3.4 s`, faster than the weighted-primary baseline despite producing fewer edges. The formulas were also compared against direct child recomputation for all `85,550,529` legal candidates across all scan states; there were zero mismatches and exactly `9,255,517` acceptances. They are now formally proved in `QSIGIncremental.lean` (`qprimary_insert_line`, `qprimary_insert_candidate`, and `qsec_insert_line_parentside`) with clean axioms.
 
+
+## Edge distribution by parent level
+
+These are exact accepted-edge counts in the full stream. `sizes3/4/5` count accepted candidate sizes; all entries at a parent level produce children at the next level.
+
+| parent level | D | R-id | R-perm | size3 | size4 | size5 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3 | 0 | 2,285 | 286 | 715 | 1,287 |
+| 1 | 12 | 0 | 3,193 | 255 | 1,032 | 1,918 |
+| 2 | 60 | 0 | 5,171 | 284 | 1,862 | 3,085 |
+| 3 | 285 | 0 | 9,632 | 416 | 4,158 | 5,343 |
+| 4 | 1,606 | 0 | 23,187 | 771 | 12,086 | 11,936 |
+| 5 | 8,666 | 0 | 53,432 | 1,662 | 36,574 | 23,862 |
+| 6 | 52,828 | 37 | 134,745 | 4,756 | 158,779 | 24,075 |
+| 7 | 263,034 | 249 | 307,646 | 19,226 | 473,501 | 78,202 |
+| 8 | 552,113 | 1,924 | 319,699 | 101,173 | 772,563 | 0 |
+| 9 | 3,647,787 | 17,003 | 829,465 | 574,744 | 3,919,511 | 0 |
+| 10 | 2,729,981 | 103,986 | 187,488 | 3,021,455 | 0 | 0 |
+
 ## Terminal row extraction
 
 The dense target rows are extracted in the same state order. Each row record is:
