@@ -70,3 +70,44 @@ additional mathematical reduction is needed.
 - Fixed-external-color line splitting is false on actual terminal witnesses.
 - Pure qsec has fewer edges but roughly triples validator scan cost; not recommended.
 - Refined sorted-neighbourhood/hash streams compress slightly more but cost two orders of magnitude more per scan; not recommended.
+
+## Strict cyclic terminal certificate refinement
+
+`/tmp/d13mp001_qsig_cyclic.bin` is the preferred terminal certificate format. Every one of the 7,157,240 qsig dense rows is covered by the strict cyclic/modCert semantics with empty override list; no generic rowwise terminal replay is needed.
+
+- raw size `7,167,520`; sha256 `585ab9b9594660a3609b6dd8e6dea51a8bda078ba5a8b861869ffba0fb67543a`
+- xz size about 3.5MB; sha256 `3eb06bf55b80049a158fb41c280f670dff98863aa3c7941819c532b3822f1188`
+- independent deterministic-oracle validator result `VALID rows 7157240 valid 7157240 greedyfail 0`
+- full specification in `D13MP001_qsig_cyclic_spec.md`
+
+The certificate stores only a 1,264-entry fixed permutation table plus one escape-coded permutation index per row. Colors are recomputed by a deterministic first-fit cyclic oracle and validated against the existing `termRowOK`/`modCertOK` semantics.
+
+## Dense row composition distribution
+
+Exact size-composition distribution of the 7,157,240 target rows (`T/Q/V` = triples/quadruples/quintuples):
+
+```
+K6 T3Q3       1,735
+K6 T4Q1V1     2,237
+K6 T4Q2       1,514
+K6 T5V1         619
+K6 T5Q1         567
+K6 T6            93
+K7 T4Q3      19,428
+K7 T5Q2      15,909
+K7 T6V1       4,576
+K7 T6Q1       5,909
+K7 T7           838
+K8 T6Q2     151,936
+K8 T7V1      31,115
+K8 T7Q1      56,266
+K8 T8         7,735
+K9 T8Q1     465,360
+K9 T9        65,557
+K10 T9Q1  3,140,338
+K10 T10     470,945
+K11 T11   2,714,563
+```
+
+The two dominant lanes (`K10 T9Q1`, `K11 T11`) are 5,854,901 rows, about 81.8%. This is composition information for all dense certificate rows, not merely no-extension terminals.
+
