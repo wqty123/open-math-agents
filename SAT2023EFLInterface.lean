@@ -253,6 +253,27 @@ theorem vertex_degree_atleast_two_of_linearSpace13_of_two_edges
   have hlin12 := hlin e heL f hfL hfe.symm
   omega
 
+def ProperIndexedColoring {m : ℕ} (inter : Fin m → Fin m → Prop)
+    (c : Fin m → Fin 13) : Prop :=
+  ∀ i j, i ≠ j → inter i j → c i ≠ c j
+
+def IndexedEdgeColorable {m : ℕ} (inter : Fin m → Fin m → Prop) : Prop :=
+  ∃ c : Fin m → Fin 13, ProperIndexedColoring inter c
+
+def ColoringClauseSatisfied {m : ℕ} (inter : Fin m → Fin m → Prop)
+    (c : Fin m → Fin 13) : Prop :=
+  ∃ i j, i ≠ j ∧ c i = c j ∧ inter i j
+
+theorem coloringClauseSatisfied_of_not_indexedEdgeColorable
+    {m : ℕ} {inter : Fin m → Fin m → Prop}
+    (hnot : ¬ IndexedEdgeColorable inter) (c : Fin m → Fin 13) :
+    ColoringClauseSatisfied inter c := by
+  by_contra hno
+  apply hnot
+  refine ⟨c, ?_⟩
+  intro i j hij hint hceq
+  exact hno ⟨i, j, hij, hceq, hint⟩
+
 def SAT2023StrongBucket (m : ℕ) : Prop :=
   ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced13 L →
     L.card = m → EdgeColorable13 L
@@ -563,6 +584,7 @@ theorem finiteDenseH4_of_sat2023
 #print axioms linearSpace13_vertexTransport
 #print axioms isReduced13_vertexTransport
 #print axioms vertex_degree_atleast_two_of_linearSpace13_of_two_edges
+#print axioms coloringClauseSatisfied_of_not_indexedEdgeColorable
 #print axioms strong66_of_buckets
 #print axioms finiteDenseH4_of_sat2023_strong66
 #print axioms efl13_dense_of_sat2023

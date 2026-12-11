@@ -119,7 +119,8 @@ computation; fortunately dense-H4 satisfies either interpretation.
 
 Two parts of the propagator logic are easier to certify than they first appear:
 
-1. **Coloring clauses.**  A clause derived from a color assignment `c:E→[13]` is the
+1. **Coloring clauses.**  The abstract soundness schema is now kernel-proved as
+   `coloringClauseSatisfied_of_not_indexedEdgeColorable`.  A clause derived from a color assignment `c:E→[13]` is the
    disjunction of intersection variables over monochromatic pairs of hyperedges.  Every
    non-13-colorable hypergraph satisfies every such clause, because every color assignment
    has some intersecting monochromatic pair.  Therefore the correctness of the coloring
