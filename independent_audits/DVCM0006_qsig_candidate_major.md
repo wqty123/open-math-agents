@@ -126,3 +126,27 @@ LS 10,3 legal 32,216,157 primtie 4,398,335 strict 1,267,792 sectie 431,265 accep
 ```
 
 Notably, all legal size-5 candidates are accepted in every batch, and high-level size-4 candidates are almost all strict-primary acceptances with negligible qsec use. The qsec-heavy control flow is concentrated in triple insertion at levels 9–10, especially level 10.
+
+## Reference permutation structure
+
+Exact candidate-major nonidentity-reference permutation statistics:
+
+```
+distinct nonidentity permutations: 84,777
+singleton permutations:             55,672 distinct used once
+edge-weighted moved-point profile:
+  2 moved:  903,239 references
+  3 moved:   65,193
+  4 moved:  250,890
+  5 moved:   14,728
+  6 moved:  166,824
+  7 moved:   13,290
+  8 moved:  172,785
+  9 moved:   22,733
+ 10 moved:  142,720
+ 11 moved:   32,298
+ 12 moved:   67,438
+ 13 moved:   25,717
+```
+
+Thus 903,239 of 1,877,855 nonidentity references (about 48.1%) are mere transpositions. The top three permutations are single adjacent transpositions `(11 12)`, `(9 10)`, and `(7 8)` with frequencies 233,052, 217,460, and 200,916. This may justify a future specialized transposition-reference type, but it is not required for correctness and should not complicate the first kernel implementation.
