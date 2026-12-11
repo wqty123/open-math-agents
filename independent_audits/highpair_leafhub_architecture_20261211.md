@@ -194,3 +194,13 @@ The triangle-with-three-pendant-leaves coloring lemma can be checked with very s
 | `(0,1,2)` | `(2,1,0)`, `(2,3,4)`, `(3,1,4)`, `(3,4,0)` |
 
 Each case has only `6^3=216` minimal leaf-list triples.  The verifier/table generator is archived as `independent_audits/finite_core_table.py`.  This reduces the aaCount3 coloring layer to a small kernelizable finite check.
+
+### Tree-branch coloring caveat
+
+For the aaCount2 AA-path tree, leaf width at least two alone does not imply list-edge-colorability.  A minimal abstract obstruction is:
+
+- all three A singleton forbidden colors are `0`, so both AA core lists are `{1,2,3,4}`;
+- the center leaf list is `{3,4}`;
+- both leaves at each endpoint have list `{1,2}`.
+
+The endpoint leaves force both core edges into `{3,4}`, while the center leaf consumes one of those colors, leaving only one color for two adjacent core edges.  Thus the tree finite lemma needs an additional leaf-list diversity hypothesis or must use the geometric freedom in leaf allocation to avoid such repeated/complementary lists.
