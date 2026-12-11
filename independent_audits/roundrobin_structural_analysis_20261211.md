@@ -519,3 +519,45 @@ true two-level triangular system:
 `coreShieldedTriangularLinearSystemExistenceStatement` in the Lean interface now states this strong
 form precisely.
 
+
+### Final corrected core-shield validation
+
+Two validation-script bugs were found and corrected: first, both the apex and shield partner must be
+core vertices; second, they must occur together in one core block.  The exact criterion is therefore
+`{apex,partner}` is an edge of a core triple.
+
+Under this final exact criterion:
+
+- the first five rows of each K4 hypertype still all had witnesses after sufficient search;
+- hypertype5 row258 initially looked like a candidate obstruction but a witness was found after 123
+  trials under a different seed;
+- a compiled validator checked all 209,732 size7/8 K4-only rows.  209,720 hit within the first
+  5,000-trial cap, and the remaining 12 hypertype1 rows all hit in a second pass within 3,816 trials.
+  Thus row-level validation is 209,732/209,732, with zero avoidance-audit failures.
+- success is still randomized computational evidence, not a type-uniform proof.
+
+Artifacts:
+
+- `validate_coreshield.cpp`: exact validator source;
+- `coreshield_validation_combined.jsonl.gz`: per-row hit/trials data, with 12 `second_pass` rows;
+- `exact_coreshield_examples.json`: one strict witness example per K4 hypertype.
+
+The example witnesses use 7–10 cross anchors out of 11 blocks, so cross-shields are not merely rare
+corrections in the random witnesses.  This should be compared with the loop-AP backbone experiment:
+rank/injectivity may be easy for loop-only systems, but the successful core-shield branches currently
+still use many cross equations.
+
+### Deterministic nonstar finite-parameter witnesses
+
+Because the nonstar K5 core is projectively rigid, its core labels can be enumerated as a finite
+affine family rather than sampled randomly.  For six rows that were hardest under random
+core-shielded search (`20,22,23,25,26,27`), deterministic enumeration over
+
+```
+canonical-core isomorphism × affine core parameter (a,b) × outside-label permutation
+```
+
+found exact core-shielded witnesses for all six rows.  The witnesses are exported in
+`nonstar_deterministic_witnesses.json`.  This is a much stronger finite-parameter signal than random
+representative witnesses, though still not yet a uniform proof over all attachment patterns.
+
