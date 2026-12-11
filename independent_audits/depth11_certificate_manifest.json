@@ -1,0 +1,131 @@
+{
+  "created_utc": "2026-12-11T01:50:00Z",
+  "scope": {
+    "depth": 11,
+    "support_filter": "support13 / mask 1fff",
+    "meaning": "depth11 support13 rows only; not the entire finite highpair space and not support12/Hindman scope",
+    "row_count": 915889
+  },
+  "input": {
+    "path": "/home/ubuntu/biglines_K5_d11.txt",
+    "sha256": "f299bb870b4f2e238ee21114ba7fd6dd84264388c4692b63922586f5d9982603",
+    "bytes": 58500062,
+    "lines": 1127335,
+    "support13_rows": 915889,
+    "support12_rows": 211446,
+    "serialization_note": "byte hash differs across sessions, but exact canonical row-vector comparison matches"
+  },
+  "canonical_alignment": {
+    "canonical_signature_rows": 915889,
+    "canonical_signature_unique": 915889,
+    "canonical_signature_sorted_sha256": "6fa7c711a7f885a701234f4f873c211e2b9cb4131fbc6d03a549010820ca01b2",
+    "canonical_rowvector_rows": 915889,
+    "canonical_rowvector_unique": 915889,
+    "canonical_rowvector_sorted_sha256": "d2d0a416830dc5f32b526fcf4f5c7fd1ba86d2b571aa4758125c49bed0182daf",
+    "conclusion": "the two session serializations have exactly the same canonical row multiset at full canonical block-vector level"
+  },
+  "stronglow_scan": {
+    "script": "full_general_witness_scan.py",
+    "script_sha256": "7e7d965880a82f569d6aee751aa9e38a6a6012438a60f46a7791860ab48b88d0",
+    "semantics": "strict depth11 exact model: high rep1 degree 3, high rep2 degree 1, low cap at most 1; this is stronger than endpoint lower-demand semantics",
+    "rows": 915889,
+    "lex": 915872,
+    "recolor": 17,
+    "failures": 0,
+    "recolor_rows_and_seeds": [[144863,0],[281051,0],[317893,0],[347928,0],[374075,0],[418041,0],[454449,0],[460711,0],[479479,0],[500180,0],[581057,0],[653813,0],[696154,0],[719914,0],[724558,0],[763393,0],[793553,0]],
+    "time_seconds": 889.4793946743011,
+    "index_stream": {
+      "path": "general_witnesses_full.jsonl.gz",
+      "sha256": "354269e5901047ec402ca934f5a4932ec394e30b60dbedc7d778c04f87431a97",
+      "gzip_bytes": 13777384,
+      "schema": "{\"i\":support13_index,\"c\":\"large color digits\",\"r\":\"L or recolor seed\",\"w\":\"uvc...\"}",
+      "artifact": "https://app.devin.ai/attachments/39e2c525-be2b-46c3-95f9-3af6ea58f58e/general_witnesses_full.jsonl.gz"
+    },
+    "keyed_stream": {
+      "path": "general_witnesses_full_keyed.jsonl.gz",
+      "sha256": "985e846d3bc4aa24dc4fe19b66dcbd60276d5f7c4e703bf1c09dba1b3c6cacfb",
+      "gzip_bytes": 22001475,
+      "schema": "{\"row\":\"depth support sorted-block-masks\",\"c\":\"colors in sorted block order\",\"r\":\"L/seed\",\"w\":\"uvc...\"}",
+      "ordering_note": "block masks are sorted, but vertices remain in the source serialization labeling; this is not yet canonical-vertex relabeling",
+      "artifact": "https://app.devin.ai/attachments/3df66aa4-4bb9-4066-bc81-d6d1193930f0/general_witnesses_full_keyed.jsonl.gz"
+    }
+  },
+  "stronglow_verification": {
+    "strict_index_verifier": {
+      "script": "verify_general_witness_file.py",
+      "script_sha256": "b0450f702949ea0ce1f10973906f7aeb2764bc71a5773b3f54aa5d6304b9f16f",
+      "result": "915889/915889 ok",
+      "time_seconds": 227.97747826576233
+    },
+    "endpoint_keyed_parallel_verifier": {
+      "script": "verify_stronglow_keyed_parallel.py",
+      "script_sha256": "bcbaee7601dbe3a2bab3d4eb83c3c64ff19ab619107c583c28aa900b8fcab118",
+      "semantics": "colors 0..4; avoid endpoint-forbidden large colors; unique pair-adjacent edges; same-color vertex-disjoint; degW(v) >= max(0,gd(v)-7); large input legality",
+      "records": 915889,
+      "unique_rows": 915889,
+      "duplicates": 0,
+      "result": "915889/915889 ok",
+      "time_seconds": 31.477967500686646
+    }
+  },
+  "exactfive_conversion": {
+    "converter": "convert_witness_file_exactfive.py + stronglow_to_exactfive.py",
+    "converter_sha256": "e5af60e421746899f25a2fb804849015d35dfb93f9465246b95b669d31ac457d",
+    "core_sha256": "73213dc881215ea446d87f8860b43ad5fb879427cd00c9879ed0e1f8f47400d8",
+    "method": "selected StrongLow edges keep colors 0..4; every unselected uncovered pair edge receives fresh colors 5..12 using greedy8 portfolio modes; disjoint palettes make mixed avoidance automatic",
+    "rows": 915889,
+    "conversion_ok": 915889,
+    "conversion_failures": 0,
+    "exact_fallback_used": 0,
+    "greedy_mode_distribution": {"0":117406,"1":384036,"2":31796,"3":214528,"4":98143,"5":41527,"6":16114,"7":6810,"8":3119,"9":1189,"10":598,"11":254,"12":177,"13":91,"14":37,"15":27,"16":5,"17":9,"18":12,"19":7,"20":1,"22":2,"23":1},
+    "time_seconds": 130.66247367858887,
+    "index_stream": {
+      "path": "exactfive_full_d11_s13.jsonl.gz",
+      "sha256": "6bb5d71e0ef0706a7eb97b08bb9855ac3aed3c1e71780b142222aadc11ef9d8e",
+      "schema": "{\"i\":support13_index,\"c\":\"large colors\",\"p\":\"pair colors hex in SplitCert.pairMasks order\",\"gm\":\"greedy mode\"}"
+    },
+    "keyed_stream": {
+      "path": "exactfive_full_d11_s13_keyed.jsonl.gz",
+      "sha256": "f2a630795c2519629865ac589efd3bf5d58c292b18f13e8387f5ea597f7c6027",
+      "gzip_bytes": 37219490,
+      "schema": "{\"row\":\"depth support sorted-block-masks\",\"c\":\"large colors in sorted block order\",\"p\":\"pair colors hex in SplitCert.pairMasks order\",\"gm\":\"greedy mode\"}",
+      "ordering_note": "pair colors follow SplitCert.pairMasks order in the source vertex labeling",
+      "artifact": "https://app.devin.ai/attachments/aa4e5232-7e4a-423a-91cd-f03dd8572f04/exactfive_full_d11_s13_keyed.jsonl.gz"
+    }
+  },
+  "exactfive_verification": {
+    "parallel_standalone_verifier": {
+      "script": "verify_exactfive_keyed_parallel.py",
+      "script_sha256": "b1a9da923e9692091a7e9d7e2e1696c9ebb38cb988b70f3ce2b54bbf6962c081",
+      "semantics": "row-conditioned ExactFiveCert mirror: large distinct/size3-5/pairwise-linear/proper, uncovered-pair complement length, pair colors 0..12, proper pair coloring, mixed avoidance",
+      "records": 915889,
+      "unique_rows": 915889,
+      "duplicates": 0,
+      "result": "915889/915889 ok",
+      "time_seconds": 32.9008207321167,
+      "artifact": "https://app.devin.ai/attachments/c5e8cfce-ed06-4fff-97e3-28675a878adb/verify_exactfive_keyed_parallel.py"
+    }
+  },
+  "exact5_enumeration_counts": {
+    "note": "canonical exact5 input counts by depth/support in local files",
+    "counts": {
+      "6": {"total":195,"support13":57,"support12":138},
+      "7": {"total":3908,"support13":1809,"support12":2099},
+      "8": {"total":29145,"support13":15919,"support12":13226},
+      "9": {"total":78045,"support13":46562,"support12":31483},
+      "10": {"total":1132852,"support13":861193,"support12":271659},
+      "11": {"total":1127335,"support13":915889,"support12":211446}
+    }
+  },
+  "support12_semantics_note": {
+    "issue": "initial generalized scan imposed gd-7 demand even on vertices outside the row support mask, making two d7/support12 rows appear impossible",
+    "resolution": "target demand is now restricted to support-mask vertices; the two rows have endpoint witnesses under corrected semantics. Already successful overstrict witnesses remain valid.",
+    "corrected_generalized_script_sha256": "3d85a6a95d3d5998a41622a71d298e259cb62ebba6e96726b7fa1e76eb2d9a7b"
+  },
+  "limitations": [
+    "These streams are Python-validated finite certificates, not Lean kernel proof objects.",
+    "They validate row-conditioned colorings; they do not certify exact5 enumeration completeness/no omission.",
+    "Keyed streams normalize block order but do not transport vertex labels to canonical vertex order.",
+    "greedy8 is a per-row certificate search procedure; success is evidence only after independent validation, not a universal greedy correctness proof."
+  ]
+}
