@@ -942,3 +942,32 @@ for 96 rows and rank ten for the four formerly exceptional rows.  Midpoint-multi
 are highly nonuniform but fall into a small set of patterns, with maximum midpoint multiplicity
 between two and five.  These statistics are a clue for orientation-selection structure, not yet a
 proof.
+
+## Canonical-color obstruction and AP correlation clue (2026-12-11)
+
+The successful safe-list colorings are genuinely non-canonical.  For the first colorable pure-AP
+orientation in each of the hundred independent rows, the canonical midpoint colors
+`2ℓ(midpoint)` always had at least one intersecting conflict; the conflict-count distribution was
+
+```
+1:2, 2:8, 3:20, 4:17, 5:27, 6:10, 7:8, 8:2, 9:3, 10:1, 11:1, 12:1
+```
+
+Thus the AP-list-coloring theorem is not a disguised apex-distinctness theorem.  External/internal
+noncanonical rounds are essential.
+
+A useful probabilistic microstructure for the AP embedding problem was also computed exactly.  For
+a random injective labeling, one specified orientation equation of a triple has probability `1/11`;
+the event that a triple is AP in some orientation has probability `3/11`.  For two disjoint
+triples the exact joint correlation ratio is `44/45`, independent of orientation.  For two triples
+intersecting in one vertex the any-orientation joint correlation ratio is exactly
+
+```
+143/135 ≈ 1.059259
+```
+
+and orientation-resolved ratios are only `44/45`, `11/10`, or `11/9`; the strongest positive case is
+when the shared vertex is the midpoint in both blocks.  These small rational correction factors are
+a concrete explanation for why dense/intersecting exact-five rows have many more AP embeddings than
+a naive independence estimate.  They suggest a possible graphical-correlation proof of AP13, though
+they are not yet such a proof.
