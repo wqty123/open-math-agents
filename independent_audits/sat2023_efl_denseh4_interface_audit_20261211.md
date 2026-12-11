@@ -119,5 +119,12 @@ Thus a kernel-level or independently trusted use of Theorem 14 still needs an au
   counterexample search.
 
 The public repository does not appear to contain ready-made n=13/m55–78 proof logs.
-The paper-era source snapshot is commit `a442fd2` of
-`markirch/sat-modulo-symmetries` (2023-07-26).
+Release v1.0.0 has no downloadable proof artifacts.  The paper-era source snapshot is
+commit `a442fd2` of `markirch/sat-modulo-symmetries` (2023-07-26).
+
+The newer `leansolving/leansms` project is relevant but not a drop-in solution.  It verifies
+simple-graph SMS pipelines in Lean using a two-phase symmetry-clause plus LRAT method,
+but its shipped encodings are for graph properties such as triangle/clique/degree/girth,
+not hypergraph incidence matrices, reduced linear spaces, or learned hypergraph coloring
+clauses.  Its instance theorems also use `native_decide` for artifact checking, so they do
+not satisfy the stricter kernel-only/no-native-decide requirement without additional work.
