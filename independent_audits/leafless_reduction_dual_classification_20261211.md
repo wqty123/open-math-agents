@@ -674,3 +674,23 @@ permutations, terminal leaflessness, and zero unreached states.  Compressed size
 corresponding all-viable VFEC0001 certificates.  SHA256 values are
 `b2ae565adba4f3e04b25b57d2d4a4aa2ff0c30b66ae10b98dda6f69396bb9ac5` and
 `68bd097c48e423d3fc65f49b3d6ff639488bca683d97050e8ad27bb21aa77cc1`.
+
+## 23. Unified optional-support viability
+
+A further simplification removes the need to enumerate each support size separately.  Fix 13
+ambient vertices, but regard currently untouched vertices as optional: once a vertex is touched
+by a big line it cannot disappear, so it must eventually reach degree at least two; a vertex of
+degree zero may either remain outside the support or enter it later.  The forward-viability
+conditions therefore apply only to vertices of positive degree, while zero-degree vertices carry
+no deficit.  Terminal states are leafless on their actual support.
+
+For pure K10 this relaxed unified closure has exactly **24,550** terminal states, matching the
+complete support9–13 census.  It uses 81,676 states and 130,096 max-signature obligations, only
+slightly above the two support12/13 lanes combined.  Thus low-support cases can be folded into a
+single ambient-13 certificate rather than handled as separate enumeration lanes.
+
+The same construction extends directly to mixed line sizes.  For target composition
+`(x3,x4,x5)` with remaining counts `(r3,r4,r5)`, put `R=r3+r4+r5` and
+`I=3r3+4r4+5r5`; viability is `deg+R>=2` for every positive-degree vertex and total positive
+deficit at most `I`.  A pilot for `(7,0,1)` gives exactly **292** terminals (the complete
+census count), 3,255 states, and 21,338 max-signature obligations in 3.6 seconds.
