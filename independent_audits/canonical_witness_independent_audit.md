@@ -43,3 +43,9 @@ R1's full scan reports 48062 canonical witnesses plus three adj2 canonical failu
 Correction: the unique geometric badB row is
 `11 1fff 7 25 98 161 266 1552 6656 146 321 304 84`.
 The row previously quoted in this session (`[7,25,42,84,194,97,140,328,3584,4616,385]`) was an extraction/transcription error and is not in `biglines_K5_d11.txt`.
+
+## q1/q2 strict versus flexible mixed canonical
+
+R1's strict BB-canonical full scan reports 400995/402175 fixed-lex witnesses. Independent audit confirms the verifier logic is endpoint-correct, but the strict shape is not universal: parity sometimes forces a low filler even when every low vertex adjacent to the required hub is a dead rep5 vertex or otherwise incompatible. Example q1/h9 row `[7,25,42,84,194,176,770,1296,2066,6400,3584]`: the two rep3 lows are not adjacent to A, while the A-adjacent lows are rep5 and hence width0.
+
+A flexible mixed canonical — arbitrary number of B leaves, with remaining B covered by a mixed matching allowing BB and compatible BL edges — solves all first20 strict failures from R1's full log under fixed lex coloring (20/20 verified), and all 210 first30-per-type local q1/q2 samples. This is a broader but still highly structured witness family. See `q12_flexible_mixed.py` and `q12_first20_strictfail_flexible.log`.
