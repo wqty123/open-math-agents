@@ -1185,3 +1185,33 @@ rare exceptional family.  Conversely, in generic rows the signed forest counts h
 so the minors are nonzero and the nullspace is MDS/injective.
 
 Audit implementation: `independent_audits/audit_wedge_forest.py`.
+
+## Exact Lean leaf-peeling interfaces (2026-12-11 latest)
+
+The labeling/orientation layer of leaf extension now has kernel-proved components in
+`lean_interfaces/LowcliqueCyclicRoundRobinGlue.lean`:
+
+- `zmod13_two_mul_seven`: in `ZMod 13`, multiplication by `7` is division by `2`;
+- `leafTargetDisjunction`: the three possible leaf labels are
+  `7*(xa+xb)`, `2*xa-xb`, and `2*xb-xa`;
+- `injective_update_leaf`: updating the leaf to a label unused by all non-leaf vertices preserves
+  injectivity (axioms only `[propext]`);
+- `leaf_extension_ap`: if the unused label is one of those three targets, the leaf triple becomes
+  an AP in one of its three midpoint orientations;
+- `leaf_protected_color_not_reduced_safe`: in the reduced family with the leaf absent, the color
+  `x v + x a` cannot be safe at `a`, because its partner would be the missing leaf;
+- `leaf_safe_color_one_of_three`: if every block through `v` is the same leaf triple `{v,a,b}`,
+  every color safe at `v` is one of only `2*xv`, `xv+xa`, `xv+xb`.
+
+Thus leaf list-coloring extension is reduced to a precise three-color local obstruction problem.
+Two of those colors are automatically protected on one side of the leaf by the missing-leaf lemma.
+The file compiles `rc0`; all new leaf theorems have only the standard three axioms or fewer.
+
+Important missing piece: `leaf_extension_ap` does **not** show that the smaller witness can always
+be chosen so that its unique unused label lies in the three-element target set.  That choice/rigidity
+problem is the real induction obstruction.
+
+A quick peeling audit of the first100 reference rows also warns against overclaiming: simultaneous
+leaf stripping usually removes only 1–5 triples and leaves a residual core of about 4–10 triples;
+no row fully peels.  Thus leaf-peeling is an outer-layer reduction, not a complete hypertree proof.
+Its value is that it isolates the smaller no-leaf core and gives exact local extension conditions.

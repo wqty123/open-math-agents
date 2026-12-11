@@ -907,6 +907,128 @@ def pureLoopAPRow (L : Finset (Finset (Fin 13))) : Prop :=
     ∃ x : Fin 13 → ZMod 13,
       pureLoopAPLabelingWitness L anchor x
 
+/-- In `ZMod 13`, multiplication by `7` is division by `2`. -/
+theorem zmod13_two_mul_seven (t : ZMod 13) : 2 * (7 * t) = t := by
+  revert t
+  decide
+
+/-- The three possible labels that can complete a leaf triple `{v,a,b}` as an arithmetic
+progression.  The first case puts the leaf `v` in the middle; the other two put `a` or `b` in the
+middle. -/
+def leafTargetDisjunction (xa xb m : ZMod 13) : Prop :=
+  m = 7 * (xa + xb) ∨ m = 2 * xa - xb ∨ m = 2 * xb - xa
+
+/-- Updating one leaf coordinate to a value unused by the other coordinates preserves
+injectivity, provided the old labeling was already injective off that leaf. -/
+theorem injective_update_leaf
+    (x0 : Fin 13 → ZMod 13) (v : Fin 13) (m : ZMod 13)
+    (hoff : ∀ u w : Fin 13, u ≠ v → w ≠ v → x0 u = x0 w → u = w)
+    (hmiss : ∀ u : Fin 13, u ≠ v → x0 u ≠ m) :
+    Function.Injective (Function.update x0 v m) := by
+  intro u w h
+  by_cases hu : u = v
+  · by_cases hw : w = v
+    · simp [hu, hw]
+    · subst u
+      have hmw : m = x0 w := by
+        calc m = Function.update x0 v m v := by simp
+          _ = Function.update x0 v m w := h
+          _ = x0 w := Function.update_of_ne hw m x0
+      exact False.elim ((hmiss w hw) hmw.symm)
+  · by_cases hw : w = v
+    · subst w
+      have hum : x0 u = m := by
+        calc x0 u = Function.update x0 v m u := (Function.update_of_ne hu m x0).symm
+          _ = Function.update x0 v m v := h
+          _ = m := by simp
+      exact False.elim ((hmiss u hu) hum)
+    · have huv : Function.update x0 v m u = x0 u := Function.update_of_ne hu m x0
+      have hwv : Function.update x0 v m w = x0 w := Function.update_of_ne hw m x0
+      exact hoff u w hu hw (by rw [← huv, ← hwv]; exact h)
+
+/-- Exact leaf-extension step at the labeling/orientation layer.  If the unique unused label is
+one of the three leaf-target values, then updating the leaf to that label makes the leaf triple a
+modular arithmetic progression in one of its three midpoint orientations.  The remaining missing
+ingredient for induction is not this algebra but proving that the smaller witness can always be
+chosen so that its unused label lies in this three-element target set. -/
+theorem leaf_extension_ap
+    (x0 : Fin 13 → ZMod 13) (v a b : Fin 13) (m : ZMod 13)
+    (hva : v ≠ a) (hvb : v ≠ b) (hab : a ≠ b)
+    (hm : leafTargetDisjunction (x0 a) (x0 b) m) :
+    ∃ x y z : Fin 13,
+      ({x, y, z} : Finset (Fin 13)) = {v, a, b} ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z ∧
+        Function.update x0 v m x + Function.update x0 v m y =
+          2 * Function.update x0 v m z := by
+  have xva : Function.update x0 v m a = x0 a := Function.update_of_ne hva.symm m x0
+  have xvb : Function.update x0 v m b = x0 b := Function.update_of_ne hvb.symm m x0
+  have xvv : Function.update x0 v m v = m := by simp
+  rcases hm with hmid | hleft | hright
+  · refine ⟨a,b,v,?_,hab,hva.symm,hvb.symm,?_⟩
+    · ext u; simp [or_comm, or_left_comm]
+    · rw[xva,xvb,xvv,hmid]
+      exact (zmod13_two_mul_seven (x0 a + x0 b)).symm
+  · refine ⟨v,b,a,?_,hvb,hva,hab.symm,?_⟩
+    · ext u; simp [or_comm, or_left_comm]
+    · rw[xvv,xvb,xva,hleft]
+      ring
+  · refine ⟨v,a,b,?_,hva,hvb,hab,?_⟩
+    · ext u; simp [or_comm, or_left_comm]
+    · rw[xvv,xva,xvb,hright]
+      ring
+
+/-- Protection lemma for leaf extension of safe-list colorings.  If the leaf vertex `v` is
+absent from every block of the reduced family, then the color `x v + x a` cannot be safe at `a` in
+that reduced family: its partner at `a` would have to be the missing leaf.  Thus colors of this
+form are automatically unused by every reduced-block safe-list color.  This is the first coloring
+layer of the leaf-peeling argument. -/
+theorem leaf_protected_color_not_reduced_safe
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
+    (hinj : Function.Injective x) (v a : Fin 13) (hva : v ≠ a)
+    (hvabs : ∀ E ∈ L, v ∉ E) :
+    ¬ labeledVertexSafeColor L x a (x v + x a) := by
+  intro hs
+  obtain ⟨w, hsum, hw⟩ := hs
+  have hxw : x w = x v := by
+    have h : x a + x w = x a + x v := by
+      calc x a + x w = x v + x a := by rw [← hsum, add_comm]
+      _ = x a + x v := by rw [add_comm]
+    exact add_left_cancel h
+  have hwv : w = v := hinj hxw
+  subst w
+  rcases hw with hself | hcov
+  · exact hva hself
+  · obtain ⟨E,hE,haE,hvE⟩ := hcov
+    exact hvabs E hE hvE
+
+/-- If every block containing `v` is the same leaf triple `{v,a,b}`, then every color safe at
+`v` is one of only three colors: the leaf paired with itself, with `a`, or with `b`.  Together with
+`leaf_protected_color_not_reduced_safe`, this reduces leaf coloring extension to a three-color
+local obstruction problem. -/
+theorem leaf_safe_color_one_of_three
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
+    (v a b : Fin 13) (c : ZMod 13)
+    (hleaf : ∀ E ∈ L, v ∈ E → E = ({v,a,b} : Finset (Fin 13)))
+    (hsafe : labeledVertexSafeColor L x v c) :
+    c = 2 * x v ∨ c = x v + x a ∨ c = x v + x b := by
+  obtain ⟨w,hsum,hw⟩ := hsafe
+  rcases hw with hself | hcov
+  · subst w
+    left
+    rw [hsum]
+    ring
+  · obtain ⟨E,hE,hvE,hwE⟩ := hcov
+    have hEw : E = ({v,a,b} : Finset (Fin 13)) := hleaf E hE hvE
+    have hwmem : w ∈ ({v,a,b} : Finset (Fin 13)) := by rwa [← hEw]
+    simp at hwmem
+    rcases hwmem with rfl | rfl | rfl
+    · left
+      rw [hsum]
+      ring
+    · right; left
+      exact hsum
+    · right; right
+      exact hsum
+
 /-- Modular arithmetic-progression predicate for an unordered triple, with all three midpoint
 orientations allowed. -/
 def zmodAP3 (a b c : ZMod 13) : Prop :=
@@ -1991,5 +2113,9 @@ theorem k4Hyper12Core_properColors :
 #print axioms zmodBCFSignFaceObstruction
 #print axioms zmodADEFSignFaceObstruction1
 #print axioms zmodADEFSignFaceObstruction2
+#print axioms injective_update_leaf
+#print axioms leaf_extension_ap
+#print axioms leaf_protected_color_not_reduced_safe
+#print axioms leaf_safe_color_one_of_three
 
 end LowcliqueCyclicRoundRobinGlue
