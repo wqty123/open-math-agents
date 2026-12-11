@@ -14,6 +14,23 @@ Status: preferred terminal certificate candidate. This v2 input-order oracle sup
 
 Alignment: rows are exactly the 7,157,240 dense target rows extracted from parent-major `DVFC0006` in `/tmp/target_rows_qs0006.bin`. If candidate-major `DVCM0006` becomes the kernel execution stream, target rows and this certificate must be re-extracted/regenerated in that state order.
 
+
+## Target-row byte format and ordinal mapping
+
+Both `/tmp/target_rows_qs0006.bin` and `/tmp/target_rows_qscm0006.bin` use the same variable-length row format with no global header. Rows are emitted during exact stream replay only when a **definition edge** first creates a child state satisfying `6≤k≤11` and support at least 12. Therefore terminal ordinal `t` is zero-based, dense rows are in first-discovery stream order, and the certificate row at ordinal `t` corresponds exactly to target row `t`.
+
+Each row is:
+
+| type | meaning |
+|---|---|
+| u32 | stream state index of the dense child |
+| u32 | terminal ordinal `t`, increasing consecutively from 0 |
+| u8 | line count `k` |
+| u8 | zero padding byte |
+| `k`×u16 | the state's line masks in the exact first-discovery representative order used by the stream |
+
+The line-mask array is the representative's internal sorted numeric order as reconstructed by stream replay. Target-row files contain no trailing bytes. Parent-major `/tmp/target_rows_qs0006.bin` has size `217,762,204` and sha256 `63fa58e671619464db785ac33aa4472a2845a8e76149c8d8a7ebfa32f48f8d10`; candidate-major `/tmp/target_rows_qscm0006.bin` has size `217,762,204` and sha256 `39cd4e6b3e32f674a77fab10ac72ddf8e44c0950a494135554d5cb3e029234ec`.
+
 ## Permutation table
 
 The certificate contains 1,264 fixed vertex permutations. Source byte table before packing:
