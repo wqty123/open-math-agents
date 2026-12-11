@@ -46,6 +46,21 @@ def SAT2023Proposition9Reduction : Prop :=
     ∃ L' : Finset (Finset (Fin 13)),
       LinearSpace13 L' ∧ IsReduced12 L' ∧ L.card ≤ L'.card ∧ ¬ EdgeColorable13 L'
 
+/-- The stronger reducedness notion directly matching the intended SMS search for a
+chromatic-index lower bound of 14 on 13 vertices. -/
+def IsReduced13 (L : Finset (Finset (Fin 13))) : Prop :=
+  ∃ S ⊆ L,
+    S.Nonempty ∧
+    (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
+    ∀ a ∈ S, 13 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card
+
+/-- Strong dense-range computational theorem: every degree-13-reduced linear space with
+13 vertices and 55–78 hyperedges is 13-edge-colorable.  This is the version closest to the
+`--selectCriticalSubgraph 14` SMS encoding. -/
+def SAT2023Theorem14N13DenseStrong : Prop :=
+  ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced13 L →
+    55 ≤ L.card → L.card ≤ 78 → EdgeColorable13 L
+
 /-- The `n=13`, `55≤m≤78` part of Theorem 14 of Kirchweger–Peitl–Szeider.
 This is deliberately the reduced `EFL'` statement, not the ordinary EFL statement. -/
 def SAT2023Theorem14N13Dense : Prop :=
@@ -109,6 +124,22 @@ theorem efl13_dense_of_sat2023
   exact hno' (hthm14 L' hL' hred hm' hle')
 
 
+
+/-- Direct reduction for the exact finite dense H4 leaf using the stronger SMS-encoding
+form of the computation.  This needs no reduction theorem at all: the critical-core degree
+in finite dense H4 is exactly 13. -/
+theorem finiteDenseH4_of_sat2023_strong
+    (hstrong : SAT2023Theorem14N13DenseStrong) :
+    FiniteDenseH4 := by
+  intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
+  obtain ⟨S, hsub, hlarge, hdeg, hcardS, -, -⟩ := hcore
+  have hne : S.Nonempty := by
+    rw [← Finset.card_pos]
+    omega
+  have hred : IsReduced13 L := ⟨S, hsub, hne, hlarge, hdeg⟩
+  exact hstrong L ⟨hsize, hlin, hcov⟩ hred hcard55
+    (card_le_78_of_linearSpace13 L ⟨hsize, hlin, hcov⟩)
+
 /-- Direct reduction for the exact finite dense H4 leaf.  Its critical-core hypothesis
 already supplies a selected family containing all large lines with intersection degree at
 least 13, hence in particular at least 12.  Thus the input is already `(13−1)`-reduced and
@@ -140,6 +171,7 @@ theorem finiteDenseH4_of_sat2023
   exact efl13_dense_of_sat2023 hprop9 hthm14 L ⟨hsize, hlin, hcov⟩ hcard55
 
 #print axioms efl13_dense_of_sat2023
+#print axioms finiteDenseH4_of_sat2023_strong
 #print axioms finiteDenseH4_of_sat2023_direct
 #print axioms finiteDenseH4_of_sat2023
 

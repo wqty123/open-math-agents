@@ -55,7 +55,11 @@ the theorem is only about reduced EFL′ spaces.  Proposition 9 is an essential 
   `finiteDenseH4_of_sat2023_direct` needs **only** `SAT2023Theorem14N13Dense`.
   Proposition 9 and the `m′≥m` reduction are unnecessary for this exact leaf.  The
   20-line cardinality of the dense-H4 core is used only to make the selected reduced
-  subgraph manifestly nonempty.
+  subgraph manifestly nonempty;
+- the interface also contains `finiteDenseH4_of_sat2023_strong`, which uses a stronger
+  degree-13 reducedness statement aligned with the intended chromatic-index-14 SMS
+  search.  This is particularly useful because the dense-H4 core has degree exactly 13,
+  so it satisfies even the stricter encoding-level interpretation without reduction.
 
 This is an interface theorem, not yet a verification of the SAT computation itself.
 
@@ -91,10 +95,15 @@ The v1/paper-era `encodings/efl.py` encoding matches the linear-space semantics 
   could coexist linearly.  Hence such a linear space has only one hyperedge, contradicting
   `m≥55`.
 
-The `--selectCriticalSubgraph 13` encoding for `n=13` requires at least 13 selected
-hyperedges, forces every large hyperedge to be selected, and requires every selected
-hyperedge to have at least 12 selected intersection neighbors.  This is exactly the
-(nonempty) `12`-reduced restriction.
+The `--selectCriticalSubgraph i` encoding requires at least `i` selected hyperedges,
+forces every large hyperedge to be selected, and requires every selected hyperedge to
+have at least `i−1` selected intersection neighbors.  The documentation describes this as
+`(i−1)`-reduced.  For the published EFL search the natural parameter is one more than the
+coloring target: the documented `n=10` example uses `--selectCriticalSubgraph 11` together
+with `--min-chromatic-index-hypergraph 11`.  Thus the analogous `n=13` computation would
+use parameter 14 and enforce degree 13, stronger than the literal `(13−1)`-reduced
+Theorem-14 statement.  The exact run scripts should be checked if reconstructing the
+computation; fortunately dense-H4 satisfies either interpretation.
 
 ## Certificate/DRAT caveats
 
