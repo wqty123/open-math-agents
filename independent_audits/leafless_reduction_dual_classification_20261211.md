@@ -418,3 +418,28 @@ This supports the refined architecture: use the q=5 maximal-matching/Fournier cl
 5-colorable intersection graphs, and route χ=6/χ=5-critical exceptions through the existing
 highclique/order6 machinery or very small finite certificates.  There is no need to generalize
 JSW to arbitrary dense rows.
+
+## 12. Mixed-size generalization and critical-exception refinements
+
+The q=5 maximal-matching closure does not depend on pure triples.  For any support-full
+leafless complete linear family with edge sizes between3 and5, the general identity
+`pairDeg(v)+largeExcess(v)=12` and the lower bound `largeExcess(v)≥2r(v)` imply
+`pairDeg(v)≤8`.  Equality `pairDeg(v)=8` forces `r(v)=2`; no pure-triple hypothesis is needed.
+This is now formalized in `LeaflessQ5Closure.lean` as
+`exists_coloring_leafless_supportfull_of_largeColorable5` (rc0, clean axioms).  Consequently
+mixed size-three/four/five compositions are not a separate coloring obstacle whenever the
+large-block intersection graph is 5-colorable.
+
+Independent audit refines the exceptional chromatic classes:
+
+- Among K10 support13 q=5 classes, exactly one canonical class has maximum clique4 rather
+  than a clique5.  Its critical shadow is `K2 join C5`: two universal adjacent lines joined to
+  a five-cycle, hence χ=5 but ω=4.
+- The single type `(3,3,3,3)` q=6 class is explicitly the Fano plane minus one line.  The
+  missing line is recoverable as the three degree2 points among the seven points of the six-line
+  intersecting family.
+- The three type `(6)` q=6 classes are star K6 classes.
+
+Thus after the q≤5 structural closure, support-full leafless mixed/pure cores leave only:
+(i) high-clique or finite critical chromatic exceptions; (ii) support12/pair-only insertion;
+(iii) leaf insertion and recursive no-omission.
