@@ -182,3 +182,15 @@ A=[10,11,12], bad B=9
 ```
 
 Because every rep2/B vertex must have degree exactly one in the leaf/hub model, a leaf-only tree construction is impossible for this row.  The aaCount2 proof therefore needs a very small exceptional branch in which the bad B is covered by a nonA internal edge.  The main no-bad-B case remains much simpler: the two endpoint A vertices share the same unique triple, so at most one nonA vertex misses both endpoints, and capacitated leaf allocation is close to trivial.
+
+### Explicit finite coloring table for triangle plus three leaves
+
+The triangle-with-three-pendant-leaves coloring lemma can be checked with very small explicit tables.  Write a core coloring as `(c12,c13,c23)` and the singleton forbidden colors of the three A vertices as `(f1,f2,f3)`.  It suffices to test leaf lists of size exactly two, since larger leaf lists are easier.  Up to color and vertex permutation there are three equality types for `(f1,f2,f3)`.  In each type at least one listed core coloring avoids every leaf obstruction:
+
+| forbidden-color type | sufficient candidate core colorings |
+|---|---|
+| `(0,0,0)` | `(1,2,3)`, `(1,3,4)`, `(2,3,1)`, `(3,4,2)` |
+| `(0,0,1)` | `(1,2,3)`, `(1,2,4)`, `(1,3,2)`, `(2,3,4)`, `(3,4,2)` |
+| `(0,1,2)` | `(2,1,0)`, `(2,3,4)`, `(3,1,4)`, `(3,4,0)` |
+
+Each case has only `6^3=216` minimal leaf-list triples.  The verifier/table generator is archived as `independent_audits/finite_core_table.py`.  This reduces the aaCount3 coloring layer to a small kernelizable finite check.
