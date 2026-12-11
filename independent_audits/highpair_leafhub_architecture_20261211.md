@@ -153,3 +153,21 @@ Thus the uncolored canonical q3 aa-complete construction is fully reduced to pro
 - fill the remaining leaf slots with distinct adjacent low vertices.
 
 Only the five-color compatibility lemma remains open in this branch.
+
+## Full h/q census and q3 branch architecture
+
+A fast bit-level census of all depth11 mixed highpair rows gives the high end:
+
+| h | q counts |
+|---|---|
+| 8 | q1 71749, q2 38635, q3 3518, q4 34 |
+| 9 | q1 8297, q2 1224 |
+| 10 | q1 92 |
+
+Thus there are no q3 rows with h9 or h10, and h10 has only q1.  The q3 canonical case split therefore only needs h7/h8:
+
+- aaCount3 (AA triangle): use the triangle core, exactly three B leaves, and internal BB/BL matching for leftover B.  The only remaining geometric/color interface for h7 is the existence of one compatible B-low internal edge; h8 can use BB-only parity/breaking.
+- aaCount2 (AA path): experiments indicate a leaf-only tree construction with center leaf-demand1 and endpoint leaf-demand2.  Its key geometric step is a capacitated B-to-A allocation; because the two endpoint A vertices share the same unique triple, any vertex missing one endpoint misses both, and at most one nonA vertex has this type.
+- aaCount0 (AAA missing triangle): rare exception, to be handled separately.
+
+This branch architecture is now much narrower than a general subcubic list-edge-coloring problem.
