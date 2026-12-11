@@ -971,3 +971,23 @@ when the shared vertex is the midpoint in both blocks.  These small rational cor
 a concrete explanation for why dense/intersecting exact-five rows have many more AP embeddings than
 a naive independence estimate.  They suggest a possible graphical-correlation proof of AP13, though
 they are not yet such a proof.
+
+The orientation data support a unified mechanism.  Across the first successful orientations of the
+hundred rows, intersecting block pairs have midpoint-role distribution
+
+```
+MM 14.94%, ME+EM 41.50%, EE 43.56%
+```
+
+whereas independent random orientations would give `MM 11.11%`, `ME+EM 44.44%`, `EE 44.44%`.
+Thus successful AP embeddings are enriched exactly in the positively correlated shared-midpoint
+(`MM`) case.  But shared midpoints are precisely the pairs whose canonical AP colors collide.  This
+explains the otherwise surprising tension in the data:
+
+1. positive correlation favors shared-midpoint orientations for existence of the AP embedding;
+2. those same orientations make canonical midpoint colors highly improper;
+3. generalized safe-list coloring supplies the additional flexibility needed to repair the coloring
+   without changing the embedding.
+
+This is currently the clearest structural narrative for why the pure-AP and safe-list-coloring
+theorems should be true together.

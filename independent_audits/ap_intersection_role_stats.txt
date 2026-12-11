@@ -1,0 +1,5 @@
+overall intersecting pairs 3166 rolecount Counter({'EE': 1379, 'EM': 742, 'ME': 572, 'MM': 473})
+fractions {'EE': 0.4356, 'ME': 0.1807, 'EM': 0.2344, 'MM': 0.1494}
+MM fraction per row min mean max
+0.03125 0.14900912002055428 0.35294117647058826
+random null {'MM': 0.1111111111111111, 'ME': 0.2222222222222222, 'EM': 0.2222222222222222, 'EE': 0.4444444444444444}
