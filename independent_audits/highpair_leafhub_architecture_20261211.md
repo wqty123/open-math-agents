@@ -136,3 +136,20 @@ For q3 rows whose three A vertices are pairwise pair-adjacent (aa-complete), the
 5. Therefore the BB matching plus an injection of the unmatched B vertices as A-leaves covers every mandatory B.  This part is no longer merely experimental.
 
 The remaining uncolored task is to fill the other `3-|U|` leaf slots (one per A after the AA triangle) by distinct adjacent low vertices.  The remaining colored task is the finite five-color compatibility lemma.  Rep5 low vertices cannot be used as colored fillers because all five colors are forbidden at them.
+
+### Low-filler Hall closure
+
+The low-filler step is also closed for q3 aa-complete rows.  Let `b` be the number of mandatory B vertices and `l=10-b` the number of low vertices.  If `f` A-slots remain after injecting the unmatched B set, their low neighborhoods satisfy Hall:
+
+1. One A always has a low neighbor; otherwise all `l>=3` low vertices would miss that A, contradicting its missing quota at most two.
+2. Two A vertices have at least two low neighbors in union.  Otherwise at least `l-1>=2` low vertices would miss both A vertices, but the two distinct A-triples intersect in at most one vertex.
+3. Three slots remain only when the unmatched B set is empty.  Then `b` is even, so in the possible range this means `(h,b,l)=(7,4,6)` or `(9,6,4)`; in particular `l>=4`.  If the union had size at most two, at least `l-2>=2` low vertices would miss all three A vertices, impossible because three distinct linear triples have common intersection at most one.
+
+Thus the uncolored canonical q3 aa-complete construction is fully reduced to proof:
+
+- choose the AA triangle;
+- take a maximum matching in the B-induced pair graph;
+- inject the at most three unmatched B vertices as A-leaves;
+- fill the remaining leaf slots with distinct adjacent low vertices.
+
+Only the five-color compatibility lemma remains open in this branch.
