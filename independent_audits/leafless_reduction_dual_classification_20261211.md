@@ -352,3 +352,33 @@ induce41 pair edges, exceeding the capacity40 of eight colors on an eleven-verte
 These are precisely the cases requiring low-color overlap/feedback matching.  They are not
 counterexamples to hypergraph colorability, but they invalidate any proof that merely reserves
 five big colors and applies Vizing/Fournier to the unmodified leave.
+
+## 10. Maximal-matching proof of the q=5 Fournier overlap
+
+The low-matching certificate needed by `HighPairFournierReduction` has a simple uniform proof
+for pure-triple support-full leafless cores whose big-line intersection graph is 5-colorable.
+
+Let `G` be the pair leave and let `H` be the vertices of degree8 in `G`.  By the exact formula
+`d_G(v)=12-2r(v)`, `H` is precisely the set of vertices of big-incidence `r=2`.  Fix a proper
+5-coloring of the big-triple intersection graph.  Each vertex of `H` is incident to exactly two
+big triples, whose colors are distinct because the triples intersect there; hence it forbids
+exactly two of the five low colors.  Consequently every pair edge with both endpoints in `H`
+has at least one low color available at both endpoints.
+
+Take any maximal matching `M` in the induced subgraph `G[H]`, and color each edge of `M` by one
+of its available low colors.  Since `M` is a matching, this is a valid low-matching certificate.
+Delete `M` from `G`.  Every covered vertex loses one incident pair edge and therefore has
+residual degree at most7.  Thus every vertex of residual degree8 is an uncovered vertex of `H`.
+By maximality of `M`, no two uncovered vertices of `H` are adjacent in `G[H]`; hence the
+subgraph induced by residual degree8 vertices is edgeless, in particular a forest.  Fournier's
+theorem then edge-colors the residual pair graph with the remaining eight high colors.
+
+This proves the following structural theorem:
+
+> Every pure-triple support13 leafless dense core with a 5-colorable big-triple intersection
+> graph is 13-edge-colorable.
+
+In particular overfull/class-II behavior of the unmodified pair leave is irrelevant: the low
+matching is chosen precisely to destroy the high-degree core before applying Fournier.  The
+remaining pure-triple terminal cases are only those whose intersection graph requires six
+colors, a very small high-clique/critical class in the K10 census.
