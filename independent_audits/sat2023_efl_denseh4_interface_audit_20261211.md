@@ -105,6 +105,30 @@ use parameter 14 and enforce degree 13, stronger than the literal `(13−1)`-red
 Theorem-14 statement.  The exact run scripts should be checked if reconstructing the
 computation; fortunately dense-H4 satisfies either interpretation.
 
+## Certificate-chain simplifications
+
+Two parts of the propagator logic are easier to certify than they first appear:
+
+1. **Coloring clauses.**  A clause derived from a color assignment `c:E→[13]` is the
+   disjunction of intersection variables over monochromatic pairs of hyperedges.  Every
+   non-13-colorable hypergraph satisfies every such clause, because every color assignment
+   has some intersecting monochromatic pair.  Therefore the correctness of the coloring
+   solver is irrelevant to the final certificate.  The checker only needs to validate the
+   clause schema, variable indices, hyperedge count, and color bound.  If a colorable
+   candidate is missed, search merely does extra work; if a noncolorable candidate is
+   called colorable, the valid clause still does not prune it.
+2. **Symmetry clauses.**  The minimality implementation does not need to be trusted if
+   each clause is accompanied by its permutation witness.  For the hypergraph encoding the
+   permutation must preserve the two incidence-matrix parts (vertices and hyperedge
+   columns).  An independent checker can verify lexicographic domination over the finite
+   edge-variable order, as in the newer `sym_clause_checker.py`.  This proves that only
+   non-canonical representatives are excluded, so at least one representative of every
+   isomorphism class remains.
+
+The remaining hard certificate obligations are the semantic correctness of the base CNF
+encoding, the isomorphism/relabeling transport theorem, and a kernel-checkable LRAT/DRAT
+proof of UNSAT for the augmented formula.
+
 ## Certificate/DRAT caveats
 
 The paper explicitly states the following limitations:
