@@ -9,6 +9,10 @@ Status: kernel test data for bit-sliced strict-cyclic terminal oracle prototypes
 - sha256 `00566530772ad345de8455fd8825dc57454e0eab46be7ca05a66f9a9055f30fe`
 - validation: optimized safe-mask oracle reproduces all 4,096 expected packed assignments exactly (`VALID ctmb rows 4096 exact 4096`).
 
+## High-cardinality companion batch
+
+A second artifact `/tmp/ctmb001_qscm_k11_first4096.bin` starts at terminal ordinal `4,442,677` and contains the first 4,096 candidate-major K11 rows. It uses the same format with header start ordinal `4,442,677`; size `262,208`, sha256 `64733bd16a845e22ccab607fb7f0386ea481b552858c81956808c3da8474cc46`, independently validated `4096/4096` exact. This is the more cost-representative terminal batch because every record has the maximum line count `k=11`.
+
 ## Byte format
 
 All integers little endian. Header is 64 bytes:
