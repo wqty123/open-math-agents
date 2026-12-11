@@ -41,7 +41,7 @@ All integers are little endian.
 offset  size  contents
 0       8     ASCII magic "DVFC0004"
 8       4     u32 num_states = 7,256,376
-12      4     u32 num_edges  = 15,214,695
+12      4     u32 num_edges  = 12,666,227
 16      48    u32 level_count[12]
 ```
 
@@ -95,7 +95,7 @@ cost(3)=2, cost(4)=5, cost(5)=9.
 Within each size, endpoint tuples are enumerated in increasing lexicographic order
 `(v1<...<vs)`, equivalently recursive ascending combinations.  This is not integer-mask order.
 
-## Plain endpoint-degree filter
+## Weighted endpoint-degree filter
 
 For a parent family `W`, let
 
@@ -127,7 +127,9 @@ deterministic replay representatives are stored internally as sorted integer mas
 - Type `01` identity reference: `ext` must already equal the stored child representative exactly as
   a labeled line set.
 - Type `02` nonidentity reference: applying `perm` to the vertices of `ext` must yield exactly the
-  stored child representative as a labeled line set.
+  stored child representative as a labeled line set.  Equivalently, in exact orientation,
+  `states[child] = img perm ext`.  This is the orientation used by
+  `hstep_of_forward_reference_edges`; the inverse orientation is only an equivalent abstraction.
 
 `perm` uses the low 52 bits as thirteen 4-bit fields: bits `4x..4x+3` are the image of vertex `x`.
 Only the low 52 bits are stored; the upper bits are implicitly zero.  A validator must check that the 13 images are
@@ -151,10 +153,10 @@ provides the concrete `hstep` evidence needed by that theorem.
 Terminal rows for `DenseBiglineInput` are the states with `6≤k≤11` and support at least 12, ordered
 by increasing DVFEC stream position.  There are exactly 7,157,240 such rows.
 
-The original catalog-order D13G0002 certificate has already been reindexed.  In DVFEC order the
-sole fallback row is terminal ordinal 53,403 (global catalog row 62,891).  The reindexed files are
-`d13g64_target_codes6_dvfecw.bin` and `d13g64_fallback_dvfecw.bin`; their independent validator
-prints `rows 7157240 valid 7157240 invalid 0 fallback_valid 1`.
+The terminal coloring certificate must be D13G0004, which was generated directly on these exact
+first-discovery labeled representatives.  Earlier catalog-representative reindexing experiments are
+not semantically aligned with the stream and must not be used as kernel input.  D13G0004 validates
+all 7,157,240 rows with 4 explicit fallback rows.  See `D13G0004_spec.md`.
 
 ## Current limitations
 
