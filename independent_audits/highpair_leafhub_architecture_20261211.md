@@ -213,3 +213,9 @@ Exhaustive verification of all 810000 minimal structured cases shows that a 4-cy
 - each pendant leaf list has size two and avoids its endpoint's forbidden color.
 
 Larger leaf lists only make the problem easier.  The verifier is archived as `independent_audits/test_c4_leaf_finite.py`.  Consequently, the coloring layer of h8/q4 canonical C4 constructions is already closed at the finite abstract level.  For h7/q4 the only additional color-sensitive input is diversity of the single low filler.
+
+### BB-only triangle simplification and sparse negative baseline
+
+R1's newer triangle allocation avoids the compatible BL/good-B interface in h7: use two B leaves plus one low filler, with the other two B vertices forming a BB internal edge.  The maximum-matching parity argument is elementary.  Fixed-lex scan: 38561/38735 h7/q3 triangle rows feasible, with only174 exceptions; the first exception was repaired immediately by one random proper recoloring.  Thus the remaining triangle interface is width/diversity of one low filler or a width1 finite coloring lemma, not the good-B edge.
+
+Sparse-side caution: connector-only low-use is insufficient for h≤6/high-q types.  In the reported depth11 sample, `(6,3,3)` and `(6,4,2)` had no connector-only successes, so sparse cases require mixed high-high edges.
