@@ -102,7 +102,8 @@ The v1/paper-era `encodings/efl.py` encoding matches the linear-space semantics 
   redundant in the dense range: if a vertex occurred in only one hyperedge, coverage would
   force that hyperedge to be universal, after which no other hyperedge of size at least 2
   could coexist linearly.  Hence such a linear space has only one hyperedge, contradicting
-  `m≥55`.
+  `m≥55`.  This bridge is now kernel-proved as
+  `vertex_degree_atleast_two_of_linearSpace13_of_two_edges`.
 
 The `--selectCriticalSubgraph i` encoding requires at least `i` selected hyperedges,
 forces every large hyperedge to be selected, and requires every selected hyperedge to

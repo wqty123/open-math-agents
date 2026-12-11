@@ -171,6 +171,88 @@ def SAT2023Theorem14N13DenseStrong : Prop :=
     55 ≤ L.card → L.card ≤ 78 → EdgeColorable13 L
 
 
+theorem vertex_degree_atleast_two_of_linearSpace13_of_two_edges
+    (L : Finset (Finset (Fin 13))) (hL : LinearSpace13 L)
+    (hcardL : 2 ≤ L.card) (v : Fin 13) :
+    2 ≤ (L.filter fun a => v ∈ a).card := by
+  classical
+  obtain ⟨hsize, hlin, hcov⟩ := hL
+  by_contra hnot
+  have hlt : (L.filter fun a => v ∈ a).card < 2 := by omega
+  let w : Fin 13 := if v = 0 then 1 else 0
+  have hwv : w ≠ v := by
+    unfold w
+    split
+    · rename_i hv
+      subst v
+      norm_num
+    · rename_i hv
+      exact fun h => hv h.symm
+  obtain ⟨e0, he0L, hv0, hw0⟩ := hcov v w (fun h => hwv h.symm)
+  have he0mem : e0 ∈ L.filter fun a => v ∈ a := by
+    rw [Finset.mem_filter]
+    exact ⟨he0L, hv0⟩
+  have hpos : 0 < (L.filter fun a => v ∈ a).card := by
+    rw [Finset.card_pos]
+    exact ⟨e0, he0mem⟩
+  have hone : (L.filter fun a => v ∈ a).card = 1 := by omega
+  rw [Finset.card_eq_one] at hone
+  obtain ⟨e, hfilt⟩ := hone
+  have hemem : e ∈ L.filter fun a => v ∈ a := by
+    rw [hfilt]
+    simp
+  rw [Finset.mem_filter] at hemem
+  obtain ⟨heL, hve⟩ := hemem
+  have hall : ∀ x : Fin 13, x ∈ e := by
+    intro x
+    by_cases hxv : x = v
+    · subst x
+      exact hve
+    · obtain ⟨f, hfL, hvf, hxf⟩ := hcov v x (fun h => hxv h.symm)
+      have hfmem : f ∈ L.filter fun a => v ∈ a := by
+        rw [Finset.mem_filter]
+        exact ⟨hfL, hvf⟩
+      have hfe : f = e := by
+        have : f ∈ ({e} : Finset (Finset (Fin 13))) := by
+          rw [← hfilt]
+          exact hfmem
+        simpa using this
+      subst f
+      exact hxf
+  have heuniv : e = Finset.univ := by
+    rw [Finset.eq_univ_iff_forall]
+    exact hall
+  have hLlt : 1 < L.card := by omega
+  rw [Finset.one_lt_card] at hLlt
+  obtain ⟨a, haL, b, hbL, hab⟩ := hLlt
+  have hneither : ∃ f ∈ L, f ≠ e := by
+    by_cases hae : a = e
+    · refine ⟨b, hbL, ?_⟩
+      intro hbe
+      apply hab
+      rw [hae, hbe]
+    · exact ⟨a, haL, hae⟩
+  obtain ⟨f, hfL, hfe⟩ := hneither
+  have hfsize := hsize f hfL
+  have hflarge : 1 < f.card := by omega
+  rw [Finset.one_lt_card] at hflarge
+  obtain ⟨x, hxf, y, hyf, hxy⟩ := hflarge
+  have hsub : ({x, y} : Finset (Fin 13)) ⊆ e ∩ f := by
+    intro z hz
+    have hzmem : z = x ∨ z = y := by simpa using hz
+    rw [Finset.mem_inter]
+    rcases hzmem with hzx | hzy
+    · subst z
+      exact ⟨hall x, hxf⟩
+    · subst z
+      exact ⟨hall y, hyf⟩
+  have hpaircard : ({x, y} : Finset (Fin 13)).card = 2 := by simp [hxy]
+  have hle2 : 2 ≤ (e ∩ f).card := by
+    rw [← hpaircard]
+    exact Finset.card_le_card hsub
+  have hlin12 := hlin e heL f hfL hfe.symm
+  omega
+
 def SAT2023StrongBucket (m : ℕ) : Prop :=
   ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced13 L →
     L.card = m → EdgeColorable13 L
@@ -480,6 +562,7 @@ theorem finiteDenseH4_of_sat2023
 #print axioms edgeColorable13_of_vertexTransport
 #print axioms linearSpace13_vertexTransport
 #print axioms isReduced13_vertexTransport
+#print axioms vertex_degree_atleast_two_of_linearSpace13_of_two_edges
 #print axioms strong66_of_buckets
 #print axioms finiteDenseH4_of_sat2023_strong66
 #print axioms efl13_dense_of_sat2023
