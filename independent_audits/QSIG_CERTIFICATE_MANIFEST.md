@@ -111,3 +111,11 @@ K11 T11   2,714,563
 
 The two dominant lanes (`K10 T9Q1`, `K11 T11`) are 5,854,901 rows, about 81.8%. This is composition information for all dense certificate rows, not merely no-extension terminals.
 
+### Preferred v2 terminal oracle
+
+`D13MP002` supersedes `D13MP001` as the preferred strict cyclic terminal certificate. It uses original input block order for deterministic first-fit coloring, removing the v1 per-row `(popcount,index)` sort. Coverage remains exact.
+
+- raw size `7,175,118`; sha256 `d0d7fb495f78f120a7a35286cd305c5b3a6386cc85c2f7c5310da9340e0c3e66`
+- xz size about 4.5MB; sha256 `6bcd1636bd5d141b39fb2e490bf99fd6e99b70a5000c33e98c55dbb6ebe7d7c5`
+- independent validator result `VALID rows 7157240 valid 7157240 greedyfail 0`
+
