@@ -96,3 +96,6 @@ sha256 `f84263e36fa4397c3918dc4620dd1784ed238977fc634b93b758cfaef7253753` — co
 
 ### PureTripleLeaflessQ5Closure.lean (2026-12-12)
 sha256 `803c935e7f68eb321a3888a03ee74cfed220b5f616788527999215b7eea4417e` — compiled rc0; all printed theorems have clean axioms `[propext, Classical.choice, Quot.sound]`.  Instantiates the maximal-matching Fournier overlap with exact pure-triple arithmetic `pairDeg + 2r = 12`.  Main theorem `exists_coloring_pureTriple_leafless_supportfull_of_largeColorable5`: every support-full leafless pure-triple complete linear family whose large-block intersection graph is 5-colorable has a proper Fin 13 coloring.
+
+### independent_audits/q6_k10_coloring_certificates.json (2026-12-12)
+Four explicit 13-coloring certificates for the four canonical K10 support13 pure-triple leafless intersection-q6 classes (three size6 star classes plus one truncated-Fano type `(3,3,3,3)` class).  Each certificate was independently checked: 58 lines (10 triples + 48 pair edges), all intersecting lines have distinct colors, colors exactly 0..12.
