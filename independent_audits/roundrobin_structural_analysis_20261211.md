@@ -1682,3 +1682,15 @@ that one-new-vertex hole constraints are usually easy **after a compatible core/
 chosen**, but it is circular as an existence proof: the initial core restriction was taken from a global
 hierarchical witness and may already encode future-compatible orientation choices.  It should not be
 cited as a leaf-extension theorem.
+
+## Independent full residual11 hierarchical anchored scan
+
+All **28,955/28,955** initial-nodeg1/residual11 depth11/support13 rows were independently solved by the
+hierarchical anchored loop/cross CP model (`OPTIMAL` every row).  Since residual11 rows have no leaf
+peeling at all, insertion-time constraints are vacuous; this is the full anchored problem on the hardest
+triple-only cores.  No infeasible/unknown row occurred.  Total wall time about1101s using8 workers.
+The scan pickled row/status/time records but not witness certificates, so it is independent feasibility
+evidence rather than a certificate package.
+
+Package `independent_audits/residual11_hier_scan_independent_20261211.tar.xz`, sha256
+`8c2453df07b6236d4c7b6d972d503356e69fe871d48aa6ba51e04b682393d819`.
