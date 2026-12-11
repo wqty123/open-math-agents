@@ -1474,3 +1474,42 @@ two displayed recurrences above are independently justified directly by Laplace 
 This turns leaf-peeling into a genuine structural induction problem on signed rooted forest
 enumerators.  The remaining hard mathematical content is to control cancellation in
 `B_a(q)+B_b(q)` modulo13; exact-five density/linearity must enter there.
+
+## Independent random-label safe-list replication
+
+I independently replicated the main session's surprising random-labeling phenomenon.  No AP/anchor
+equations are imposed: a uniform random permutation labeling already induces generalized safe-color
+lists, which are then tested for proper list-colorability.
+
+For the first five reference rows, 1000 random labelings each gave:
+
+```
+row0: hit318  overall0.318  nonempty-lists521  hit|nonempty0.610
+row1: hit390  overall0.390  nonempty-lists613  hit|nonempty0.636
+row2: hit370  overall0.370  nonempty-lists603  hit|nonempty0.614
+row3: hit411  overall0.411  nonempty-lists634  hit|nonempty0.648
+row4: hit338  overall0.338  nonempty-lists525  hit|nonempty0.644
+```
+
+Thus conditional list-coloring success once every list is nonempty is remarkably stable around
+`0.61–0.65`, at least on these leafy rows.  This is exactly the kind of regularity that may support
+conditional-expectation or probabilistic arguments.
+
+Initial-leaf vertices have a large effect.  Small 300-trial comparisons:
+
+```
+leaves2 row1:   overall0.380  conditional0.630
+leaves2 row3:   overall0.437  conditional0.662
+leaves2 row5:   overall0.387  conditional0.678
+leaves0 row92:  overall0.170  conditional0.486
+leaves0 row191: overall0.147  conditional0.367
+leaves0 row214: overall0.130  conditional0.364
+```
+
+So leaf presence increases both the probability that all lists are nonempty and the conditional
+colorability probability.  Even no-leaf rows still have substantial random-label success
+(`13–17%` overall in this small sample), so the phenomenon is not limited to leaf rows.
+
+This strengthens the probability-method target, but also refines it: separate mechanisms seem to
+control (i) empty-list avoidance and (ii) conditional list-colorability.  Leaf-peeling may explain
+both.  Audit/replication script: `independent_audits/test_random_label_listcolor.py`.
