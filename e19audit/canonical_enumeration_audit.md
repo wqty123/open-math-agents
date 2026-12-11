@@ -43,7 +43,7 @@ Corrected exact5 counts:
 | 9 | 78,045 |
 | 10 | 1,132,852 |
 | 11 | 1,127,335 |
-| total | 2,371,455 |
+| total | 2,371,480 |
 
 Integrity checks on emitted lines passed for all depths 6–11: correct block count, block sizes 3–5, pairwise large-block intersection at most one vertex, support mask equal to union and size 12/13, cost≤23. Cost distributions were consistent; notably depth11 rows all had cost22.
 
