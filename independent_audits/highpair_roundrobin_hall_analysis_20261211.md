@@ -1333,3 +1333,11 @@ For one fixed edge-coloring, only 58/100 sampled mixed rows had a successful per
 A hard edge is dead when `|F(u) union F(v)|=5`, because every real color is forbidden at at least one endpoint.  In particular all pair edges incident to a rep5 vertex are dead.  Restricting to non-dead edges, CP-SAT still found the exact uncolored degree factor in the first 200 sampled mixed depth11 rows.  The eligible-edge graph is therefore a better uncolored object than the raw pair graph, but it may have odd degrees and does not preserve the pure Euler parity argument.
 
 Current priority remains a dynamic compatible construction, especially linear-deficiency weighted matching.  Binary weights are fragile under adversarial tie-breaking; linear deficiency gives the strict exchange implication `def(w) >= def(v)` when an unmatched deficient `v` can replace edge `uw` by `uv`.
+
+### Dense high-core split audit (2026-12-11)
+
+R1's static high-only experiment is independently significant: in depth11 pure-triple rows, restricting to high-high pair edges, all sampled `h>=6` rows admitted a compatible five-color b-matching for base demand `pairdeg-7`; failures occurred only for `h<=5`.  A full type census of the 884,441 mixed highpair rows gives `h` distribution `4:8554, 5:107898, 6:315616, 7:328824, 8:113936, 9:9521, 10:92`.
+
+However, a purely degree/number-of-forbidden-colors abstraction is insufficient.  Adversarial counterexample: with `h=7`, one rep1 vertex `x` forbidding color0 and six rep2 vertices all forbidding colors1,2, every high edge incident to `x` has only colors3,4 available.  Properness then limits `x` to two covered incidences, below its demand3, no matter how dense the high core is.  Any dense high-core theorem must therefore use geometric restrictions on repeated forbidden-color pairs or prove a star-Hall/list-diversity condition.
+
+A rep2-leaf experiment initially appeared stronger than it was because the CP model accidentally allowed one pair edge to receive several colors.  After correcting that bug, enforcing rep2 selected degree at most one is still often feasible but not universal: 148/165 sampled `h>=6` rows, and 82/91 sampled rows with at least three rep1 vertices.  Leaf-rep2 remains a useful case split because it localizes all properness conflicts to rep1 hubs, but it cannot be the sole dense-side theorem.
