@@ -122,3 +122,17 @@ Despite these tight-case caveats, the full hybrid leaf/hub compatible model rema
 - all92 h10 rows: feasible.
 
 Thus the correct proof architecture is not a no-AA theorem.  It is a colored hybrid leaf/hub theorem in which AA edges are deliberately used to create slack when dead lows or chromatic obstructions make tight leaf allocation impossible.
+
+## Canonical q3 AA-triangle allocation proof skeleton
+
+For q3 rows whose three A vertices are pairwise pair-adjacent (aa-complete), there is now a concise proof skeleton for the uncolored B-covering layer.
+
+1. Regard every rep2/B vertex as an edge between the two triples containing it.  A set of B vertices pairwise missing in the pair graph corresponds to a pairwise-intersecting family of two-element sets of triple labels.  Such a family is either a star or a triangle.  In the star case all the B vertices lie in one size-three triple; in either case the set has size at most three.
+2. Take a maximum matching in the B-induced pair graph.  Its unmatched vertices are pairwise nonadjacent, since any adjacent pair of unmatched vertices could be added to the matching.  Hence at most three B vertices are unmatched.
+3. In the aa-complete case every B is adjacent to at least one A.  Otherwise its two triples would have to cover the three distinct A-triples, forcing two A vertices to share a triple.
+4. The unmatched set U automatically satisfies Hall's condition for injection into the three A vertices:
+   - if two vertices of U had only the same single A neighbor, both would lie in the other two A-triples, giving those distinct triples two common vertices;
+   - if three vertices of U had their neighborhood inside only two A vertices, all three would lie in the third A-triple, which has only two non-A positions.
+5. Therefore the BB matching plus an injection of the unmatched B vertices as A-leaves covers every mandatory B.  This part is no longer merely experimental.
+
+The remaining uncolored task is to fill the other `3-|U|` leaf slots (one per A after the AA triangle) by distinct adjacent low vertices.  The remaining colored task is the finite five-color compatibility lemma.  Rep5 low vertices cannot be used as colored fillers because all five colors are forbidden at them.
