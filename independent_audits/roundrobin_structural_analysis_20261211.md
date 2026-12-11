@@ -1738,3 +1738,70 @@ centerAPloop205.
 
 These observations reduce the structural problem to a very concrete induction: construct the finite
 two-triple seed chain, then extend one vertex at a time using the five-family candidate algebra above.
+
+## Compatible-pair endpoint: exact completion formulation and scan caveat
+
+The exact Lean endpoint in `CompatiblePairColoringEndpoint.lean` is weaker than cyclic round-robin but
+stronger than the older residual pair-list endpoint.  It requires:
+
+1. `pc` proper-colors **all 78 unordered vertex pairs** with13 colors;
+2. large blocks receive a proper color `cl`;
+3. if `pc{x,y}=cl B` and `x∈B`, then the pair `{x,y}` must be covered inside some large block.
+
+Consequently the all-row `solveFixed` scan that colors only the uncovered residual pair edges does **not**
+directly close this endpoint.  It closes the residual pair-list layer and is strong evidence, but the
+covered internal edges still require a proper completion.  The full-K13 CP samples are the only direct
+endpoint witnesses so far.
+
+### Missing-color / near-matching formulation
+
+Fix a residual uncovered-pair coloring `p` compatible with the large-color unions.  At vertex `x`, let
+`miss(x)` be the colors not used by residual edges incident to `x`.  Since every vertex of a proper
+13-edge-coloring of `K13` sees12 distinct colors,
+
+```
+|miss(x)| = coveredDegree(x)+1.
+```
+
+Thus completion is a tight slack-one list-edge-coloring problem on the covered graph `H` (the linear
+union of the large-block cliques): a covered edge `uv` may only use a color in `miss(u)∩miss(v)`.
+
+There is an even sharper color-class formulation.  If `r_c` residual edges have color `c`, then in the
+final near-one-factorization color `c` must contain exactly `6-r_c` covered edges.  The vertices not
+already incident to residual color `c` number `13-2r_c`; the covered color-`c` edges must form a
+near-perfect matching covering all but one of them.  Compatibility with large colors is then automatic:
+residual color-`c` edges already avoid `U_c`, while all completion edges are covered by construction.
+
+Hence the entire completion gap can be stated without cyclic arithmetic:
+
+> Decompose the edges of the covered graph `H` into color classes `M_c`, where `M_c` is a near-perfect
+> matching on the currently color-`c`-missing vertices, respecting the prescribed cardinality
+> `|M_c|=6-r_c` and the missing-color lists.
+
+### Evidence about the obstruction
+
+R1's fixed-residual completion tests show that arbitrary greedy residual colorings cannot be expected to
+complete: in one sample40/100 completed but60/100 were exactly infeasible.  However, individual large
+blocks are almost never the obstruction (199/200 all locally colorable); the difficulty is global coupling
+at shared vertices.  Stratified full-K13 CP remains very strong:40 rows each from generalized residual
+0,4,5,6,7,8,9,10,11 all solved,360/360.
+
+This rules out two naive routes: patching an arbitrary residual certificate, and starting from a canonical
+round-robin template.  The promising theorem is instead a cooperative/joint construction of the residual
+coloring and the internal completion, perhaps through local coverage matchings or symmetric-Latin-square
+completion.
+
+### Color-class statistics in full-K13 witnesses
+
+In500 explicit full-K13 witnesses, every fixed large color class `U_c` had at most one vertex not
+incident to a color-`c` edge (991 zero-hole,1509 one-hole,none worse).  Color classes split between
+covered/internal and residual edges as follows across all6500 color/classes:
+
+```
+(covered,residual): (0,6):512 (1,5):1396 (2,4):1625 (3,3):1157
+                    (4,2):971  (5,1):673  (6,0):166
+```
+
+Thus compatibility colors often use several covered edges but rarely become entirely internal.  This is
+consistent with the near-matching formulation and suggests that any proof should track exact color-class
+sizes, not merely vertex-level lists.
