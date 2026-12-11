@@ -764,3 +764,37 @@ the search is still finite-configuration enumeration, and hit density inside the
 is low (row 0 has ten witnesses among about 8.2 million zero/one-cross systems).  A structural
 proof must explain why at least one of these rare global linear-system configurations always lies
 in the injective/proper region.
+
+## Finite projective-line model of the one-cross extension (2026-12-11)
+
+The successful witnesses have a clean finite-geometry interpretation.  All anchor equations have
+coefficient sum zero, so their solution spaces contain the constant labeling and are invariant
+under affine transformations `x ↦ a x + b`.  Properness and injectivity are invariant under these
+transformations.
+
+Choose the ten loop equations in a one-cross system.  In the generic rank-ten case their null
+space `U` has dimension three.  Quotienting by the constant direction gives a two-dimensional
+vector space, whose projectivization is a projective line with exactly fourteen points over
+`F13`.  Each point is one affine-equivalence class of vertex labelings.  An eleventh anchor
+equation also contains the constant direction; if independent, it cuts `U` in a plane and hence
+selects exactly one point of this projective line.
+
+Thus the one-cross triangular theorem can be reformulated as follows:
+
+> Find a ten-loop orientation whose solution line contains an injective/proper affine labeling
+> class, and a legal cross-shield equation selecting that point of the projective line.
+
+For the row-0 witness, the ten-loop subsystem has rank ten.  Its affine solution classes consist
+of the constant class plus exactly fourteen nonconstant projective classes.  Precisely one of the
+fourteen is a permutation labeling; the cross equation selects exactly that class.  The raw counts
+are `156 = 12·13` injective vectors, corresponding to one affine class.
+
+This explains both the rarity of witnesses and why local alteration was the wrong model:
+
+* a cross equation is not a small perturbation of a fixed loop solution;
+* it is a projective-line selector inside the larger solution space of the ten-loop subsystem;
+* rank-ten loop-only witnesses fit the same model when the final loop equation is dependent and
+  leaves multiple affine classes available.
+
+This finite projective-line selection problem is now the sharpest structural formulation of the
+one-cross theorem.
