@@ -1,0 +1,13 @@
+subset 0 total 177147
+subset 1 total 826686
+subset 2 total 826686
+subset 4 total 1062882
+subset 8 total 708588
+subset 16 total 472392
+subset 32 total 826686
+subset 64 total 708588
+subset 128 total 708588
+subset 256 total 590490
+subset 512 total 826686
+subset 1024 total 472392
+done time 14.1974 examined 8207811 skipped 0 hits 10 rank10 1 rank11 9

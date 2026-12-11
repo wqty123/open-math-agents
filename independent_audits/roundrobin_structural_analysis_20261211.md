@@ -714,3 +714,34 @@ Reproducibility files:
 * `emit_loop_labels.cpp`, `emit_loop_labels20.cpp`
 * `analyze_safe_lists20.py`, `aggregate_safe_colorability.py`
 * `safe_success_examples.json`, `safe_analysis20.txt`
+
+## First-twenty-row one-cross hybrid audit (2026-12-11)
+
+A direct exhaustive search over all hybrid linear systems with zero or one cross anchor found a
+witness for each of the first twenty reference rows.  The independent audit
+`hybrid_hits_audit.txt` rechecks every witness directly from the reference row data:
+
+* all loop/cross linear equations hold in `ZMod 13`;
+* every cross-shield partner is genuinely covered with its apex;
+* labels are permutations;
+* no intersecting pair of large blocks has the same induced color.
+
+The first twenty rows split into three zero-cross loop-only witnesses and seventeen one-cross
+witnesses.  Some witnesses have rank ten rather than rank eleven, so restricting loop-only scans
+to rank eleven misses valid solutions.  Several witnesses reuse a color only on disjoint blocks,
+which is allowed by intersection-graph properness.
+
+For row 0, a complete count over all zero/one-cross systems found exactly ten proper injective
+witnesses among `8,207,811` systems: nine rank eleven and one rank ten.  Thus the witnesses are
+rare inside the orientation/configuration space, but they exist broadly across rows.
+
+This evidence supports the exact structural target
+
+```
+hybridLoopCrossTriangularSystemExistenceStatement 1
+```
+
+but with an important mechanism correction: the successful one-cross systems are generally not
+obtained by locally altering a rank-11 low-conflict loop backbone.  They are global hybrid
+linear-system solutions.  Dropping or replacing one loop equation changes the algebraic solution
+space itself; it is not a small repair of a fixed loop labeling.

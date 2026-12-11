@@ -1,0 +1,21 @@
+row 0 bad [] subset 2 crossblocks [1] colorsdistinct 11
+row 1 bad [] subset 2 crossblocks [1] colorsdistinct 11
+row 2 bad [] subset 1 crossblocks [0] colorsdistinct 10
+row 3 bad [] subset 4 crossblocks [2] colorsdistinct 11
+row 4 bad [] subset 1 crossblocks [0] colorsdistinct 10
+row 5 bad [] subset 2 crossblocks [1] colorsdistinct 11
+row 6 bad [] subset 1 crossblocks [0] colorsdistinct 10
+row 7 bad [] subset 0 crossblocks [] colorsdistinct 11
+row 8 bad [] subset 1 crossblocks [0] colorsdistinct 11
+row 9 bad [] subset 1 crossblocks [0] colorsdistinct 11
+row 10 bad [] subset 4 crossblocks [2] colorsdistinct 11
+row 11 bad [] subset 1 crossblocks [0] colorsdistinct 10
+row 12 bad [] subset 16 crossblocks [4] colorsdistinct 11
+row 13 bad [] subset 1 crossblocks [0] colorsdistinct 11
+row 14 bad [] subset 0 crossblocks [] colorsdistinct 11
+row 15 bad [] subset 4 crossblocks [2] colorsdistinct 10
+row 16 bad [] subset 2 crossblocks [1] colorsdistinct 10
+row 17 bad [] subset 1 crossblocks [0] colorsdistinct 10
+row 18 bad [] subset 0 crossblocks [] colorsdistinct 11
+row 19 bad [] subset 2 crossblocks [1] colorsdistinct 11
+audited 20 badrows 0
