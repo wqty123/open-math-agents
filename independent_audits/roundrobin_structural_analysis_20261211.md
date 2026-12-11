@@ -1344,3 +1344,45 @@ Artifacts:
 `independent_audits/mincross_ex{0,1,2}_out`,
 `independent_audits/mincross_witness_audit.txt`,
 `independent_audits/mincross_safelist_audit.txt`.
+
+## Matrix-minor leaf completion criterion
+
+The minor/MDS reformulation gives a much sharper leaf-peeling step than the naive “missing label in
+three targets” argument.  Let `v` be the leaf vertex and let its unique triple have other vertices
+`a,b`.  After fixing orientations for the reduced system, write the reduced matrix as `M` (10 rows,
+12 columns).  If a full uniform/oriented witness exists, every 10×10 minor of `M` is nonzero:
+minors of the full matrix that include leaf column `v` expand along that column exactly to these
+reduced minors.
+
+The only genuinely new constraints are the 12 full minors that exclude `v` (equivalently, delete
+one of the other 12 vertices).  If the deleted vertex is `a` or `b`, the leaf row has only one
+nonzero entry inside the minor, so nonzero reduction minors suffice.  For each of the remaining 10
+deleted vertices `t`, the new determinant is a linear form in the two non-leaf coefficients of the
+leaf triple row.  The three midpoint orientations give exactly three coefficient vectors
+
+```
+v midpoint:  (1,1)      row restricted to a,b is e_a+e_b
+a midpoint:  (-2,1)     row restricted is -2e_a+e_b
+b midpoint:  (1,-2)     row restricted is e_a-2e_b.
+```
+
+Thus leaf matrix completion is the following finite problem: choose one of these three vectors so
+that the 10 resulting linear forms are all nonzero.  Failure means the corresponding 10 projective
+lines cover all three coefficient vectors.  This is a precise matrix completion/line-cover
+obstruction, much more structured than a generic satisfiability problem.
+
+Reference row0 gives a clean example.  After removing leaf vertex12 from orientation17951, all 66
+reduced 10×10 minors are nonzero.  The three possible leaf orientations have the following numbers
+of zero critical minors:
+
+```
+leaf midpoint v: 0 zero minors  (the successful orientation)
+midpoint a=0:    1 zero minor
+midpoint b=10:   1 zero minor
+```
+
+So even when endpoint orientations fail, the failure is extremely sparse.  A structural leaf theorem
+can now aim at showing that exact-five linear triple systems cannot realize the finite line-cover
+pattern needed to make all three orientations fail.
+
+Audit scripts: `independent_audits/test_leaf_ratio.py` (and `analyze_leaf_row0.py` for coloring).
