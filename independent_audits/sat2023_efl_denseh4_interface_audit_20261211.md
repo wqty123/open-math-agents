@@ -126,8 +126,21 @@ Two parts of the propagator logic are easier to certify than they first appear:
    isomorphism class remains.
 
 The remaining hard certificate obligations are the semantic correctness of the base CNF
-encoding, the isomorphism/relabeling transport theorem, and a kernel-checkable LRAT/DRAT
-proof of UNSAT for the augmented formula.
+encoding and a kernel-checkable LRAT/DRAT proof of UNSAT for the augmented formula.
+The Lean interface now includes kernel-clean vertex-relabeling transport lemmas:
+linear-space preservation, degree-13 reducedness preservation, and backward transport of
+edge colorability.  Thus the isomorphism-transport portion of the certificate chain is no
+longer merely informal.
+
+## Independent two-pass status
+
+R1 independently confirmed the strong parameter reconstruction
+`--selectCriticalSubgraph 14 --min-chromatic-index-hypergraph 14` for `n=13` and validated
+two-pass vanilla-CaDiCaL DRAT certificates for `m=64,65,66`; direct propagator DRAT files
+are not valid certificates.  This supports using the strong degree-13 interface as the
+primary computational endpoint.  Lower buckets remain computationally expensive and the
+historical batch scripts are unavailable, so this is not yet a complete Theorem-14
+certificate.
 
 ## Certificate/DRAT caveats
 

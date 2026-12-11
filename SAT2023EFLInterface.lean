@@ -46,6 +46,107 @@ def SAT2023Proposition9Reduction : Prop :=
     ∃ L' : Finset (Finset (Fin 13)),
       LinearSpace13 L' ∧ IsReduced12 L' ∧ L.card ≤ L'.card ∧ ¬ EdgeColorable13 L'
 
+def vertexTransport (e : Fin 13 ≃ Fin 13) (L : Finset (Finset (Fin 13))) :
+    Finset (Finset (Fin 13)) :=
+  L.image fun a => a.map e.toEmbedding
+
+theorem edgeColorable13_of_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (L : Finset (Finset (Fin 13)))
+    (h : EdgeColorable13 (vertexTransport e L)) : EdgeColorable13 L := by
+  classical
+  obtain ⟨c', hc'⟩ := h
+  refine ⟨fun A => c' ⟨A.val.map e.toEmbedding, by
+    exact Finset.mem_image.mpr ⟨A.val, A.property, rfl⟩⟩, ?_⟩
+  intro A B hne hxy
+  let A' : vertexTransport e L := ⟨A.val.map e.toEmbedding, by
+    exact Finset.mem_image.mpr ⟨A.val, A.property, rfl⟩⟩
+  let B' : vertexTransport e L := ⟨B.val.map e.toEmbedding, by
+    exact Finset.mem_image.mpr ⟨B.val, B.property, rfl⟩⟩
+  have hneval : A.val.map e.toEmbedding ≠ B.val.map e.toEmbedding := by
+    intro heq
+    apply hne
+    apply Subtype.ext
+    exact Finset.map_injective e.toEmbedding heq
+  have hnesub : A' ≠ B' := by
+    intro heq
+    apply hneval
+    exact congrArg Subtype.val heq
+  have hxyimg : (A'.val ∩ B'.val).Nonempty := by
+    obtain ⟨x, hx⟩ := hxy
+    rw [Finset.mem_inter] at hx
+    refine ⟨e x, ?_⟩
+    rw [Finset.mem_inter]
+    constructor
+    · rw [Finset.mem_map]
+      exact ⟨x, hx.1, rfl⟩
+    · rw [Finset.mem_map]
+      exact ⟨x, hx.2, rfl⟩
+  have hres := hc' A' B' hnesub hxyimg
+  exact hres
+
+theorem linearSpace13_vertexTransport (e : Fin 13 ≃ Fin 13)
+    {L : Finset (Finset (Fin 13))} (hL : LinearSpace13 L) :
+    LinearSpace13 (vertexTransport e L) := by
+  classical
+  obtain ⟨hsize, hlin, hcov⟩ := hL
+  refine ⟨?_, ?_, ?_⟩
+  · intro x hx
+    rw [vertexTransport, Finset.mem_image] at hx
+    obtain ⟨a, ha, rfl⟩ := hx
+    rw [Finset.card_map]
+    exact hsize a ha
+  · intro x hx y hy hne
+    rw [vertexTransport, Finset.mem_image] at hx hy
+    obtain ⟨a, ha, rfl⟩ := hx
+    obtain ⟨b, hb, rfl⟩ := hy
+    have hab : a ≠ b := by
+      intro heq
+      apply hne
+      rw [heq]
+    calc
+      (a.map e.toEmbedding ∩ b.map e.toEmbedding).card
+          = ((a ∩ b).map e.toEmbedding).card := by rw [Finset.map_inter]
+      _ = (a ∩ b).card := Finset.card_map _
+      _ ≤ 1 := hlin a ha b hb hab
+  · intro i j hij
+    have hijpre : e.symm i ≠ e.symm j := by
+      intro heq
+      apply hij
+      exact e.symm.injective heq
+    obtain ⟨a, ha, hi, hj⟩ := hcov (e.symm i) (e.symm j) hijpre
+    refine ⟨a.map e.toEmbedding, ?_, ?_, ?_⟩
+    · rw [vertexTransport, Finset.mem_image]
+      exact ⟨a, ha, rfl⟩
+    · rw [Finset.mem_map]
+      exact ⟨e.symm i, hi, by simp⟩
+    · rw [Finset.mem_map]
+      exact ⟨e.symm j, hj, by simp⟩
+
+
+theorem nonempty_inter_map_iff (e : Fin 13 ≃ Fin 13) (a b : Finset (Fin 13)) :
+    (a.map e.toEmbedding ∩ b.map e.toEmbedding).Nonempty ↔ (a ∩ b).Nonempty := by
+  constructor
+  · intro h
+    obtain ⟨x, hx⟩ := h
+    rw [Finset.mem_inter] at hx
+    rw [Finset.mem_map] at hx
+    obtain ⟨xa, hxa, rfl⟩ := hx.1
+    rw [Finset.mem_map] at hx
+    obtain ⟨xb, hxb, hb⟩ := hx.2
+    have hxx : xb = xa := e.injective hb
+    subst xb
+    exact ⟨xa, Finset.mem_inter.mpr ⟨hxa, hxb⟩⟩
+  · intro h
+    obtain ⟨x, hx⟩ := h
+    rw [Finset.mem_inter] at hx
+    refine ⟨e x, ?_⟩
+    rw [Finset.mem_inter]
+    constructor
+    · rw [Finset.mem_map]
+      exact ⟨x, hx.1, rfl⟩
+    · rw [Finset.mem_map]
+      exact ⟨x, hx.2, rfl⟩
+
 /-- The stronger reducedness notion directly matching the intended SMS search for a
 chromatic-index lower bound of 14 on 13 vertices. -/
 def IsReduced13 (L : Finset (Finset (Fin 13))) : Prop :=
@@ -66,6 +167,51 @@ This is deliberately the reduced `EFL'` statement, not the ordinary EFL statemen
 def SAT2023Theorem14N13Dense : Prop :=
   ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced12 L →
     55 ≤ L.card → L.card ≤ 78 → EdgeColorable13 L
+
+theorem isReduced13_vertexTransport (e : Fin 13 ≃ Fin 13)
+    {L : Finset (Finset (Fin 13))} (h : IsReduced13 L) :
+    IsReduced13 (vertexTransport e L) := by
+  classical
+  obtain ⟨S, hsub, hne, hlarge, hdeg⟩ := h
+  let emb : Fin 13 ↪ Fin 13 := e.toEmbedding
+  let f : Finset (Fin 13) → Finset (Fin 13) := fun a => a.map emb
+  have hf : Function.Injective f := Finset.map_injective emb
+  refine ⟨S.image f, ?_, ?_, ?_, ?_⟩
+  · intro x hx
+    rw [Finset.mem_image] at hx
+    obtain ⟨a, haS, rfl⟩ := hx
+    rw [vertexTransport, Finset.mem_image]
+    exact ⟨a, hsub haS, rfl⟩
+  · exact hne.image f
+  · intro x hxL hxsize
+    rw [vertexTransport, Finset.mem_image] at hxL
+    obtain ⟨a, haL, rfl⟩ := hxL
+    rw [Finset.card_map] at hxsize
+    exact Finset.mem_image.mpr ⟨a, hlarge a haL hxsize, rfl⟩
+  · intro x hxS
+    rw [Finset.mem_image] at hxS
+    obtain ⟨a, haS, rfl⟩ := hxS
+    let T := (S.erase a).filter fun b => (a ∩ b).Nonempty
+    let p : Finset (Fin 13) → Prop := fun y => ((f a) ∩ y).Nonempty
+    have herase : (S.erase a).image f = (S.image f).erase (f a) :=
+      Finset.image_erase hf S a
+    have hpred :
+        ((S.erase a).filter fun b => p (f b)) =
+          ((S.erase a).filter fun b => (a ∩ b).Nonempty) := by
+      apply Finset.filter_congr
+      intro b hb
+      exact nonempty_inter_map_iff e a b
+    have hfilter :
+        (((S.image f).erase (f a)).filter p) = T.image f := by
+      rw [← herase]
+      rw [Finset.filter_image]
+      rw [hpred]
+    have hcard :
+        ((((S.image f).erase (f a)).filter p).card) = T.card := by
+      rw [hfilter]
+      exact Finset.card_image_of_injective T hf
+    rw [hcard]
+    exact hdeg a haS
 
 theorem card_le_78_of_linearSpace13 (L : Finset (Finset (Fin 13)))
     (hL : LinearSpace13 L) : L.card ≤ 78 := by
@@ -170,6 +316,9 @@ theorem finiteDenseH4_of_sat2023
   intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
   exact efl13_dense_of_sat2023 hprop9 hthm14 L ⟨hsize, hlin, hcov⟩ hcard55
 
+#print axioms edgeColorable13_of_vertexTransport
+#print axioms linearSpace13_vertexTransport
+#print axioms isReduced13_vertexTransport
 #print axioms efl13_dense_of_sat2023
 #print axioms finiteDenseH4_of_sat2023_strong
 #print axioms finiteDenseH4_of_sat2023_direct
