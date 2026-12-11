@@ -1215,3 +1215,32 @@ A quick peeling audit of the first100 reference rows also warns against overclai
 leaf stripping usually removes only 1–5 triples and leaves a residual core of about 4–10 triples;
 no row fully peels.  Thus leaf-peeling is an outer-layer reduction, not a complete hypertree proof.
 Its value is that it isolates the smaller no-leaf core and gives exact local extension conditions.
+
+## Completion-level automorphism separation (2026-12-11 latest)
+
+For the common ten-block prefix shared by the first two pure-AP counterexamples, all 62 linearly
+compatible single-triple completions were classified by automorphism count.  The distribution is:
+
+```
+all completions:   aut1×24, aut2×24, aut4×6, aut8×3, aut12×4, aut24×1
+hard AP-infeasible: exactly the four aut12 completions
+```
+
+The unique aut24 completion is `(0,5,8)`, but it has chromatic number 6, so it lies outside the
+exactly-five-chromatic terminal class.  The three aut8 completions are feasible and their
+automorphism groups are elementary abelian `(C2)^3` (element orders only 1/2).  The four hard
+completions split into two group types:
+
+- `(1,9,12)`, `(2,6,10)`: abelian order12 with element-order distribution `{1:1,2:3,3:2,6:6}`,
+  hence `C6×C2`;
+- `(3,5,11)`, `(4,5,7)`: nonabelian order12 with distribution `{1:1,2:7,3:2,6:2}`, the dihedral
+  distribution.
+
+Thus within this prefix family, AP-infeasibility correlates exactly with order-12 automorphism
+groups containing 3-torsion/6-torsion, not merely with “large automorphism count”.  This is a much
+sharper classification clue than the initial “high symmetry” observation.  It also cautions that a
+simple affine-rigidity argument cannot be universal: feasible aut8 `(C2)^3` rows already cannot act
+faithfully through a unique affine AP witness, so their witnesses must use lower-rank/higher-nullity
+freedom or multiple independent solution families.
+
+Raw enumeration: `independent_audits/prefix_completion_automorphisms.txt`.
