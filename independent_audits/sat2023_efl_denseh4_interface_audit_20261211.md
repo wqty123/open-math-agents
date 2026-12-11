@@ -118,6 +118,16 @@ The paper explicitly states the following limitations:
    coloring cannot be a counterexample;
 4. the paper-era CaDiCaL proof production is described as experimental.
 
+A precise implementation gap makes this more than a routine audit: in paper-era commit
+`a442fd2`, `res.permutation` is populated internally, but the code that would print it to
+`--symClauses` is commented out.  The emitted symmetry-clause file contains signed edge
+literals only.  `--print-added-clauses` emits custom-learned clauses as DIMACS-like lines
+without labeling which are symmetry clauses and which are coloring clauses.  Therefore the
+public paper-era implementation/output format does not by itself supply the permutation
+witnesses promised by the paper text; a certificate reconstruction likely requires patching
+or rerunning SMS with witness output enabled, or using the newer JSON witness format and
+adapting it to the hypergraph/bipartite variable order.
+
 Thus a kernel-level or independently trusted use of Theorem 14 still needs an audit of:
 
 - the CNF encoding of linearity/coverage/reducedness;
