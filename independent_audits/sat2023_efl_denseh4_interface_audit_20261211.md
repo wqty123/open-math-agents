@@ -59,7 +59,13 @@ the theorem is only about reduced EFL′ spaces.  Proposition 9 is an essential 
 - the interface also contains `finiteDenseH4_of_sat2023_strong`, which uses a stronger
   degree-13 reducedness statement aligned with the intended chromatic-index-14 SMS
   search.  This is particularly useful because the dense-H4 core has degree exactly 13,
-  so it satisfies even the stricter encoding-level interpretation without reduction.
+  so it satisfies even the stricter encoding-level interpretation without reduction;
+- most importantly, the interface now proves the pair-cost identity
+  `78 = Σ_{a∈L} C(|a|,2)` for every complete linear space.  Since finite dense H4 has at
+  least six large lines and each contributes at least `C(3,2)−1=2` cost, its cost is at
+  least 12 and hence `m≤66`.  Therefore the exact leaf needs only the twelve buckets
+  `55≤m≤66`, not all of `55≤m≤78`.  The theorem
+  `finiteDenseH4_of_sat2023_strong66` isolates exactly that smaller computational input.
 
 This is an interface theorem, not yet a verification of the SAT computation itself.
 
@@ -138,9 +144,9 @@ R1 independently confirmed the strong parameter reconstruction
 `--selectCriticalSubgraph 14 --min-chromatic-index-hypergraph 14` for `n=13` and validated
 two-pass vanilla-CaDiCaL DRAT certificates for `m=64,65,66`; direct propagator DRAT files
 are not valid certificates.  This supports using the strong degree-13 interface as the
-primary computational endpoint.  Lower buckets remain computationally expensive and the
-historical batch scripts are unavailable, so this is not yet a complete Theorem-14
-certificate.
+primary computational endpoint.  The bucket set is exactly right: the new cost theorem
+shows dense H4 never needs `m>66`.  Lower buckets remain computationally expensive and the
+historical batch scripts are unavailable, so this is not yet a complete certificate.
 
 ## Certificate/DRAT caveats
 

@@ -50,6 +50,14 @@ def vertexTransport (e : Fin 13 ≃ Fin 13) (L : Finset (Finset (Fin 13))) :
     Finset (Finset (Fin 13)) :=
   L.image fun a => a.map e.toEmbedding
 
+
+theorem card_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (L : Finset (Finset (Fin 13))) :
+    (vertexTransport e L).card = L.card := by
+  classical
+  rw [vertexTransport]
+  exact Finset.card_image_of_injective L (Finset.map_injective e.toEmbedding)
+
 theorem edgeColorable13_of_vertexTransport (e : Fin 13 ≃ Fin 13)
     (L : Finset (Finset (Fin 13)))
     (h : EdgeColorable13 (vertexTransport e L)) : EdgeColorable13 L := by
@@ -162,6 +170,13 @@ def SAT2023Theorem14N13DenseStrong : Prop :=
   ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced13 L →
     55 ≤ L.card → L.card ≤ 78 → EdgeColorable13 L
 
+
+/-- Strong dense-range computational theorem restricted to the twelve buckets that can
+actually occur in finite dense H4: `55≤m≤66`. -/
+def SAT2023Theorem14N13DenseStrong66 : Prop :=
+  ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced13 L →
+    55 ≤ L.card → L.card ≤ 66 → EdgeColorable13 L
+
 /-- The `n=13`, `55≤m≤78` part of Theorem 14 of Kirchweger–Peitl–Szeider.
 This is deliberately the reduced `EFL'` statement, not the ordinary EFL statement. -/
 def SAT2023Theorem14N13Dense : Prop :=
@@ -212,6 +227,103 @@ theorem isReduced13_vertexTransport (e : Fin 13 ≃ Fin 13)
       exact Finset.card_image_of_injective T hf
     rw [hcard]
     exact hdeg a haS
+
+theorem sum_edge_choose_two_eq_78_of_linearSpace13
+    (L : Finset (Finset (Fin 13))) (hL : LinearSpace13 L) :
+    ∑ a ∈ L, a.card.choose 2 = 78 := by
+  classical
+  obtain ⟨hsize, hlin, hcov⟩ := hL
+  have hdisj : (↑L : Set (Finset (Fin 13))).PairwiseDisjoint
+      (fun a => a.powersetCard 2) := by
+    intro a ha b hb hab
+    change Disjoint (a.powersetCard 2) (b.powersetCard 2)
+    rw [Finset.disjoint_left]
+    intro p hpa hpb
+    rw [Finset.mem_powersetCard] at hpa hpb
+    have hsub : p ⊆ a ∩ b := by
+      intro x hx
+      exact Finset.mem_inter.mpr ⟨hpa.1 hx, hpb.1 hx⟩
+    have hcard : 2 ≤ (a ∩ b).card := by
+      rw [← hpa.2]
+      exact Finset.card_le_card hsub
+    have hle := hlin a ha b hb hab
+    omega
+  have hcardT : (L.biUnion fun a => a.powersetCard 2).card =
+      ∑ a ∈ L, (a.powersetCard 2).card := Finset.card_biUnion hdisj
+  have hTsub : (L.biUnion fun a => a.powersetCard 2) ⊆ Finset.univ.powersetCard 2 := by
+    intro p hp
+    rw [Finset.mem_biUnion] at hp
+    obtain ⟨a, -, hpa⟩ := hp
+    rw [Finset.mem_powersetCard] at hpa ⊢
+    exact ⟨Finset.subset_univ _, hpa.2⟩
+  have hUT : (Finset.univ.powersetCard 2 : Finset (Finset (Fin 13))) ⊆
+      L.biUnion fun a => a.powersetCard 2 := by
+    intro p hp
+    rw [Finset.mem_powersetCard] at hp
+    rw [Finset.card_eq_two] at hp
+    obtain ⟨i, j, hij, rfl⟩ := hp.2
+    obtain ⟨e, he, hi, hj⟩ := hcov i j hij
+    rw [Finset.mem_biUnion]
+    refine ⟨e, he, ?_⟩
+    rw [Finset.mem_powersetCard]
+    constructor
+    · intro x hx
+      simp at hx
+      rcases hx with rfl | rfl
+      · exact hi
+      · exact hj
+    · rw [Finset.card_eq_two]
+      exact ⟨i, j, hij, rfl⟩
+  have hUcard : (Finset.univ.powersetCard 2 : Finset (Finset (Fin 13))).card = 78 := by
+    rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin, Nat.choose_two_right]
+  have hTU : (L.biUnion fun a => a.powersetCard 2) = Finset.univ.powersetCard 2 :=
+    Finset.Subset.antisymm hTsub hUT
+  rw [← hUcard, ← hTU, hcardT]
+  refine Finset.sum_congr rfl ?_
+  intro a ha
+  rw [Finset.card_powersetCard]
+
+theorem card_le_66_of_linearSpace13_of_six_large
+    (L : Finset (Finset (Fin 13))) (hL : LinearSpace13 L)
+    (hlarge6 : 6 ≤ (L.filter fun b => 3 ≤ b.card).card) :
+    L.card ≤ 66 := by
+  classical
+  have hsum78 := sum_edge_choose_two_eq_78_of_linearSpace13 L hL
+  obtain ⟨hsize, -, -⟩ := hL
+  let score : Finset (Fin 13) → ℕ := fun a => 1 + if 3 ≤ a.card then 2 else 0
+  have hle : (∑ a ∈ L, score a) ≤ 78 := by
+    rw [← hsum78]
+    refine Finset.sum_le_sum ?_
+    intro a ha
+    by_cases hl : 3 ≤ a.card
+    · have hc3 : 3 ≤ a.card.choose 2 := by
+        have hmono := Nat.choose_le_choose 2 hl
+        norm_num at hmono
+        exact hmono
+      simp [score, hl]
+      omega
+    · have hc1 : 1 ≤ a.card.choose 2 := by
+        have hpos := Nat.choose_pos (hsize a ha)
+        omega
+      simp [score, hl]
+      exact hc1
+  have hleft : (∑ a ∈ L, score a) =
+      L.card + 2 * (L.filter fun b => 3 ≤ b.card).card := by
+    rw [Finset.sum_add_distrib]
+    have hone : (∑ a ∈ L, (1 : ℕ)) = L.card := by
+      rw [Finset.sum_const]
+      simp
+    have htwo : (∑ a ∈ L, if 3 ≤ a.card then (2 : ℕ) else 0) =
+        2 * (L.filter fun b => 3 ≤ b.card).card := by
+      rw [Finset.card_filter]
+      symm
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro a ha
+      by_cases hl : 3 ≤ a.card <;> simp [hl]
+    rw [hone, htwo]
+  rw [hleft] at hle
+  omega
 
 theorem card_le_78_of_linearSpace13 (L : Finset (Finset (Fin 13)))
     (hL : LinearSpace13 L) : L.card ≤ 78 := by
@@ -271,6 +383,23 @@ theorem efl13_dense_of_sat2023
 
 
 
+
+/-- Direct reduction for finite dense H4 using only the twelve buckets `m=55…66`.
+The upper bound is not an extra hypothesis: at least six large lines force cost at least 12,
+hence `m≤66`. -/
+theorem finiteDenseH4_of_sat2023_strong66
+    (hstrong : SAT2023Theorem14N13DenseStrong66) :
+    FiniteDenseH4 := by
+  intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
+  obtain ⟨S, hsub, hlarge, hdeg, hcardS, -, -⟩ := hcore
+  have hne : S.Nonempty := by
+    rw [← Finset.card_pos]
+    omega
+  have hred : IsReduced13 L := ⟨S, hsub, hne, hlarge, hdeg⟩
+  have hle66 : L.card ≤ 66 :=
+    card_le_66_of_linearSpace13_of_six_large L ⟨hsize, hlin, hcov⟩ hm6
+  exact hstrong L ⟨hsize, hlin, hcov⟩ hred hcard55 hle66
+
 /-- Direct reduction for the exact finite dense H4 leaf using the stronger SMS-encoding
 form of the computation.  This needs no reduction theorem at all: the critical-core degree
 in finite dense H4 is exactly 13. -/
@@ -316,9 +445,11 @@ theorem finiteDenseH4_of_sat2023
   intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
   exact efl13_dense_of_sat2023 hprop9 hthm14 L ⟨hsize, hlin, hcov⟩ hcard55
 
+#print axioms card_vertexTransport
 #print axioms edgeColorable13_of_vertexTransport
 #print axioms linearSpace13_vertexTransport
 #print axioms isReduced13_vertexTransport
+#print axioms finiteDenseH4_of_sat2023_strong66
 #print axioms efl13_dense_of_sat2023
 #print axioms finiteDenseH4_of_sat2023_strong
 #print axioms finiteDenseH4_of_sat2023_direct
