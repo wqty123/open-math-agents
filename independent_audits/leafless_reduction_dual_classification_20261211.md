@@ -559,3 +559,32 @@ canonical-last parent rule, the support13 catalog closes with 36,171 states and 
 catalog with 39,680 states.  This is only a proof of concept because the parent rule still uses
 nauty's canonical ordering; the corresponding invariant-max/tie-expansion experiment is the
 kernel-relevant version.
+
+## 18. Forward-viable certificates eliminate canonical-parent reasoning
+
+A stronger closure experiment removes canonical parent deletion entirely.  Starting from the
+empty support hypergraph, close forward under every linearly legal triple extension satisfying
+the simple leafless viability inequalities (per-vertex deficit at most the number of remaining
+triples, and total deficit at most three times that number).  Canonical labeling was used only
+offline to merge isomorphic duplicate states.
+
+For K10 the resulting least catalogs are:
+
+| support | states | terminal | viable transitions | generation time |
+|---|---:|---:|---:|---:|
+|13|36,171|6,084|503,025|21.63 s|
+|12|39,680|13,010|458,080|17.63 s|
+
+The terminal sets are exactly the genbg canonical outputs in both lanes.  This gives a much
+cleaner proof architecture: deleting any one triple from a completable object leaves a
+completable and hence viable object, so induction needs no canonical parent or maximality rule.
+The certificate only has to show that every legal+viable extension of every catalog state has
+a child state related by an explicit support permutation.
+
+Prototype `VFEC0001` binaries implement this format.  Their xz sizes are 2.48 MB (support13)
+and 2.30 MB (support12).  An independent validator reparsed only the binary files and verified
+state linearity, exact transition-count alignment, permutation witnesses, child level, terminal
+leaflessness, and reachability: support13 503,025/503,025 transitions in 15.69 s and support12
+458,080/458,080 in 10.76 s, with zero unreached states.  SHA256 of the compressed artifacts:
+`c704d0742e5c6d106a8b70bfd57713385740e9c7149a894d489923048f0482b6` and
+`c5492c44958c0954da15817fbca603e14f2d1e133e9abe175ef0b7dbc43a2781`.
