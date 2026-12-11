@@ -1805,3 +1805,48 @@ covered/internal and residual edges as follows across all6500 color/classes:
 Thus compatibility colors often use several covered edges but rarely become entirely internal.  This is
 consistent with the near-matching formulation and suggests that any proof should track exact color-class
 sizes, not merely vertex-level lists.
+
+## Exact counting structure for five compatibility colors
+
+Use the fixed-large-5 specialization, with colors `0..4` called special and `5..12` unrestricted.  Every
+edge list contains all unrestricted colors, so the compatibility problem is a highly structured list
+edge-coloring problem rather than an arbitrary one.  Häggkvist–Janssen proves that the list-chromatic
+index of an odd complete graph `K_n` is at most `n`, but that theorem cannot be applied directly here:
+residual edges may have only8–12 allowed colors, while the theorem requires13-lists.  The common-colors
+structure below is therefore essential.
+
+In any proper13-edge-coloring of `K13`, every vertex is incident to12 distinct colors and misses exactly
+one.  If only colors `0..4` have compatibility restrictions, then at every vertex at least4 incident
+edges must use special colors.  Let `s_v` be the number of special colors incident at `v`.  Counting the
+five near-perfect special color classes gives
+
+```
+Σ_v s_v = 5·12 = 60.
+```
+
+Since `s_v≥4` and there are13 vertices, necessarily:
+
+- exactly8 vertices have `s_v=5`;
+- exactly5 vertices have `s_v=4`;
+- those5 vertices are precisely the holes of the five special color classes, one hole per color.
+
+Thus the special-color incidences form a rigid `13×5` zero-one pattern: column sums12, row sums4/5,
+with exactly five rows of sum4.  After deleting the five special matchings, the remaining graph has
+degree8 on the five special-hole vertices and degree7 on the other eight vertices.  A completion by the
+eight unrestricted colors is therefore equivalent to decomposing that remaining graph into eight
+near-perfect matchings whose holes are exactly the eight degree7 vertices.
+
+This gives a clean two-stage structural target:
+
+1. construct five edge-disjoint near-perfect matchings for the special colors, each compatible with its
+   forbidden union `U_c` and with distinct hole vertices;
+2. prove/choose them so the remaining degree `(8,7)` graph factors into the eight unrestricted colors.
+
+Compatibility imposes a sharp local condition on each special matching `M_c`: every non-hole vertex of
+`U_c` must be matched by an edge of the coverage graph `H`; edges wholly outside `U_c` are unrestricted.
+This is exactly the observed “at most one hole in `U_c`” phenomenon in the full-K13 witnesses.
+
+Although arbitrary completions need not exist, this counting refinement may make a constructive proof
+possible: the special matchings are only5 of13 color classes, and the remaining8 colors are completely
+unrestricted.  Any fan/Kempe/symmetric-Latin completion argument should use this degree-sequence rigidity
+rather than treating all13 colors symmetrically.
