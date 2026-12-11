@@ -1693,4 +1693,4 @@ The scan pickled row/status/time records but not witness certificates, so it is 
 evidence rather than a certificate package.
 
 Package `independent_audits/residual11_hier_scan_independent_20261211.tar.xz`, sha256
-`8c2453df07b6236d4c7b6d972d503356e69fe871d48aa6ba51e04b682393d819`.
+`f5bd24af7672c6eefde1300153ad94e3a65229c7587c3cd77803776fc4f70e6e`.
