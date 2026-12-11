@@ -245,3 +245,36 @@ d6590d830dbd97c03bb41a1e69d1770cfbd23037d9c5d9a324f1de4a4ba448fb
 3. **Leafless coloring:** the list arithmetic is necessary structure but not sufficient; use triangular forbidden-list structure, or complete the degree-three dual classification plus finite witnesses.
 4. **K11 type count:** resolve 23 arithmetic candidates versus the circulated 22 types.
 5. **Mixed sizes:** discard positional mixed-size counts; wait for or independently audit the permutation-invariant cost encoding.
+
+## 7. Independent confirmation of the deficient-subcubic decomposition
+
+I independently reconstructed the suppression enumeration using nauty `geng`/`labelg` rather than the original script.  The mathematical reduction is exact under exactly four geometric conditions:
+
+1. compressed degree-2 support vertices form a **simple** ordinary graph (parallel compressed edges would make two primal triples share two vertices);
+2. no compressed ordinary edge joins two dual vertices lying in one branch hyperedge (otherwise the same two triples again share two vertices);
+3. distinct branch hyperedges intersect in at most one dual vertex;
+4. each dual vertex has total incidence 3, split as ordinary graph degree plus branch incidence count.
+
+These conditions are also sufficient: any colored incidence object satisfying them expands uniquely to a linear pure-triple leafless bigline core.  Thus I found no hidden geometric condition beyond these four.  The branch hyperedges need no separate distinctness condition because identical size≥3 branches would violate pairwise intersection≤1.
+
+Enumeration starts from the 1,165 unlabeled max-degree-3 simple graphs on nine vertices, then exact-covers the degree deficits by branch hyperedges.  The resulting unlabeled counts are:
+
+| K9 type | support | independent count |
+|---|---:|---:|
+| one branch size3 | 13 | 36 |
+| one branch size5 | 12 | 4 |
+| branches sizes4+3 | 12 | 87 |
+| three branches size3 | 12 | 334 |
+| total | | **461** |
+
+K8 with no branches gives exactly the six simple cubic graphs on eight vertices, as expected.
+
+I then compressed every one of the 429 SMS K9 witness rows into the same canonical colored incidence representation.  All 429 are valid, pairwise nonisomorphic, and form a strict subset of the 461 structural classes.  The omission breakdown is exact:
+
+- three branches size3: SMS 311 of 334 (**23 missing**),
+- branches sizes4+3: SMS 78 of 87 (**9 missing**),
+- support13 size3 and single-size5 cases: complete.
+
+Therefore the K9 SMS leafless witness file is not merely unproven; it is empirically incomplete.  The 32 missing classes are precisely in the support12 low-support types, reinforcing that SMS output cannot serve as the no-omission certificate.  The reverse decomposition/enumeration route is the correct replacement, provided its enumeration tree itself is made proof-producing.
+
+Audit scripts are in `independent_audits/dual_decomposition/`.
