@@ -1386,3 +1386,31 @@ can now aim at showing that exact-five linear triple systems cannot realize the 
 pattern needed to make all three orientations fail.
 
 Audit scripts: `independent_audits/test_leaf_ratio.py` (and `analyze_leaf_row0.py` for coloring).
+
+## Complete terminal certificates for the three exceptional rows
+
+`independent_audits/ap_exception_terminal_certificates.json` now contains complete independently
+audited terminal witnesses for all three known pure-AP counterexamples.  Each certificate includes:
+
+- the row masks;
+- a permutation labeling of the 13 vertices;
+- explicit loop/cross anchors (exactly one cross block in each row);
+- assigned round-robin colors for all 11 large blocks.
+
+The independent audit verifies, with zero errors for all three rows:
+
+1. labels are permutations;
+2. every loop/cross equation holds mod13;
+3. every cross partner is genuinely shielded/covered with the apex;
+4. every assigned large-block color is generalized cross-covered safe;
+5. intersecting large blocks have distinct colors;
+6. all 45 residual pairs use labeled pair-sum colors;
+7. no large-block color conflicts with an intersecting residual pair;
+8. no two intersecting residual pairs conflict.
+
+Thus these rows are already closed at terminal semantics by finite certificates, independently of
+the still-unproved general structural theorem.  The first two certificates use canonical anchor
+colors directly; the third uses non-canonical safe-list colors, demonstrating why the generalized
+list-coloring layer is necessary.
+
+Builder/auditor: `independent_audits/build_exception_certificates.py`.
