@@ -162,3 +162,24 @@ The scan-specific observed maxima above are much smaller, but simple mathematica
 5. Therefore any line qsec is at most `5*68²=23120 < 2^15`, and primary keys are at most `5*6+25=55 < 2^6`.
 
 These loose bounds are proof-oriented rather than tuned; they show that 16-bit unsigned arithmetic lanes have rigorous headroom even before using the sharper observed maxima.
+
+## Cost-eligible scan-parent counts
+
+For each level, the exact numbers of parents eligible for size 3/4/5 candidates (cost thresholds 21/18/14) are:
+
+```
+level    size3   size4   size5
+0        1       1       1
+1        3       3       3
+2        12      12      10
+3        54      40      26
+4        256     201     87
+5        1199    632     221
+6        6177    3356    250
+7        32367   9205    1419
+8        72336   9768    0
+9        552113  71311   0
+10       482568  0       0
+```
+
+Thus level10 is triple-only and size5 disappears after level7. With candidate multiplicities `C(13,3)=286`, `C(13,4)=715`, `C(13,5)=1287`, total scan lane evaluations are exactly 398,250,710: 328,066,596 triple, 67,588,235 quadruple, and 2,595,879 quintuple. Padding each `(level,size,candidate)` batch independently to 4096 lanes gives about 114,543 batches with average occupancy about 85%.
