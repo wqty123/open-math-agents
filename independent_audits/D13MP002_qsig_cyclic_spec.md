@@ -143,7 +143,7 @@ This is not an approximation: `/tmp/check_cyclic_fastavail.cpp` recomputed all c
 
 ## Lean executable oracle specification
 
-`CyclicTerminalOracle.lean` is a compilable scalar Lean specification of the exact input-order oracle. It defines `cyclicOracle` and proves `cyclicOracle_sound` with only `[propext, Classical.choice, Quot.sound]`. A smoke test concatenating this file with the first 12 real qsig rows verified by kernel `rfl` that the Lean oracle reproduces the exact C++ packed assignments and that `termRowOK` accepts them. This file is the semantic reference for any bitpacked or batched implementation.
+`CyclicTerminalOracle.lean` is a compilable scalar Lean specification of the original input-order oracle. `CyclicTerminalOracleFast.lean` is the recommended optimized executable specification: it compiles with only `[propext, Classical.choice, Quot.sound]` and reproduces the exact packed assignments of the first 12 real candidate-major rows in a kernel smoke test. It defines `cyclicOracle` and proves `cyclicOracle_sound` with only `[propext, Classical.choice, Quot.sound]`. A smoke test concatenating this file with the first 12 real qsig rows verified by kernel `rfl` that the Lean oracle reproduces the exact C++ packed assignments and that `termRowOK` accepts them. This file is the semantic reference for any bitpacked or batched implementation.
 
 ## Fixed-stride kernel-friendly variant (`D13MP003`)
 
