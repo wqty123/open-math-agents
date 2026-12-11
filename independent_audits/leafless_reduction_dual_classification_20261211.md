@@ -1215,3 +1215,62 @@ theorem itself does not need invariant deletion, yet the certificate scan is per
 representative labeling and must answer for every isomorphic labeling.  Therefore the effective
 filter used for scan compression must be isomorphism-invariant unless additional transport evidence
 is supplied.  This rules out simple mask-integer tie-breaks as a compression shortcut.
+
+## 43. DVFC0006 qsig middle route: complete external closure prototype
+
+A new exact-child-tied-max enumeration stream uses lexicographic key `(primary,qsec)`:
+
+- `primary(u)=sum endpoint degrees+5|u|`
+- `codeg(x)=sum over incident lines of sums of other endpoint degrees`
+- `qsec(u)=sum endpoint codeg^2`
+
+Validated stream facts:
+
+```
+states 7,256,376
+edges 9,255,517
+D/R-id/R-perm = 7,256,375 / 123,199 / 1,875,943
+scanstates 1,147,086 candidates 398,250,710 legal 85,550,529
+raw 28,384,608 bytes; xz -1 5.34 MB
+validator VALID, about 5.5 s scalar C++
+```
+
+The terminal witness layer was regenerated directly on the qsig first-discovery representatives and row order. Result:
+
+```
+rows 7,157,240 valid 7,157,240 invalid 0 fallback_valid 4
+```
+
+Thus the old catalog/weighted-stream labeling mismatch does not apply to DVFC0006.
+
+Lean components now compiled with only standard axioms:
+
+- generalized exact-child invariant-signature deletion over any `LinearOrder`;
+- permutation invariance of `qprimary`, `codeg`, `qsec`;
+- concrete `qkey=toLex(qprimary,qsec)`;
+- `qsig_exactchild_reach`, the reachability theorem conditional only on stream-validated `hstep`.
+
+This is currently the strongest enumeration route: fewer edges and much smaller raw/xz certificate than weighted hitmax, while avoiding the expensive sorted-neighbourhood/hash computation of the refined route.
+
+## 44. Line-splitting/well-founded extension warning
+
+The proposed shortcut “super-family coloring induces original completion coloring” is mathematically false under ordinary line-coloring semantics. When a big line is split, its internal pair lines re-enter the completion and must receive colors; a coloring of the coarser super-family completion does not restrict to those missing blocks.
+
+A direct test on actual terminal witnesses also refutes the stronger fixed-external-color splitting lemma. Example: qsig/weighted target row gi1967 contains triple mask4480 on vertices `{7,8,12}`. After removing that line while keeping every other block color fixed, endpoint available color sets are:
+
+```
+v7  {5,6,7,8,9,10,11,12}
+v8  {5,9,12}
+v12 {1,4,5}
+```
+
+Both internal pair lines `(7,12)` and `(8,12)` have only color 5 available in their endpoint intersections, but they intersect at vertex 12 and cannot share it. Therefore no fixed-external-color split exists for that witness. A version allowing global recoloring may still be true, but it is a nontrivial coloring theorem, not a monotonicity/restriction lemma.
+
+Independent terminal counts:
+
+```
+all states: terminal 6,109,290, extendable 1,147,086
+dense target rows: terminal 6,059,617, extendable 1,097,623
+```
+
+The often-quoted `6,109,290` includes 49,673 low-support/scaffold states and is not the dense-target terminal count.
