@@ -694,3 +694,34 @@ The same construction extends directly to mixed line sizes.  For target composit
 `I=3r3+4r4+5r5`; viability is `deg+R>=2` for every positive-degree vertex and total positive
 deficit at most `I`.  A pilot for `(7,0,1)` gives exactly **292** terminals (the complete
 census count), 3,255 states, and 21,338 max-signature obligations in 3.6 seconds.
+
+## 24. Why permutation-greedy terminal coloring is strong
+
+There is a simple order-existence theorem behind greedy coloring.  If a graph has a proper
+`k`-coloring and vertices are ordered by nondecreasing color in that coloring, then first-fit
+uses at most `k` colors: when a vertex of reference color `j` is processed, earlier neighbors
+can use only greedy colors at most `j-1`, so color `j` is still available.  Thus greedy failure
+is never a fundamental obstruction; it is only a restriction caused by using a small family of
+vertex-induced orders instead of an order adapted to a coloring.
+
+The observed amplification also does not require each fixed permutation to be nearly perfect.
+If independent random permutations succeeded with probability `q`, then the observed fallback
+rate `239/7,157,240` would correspond to `q≈40%` after 20 attempts.  The useful phenomenon is
+therefore diversity amplification of moderately successful orders, not an almost-always-correct
+single order.  This makes a short structural theorem for the exact 20 permutations unlikely,
+but it makes deterministic replay semantically simple.
+
+Kernel replay can be much cheaper than naive search if implemented with vertex color masks.
+For each trial permutation, construct the fixed line order once, maintain one 13-bit color-use
+mask per vertex, and for each new line OR the masks of its endpoints.  The chosen color is the
+least zero bit; then insert that bit into the endpoint masks.  This uses only a small constant
+number of Nat operations per line incidence.  The exact cost depends on the still-missing line
+ordering and tie-breaking rules, but there is no need to re-scan all previous lines or solve a
+search problem.  Because only 20 permutation/order tables exist, they can be global constants.
+
+This also explains the storage/computation tradeoff.  The 5-bit row index is essential as a
+compression mechanism: storing all fixed 78 pair-slot colors would cost about 39 bytes per row
+before compression, hundreds of megabytes at 7.16 million rows.  Greedy replay replaces that
+storage by a deterministic linear-time computation.  Direct full-assignment verification is
+simpler logically but not obviously cheaper end-to-end once data size and Lean elaboration are
+counted.
