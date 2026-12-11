@@ -290,3 +290,65 @@ The K9 support13 type is forced to have degree sequence one r3 vertex and twelve
 I computationally confirmed the premise on all 36 raw support13 K9 completions: their big-triple intersection graphs had chromatic number 3 in 31 cases and 4 in 5 cases.
 
 For K10/K11 support13, excesses are larger and the intersection graph can require 5 or 6 colors.  Those cases are no longer a black-box mass enumeration: high chromatic number is tied to high-degree support vertices or exceptional compressed branch configurations.  They should be split off as finite exceptional structural cases, while low-chromatic cases still close by the Brooks/Vizing disjoint-palette argument.  This does not solve pair insertion; it only shrinks the terminal leafless coloring problem.
+
+## 9. JSW adaptation assessment for dense support-full cores
+
+The correct dense arithmetic is `d_G(v)=12-2r(v)` for pure triples and pair-edge count
+`78-3K`; cost is not a pair-edge count.  In the recursion-support-full terminal case
+(T empty in JSW notation), the adaptation simplifies sharply.
+
+### 9.1 Relaxing the JSW edge-colouring property
+
+For pure-triple support13 leafless cores, every vertex has r≥2 and therefore the pair leave
+has maximum degree at most8.  If the big-triple intersection graph is 4-colorable, reserve
+four colors for big lines and use the disjoint remaining nine colors for the pair leave;
+Vizing is sufficient.  Thus the JSW hypothesis `q(S)=ΔS≤3` can indeed be relaxed in this
+dense setting to `q(S)≤4`, with no use of the harder JSW matching cases.  This is already
+represented in the Lean tree by `HighPairEdge9ColorReduction` and instantiated using the
+formalized `SimpleGraphVizing.vizing_edge_coloring` in `HighPairVizingEdge9`.
+
+For q(S)=5 the disjoint-palette bound is one short in the worst case: eight high pair colors
+remain while the leave can have Δ=8.  The existing `HighPairFournierReduction` framework is
+exactly the right overlap mechanism: use some of the five low big-line colors on a partial
+matching of pair edges, then color the residual graph with eight high colors by Fournier.
+The missing mathematical content is existence of the low-matching/feedback certificate and
+the residual maximum-degree forest invariant, not Vizing/Fournier themselves.
+
+### 9.2 Lean assets verified locally
+
+The following files compile rc0 in the current formal-conjectures checkout:
+
+- `SimpleGraphVizing.lean`; `vizing_edge_coloring` axioms `[propext, Classical.choice, Quot.sound]`;
+- `HighPairVizingEdge9.lean`; all printed theorems have the same clean axioms;
+- `HighPairFournierConcrete.lean`; rc0, with only style-docstring warnings.
+
+Thus JSW's Vizing/Fournier infrastructure is already available in Lean.  JSW's hand-built
+matching cases are not directly the bottleneck.
+
+### 9.3 High-degree and high-chromatic structure
+
+Using the correct cost coefficients `2t+5q+9f`, support13 leafless terminal compositions are
+only seven cases:
+`(6,2,0),(7,0,1),(8,1,0),(9,0,0),(9,1,0),(10,0,0),(11,0,0)`.
+In particular pure triples start at K9.
+
+For K10 support13 pure triples, the five branch-type canonical counts are
+3, 85, 120, 2084, 3792 (total6084).  Intersection chromatic numbers split as follows:
+5959 classes have χ≤4 and are closed by the disjoint-palette Vizing route; only four
+canonical classes require χ=6 (three of type `(6)` and one of type `(3,3,3,3)`); all others
+are 5-colorable and fall into the Fournier-overlap framework.
+
+A scan of all 218 raw χ≥5 representatives shows that high chromatic number is almost entirely
+clique-driven: every χ=6 example contains a 6-clique; all but one χ=5 example contain a
+5-clique.  The sole raw χ=5/maxclique4 example is a small genuinely 5-critical exception.
+This converts the vague ΔS≥4 problem into a concrete classification of star/Fano-type high
+cliques plus a very small critical-exception class.
+
+### 9.4 Remaining warning
+
+The pair leave is not always class1.  Among raw K10 χ=5 cases, 27 examples have Δ=8 but no
+8-edge-coloring.  The first such example has an exact overfull obstruction: eleven r2 vertices
+induce41 pair edges, exceeding the capacity40 of eight colors on an eleven-vertex odd subset.
+These are precisely the cases requiring low-color overlap/feedback matching.  They are not
+counterexamples to hypergraph colorability, but they invalidate any proof that merely reserves
+five big colors and applies Vizing/Fournier to the unmodified leave.
