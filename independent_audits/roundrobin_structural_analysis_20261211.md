@@ -1271,3 +1271,22 @@ feasible and list-colorable.
 
 Raw fixed-count summary: `independent_audits/orientation_fixed_counts.txt`; symmetric scan output:
 `independent_audits/ap_symmrankout`.
+
+## Concrete row0 leaf-color example
+
+For reference row0 and valid orientation code `17951`, the independent leaf analysis gives:
+
+- leaf vertex `12`, unique leaf block `[0,10,12]`;
+- labels `V=label(12)=1`, `A=label(0)=11`, `B=label(10)=4`;
+- the three leaf-critical colors are `2V=2`, `V+A=12`, `V+B=5`;
+- the leaf block's generalized safe list is exactly `{2,5}`;
+- the independently found proper safe-list coloring assigns color `2`, but protected color `5` is
+  also safe and unused by all neighboring blocks.
+
+Thus the canonical AP color need not be the color used in the terminal coloring; the backup
+leaf-protected color can matter.  In this example the actual unused label satisfies the first leaf
+target branch (`V=7(A+B)`), so the leaf is the AP midpoint, yet the coloring layer still has an
+alternative protected safe color.  This supports treating labeling extension and list-coloring
+extension as separate but interacting steps.
+
+Audit script: `independent_audits/analyze_leaf_row0.py`.
