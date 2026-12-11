@@ -171,3 +171,14 @@ Thus there are no q3 rows with h9 or h10, and h10 has only q1.  The q3 canonical
 - aaCount0 (AAA missing triangle): rare exception, to be handled separately.
 
 This branch architecture is now much narrower than a general subcubic list-edge-coloring problem.
+
+### aaCount2 leaf-only exception
+
+A full fast scan of the 6177 q3/h7-8 rows with exactly one missing AA pair found exactly one row containing a bad B vertex adjacent in the pair graph to none of the three A vertices:
+
+```text
+ms=[7,25,42,84,194,97,140,328,3584,4616,385]
+A=[10,11,12], bad B=9
+```
+
+Because every rep2/B vertex must have degree exactly one in the leaf/hub model, a leaf-only tree construction is impossible for this row.  The aaCount2 proof therefore needs a very small exceptional branch in which the bad B is covered by a nonA internal edge.  The main no-bad-B case remains much simpler: the two endpoint A vertices share the same unique triple, so at most one nonA vertex misses both endpoints, and capacitated leaf allocation is close to trivial.
