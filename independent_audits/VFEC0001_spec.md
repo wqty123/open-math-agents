@@ -21,8 +21,8 @@ Exactly `state_count` records follow.  A record is:
 - `k` × `u16` support bitmasks, sorted ascending
 
 Each mask must have exactly three bits among bits `0..p-1`.  The order of masks is immaterial
-mathematically; sorting is only for deterministic encoding.  States are ordered by increasing
-`k`, so the empty root state is index 0.
+mathematically; sorting is only for deterministic encoding.  States must be ordered by nondecreasing
+`k`; index 0 must be the empty root state (`k=0`).
 
 ## Transition groups
 
@@ -70,8 +70,8 @@ verify:
 
 1. `pi` is a permutation of `0..p-1`;
 2. the child exists and has `k+1` triples;
-3. `{ pi(m) | m in S } union { pi(tm) } = { pi(c) | c in C }` as sets,
-   where `pi` acts bitwise on support labels.
+3. `{ pi(m) | m in S } union { pi(tm) } = C` as sets,
+   where `pi` acts bitwise on support labels.  The child row itself is not permuted again.
 
 Thus big-line labels are irrelevant; the witness is only a support-vertex isomorphism.
 

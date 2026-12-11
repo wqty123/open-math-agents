@@ -31,6 +31,8 @@ def validate(fn,verbose=True):
   states.append(ms)
  if len({tuple(x) for x in states})!=ns:raise ValueError('duplicate state row')
  levels=[len(x) for x in states]
+ if not states or states[0]!=():raise ValueError('missing empty root state')
+ if any(levels[i]>levels[i+1] for i in range(ns-1)):raise ValueError('states not ordered by level')
  combs=list(itertools.combinations(range(p),3))
  tmasks=[sum(1<<x for x in T) for T in combs]
  termleafless=0;reach=[False]*ns;reach[0]=True;trseen=0;stats=collections.Counter()
