@@ -2006,3 +2006,41 @@ permutation+colors certificate format (or a deterministic permutation library wh
 simple), implement a fast computation-only checker, prove reflection once, and exploit the155,727
 canonical row types to avoid storing/compiling2.37m independent certificates.  Hit-depth alone is not a
 good certificate unless the exact row-order/PRNG/permutation-library replay is part of the trusted kernel.
+
+## Endpoint-cyclic split backbone and small-patch reformulation
+
+There is a clean exact reason split colorings are close to round-robin colorings.  Label positions
+`1,...,13` and color every unordered pair `A={x,y}` by
+
+```text
+base(A) = (minpos(A)+maxpos(A)-1) mod 13.
+```
+
+For `x<y`, if `x+y-1<13` then `base=x+y-1≥y`, so the pair is Low; if `x+y-1≥13` then
+`base=x+y-14<x`, so the pair is High.  Thus **every pair line automatically satisfies the split
+inequality**.  This is just the shifted cyclic 1-factorization of `K13`; in particular it is a proper
+coloring of all 78 pair edges.  The same endpoint formula also gives a canonical split-legal color for
+any large block, because it depends only on the block's two endpoint positions.
+
+This does **not** make the pure template a universal normal form.  In100 random sample rows×100 random
+permutations, the pure endpoint construction still had at least1–4 color conflicts.  Identity-label
+samples average about6 conflicts.  The conflicts are small and structured, however:
+
+* minimum CP patch distance from the endpoint template was only2–12 lines in the first30 samples;
+* over the nine fixed library labelings,100 samples had best patch distance mean5.42/max9;
+* most optimal patches recolor pair lines rather than large blocks;
+* large-large endpoint conflicts average about one per row and are absent in20.5% of the sample.
+
+The first inspected row had patch lines `[31,36,39,41,48]`, exactly the conflicting pair lines.  Hence
+a sharper structural target is:
+
+> prove that endpoint-template conflicts in exact-five/dense cost≤23 rows can always be eliminated by
+> a small fan/Kempe recoloring patch, mostly on pair lines, possibly after choosing one of a few fixed
+> vertex labelings.
+
+Even before a proof, this gives a much smaller certificate format candidate: `hit index` plus a list of
+`(lineIndex,newColor)` overrides.  Five to nine patched lines need roughly7–12 bytes/row rather than35,
+before entropy/framing optimizations.  Kernel checking remains simple: compute the endpoint base color
+arithmetically, apply explicit overrides, and validate split+properness.  See
+`test_endpoint_minpatch.py`, `test_endpoint_patch_library2.py`, and
+`analyze_endpoint_patch_structure.py` in this audit directory.
