@@ -131,3 +131,46 @@ LLL/alteration proof strategy, but a bare first-moment argument is not yet suffi
 5. Keep ordinary proper coloring as the kernel/checker semantics; injective SDR is only optional
    compression metadata.
 
+
+## Linear-system refinement, later on 2026-12-11
+
+The anchor equations are homogeneous linear equations over `Z13`.  For a cross-shielded apex they
+have the form
+
+```text
+x+y-z-w=0,
+```
+
+and for an ideal arithmetic-progression apex they have the form
+
+```text
+x+y-2z=0.
+```
+
+Thus a choice of one apex anchor for every one of the 11 triples gives an 11-equation homogeneous
+linear system in the 13 vertex labels.  Because every equation has coefficient sum zero, the
+constant vector is always in the solution space.  If the system has rank 11, the solution space is
+two-dimensional; when it contains an injective labeling, every injective solution in that space is
+an affine reparameterization of one labeling.  This exactly matches the affine invariance of the
+round-robin coloring.
+
+Computational evidence now strongly supports this refinement:
+
+* in 30 sampled successful anchor-restricted colorings, 28 had rank exactly 11 and the remaining
+  2 had rank 10;
+* a follow-up sample of 30 successful assignments all had rank 11;
+* naive random spanning-tree equations rarely have injective solutions (2 row hits in 50 random
+  rows over 50 random tree/orientation choices each), so the correct orientation equations are
+  highly structured and cannot be chosen arbitrarily;
+* successful orientation maps form functional digraphs with several self-loops (ideal anchors)
+  and small directed cycles of length 2–4 (cross-shielding cycles).
+
+This is currently the best precise mathematical formulation of the remaining existence problem:
+
+> Prove that every admissible exact-five partial triple system admits a choice of apex anchors
+> whose homogeneous `Z13` linear system has an injective solution, and whose induced anchor colors
+> admit an ordinary proper coloring of the block-intersection graph.
+
+The proper-coloring step remains nontrivial, but the successful lists have size only 1–3 and color
+reuse on disjoint blocks is essential.
+
