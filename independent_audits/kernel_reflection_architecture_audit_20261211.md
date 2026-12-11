@@ -83,3 +83,7 @@ The two d7/support12 conversion failures are construction-route failures, not ma
 ## Remaining hard gap
 
 These streams are computational certificates only.  The decisive missing component is still a kernel-checkable enumeration/no-omission theorem: every mathematically possible critical exact-five row is isomorphic to a row in the certified canonical census.  Canonical deduplication, WL/nauty evidence, prefix compression, and independent rescans increase confidence but do not replace that formal completeness proof.
+
+## Scale warning
+
+The support-aware census counts partition the exact-five census exactly: support13 `1,841,429` rows plus support12 `530,051` rows equals the corrected census total `2,371,480`.  At the best current approximate color-only cost of 12 ms/row, checking all exact-five rows is about 7.9 CPU-hours even before enumeration/no-omission validation; support13 alone is about 6.1 CPU-hours.  Simple prefix tries over depth11 canonical rows save only about26–28% of row-block scans.  Therefore a straightforward per-row kernel proof is probably not practical as a prize artifact without much stronger structural compression or a fundamentally faster reflective checker.
