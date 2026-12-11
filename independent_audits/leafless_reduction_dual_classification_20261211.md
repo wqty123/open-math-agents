@@ -1070,3 +1070,38 @@ The miniature validates the format mechanics, but its edge distribution is not r
 the full problem: shallow low-cost configurations have extremely symmetrical alternative insertion
 paths and degree-sum filtering is weak there.  It should be used as an executable semantics test,
 not as a compression estimate.
+
+## 38. Exact degree-sum filter inflation
+
+A C++ rescan of the compact unified catalog (no canonicalization) measured the simpler degree-sum
+filter exactly.  It confirmed the candidate/legality counts independently:
+
+```
+scan states incl root:   1,147,086
+candidate tests:       398,250,710
+illegal:               312,700,181
+legal:                  85,550,529
+degree-sum exact edges: 15,214,695
+degree-sum coarse edges: 28,207,233
+```
+
+Degree-sum exact edges by child level:
+
+```
+k1 2,288      k2 3,205     k3 5,819     k4 11,891
+k5 31,471     k6 78,953    k7 249,753   k8 775,159
+k9 1,283,581  k10 7,051,842  k11 5,720,733
+```
+
+Compared with 8,449,155 sig2 edges, exact degree-sum inflates the transition count by 1.80x.  Its
+labeled-DAG decomposition would be:
+
+```
+definition edges:  7,256,375
+reference edges:   7,958,320
+reference share:      52.3%
+```
+
+Thus degree-sum is much easier to arithmeticize but substantially weaker as a compression filter.
+This tradeoff is now quantitative rather than speculative.  A stronger but still arithmetic
+invariant would be valuable.
