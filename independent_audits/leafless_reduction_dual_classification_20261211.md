@@ -962,3 +962,36 @@ plus data only for non-tree reference edges.  Duplicate isomorphic states would 
 completeness, though the construction naturally deduplicates them externally.  This removes
 canonical-key comparison and most permutation data from the kernel proof obligation and is a
 strong candidate format for the unified direct route.
+
+## 34. Correctness skeleton for labeled-DAG direct enumeration
+
+The labeled-DAG format has a short mathematical soundness/completeness skeleton.  Let every
+certificate state be the labeled linear family reconstructed from its defining incoming edge.
+Because the root is empty and every extension record is checked, every state is automatically a
+linear cost-bounded family; there is no separate state-table legality check.
+
+For completeness, let `H` be any linear family of size-3/4/5 lines on the same 13 vertices with
+cost at most 23.  Prove by induction on `|H|` that some certificate state is isomorphic to `H`.
+If `H` is empty, use the root.  Otherwise choose a line `e` of maximum child endpoint-degree-sum
+signature in `H` and write `P=H-e`.  By induction, some certificate state `p` is isomorphic to
+`P`.  Transport the missing line along that isomorphism to a candidate `t` at `p`.  Linearity,
+cost feasibility, and degree-sum tied-maximality are invariant under vertex permutation, so `t`
+occurs in the filtered candidate sequence at `p`.  The certificate validator consumes exactly one
+transition record for every filtered candidate.  The transition for `t` is checked to land in a
+state isomorphic to `p+t`, which is isomorphic to `H`.
+
+No canonicalization theorem is needed.  The induction uses only:
+
+1. finite maxima exist for the degree-sum signature;
+2. deleting a line preserves linearity and the cost bound;
+3. vertex permutation transports intersections, degrees, cost, and signatures;
+4. the certificate consumes exactly the recomputed filtered sequence at every defined state.
+
+This is why representatives may be chosen for engineering convenience.  In particular, choosing a
+spanning tree of first-discovery edges with identity permutations is a representational compression
+and does not affect the mathematical statement.
+
+The remaining proof burden is implementation-level: show that the packed arithmetic scan really
+computes the same filtered sequence as the mathematical definition, and that the bitstream parser
+consumes exactly one record per pass candidate.  These are local finite arithmetic lemmas, unlike
+the global canonical-generation correctness proof required by a catalog-replay approach.
