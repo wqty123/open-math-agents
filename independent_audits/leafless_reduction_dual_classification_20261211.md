@@ -869,3 +869,22 @@ The two dominant lanes are pure K11 (879,670 states, 1,073,998 maxsig2 edges) an
 (81,676 states and 24,550 terminals), cross-validating the mixed implementation.  Thus external
 enumeration is completely manageable; the only serious question is whether the 376 million
 candidate-filter decisions can be compressed into bit-parallel Nat arithmetic.
+
+## 30. Packed-field kernel scan prototype
+
+A concrete packed-field protocol has been prototype-tested in Lean.  Each candidate receives a
+6-bit field.  For vertex `x`, `sel_x` has a one in the low bit of every field whose candidate
+contains `x`.  Then `sum_x weight[x] * sel_x` computes the per-candidate endpoint-weight sums in
+parallel.  Viability uses endpoint weights 2/1/0 for degree-zero, degree-at-least-two, and
+degree-one vertices respectively.  Degree-sum uses the vertex degrees themselves.  Because all
+field values are below 32, comparison with a constant can use the SWAR high-bit expression
+`acc+(32-t)*fieldOne` rather than a bitwise ripple comparator.
+
+The prototype `/tmp/packedscan_test.lean` validates legality, viability, exact degree-sum/hitmax,
+and final masks for a real K11 level-8 state by four `rfl` theorems.  A variable-input benchmark
+(`/tmp/packedscan_var3000.lean`) runs 3000 complete scans in about 5.2–5.6 seconds total, or
+roughly 1.7 ms/state after subtracting Lean startup.  This includes artificial modulo overhead.
+At that constant the 1.16 million nonterminal unified-core states cost about 32 CPU-minutes for
+candidate arithmetic, or only a few minutes on 8 cores.  This does not include transition witness
+validation, proof-term/source overhead, or correctness bridging, but it invalidates the earlier
+conclusion that candidate scanning alone makes VFEC kernel replay impossible.
