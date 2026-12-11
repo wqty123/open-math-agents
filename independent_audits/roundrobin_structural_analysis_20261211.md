@@ -325,3 +325,38 @@ coloring within 500 trials for **17/17 rows**, with mean first hit 6.24 and max 
 star case, this is not yet an extension proof, but the remaining problem is now clearly isolated:
 a sparse attachment system outside a rigid algebraically anchored K5 core.
 
+
+## Nonstar attachment structure: negative finite-pattern result and first-moment data
+
+The nonstar core has trivial automorphism group.  Nevertheless, quotienting attachment triples by
+arbitrary permutations of the six outside vertices does not collapse the problem to a small finite
+catalogue: in one sample all 35 nonstar rows had distinct canonical attachment patterns.  A finite
+case analysis solely by core-stabilizer type is therefore unlikely to close the extension step.
+
+Useful quantitative evidence for a probabilistic or alteration argument:
+
+```text
+expected empty attachment lists per random nonstar extension: about 0.64
+expected singleton color conflicts: about 0.55
+combined simple-defect expectation: about 1.19, with worst sampled rows near 1.9
+```
+
+Thus empty-list avoidance alone is plausibly below the first-moment threshold, but simple properness
+defects push it back above one.  This suggests a proof using a weighted defect score, alteration,
+or algebraic constraints rather than a bare union bound.  The attachment intersection graph is
+sparse on average but not universally low-degree: sampled nonstar rows often had maximum attachment
+degree 4 or 5, so a simple degeneracy/greedy proof is insufficient.
+
+The Lean interface now contains kernel-clean formal statements of the nonstar construction:
+
+```text
+nonstarCoreCoeff_injective
+nonstarCoreLabel_injective
+nonstarCoreColor_injective
+nonstarCore_crossShieldEquations
+```
+
+with axioms only `[propext, Classical.choice, Quot.sound]`.  A direct finite `decide` proof of the
+full canonical `apexAnchoredRoundRobinColoring` instance hits recursion/classical-decidability
+limitations, so the remaining Lean step should instead decompose the five anchors manually.
+
