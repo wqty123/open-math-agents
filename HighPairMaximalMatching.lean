@@ -557,6 +557,41 @@ theorem highPairEdge_lowColorAvailable_of_forbiddenCard_le_two
   · have : c ∈ Fx ∪ Fy := Finset.mem_union.mpr (Or.inr hzF)
     exact hc this
 
+/-- The number of forbidden low colors at a vertex is bounded by the number of incident
+large blocks. -/
+theorem forbiddenLowColorsAt_card_le_largeIncident
+    (L : Finset (Finset (Fin 13)))
+    (c5 : largeBlocks L → Fin 5) (v : Fin 13) :
+    (forbiddenLowColorsAt L c5 v).card ≤ (largeIncident L v).card := by
+  classical
+  let imageColors : Finset (Fin 5) :=
+    (largeIncident L v).image fun B =>
+      if h : B ∈ largeBlocks L then c5 ⟨B,h⟩ else ⟨0, by norm_num⟩
+  have hsub : forbiddenLowColorsAt L c5 v ⊆ imageColors := by
+    intro c hc
+    rw [forbiddenLowColorsAt, Finset.mem_filter] at hc
+    rcases hc.2 with ⟨B,hvB,hBc⟩
+    have hBlarge : B.1 ∈ largeBlocks L := B.2
+    have hBinc : B.1 ∈ largeIncident L v := by
+      rw [largeIncident, Finset.mem_filter]
+      constructor
+      · rw [Finset.mem_filter]
+        exact ⟨(Finset.mem_filter.mp B.2).1, (Finset.mem_filter.mp B.2).2⟩
+      · exact hvB
+    dsimp [imageColors]
+    rw [Finset.mem_image]
+    refine ⟨B.1,hBinc,?_⟩
+    have hceq : c5 B = c := hBc
+    have hc5 : c5 ⟨B.1,hBlarge⟩ = c := by
+      have hsubtypes : (⟨B.1,hBlarge⟩ : largeBlocks L) = B := Subtype.ext rfl
+      rw [hsubtypes]
+      exact hceq
+    rw [dif_pos hBlarge]
+    exact hc5
+  calc
+    (forbiddenLowColorsAt L c5 v).card ≤ imageColors.card := Finset.card_le_card hsub
+    _ ≤ (largeIncident L v).card := Finset.card_image_le
+
 /-- Complete q-five pair-list reduction for degree-eight pair cores whose vertices forbid at
 most two low colors.  This is the exact leafless pure-triple situation. -/
 theorem pairListColoring_of_highPair_forbiddenCard_le_two
@@ -571,11 +606,48 @@ theorem pairListColoring_of_highPair_forbiddenCard_le_two
   exact pairListColoring_of_highPairEdge_lowColorAvailable L c5 hdeg
     (highPairEdge_lowColorAvailable_of_forbiddenCard_le_two L c5 hforbid)
 
+/-- Complete q-five pair-list reduction when every degree-eight vertex has at most two
+incident large blocks, as in leafless pure-triple cores. -/
+theorem pairListColoring_of_highPair_largeIncident_le_two
+    (L : Finset (Finset (Fin 13)))
+    (c5 : largeBlocks L → Fin 5)
+    (hdeg : ∀ v : Fin 13, pairDeg L v ≤ 8)
+    (hrep : ∀ v : Fin 13, v ∈ highPairVertices L →
+      (largeIncident L v).card ≤ 2) :
+    ∃ cp : pairBlocks L → Fin 13,
+      HighPairListEdgeColorReduction.PairEdgeListColoring L c5 cp := by
+  classical
+  apply pairListColoring_of_highPair_forbiddenCard_le_two L c5 hdeg
+  intro v hv
+  exact (forbiddenLowColorsAt_card_le_largeIncident L c5 v).trans (hrep v hv)
+
+
+
+/-- Direct proper thirteen-coloring closure for five-colorable large-block families whose
+degree-eight pair vertices have at most two incident large blocks. -/
+theorem exists_coloring_of_large5_highPair_largeIncident_le_two
+    (L : Finset (Finset (Fin 13)))
+    (hsize : ∀ a ∈ L, 2 ≤ a.card)
+    (hle5 : ∀ a ∈ L, a.card ≤ 5)
+    (c5 : largeBlocks L → Fin 5)
+    (hc5 : HighPairListEdgeColorReduction.ProperLarge5Coloring L c5)
+    (hdeg : ∀ v : Fin 13, pairDeg L v ≤ 8)
+    (hrep : ∀ v : Fin 13, v ∈ highPairVertices L →
+      (largeIncident L v).card ≤ 2) :
+    ∃ c : L → Fin 13, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  classical
+  obtain ⟨cp,hcp⟩ := pairListColoring_of_highPair_largeIncident_le_two L c5 hdeg hrep
+  exact HighPairListEdgeColorReduction.exists_coloring_of_large5PairListCertificate
+    L hsize hle5 ⟨c5,hc5,cp,hcp⟩
+
 #print axioms exists_maximal_highPairMatching
 #print axioms lowMatchingCertificate_lowOfHighPairMatching
 #print axioms residual_forest_of_maximal_highPairMatching
 #print axioms pairListColoring_of_highPairEdge_lowColorAvailable
 #print axioms highPairEdge_lowColorAvailable_of_forbiddenCard_le_two
 #print axioms pairListColoring_of_highPair_forbiddenCard_le_two
+#print axioms forbiddenLowColorsAt_card_le_largeIncident
+#print axioms pairListColoring_of_highPair_largeIncident_le_two
+#print axioms exists_coloring_of_large5_highPair_largeIncident_le_two
 
 end HighPairMaximalMatching
