@@ -278,3 +278,15 @@ I then compressed every one of the 429 SMS K9 witness rows into the same canonic
 Therefore the K9 SMS leafless witness file is not merely unproven; it is empirically incomplete.  The 32 missing classes are precisely in the support12 low-support types, reinforcing that SMS output cannot serve as the no-omission certificate.  The reverse decomposition/enumeration route is the correct replacement, provided its enumeration tree itself is made proof-producing.
 
 Audit scripts are in `independent_audits/dual_decomposition/`.
+
+## 8. Recursive support-full terminals and the Brooks/Vizing pure-triple shortcut
+
+The deletion recursion changes the terminal design fundamentally.  If a core has support below the current vertex count, an r0 vertex is itself removable as a pair-only vertex; after removal the residual core is a smaller-n instance.  Consequently fixed-13 support12 objects should not be treated as terminal leafless cores.  They belong to the insertion/recursion interface.  The only pure terminal leafless case at the top level is support13 on thirteen vertices.
+
+For pure-triple support13 cores there is a simple sufficient coloring route.  Color the big-triple intersection graph with q colors and reserve those colors for big lines.  The remaining uncovered-pair leave has maximum degree at most8 because every vertex has big-incidence r≥2; by Vizing it is edge-colorable with at most9 further colors.  Hence q≤4 implies a proper13-coloring with no case enumeration.
+
+The K9 support13 type is forced to have degree sequence one r3 vertex and twelve r2 vertices.  In the dual compressed representation there is one size3 branch.  A big-triple corresponding to a branch vertex has intersection degree4, while every other big-triple has intersection degree3.  Thus the intersection graph has maximum degree4 and cannot contain K5: a K5 would need five degree4 vertices, but only the three branch vertices can have degree4.  Brooks' theorem therefore gives a 4-coloring.  Combining this with the previous paragraph colors every pure-triple K9 support13 leafless core, without enumerating the 36 isomorphism classes.
+
+I computationally confirmed the premise on all 36 raw support13 K9 completions: their big-triple intersection graphs had chromatic number 3 in 31 cases and 4 in 5 cases.
+
+For K10/K11 support13, excesses are larger and the intersection graph can require 5 or 6 colors.  Those cases are no longer a black-box mass enumeration: high chromatic number is tied to high-degree support vertices or exceptional compressed branch configurations.  They should be split off as finite exceptional structural cases, while low-chromatic cases still close by the Brooks/Vizing disjoint-palette argument.  This does not solve pair insertion; it only shrinks the terminal leafless coloring problem.
