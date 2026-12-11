@@ -94,3 +94,23 @@ LS 10,3 cand 138014448 legal 32216157 accept 3021455
 ```
 
 This distribution is important for kernel batching: levels 9 and 10 dominate candidate scans, while level-9 quadruples have an unusually high acceptance ratio.
+
+## Exact arithmetic bounds and tertiary-key negative result
+
+Independent full-scan maxima over all scanning states and all legal candidates:
+
+```
+parent vertex degree      max 6     3 bits
+parent vertex codegree    max 27    5 bits
+parent line primary       max 37    6 bits
+parent max primary        max 37    6 bits
+candidate endpoint sum D  max 10    4 bits
+updated codegree          max 29    5 bits
+hit increment aa          max 5     3 bits
+line qsec                 max 2555  12 bits
+parent cost               max 23    5 bits
+```
+
+These are observed exact maxima on the full frozen stream's scan space, not merely loose mathematical bounds. They are sufficient for choosing fixed-width bitplane lanes if the implementation reproduces the same scan domain.
+
+A tertiary lexicographic key using `sum(codeg^3)` was also evaluated as a possible compression improvement. Among 5,641,033 primary-tied candidates, 1,646,476 passed strictly on qsec and 583,847 exactly tied qsec; the cube tiebreak would reject only 734 additional candidates. Thus stronger arithmetic tiebreaks are not worth their extra kernel complexity: qsig is already near its practical compression limit, and even perfect resolution of every qsec tie could remove at most 583,847 of 9,255,517 edges.
