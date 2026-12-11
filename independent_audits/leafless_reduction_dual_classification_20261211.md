@@ -526,3 +526,26 @@ suggest that a proof-oriented bipartite catalog may be substantially easier to s
 transport than the original row-tree encoding.  Nauty's own no-omission proof is still an
 orderly-canonical-augmentation argument and should not be treated as a Lean proof; the useful
 direction is an independently closed positive-extension catalog with permutation witnesses.
+
+## 17. K11 genbg census and positive-closure measurements
+
+Independent genbg enumeration reproduced the K11 totals exactly: support13 = 231,606 and
+support12 = 120,396, total 352,002.  Exact chromatic-number distribution of the big-line
+intersection graph is:
+
+| support | q3 | q4 | q5 | q6 | q7 |
+|---|---:|---:|---:|---:|---:|
+|12|27|61,935|58,215|217|2|
+|13|1,257|201,188|28,955|205|1|
+
+Thus reported K11 counts 219/206 for “q6” are really q≥6 aggregates.  The three q7 classes each
+contain a 7-clique, consistent with order-seven/Fano-type obstructions.  In support12, thirteen
+q6 classes have maximum clique only five; the rest of the high-q rows are clique-six forced.
+
+For no-omission certification, raw legal-extension closure is too large: in K10/support13,
+2,006,722 legal extensions from the reverse catalog have only 429,271 children already in the
+catalog.  A deterministic canonical deletion parent reduces this to 163,021 parent obligations,
+and simple degree viability leaves only 4,777 viable missing children.  For support12 the same
+filters leave 1,795.  These residual rows are concentrated near the terminal levels (mostly
+k7/k8; k9 has zero viable missing rows).  This is strong evidence for a compact certificate
+combining canonical-parent obligations with exact-cover/forced-move arithmetic dead-end proofs.
