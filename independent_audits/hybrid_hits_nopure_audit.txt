@@ -1,0 +1,5 @@
+row 707425 bad [] subset 1 crossblocks [0] colorsdistinct 11
+row 161663 bad [] subset 2 crossblocks [1] colorsdistinct 10
+row 610770 bad [] subset 2 crossblocks [1] colorsdistinct 10
+row 308900 bad [] subset 1 crossblocks [0] colorsdistinct 11
+audited 4 badrows 0

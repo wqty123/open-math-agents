@@ -827,3 +827,36 @@ Bounded-round tests further caution against a simple five-class reduction: succe
 typically need at least seven or eight distinct round colors in their list coloring, even though
 the abstract block-intersection graph is five-colorable.  Any proof of the AP-list-coloring theorem
 must therefore use the algebraic/matching structure rather than only abstract five-colorability.
+
+## Independent AP safe-list replication and no-pure rows (2026-12-11)
+
+An independent C++ implementation scanned all `3^11` loop orientations for a fresh deterministic
+sample of one hundred reference rows.  For every rank-11 injective loop-AP affine labeling it
+computed generalized safe-color lists directly from the reference coverage graph and ran exact
+backtracking list-coloring.
+
+Results:
+
+```
+96/100 rows have a rank-11 injective pure loop-AP labeling
+96/96 of those rows have at least one injective loop-AP pattern whose safe lists are colorable
+0 counterexamples to the AP-list-coloring implication in this sample
+```
+
+One example (row `377310`, orientation code `242`) was independently re-audited in Python: rank,
+all eleven AP equations, safe lists, list coloring, and intersection properness all pass
+(`ap_safelist_example_audit.txt`).
+
+The four rows in this sample with no rank-11 pure-loop injective labeling are
+
+```
+707425, 161663, 610770, 308900
+```
+
+Each has a rank-ten one-cross hybrid witness, independently audited in
+`hybrid_hits_nopure_audit.txt`.  Thus the exceptional pure-AP rows do not obstruct the broader
+one-cross hybrid theorem in this sample.  This motivates a two-case structural architecture:
+
+1. pure loop-AP case: prove the AP-list-coloring theorem;
+2. exceptional case: prove a finite/low-cross hybrid extension theorem, with rank-ten systems
+   explicitly included.
