@@ -90,3 +90,35 @@ miss_U(a)=2-miss_A(a)
 ```
 
 because every rep1/A vertex has pair degree10 and therefore exactly two missing neighbors among the other twelve vertices.  Thus internal A-density and external leaf availability exactly compensate.  In q5, five-vertex graphs of minimum degree2 fall into eleven isomorphism classes; all but three have a Hamilton cycle.  A Hamilton cycle gives five AA edges and reduces total leaf demand to five.  The three exceptional classes are close to `K2,3` or a butterfly and therefore have dense A-U adjacency instead.  In q4, a bad B missing all four A vertices forces the A-induced graph to be a four-cycle, again supplying more AA edges rather than causing an obstruction.  This makes a finite q=0..5 proof of the uncolored leaf/hub theorem plausible without invoking a general factor theorem.
+
+## Dead-low correction and targeted stress tests
+
+Rep5 low vertices are completely unusable in the colored problem: all five colors are forbidden at that endpoint, so every incident pair edge is dead.  They still count in the uncolored leaf-capacity calculation, which makes uncolored tight allocation potentially misleading.  If `r5` is the number of rep5 low vertices, the colored leaf-capacity inequality becomes
+
+```
+3q - 2e(AA) <= 13 - q - r5,
+```
+
+hence
+
+```
+e(AA) >= ceil((4q - 13 + r5)/2).
+```
+
+For q3, `r5=2` forces at least one AA edge.  Row85,
+
+```
+ms=[7,25,224,770,3073,1064,304,4130,1600,656,545],
+```
+
+is the canonical example: uncolored tight allocation exists, but all 64 omit-color rainbow tight matchings fail because a rep5 low vertex consumes the last leaf slot; the actual compatible solution uses the AA edge `(11,12)`.  In a scan of the first150 h>=7/q3 rows, all rows with two rep5 lows failed tight no-AA rainbow allocation; most one-rep5 rows still succeeded, but a visible minority did not, and even rare zero-rep5 rows can have purely chromatic tight obstructions.
+
+Despite these tight-case caveats, the full hybrid leaf/hub compatible model remains experimentally robust under the lexicographic large coloring:
+
+- first1000 mixed depth11 rows: 1000/1000 feasible;
+- all 216 q5 rows: feasible;
+- first200 q4 rows: feasible;
+- first100 h9 rows: feasible;
+- all92 h10 rows: feasible.
+
+Thus the correct proof architecture is not a no-AA theorem.  It is a colored hybrid leaf/hub theorem in which AA edges are deliberately used to create slack when dead lows or chromatic obstructions make tight leaf allocation impossible.
