@@ -888,3 +888,23 @@ At that constant the 1.16 million nonterminal unified-core states cost about 32 
 candidate arithmetic, or only a few minutes on 8 cores.  This does not include transition witness
 validation, proof-term/source overhead, or correctness bridging, but it invalidates the earlier
 conclusion that candidate scanning alone makes VFEC kernel replay impossible.
+
+## 31. Alesandroni weak-density shortcut audit (negative)
+
+Alesandroni's Theorem 3.5 concerns proper vertex coloring of a linear hypergraph: adjacent
+vertices must receive distinct colors.  The dual interpretation is therefore correct in
+principle, but the dense-branch application fails at the degree hypothesis.  In the dual, the
+vertex representing an original line `L` has hypergraph degree exactly `|L|`, the number of
+point-edges containing it.  The quantity `sum_{x in L}(deg(x)-1)` is instead a lower bound on
+the number of neighboring lines in the line-intersection graph.  Pair lines therefore have dual
+degree 2 and triple lines degree 3, below `sqrt(13)`, so Theorem 3.5 does not apply.
+
+The weakly dense strengthening does not rescue the shortcut.  The exact-cover identity is
+`m+cost(biglines)=78`; with cost at most 23 the total number of lines is at least 55.  Since
+there are at most 11 big lines, at least 44 pair lines must occur.  In the dual these are at
+least 44 vertices of degree 2, while weak density for n=13 allows at most 4.  This is precisely
+the low-degree regime the theorem does not cover.  Theorem 3.5 might at most color size-4/5
+big lines as a partial step, but that does not address the difficult pair/triple residual
+edge-coloring problem; the restriction construction also requires care about labeled parallel
+singleton edges versus simple-hypergraph degree.  Consequently this route should not replace
+finite terminal certificates or enumeration completeness.
