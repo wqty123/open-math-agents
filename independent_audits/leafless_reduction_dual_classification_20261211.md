@@ -443,3 +443,29 @@ Independent audit refines the exceptional chromatic classes:
 Thus after the q≤5 structural closure, support-full leafless mixed/pure cores leave only:
 (i) high-clique or finite critical chromatic exceptions; (ii) support12/pair-only insertion;
 (iii) leaf insertion and recursive no-omission.
+
+## 13. Support12 reduction to a rainbow-four star problem
+
+For a support12 leafless core, let `z` be the unique big-isolated vertex.  Its pair-star has
+degree12, so the support13 maximal-matching argument does not apply directly.  There is,
+however, a clean generalized reduction.
+
+Suppose four distinct star edges `zx₁,...,zx₄` can be assigned four distinct low colors, with
+each color absent from the big lines incident to its outside endpoint `xᵢ`.  Delete those four
+star edges.  The degree of `z` drops from12 to8, and each `xᵢ` drops below any degree8 threshold.
+Now take a maximal matching in the induced pair graph on the remaining degree-eight r2 vertices,
+excluding the star endpoints, exactly as in the support13 proof.  After deleting it:
+
+- every covered r2 vertex has residual degree at most7;
+- untouched r2 vertices that still have degree8 are independent among themselves;
+- `z` may have degree8 and may be adjacent to those untouched vertices, so the induced
+  maximum-degree subgraph is a star centered at `z` plus isolated vertices.
+
+A star is a forest, so Fournier applies.  Thus support12 is reduced to the much smaller
+rainbow-four problem: prove that some proper five-coloring of the big-line intersection graph
+admits four distinct low colors on four distinct star edges at the isolated vertex.  Only the
+rare cases with rainbow number at most3 need further structural classification.  A cover
+formulation of failure is useful: if no rainbow-four exists, then after deleting at most three
+vertices/colors all endpoint availability disappears; in particular some big color classes must
+cover almost all of the twelve support vertices.  This is a strong high-coverage/cost condition,
+not a generic list-coloring obstruction.
