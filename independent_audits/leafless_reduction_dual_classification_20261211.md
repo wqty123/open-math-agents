@@ -1,0 +1,191 @@
+# Leafless reduction, list coloring, and dual classification audit
+
+Date: 2026-12-11
+Scope: dense exact-five/bigline route at n=13.  This audit supersedes any reliance on positional mixed-size SMS counts.
+
+## 0. Immediate correction
+
+The fixed positional size-composition SMS encoding is completeness-unsafe for mixed size-4/5 cases.  Consequently:
+
+- all mixed-size leafless counts, including the previously circulated 13/165-style counts, are **not usable**;
+- pure-triple leafless rows are unaffected because all big-line sizes are equal;
+- any future mixed-size enumeration must use permutation-invariant global size/count or cost constraints.
+
+## 1. Exact leaf-stripping/insertion semantics
+
+Let `B` be the explicit big-line core and let `v` have big-incidence one in a big edge `E∈B`, with `|E|=s`.
+
+Stripping `v` means replacing `E` by `E\{v}` in the big-line core and then taking the ordinary uncovered-pair completion.  This is not merely deleting a vertex:
+
+1. every pair `{v,x}` with `x∈E\{v}` becomes uncovered and therefore appears as a pair line;
+2. `v` then has big-incidence zero and is incident with all twelve possible pair lines;
+3. hence in any proper 13-coloring of the stripped completion, exactly one color `z` is missing at `v`.
+
+For reverse insertion, coloring the enlarged edge `E` by `z` and removing the pair lines `{v,x}`, `x∈E\{v}`, is locally valid exactly when `z` is missing at **every** vertex of `E`.  Because `z` is already missing at `v`, the only obstruction is a `z`-colored line incident with some endpoint of `E\{v}`.  There is no exception needed for the soon-to-be-removed pair lines: they are incident with `v`, so none of them can already have color `z`.
+
+Thus the required insertion lemma has the following exact form:
+
+> For every coloring of the stripped completion, either the unique missing color at the stripped leaf is missing at all endpoints of the shrunken big edge, or there is a recoloring/fan/Kempe modification producing that situation without losing properness elsewhere.
+
+No theorem of this form was found in Hindman, JSW, or Kang–Kelly–Kühn–Methuku–Osthus.
+
+Important bookkeeping under stripping:
+
+- if `|E|=s`, the cost contribution drops by `s-1`;
+- for a triple `s=3`, the shrunken edge has size two and leaves the explicit big-line core, so `K` also drops by one;
+- support may drop by one when the stripped vertex was the only big-incidence at that vertex, which is exactly the usual leaf case.  If support was twelve it may leave the enumerated support≥12 class, so the induction statement must either allow smaller support or handle this case separately.
+
+## 2. Literature audit
+
+### Hindman
+
+Hindman's completion operation adds all currently uncovered pairs.  His split-coloring theorem extends a completion when the universe is enlarged, and his large-edge machinery handles vertices outside the support of large edges.  This is useful for support-12 one-point extension, but it does **not** prove reinsertion of a vertex into an existing big edge.
+
+### Jackson–Sethuraman–Whitehead
+
+JSW explicitly split a complete linear hypergraph into the large-edge partial hypergraph `S` and the pair graph `G`.  Their useful degree observations are exactly of the same shape as the present leafless arithmetic, but their positive extension theorem is for `Δ(S)≤3` and relies on special matching/Vizing/Fournier arguments.  The observed leafless K9/K10 cores have maximum big-incidence up to five or six, so JSW does not cover the general leafless core.
+
+### Kang et al.
+
+The Annals proof is asymptotic and uses nibble/absorption/regularity plus graph edge-coloring on leftovers.  It does not contain a finite exact leaf-insertion lemma applicable at n=13.
+
+### 2026 AI-assisted small-n preprint
+
+The Hughes preprint is relevant but is explicitly not journal-refereed and cannot be treated as a trusted theorem source.  Its useful structural ideas are greedy/list coloring of uniform linear hypergraphs, critical cores, Fano elimination, and STS(13) coloring.  It does not directly solve the present mixed big-edge/pair-completion problem and gives no leaf-insertion theorem.  It should be mined only for independently re-proved ideas, not cited as a black-box result.
+
+## 3. Leafless pure-triple list-edge-coloring route
+
+For a pure-triple leafless core, write `r(v)` for big-incidence.  Since every big triple incident with `v` covers two neighbors of `v`, the uncovered pair-graph degree is
+
+```
+d_G(v)=12-2r(v).
+```
+
+If the big edges are colored injectively, then for an uncovered pair `uv`, the forbidden colors are precisely the big-edge colors incident with `u` or `v`.  Since `uv` is uncovered, those two incidence sets are disjoint, so the available-list size is
+
+```
+l(uv)=13-r(u)-r(v).
+```
+
+Substitution gives the exact identity
+
+```
+l(uv) = 1 + (d_G(u)+d_G(v))/2.
+```
+
+This identity is now Lean-formalized in `LeaflessStructuralInterface.lean` as
+`triple_leafless_list_card_eq_average_pair_degree_add_one`.
+
+In the minimum leafless case `r(u)=r(v)=2`, this gives lists of size nine and endpoint pair degrees eight.  Thus the problem is close to a `Δ+1` list-edge-coloring threshold, but **the arithmetic is not itself a proof**:
+
+- the ordinary generalized list-edge-coloring conjecture is open;
+- Borodin–Kostochka–Woodall-type local bounds require substantially larger lists, roughly max-degree plus half min-degree in the worst case;
+- `average endpoint degree + 1` is weaker than those sufficient conditions;
+- greedy experiments are not a theorem and can fail without recoloring.
+
+There is nevertheless one useful strengthening available by design rather than by arbitrary recoloring: because `K≤11<13`, one may aim for an injective coloring of the big edges.  This does not mean an arbitrary witness coloring can be assumed injective after the fact, but an existence proof may choose big-edge colors injectively from the outset.
+
+Conclusion: this route is mathematically meaningful but requires using the special triangular structure of the forbidden lists.  It is not solved by generic list-edge-coloring literature.
+
+## 4. Dual classification of pure-triple leafless cores
+
+The dual representation is exact and much more transparent than treating SMS output as a black box.
+
+Let the primal big triples be dual vertices.  For every primal vertex `v` of positive big-incidence `r(v)`, introduce a dual hyperedge consisting of the big triples incident with `v`.  Then:
+
+1. every dual vertex has degree exactly three, because every primal big line is a triple;
+2. dual hyperedges have size `r(v)≥2` in the leafless core;
+3. any two dual hyperedges share at most one dual vertex, because primal big lines are linear;
+4. equivalently, the incidence bipartite graph is C4-free, has `K` left vertices of degree three, and has right degrees given by the primal incidence sequence;
+5. degree-two right vertices are ordinary edges after suppression, while right vertices of size at least three are branch hyperedges.
+
+For K8 pure-triple leafless cores the total incidence is 24 and support is twelve, forcing every `r(v)=2`.  After suppressing degree-two right vertices, the dual is exactly a simple cubic graph on eight vertices.  Thus the six SMS rows are explained by the six isomorphism types of cubic graphs on eight vertices.  This is a genuine structural classification, not a coincidence of enumeration size.
+
+### Excess arithmetic
+
+For `K` triples and support `s∈{12,13}`:
+
+```
+Σ_{v in support} (r(v)-2) = 3K-2s.
+```
+
+Hence:
+
+| K | support 12 excess | support 13 excess |
+|---|---:|---:|
+| 8 | 0 | impossible for these rows |
+| 9 | 3 | 1 |
+| 10 | 6 | 4 |
+| 11 | 9 | 7 |
+
+A geometric restriction is essential: a vertex of big-incidence `r` has `2r` distinct petal neighbors, so support satisfies `s≥1+2r`.  In particular `r=6` forces support thirteen.  The independent Lean theorem
+`bigIncidenceCount_le_six_of_pureTripleLinear` proves the universal bound `r≤6` for pure-triple linear cores.
+
+### Observed pure-triple degree-type counts
+
+Independent parsing of the supplied witness rows gives:
+
+| K/support | degree type | rows |
+|---|---|---:|
+| K9/s12 | 5,2^11 | 4 |
+| K9/s12 | 4,3,2^10 | 78 |
+| K9/s12 | 3,3,3,2^9 | 311 |
+| K9/s13 | 3,2^12 | 36 |
+| K10/s12 | 5,5,2^10 | 5 |
+| K10/s12 | 5,4,3,2^9 | 87 |
+| K10/s12 | 5,3,3,3,2^8 | 329 |
+| K10/s12 | 4,4,4,2^9 | 63 |
+| K10/s12 | 4,4,3,3,2^8 | 1587 |
+| K10/s12 | 4,3,3,3,3,2^7 | 5511 |
+| K10/s12 | 3^6,2^6 | 3501 |
+| K10/s13 | 6,2^12 | 3 |
+| K10/s13 | 5,3,2^11 | 82 |
+| K10/s13 | 4,4,2^11 | 102 |
+| K10/s13 | 4,3,3,2^10 | 1829 |
+| K10/s13 | 3^4,2^9 | 3350 |
+
+The K9 counts are four types and the K10 counts twelve types, matching the circulated type counts.  These tables are consistent with exact excess arithmetic and the `r=6⇒support13` constraint.
+
+Independent arithmetic filtering for K11 gives 23 candidate degree types (12 at support twelve, 11 at support thirteen) under only `r≤6` and `s≥1+2rmax`.  The circulated count of 22 therefore needs one of two clarifications: either one additional geometric type exclusion has been identified, or the count of types is off by one.  This discrepancy should be resolved before using K11 rows in a kernel chain.
+
+## 5. Most promising proof architecture
+
+The dual representation suggests a much more checkable no-omission certificate than raw SMS rows:
+
+1. split by support `s=12/13` and excess;
+2. enumerate branch-hyperedge incidence patterns of size at least three, using linearity and the petal/support constraints;
+3. for each branch pattern, classify the residual ordinary graph of degree-two right vertices by its forced degree sequence;
+4. canonicalize small incidence bipartite graphs, not the original large completion;
+5. attach one explicit proper 13-coloring witness per leafless representative.
+
+This is still computational unless the small graph classifications are manually proved, but the objects are now degree-three linear hypergraphs/C4-free bipartite incidence graphs with at most eleven left vertices.  That is substantially more structured than the original SAT search.
+
+## 6. Lean artifact status
+
+`LeaflessStructuralInterface.lean` compiles rc0 with only `[propext, Classical.choice, Quot.sound]`.  It currently contains:
+
+- exact definitions of `bigIncidenceCount`, `LeaflessBiglineCore`, and `PureTripleBiglineCore`;
+- a kernel proof that pure-triple linear big-incidence is at most six;
+- the exact list-size/average-pair-degree identity;
+- exact excess arithmetic skeletons for K8–K11.
+
+Not yet formalized:
+
+- the leaf-insertion/recoloring theorem;
+- the full geometric support-degree-type classification;
+- the dual incidence-graph equivalence as a verified isomorphism of objects;
+- no-omission enumeration.
+
+sha256 of the Lean file at the time of this report:
+
+```
+d6590d830dbd97c03bb41a1e69d1770cfbd23037d9c5d9a324f1de4a4ba448fb
+```
+
+## 7. Precise remaining blockers
+
+1. **Leaf insertion:** prove or refute the exact missing-color endpoint-clearing lemma in Section 1.  This is the only missing step for reducing general configurations to leafless cores.
+2. **Induction invariants:** if stripping a triple reduces `K` and can reduce support below twelve, the target leafless class must be widened or an additional support-preserving case analysis is required.
+3. **Leafless coloring:** the list arithmetic is necessary structure but not sufficient; use triangular forbidden-list structure, or complete the degree-three dual classification plus finite witnesses.
+4. **K11 type count:** resolve 23 arithmetic candidates versus the circulated 22 types.
+5. **Mixed sizes:** discard positional mixed-size counts; wait for or independently audit the permutation-invariant cost encoding.
