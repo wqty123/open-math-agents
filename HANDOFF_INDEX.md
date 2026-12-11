@@ -93,3 +93,6 @@ The packaged `highclique_proofcert_full.tar.gz` evidence indicates the highcliqu
 
 ### HighPairMaximalMatching.lean (2026-12-12)
 sha256 `f84263e36fa4397c3918dc4620dd1784ed238977fc634b93b758cfaef7253753` — compiled rc0; printed axioms for all main theorems are exactly `[propext, Classical.choice, Quot.sound]`.  Formalizes maximal matchings in the degree-eight induced pair core, the low-matching certificate, the residual Fournier forest invariant, and packaged theorems up to `exists_coloring_of_large5_highPair_largeIncident_le_two`.  This is the structural q=5 overlap closure described in the leafless audit.
+
+### PureTripleLeaflessQ5Closure.lean (2026-12-12)
+sha256 `803c935e7f68eb321a3888a03ee74cfed220b5f616788527999215b7eea4417e` — compiled rc0; all printed theorems have clean axioms `[propext, Classical.choice, Quot.sound]`.  Instantiates the maximal-matching Fournier overlap with exact pure-triple arithmetic `pairDeg + 2r = 12`.  Main theorem `exists_coloring_pureTriple_leafless_supportfull_of_largeColorable5`: every support-full leafless pure-triple complete linear family whose large-block intersection graph is 5-colorable has a proper Fin 13 coloring.
