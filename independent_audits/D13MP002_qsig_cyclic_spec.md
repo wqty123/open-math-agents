@@ -116,3 +116,7 @@ K11 4442677..7157239 2,714,563 rows
 ```
 
 Exact-composition contiguous runs are much fewer in candidate-major order (`14,399`) than parent-major order (`125,325`), another reason candidate-major is preferable for batched terminal reflection.
+
+## Lean executable oracle specification
+
+`CyclicTerminalOracle.lean` is a compilable scalar Lean specification of the exact input-order oracle. It defines `cyclicOracle` and proves `cyclicOracle_sound` with only `[propext, Classical.choice, Quot.sound]`. A smoke test concatenating this file with the first 12 real qsig rows verified by kernel `rfl` that the Lean oracle reproduces the exact C++ packed assignments and that `termRowOK` accepts them. This file is the semantic reference for any bitpacked or batched implementation.
