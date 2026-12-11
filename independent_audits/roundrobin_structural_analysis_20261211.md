@@ -1137,3 +1137,51 @@ selected row 0.  After correcting `zrow` to 2, the exhaustive local scan did not
 for the third counterexample from this scanner.  The only trustworthy current facts remain the
 CP-SAT pure-AP infeasibility of all three rows and the main session's exact min-cross optimization
 for the first two rows.
+
+## Wedge matrix-tree reformulation of the minor criterion (2026-12-11 latest)
+
+The rank-11/minor criterion suggested by the main session has a useful exact combinatorial
+expansion.  For an oriented block with midpoint/apex `z` and endpoints `x,y`, its row is
+
+```
+e_x + e_y - 2e_z = (e_x - e_z) + (e_y - e_z).
+```
+
+Thus the row is the sum of the incidence vectors of two directed half-edges `z→x` and `z→y`.
+Write `A = M N`, where `M` chooses the two half-edges in each block and `N` is the ordinary directed
+edge-vertex incidence matrix.  Cauchy–Binet then expands every 11×11 minor indexed by deleting two
+vertices `{r,s}` as a signed sum over choices of exactly one half-edge from each block.
+
+Empirically and algebraically, each nonzero term is `±1` precisely when the selected eleven edges
+form a two-component spanning forest in which `r` and `s` lie in different components.  Therefore:
+
+> deleting-pair minor = signed number of one-edge-per-block two-forests separating the deleted pair.
+
+This was independently checked exactly.  For reference row0 orientation `17951`, deleting `(0,1)`:
+
+```
+minor = -56 = 40 positive terms - 96 negative terms; valid forest selections = 136.
+```
+
+For the first pure-AP counterexample orientation `1`, examples of zero minors are not caused by
+absence of forests but by exact sign balance:
+
+```
+delete (0,1): minor 0 = 12 positive - 12 negative, 24 valid
+delete (0,2): minor 0 = 24 positive - 24 negative, 48 valid
+delete (1,2): minor 0 = 12 positive - 12 negative, 24 valid
+```
+
+This gives a sharper obstruction invariant than “minor vanishes”: the exceptional/symmetric rows
+appear to have a sign-reversing cancellation structure in their two-forest enumerator.  Since the
+counterexamples have unusually large automorphism groups (12/12/24 versus mostly 1 in ordinary
+rows), a natural proof target is now:
+
+> find an automorphism-induced sign-reversing involution on valid one-edge-per-block forests for
+> some deleted pair, forcing the corresponding minor to vanish for every orientation.
+
+If such an involution can be classified, it would explain both the sign-tetrahedron algebra and the
+rare exceptional family.  Conversely, in generic rows the signed forest counts have an imbalance,
+so the minors are nonzero and the nullspace is MDS/injective.
+
+Audit implementation: `independent_audits/audit_wedge_forest.py`.
