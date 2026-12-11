@@ -121,3 +121,5 @@ The two dominant lanes (`K10 T9Q1`, `K11 T11`) are 5,854,901 rows, about 81.8%. 
 
 Candidate-major terminal alignment is also closed: `/tmp/d13mp002_qscm_cyclic.bin` has raw sha256 `9b100c468303667e0b5a9985eb712cafc77a797a5d2a89c3729b0ad458a2478d`, size `7,175,216`, and independent validation `VALID rows 7157240 valid 7157240 greedyfail 0` against candidate-major target rows sha256 `39cd4e6b3e32f674a77fab10ac72ddf8e44c0950a494135554d5cb3e029234ec`.
 
+Fixed-stride implementation variant: `D13MP003` stores the same permutation indices as fixed `u16` entries, removing variable-length parsing. Parent-major raw sha256 `08bc533fe14a8e57700975918d4baaf8944ae3e2c3adc1bc37ca3e1735adccb7`; candidate-major raw sha256 `588d8cc78befbdb56f6b9b7bae11e6db968f42529a968ca5912621dff4565694`; both validate `7157240/7157240`.
+

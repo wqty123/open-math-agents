@@ -120,3 +120,21 @@ Exact-composition contiguous runs are much fewer in candidate-major order (`14,3
 ## Lean executable oracle specification
 
 `CyclicTerminalOracle.lean` is a compilable scalar Lean specification of the exact input-order oracle. It defines `cyclicOracle` and proves `cyclicOracle_sound` with only `[propext, Classical.choice, Quot.sound]`. A smoke test concatenating this file with the first 12 real qsig rows verified by kernel `rfl` that the Lean oracle reproduces the exact C++ packed assignments and that `termRowOK` accepts them. This file is the semantic reference for any bitpacked or batched implementation.
+
+## Fixed-stride kernel-friendly variant (`D13MP003`)
+
+`D13MP003` is an optional implementation variant with identical mathematical content and oracle, but every row index is stored as a fixed little-endian `u16`; the escape coding is removed. This doubles raw size but makes row indexing fixed-stride and easier to transpose/bit-slice in kernel code.
+
+Parent-major alignment:
+
+- raw size `14,324,608`; sha256 `08bc533fe14a8e57700975918d4baaf8944ae3e2c3adc1bc37ca3e1735adccb7`
+- xz size about `4.8 MB`; sha256 `10814dcaf62a62255df1d56a652c1230dc0243a393131adead85d30b25b7dbcc`
+- validation `VALID rows 7157240 valid 7157240 greedyfail 0`
+
+Candidate-major alignment:
+
+- raw size `14,324,608`; sha256 `588d8cc78befbdb56f6b9b7bae11e6db968f42529a968ca5912621dff4565694`
+- xz size about `5.1 MB`; sha256 `64efacecb40e5e717fdddff2dd539dfc1d8ba73e61ecc3b82aac4f4d8e3eea5b`
+- validation `VALID rows 7157240 valid 7157240 greedyfail 0`
+
+Byte format: same header and permutation table as `D13MP002` except magic `D13MP003`; then exactly one unsigned little-endian `u16` permutation index per row, with no escape rule and no trailing bytes.
