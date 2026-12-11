@@ -360,3 +360,40 @@ with axioms only `[propext, Classical.choice, Quot.sound]`.  A direct finite `de
 full canonical `apexAnchoredRoundRobinColoring` instance hits recursion/classical-decidability
 limitations, so the remaining Lean step should instead decompose the five anchors manually.
 
+
+## K4-only size7/size8 finite core breakthrough
+
+The full K4-only canonical census is much more concentrated than generic attachment patterns:
+
+```text
+size7: 1 canonical type, 104080 rows
+size8: 7 canonical types, 105652 rows
+combined: 209732 rows = 52.8% of K4-only rows = 22.9% of all depth11/support13 rows
+```
+
+For the unique size7 type and all seven size8 types, explicit finite witnesses now exist.  Each
+witness gives:
+
+- an injective cyclic labeling of the core support;
+- an apex/internal-anchor choice for every core triple;
+- loop or cross-core shielding for every apex;
+- distinct colors on intersecting core blocks.
+
+Moreover, for each of the eight representative rows, the witness was chosen so that the remaining
+four (size7) or three (size8) attachment triples also complete to a full ordinary proper
+round-robin coloring of all eleven large blocks.  Independent audit of the exported representatives
+found no errors in large-large properness, residual-pair mixed avoidance, injectivity, or core
+anchor consistency.
+
+Artifact:
+
+```text
+independent_audits/k4_size7_size8_extendable_core_witnesses_20261211.json
+```
+
+This does **not** yet prove the extension theorem for every row of these types: attachments vary
+within a canonical core type.  It does, however, show that the finite core constructions have enough
+slack to complete real rows, and reduces the remaining size7/8 problem to only four/three sparse
+attachment triples per row.  This is currently the most promising route to a large unconditional
+structural closure.
+
