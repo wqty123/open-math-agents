@@ -1341,3 +1341,22 @@ R1's static high-only experiment is independently significant: in depth11 pure-t
 However, a purely degree/number-of-forbidden-colors abstraction is insufficient.  Adversarial counterexample: with `h=7`, one rep1 vertex `x` forbidding color0 and six rep2 vertices all forbidding colors1,2, every high edge incident to `x` has only colors3,4 available.  Properness then limits `x` to two covered incidences, below its demand3, no matter how dense the high core is.  Any dense high-core theorem must therefore use geometric restrictions on repeated forbidden-color pairs or prove a star-Hall/list-diversity condition.
 
 A rep2-leaf experiment initially appeared stronger than it was because the CP model accidentally allowed one pair edge to receive several colors.  After correcting that bug, enforcing rep2 selected degree at most one is still often feasible but not universal: 148/165 sampled `h>=6` rows, and 82/91 sampled rows with at least three rep1 vertices.  Leaf-rep2 remains a useful case split because it localizes all properness conflicts to rep1 hubs, but it cannot be the sole dense-side theorem.
+
+### Exact h6 high-only obstruction and 10/3 theorem audit (2026-12-11)
+
+Independent CP verification of the high-only static b-matching model found an exact depth11 counterexample at mixed-row index214:
+
+```
+ms=[7,25,224,770,1281,524,50,1104,1034,6272,1568]
+(h,q,n2)=(6,2,4)
+```
+
+The two rep1 vertices `11,12` both forbid color1, are nonadjacent, and have the same three high neighbors `{2,6,8}`.  Hence all six edges between the two rep1 vertices and those neighbors are forced.  For either rep1 vertex the edge lists are `{2,4}`, `{3,4}`, `{0,4}` in that column order.  A single rep1 vertex has only four possible proper color triples,
+
+```
+(2,3,0),(2,3,4),(2,4,0),(4,3,0),
+```
+
+and any two of them collide in at least one column.  Since both rep1 vertices share the same rep2 endpoints, no proper compatible high-only coloring exists.  Thus the dense high-only split cannot include all h6 rows; h7 is the first plausible uniform dense threshold, while h6 requires a finite obstruction/connector classification.
+
+The Juvan–Mohar–Škrekovski Proposition3.3 route is potentially well matched to rep2 degree<=2 supports, but several interface conditions are strict: ordinary F edges need list width4, ordinary H edges width3, halfedges width2, the graph must be reduced/subcubic, and a degree-two rep2 vertex creates two halfedges with a distinct-color constraint rather than two independent halfedges.  Width1 edges must be excluded completely.  The proposition's bad/potentially-bad path-cycle language looks like the right general language for row214-style twin-list obstructions, but the transformation of degree-two rep2 vertices into constrained halfedge pairs must be written explicitly before claiming the theorem applies.
