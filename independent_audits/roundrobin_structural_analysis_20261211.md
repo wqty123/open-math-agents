@@ -503,3 +503,19 @@ Important qualitative observations from the strict run:
 - the search often succeeds within tens to hundreds of trials, suggesting a nontrivial positive-density
   branching phenomenon rather than an isolated coincidence.
 
+
+### Core-shielded strengthening
+
+An even stronger validation disallowed attachment cross-shields outside the critical core: every
+attachment had to be either ideal or cross-shielded by a core block.  All sixty sample rows
+(first five rows in each of the twelve K4 hypertypes) still produced complete witnesses, with at
+most 341 trials in this sample.  Thus the relevant theorem is not a long dependency chain but a
+true two-level triangular system:
+
+1. realize/anchor the finite critical core;
+2. attach each remaining triple either by an ideal AP equation or by a cross equation whose shield
+   pair lies inside the core.
+
+`coreShieldedTriangularLinearSystemExistenceStatement` in the Lean interface now states this strong
+form precisely.
+

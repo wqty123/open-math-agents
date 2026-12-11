@@ -545,7 +545,36 @@ def triangularLinearSystemExistenceStatement : Prop :=
     ∃ coreAnchor attachAnchor x,
       triangularLinearExtensionWitness L C coreAnchor attachAnchor x
 
+/-- Strengthened attachment validity observed in the strict validation experiments: every
+attachment cross-shield is already covered inside the critical core.  Ideal anchors need no shield
+block. -/
+def validCoreShieldedAttachShape
+    (L C : Finset (Finset (Fin 13))) (B : Finset (Fin 13)) : AnchorShape13 → Prop
+  | .ideal x y z => validAnchorShape L B (.ideal x y z)
+  | .cross x y z w =>
+      validAnchorShape L B (.cross x y z w) ∧
+        ∃ D ∈ C, z ∈ D ∧ w ∈ D
+
+/-- The strengthened two-level triangular witness: core blocks are anchored first, and every
+attachment either is ideal or is cross-shielded directly by the core. -/
+def coreShieldedTriangularLinearExtensionWitness
+    (L C : Finset (Finset (Fin 13)))
+    (coreAnchor attachAnchor : Finset (Fin 13) → AnchorShape13)
+    (x : Fin 13 → ZMod 13) : Prop :=
+  triangularLinearExtensionWitness L C coreAnchor attachAnchor x ∧
+    ∀ B ∈ L, B ∉ C → validCoreShieldedAttachShape L C B (attachAnchor B)
+
+/-- Strong form of the triangular extension theorem suggested by row-level experiments. -/
+def coreShieldedTriangularLinearSystemExistenceStatement : Prop :=
+  ∀ L C : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    minimumFiveCriticalSubfamily L C →
+    smallClassifiedCoreType C →
+    ∃ coreAnchor attachAnchor x,
+      coreShieldedTriangularLinearExtensionWitness L C coreAnchor attachAnchor x
+
 #print triangularLinearSystemExistenceStatement
+#print coreShieldedTriangularLinearSystemExistenceStatement
 
 
 
