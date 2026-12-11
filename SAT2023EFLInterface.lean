@@ -34,6 +34,7 @@ def LinearSpace13 (L : Finset (Finset (Fin 13))) : Prop :=
 subgraph of minimum degree at least 12.  Pair edges may or may not be selected. -/
 def IsReduced12 (L : Finset (Finset (Fin 13))) : Prop :=
   ∃ S ⊆ L,
+    S.Nonempty ∧
     (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧
     ∀ a ∈ S, 12 ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card
 
@@ -116,9 +117,12 @@ theorem finiteDenseH4_of_sat2023_direct
     (hthm14 : SAT2023Theorem14N13Dense) :
     FiniteDenseH4 := by
   intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
-  obtain ⟨S, hsub, hlarge, hdeg, -, -, -⟩ := hcore
+  obtain ⟨S, hsub, hlarge, hdeg, hcardS, -, -⟩ := hcore
+  have hne : S.Nonempty := by
+    rw [← Finset.card_pos]
+    omega
   have hred : IsReduced12 L := by
-    refine ⟨S, hsub, hlarge, ?_⟩
+    refine ⟨S, hsub, hne, hlarge, ?_⟩
     intro a ha
     have hd := hdeg a ha
     omega

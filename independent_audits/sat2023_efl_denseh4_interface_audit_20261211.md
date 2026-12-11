@@ -13,9 +13,10 @@ Kirchweger–Peitl–Szeider, SAT 2023:
   `m∈[13,32]∪[55,78]`.
 
 Here a linear space is a covered linear hypergraph with all edge sizes at least 2.
-For `n=13`, `(n−1)`-reduced means that the intersection graph has a selected subgraph
-containing every hyperedge of size at least 3, with minimum intersection degree at
-least 12.
+For `n=13`, `(n−1)`-reduced means that the intersection graph has a nonempty selected
+subgraph containing every hyperedge of size at least 3, with minimum intersection degree
+at least 12.  The encoding explicitly requires at least 13 selected hyperedges; that
+cardinality is already forced by minimum degree 12.
 
 ## Applicability to finite dense H4
 
@@ -52,9 +53,28 @@ the theorem is only about reduced EFL′ spaces.  Proposition 9 is an essential 
   containing all large lines with intersection degree at least 13.  Hence every finite
   dense-H4 input is already `(13−1)`-reduced, and the direct theorem
   `finiteDenseH4_of_sat2023_direct` needs **only** `SAT2023Theorem14N13Dense`.
-  Proposition 9 and the `m′≥m` reduction are unnecessary for this exact leaf.
+  Proposition 9 and the `m′≥m` reduction are unnecessary for this exact leaf.  The
+  20-line cardinality of the dense-H4 core is used only to make the selected reduced
+  subgraph manifestly nonempty.
 
 This is an interface theorem, not yet a verification of the SAT computation itself.
+
+## Exact semantic alignment
+
+The interface uses the same semantics as the paper:
+
+- edge coloring means a color assignment to hyperedges such that intersecting hyperedges
+  receive distinct colors;
+- a linear space is covered and has all edge sizes at least 2;
+- the selected reduced family may include pair edges and is not required to be critical;
+  minimum degree in its induced intersection subgraph is the only degree requirement;
+- colors are fixed labels `Fin 13`.  The paper allows a hyperedge temporarily to receive
+  multiple colors in the SAT encoding, but extra colors can be dropped, so this is
+  equivalent to the single-function formulation.
+
+The encoding’s SMS symmetry group is row/column permutation of the incidence matrix.
+Consequently any independent certificate audit must justify transport across hypergraph
+isomorphism and vertex relabeling, not merely check one canonical representative.
 
 ## Certificate/DRAT caveats
 
