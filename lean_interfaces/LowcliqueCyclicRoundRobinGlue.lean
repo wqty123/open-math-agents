@@ -907,6 +907,55 @@ def pureLoopAPRow (L : Finset (Finset (Fin 13))) : Prop :=
     ∃ x : Fin 13 → ZMod 13,
       pureLoopAPLabelingWitness L anchor x
 
+/-- Modular arithmetic-progression predicate for an unordered triple, with all three midpoint
+orientations allowed. -/
+def zmodAP3 (a b c : ZMod 13) : Prop :=
+  a + b = 2 * c ∨ a + c = 2 * b ∨ b + c = 2 * a
+
+instance zmodAP3dec (a b c : ZMod 13) : Decidable (zmodAP3 a b c) := by
+  unfold zmodAP3
+  infer_instance
+
+/-- Four nonzero residues lying in four distinct antipodal pairs. -/
+def zmodDistinctAntipodal4 (a d e f : ZMod 13) : Prop :=
+  a ≠ 0 ∧ d ≠ 0 ∧ e ≠ 0 ∧ f ≠ 0 ∧
+  a ≠ d ∧ a ≠ -d ∧ a ≠ e ∧ a ≠ -e ∧ a ≠ f ∧ a ≠ -f ∧
+  d ≠ e ∧ d ≠ -e ∧ d ≠ f ∧ d ≠ -f ∧
+  e ≠ f ∧ e ≠ -f
+
+instance zmodDistinctAntipodal4dec (a d e f : ZMod 13) :
+    Decidable (zmodDistinctAntipodal4 a d e f) := by
+  unfold zmodDistinctAntipodal4
+  infer_instance
+
+/-- Finite obstruction lemma for the repeated-pair sign-tetrahedron branch.  At most two of the
+three displayed sign faces can simultaneously be modular arithmetic progressions when `u,v,w` lie
+in distinct antipodal pairs.  This is a complete kernel-checked finite fact, not a scan artifact. -/
+theorem zmodBCFSignFaceObstruction :
+    ∀ u v w : ZMod 13,
+      u ≠ 0 → v ≠ 0 → w ≠ 0 →
+      u ≠ v → u ≠ -v →
+      u ≠ w → u ≠ -w →
+      v ≠ w → v ≠ -w →
+      ¬ (zmodAP3 u v w ∧ zmodAP3 (-u) w (-v) ∧ zmodAP3 u (-w) (-v)) := by
+  decide
+
+/-- Finite obstruction lemma for the first `ADEF` sign-tetrahedron completion. -/
+theorem zmodADEFSignFaceObstruction1 :
+    ∀ a d e f : ZMod 13,
+      zmodDistinctAntipodal4 a d e f →
+      ¬ (zmodAP3 a d f ∧ zmodAP3 (-d) e f ∧ zmodAP3 (-a) (-e) f ∧
+        zmodAP3 a (-d) (-e)) := by
+  decide
+
+/-- Finite obstruction lemma for the complementary `ADEF` sign-tetrahedron completion. -/
+theorem zmodADEFSignFaceObstruction2 :
+    ∀ a d e f : ZMod 13,
+      zmodDistinctAntipodal4 a d e f →
+      ¬ (zmodAP3 a d f ∧ zmodAP3 (-d) e f ∧ zmodAP3 (-a) (-e) f ∧
+        zmodAP3 (-a) d e) := by
+  decide
+
 /-- **Conjecture AP13.**  Every depth-eleven, full-support, exactly-five-chromatic linear
 triple row admits a pure arithmetic-progression embedding: an injective labeling of its thirteen
 vertices by `ZMod 13` under which every triple, after a suitable choice of midpoint, satisfies the
@@ -1939,5 +1988,8 @@ theorem k4Hyper12Core_properColors :
 #print axioms cyclic_pair_color_proper
 #print axioms labeled_pair_color_proper
 #print axioms exists_zmod_coloring_of_generalizedSafeListColoring
+#print axioms zmodBCFSignFaceObstruction
+#print axioms zmodADEFSignFaceObstruction1
+#print axioms zmodADEFSignFaceObstruction2
 
 end LowcliqueCyclicRoundRobinGlue

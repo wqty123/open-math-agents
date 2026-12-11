@@ -1089,3 +1089,51 @@ full-star-centered AP witness (some vertex is midpoint in every incident block),
 full-star center degree distribution `5:32, 4:56, 3:11, 1:1`.  However this is not a necessary
 property of AP embeddings: CP-SAT explicitly finds no-full-star witnesses for several rows.  Hence
 full-star compression is a useful sufficient branch/family, not a complete classification.
+
+## Kernel-checked sign-tetrahedron obstruction lemmas (2026-12-11 later)
+
+The finite orientation algebra underlying the repeated-pair obstruction has now been converted
+from a Python audit into actual Lean kernel theorems in
+`lean_interfaces/LowcliqueCyclicRoundRobinGlue.lean`:
+
+- `zmodBCFSignFaceObstruction`
+- `zmodADEFSignFaceObstruction1`
+- `zmodADEFSignFaceObstruction2`
+
+Each is proved by finite `decide` over `ZMod 13`; the file compiles `rc0` and `#print axioms` for
+all three is exactly `[propext, Classical.choice, Quot.sound]`.  These are small but genuinely
+proved forbidden-sign configuration lemmas.  They do **not** yet prove a full row obstruction,
+because one still has to eliminate non-full-star orientation branches or connect every branch to
+one of these sign configurations.
+
+## Automorphism-group clue for the three rare counterexamples
+
+A new independent NetworkX incidence-graph automorphism computation gives:
+
+- counterexample 1: exactly 12 automorphisms;
+- counterexample 2: exactly 12 automorphisms;
+- counterexample 3: exactly 24 automorphisms.
+
+By contrast, the first ten rows of `biglines_K5_d11.txt` have automorphism counts
+`1,1,1,1,1,1,1,1,1,2`.  Element-order counts are also suggestive:
+
+- counterexample 1: `{1:1, 2:7, 3:2, 6:2}`, the order distribution of the order-12 dihedral group;
+- counterexample 3: `{1:1, 2:9, 3:8, 4:6}`, exactly the element-order distribution of `S4`.
+
+Thus the rare AP-infeasible rows appear to be highly symmetric exceptional systems rather than
+generic exact-five rows.  This is presently only a strong empirical/structural clue, not a proof:
+an AP embedding need not itself respect every hypergraph automorphism.  But it suggests a plausible
+classification direction: obstruction arises when the automorphism group forces incompatible
+antipodal/sign structure (explaining the tetrahedral sign patterns) or cannot be represented by
+affine transformations of `ZMod 13` acting on a sufficiently rigid solution space.
+
+Raw automorphism enumeration is in `independent_audits/counterexample_automorphisms.txt`.
+
+## Status of the third counterexample's two-cross scan
+
+The earlier local two-cross scan output for counterexample 3 was invalid because the scanner still
+selected row 0.  After correcting `zrow` to 2, the exhaustive local scan did not finish within a
+240-second timeout.  Consequently there is still **no valid exhaustive local two-cross conclusion**
+for the third counterexample from this scanner.  The only trustworthy current facts remain the
+CP-SAT pure-AP infeasibility of all three rows and the main session's exact min-cross optimization
+for the first two rows.
