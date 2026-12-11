@@ -1964,3 +1964,45 @@ needs a finite mixed-size Hall analysis, but the depth11 argument removes the de
 case.  Crucially, pairing the non-hole vertices inside each block imposes no additional global constraint:
 linearity prevents the same pair from occurring in two blocks, and distinct block colors make shared
 vertices harmless.  Thus internal precoloring existence is exactly equivalent to this hole-SDR.
+
+## Strategic pivot: direct split-colored completions cover every exact-five row
+
+R1's independent exact DSATUR/MRV scanner (faithful Theorem8.3 semantics, not a CP black box) has now
+scanned the complete exact-five census:
+
+```text
+rows 2371480 success 2371480 fail 0
+hit 0:2035334  1:278123  2:49666  3:7144  4:1034  5:152  6:23  7:4
+wall21.57s user144.35s avgnodes86.4
+```
+
+The semantic rule is exactly `color < minpos(A)` or `color >= maxpos(A)` in one-based positions.
+The first1000 exported certificates were independently audit-clean.  This evidence is much stronger
+than random sampling and covers every depth/support stratum, all r2-only rows, and all seven
+internal-factorization hole-SDR failures.
+
+### Internal-factorization boundary
+
+The full hole-SDR scan found exactly7 failures out of2,371,480 rows.  Five are genuine support13
+rows: nine triples plus one size4 whose four vertices are untouched by the triples, forcing ten distinct
+holes into only nine eligible vertices.  Two are support12 depth11 rows and do not contradict the
+support13 depth11 Hall proof.  Thus the distinct-color internal endpoint is **not universal** even for
+support13 exact-five rows.  It remains structurally interesting, and direct no-cross CP completed
+1000/1000 random rows where holes existed, but it can no longer be the primary terminal closure route.
+
+### Consequence for route selection
+
+Direct split coloring should now be primary:
+
+* it colors the entire completed linear space, so it trivially restricts to the required proper
+  large-block coloring;
+* it avoids covered-edge completion, missing-hole SDR, internal near-matchings, and compatible
+  boundary constraints;
+* it does not require an r1 high-pair vertex;
+* full witness generation is computationally cheap.
+
+The remaining work is kernelization rather than existence search: choose a compact explicit
+permutation+colors certificate format (or a deterministic permutation library whose replay semantics is
+simple), implement a fast computation-only checker, prove reflection once, and exploit the155,727
+canonical row types to avoid storing/compiling2.37m independent certificates.  Hit-depth alone is not a
+good certificate unless the exact row-order/PRNG/permutation-library replay is part of the trusted kernel.
