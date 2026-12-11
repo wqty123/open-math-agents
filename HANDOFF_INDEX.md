@@ -99,3 +99,6 @@ sha256 `803c935e7f68eb321a3888a03ee74cfed220b5f616788527999215b7eea4417e` — co
 
 ### independent_audits/q6_k10_coloring_certificates.json (2026-12-12)
 Four explicit 13-coloring certificates for the four canonical K10 support13 pure-triple leafless intersection-q6 classes (three size6 star classes plus one truncated-Fano type `(3,3,3,3)` class).  Each certificate was independently checked: 58 lines (10 triples + 48 pair edges), all intersecting lines have distinct colors, colors exactly 0..12.
+
+### LeaflessQ5Closure.lean (2026-12-12)
+sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — compiled rc0; all printed theorems have clean axioms `[propext, Classical.choice, Quot.sound]`.  Generalizes the q5 closure from pure triples to all support-full leafless mixed-size cores using only `pairDeg + largeExcess = 12` and the inequality `2r ≤ largeExcess`.  Main theorem `exists_coloring_leafless_supportfull_of_largeColorable5`.
