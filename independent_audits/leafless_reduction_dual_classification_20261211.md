@@ -94,6 +94,21 @@ Whether such a color-zero leaf edge always exists remains open; color-zero class
 priori consist only of pair lines, and arbitrary color permutation does not preserve
 splitness.
 
+## 2C. Recursive-terminal interpretation of support
+
+The support≥12 fixed-13 enumeration is not the right terminal family by itself.  In a
+deletion-based peeling recursion, any vertex of big-incidence zero is itself a Hindman
+pair-only deletion vertex.  Therefore a terminal leafless core should have support equal to
+the whole current vertex set.  Lower-support cores are not a problem to enumerate at n=13:
+they belong to the recursive problem at smaller n.
+
+In particular, support-13 pure-triple leafless cores satisfy total incidence at least26, so
+K8 pure triples cannot be support-full terminals at n=13.  The observed K8 rows are all
+support12 and hence belong to the pair-only extension lane: a twelve-point core plus one
+outside pair-only vertex.  This does not make the cubic classification useless—the cubic
+classification is exactly a structural description of that twelve-point core—but it changes
+its role in the proof architecture.
+
 ## 3. Leafless pure-triple list-edge-coloring route
 
 For a pure-triple leafless core, write `r(v)` for big-incidence.  Since every big triple incident with `v` covers two neighbors of `v`, the uncovered pair-graph degree is
@@ -226,7 +241,7 @@ d6590d830dbd97c03bb41a1e69d1770cfbd23037d9c5d9a324f1de4a4ba448fb
 ## 7. Precise remaining blockers
 
 1. **Leaf insertion:** prove or refute the weak existence proposition in Section 2B: some leaf admits some restriction coloring with the shrunken edge in color zero (or, more generally, a fan-recolored rainbow pair-star).  This is the only missing step for reducing general configurations to leafless/smaller-vertex cores.
-2. **Induction invariants:** if stripping a triple reduces `K` and can reduce support below twelve, the target leafless class must be widened or an additional support-preserving case analysis is required.
+2. **Induction invariants:** use deletion-based recursion.  Then r0 vertices are Hindman pair-only deletion vertices and terminal leafless cores are support-full at the current smaller vertex count; low support is not a separate fixed-13 enumeration class.
 3. **Leafless coloring:** the list arithmetic is necessary structure but not sufficient; use triangular forbidden-list structure, or complete the degree-three dual classification plus finite witnesses.
 4. **K11 type count:** resolve 23 arithmetic candidates versus the circulated 22 types.
 5. **Mixed sizes:** discard positional mixed-size counts; wait for or independently audit the permutation-invariant cost encoding.
