@@ -89,6 +89,30 @@ A useful simplification: pair/pair intersection is static once endpoints are fix
 needs no solver search witness.  The only genuinely configuration-dependent derived data are
 coverage/uncoveredness and big-endpoint incidence.
 
+## Transport and anchoring status
+
+The Lean file now proves the object-level symmetry infrastructure needed for anchoring:
+
+- `denseBiglineInput_vertexTransport`: vertex relabeling preserves sizes, linearity,
+  `6≤K≤11`, support, and cost.
+- `sizeCount_vertexTransport`: global size-class counts are vertex-relabeling invariant.
+- `uncoveredPairs_vertexTransport` and `vertexTransport_biglineCompletion`:
+  vertex relabeling commutes exactly with uncovered-pair completion.
+- `completionColorable_vertexTransport`: completion colorability transports both ways
+  (using the inverse permutation for the backwards direction).
+- `exists_vertexTransport_eq_initialSegment`: any vertex subset of size `s≤13` can be mapped
+  onto the fixed initial segment of the same size.
+- `biglineCompletionDenseSAT_of_anchored` and
+  `finiteDenseH4_of_anchoredBiglineCompletionSAT`: it is sufficient to prove inputs having
+  one big edge exactly equal to an initial segment.  The proof is type-uniform: for every
+  input it chooses one existing big edge, transports it to the anchor, applies the anchored
+  theorem, and transports colorability back.
+
+This is a genuine WLOG theorem at the object level.  It still does **not** justify combining
+anchoring with non-invariant positional size ordering or unrestricted SMS canonical clauses.
+The anchored encoding must use invariant global size counts or a suitably restricted symmetry
+group.
+
 ## Positional size ordering is not WLOG
 
 R1's audit exposes a real completeness bug in mixed-composition encodings: fixing sizes by
@@ -129,6 +153,8 @@ Not yet established:
 
 - a kernel-checkable CNF generation/completeness proof for the small encoding;
 - rigorous treatment of counter/adder auxiliary variables;
+- a CNF-level semantic bridge from indexed columns to the set-based object (edge-column
+  numbering is already quotiented out mathematically, but must be constructed explicitly);
 - mixed-composition encodings with positional sizes;
 - any anchoring rule lacking a full transport proof;
 - actual UNSAT/co-certificate coverage for all composition buckets.

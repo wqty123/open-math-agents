@@ -410,6 +410,383 @@ theorem exists_classified_conflict_of_not_completionColorable
 #print axioms exists_classified_conflict_of_not_completionColorable
 
 
+theorem support_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (B : Finset (Finset (Fin 13))) :
+    (vertexTransport e B).biUnion id = (B.biUnion id).map e.toEmbedding := by
+  classical
+  apply Finset.ext
+  intro x
+  constructor
+  · intro hx
+    rw [Finset.mem_biUnion] at hx
+    obtain ⟨a', ha', hxa⟩ := hx
+    rw [vertexTransport, Finset.mem_image] at ha'
+    obtain ⟨a, ha, rfl⟩ := ha'
+    change x ∈ a.map e.toEmbedding at hxa
+    rw [Finset.mem_map] at hxa
+    obtain ⟨y, hy, hyx⟩ := hxa
+    rw [Finset.mem_map]
+    refine ⟨y, ?_, hyx⟩
+    rw [Finset.mem_biUnion]
+    exact ⟨a, ha, hy⟩
+  · intro hx
+    rw [Finset.mem_map] at hx
+    obtain ⟨y, hy, hyx⟩ := hx
+    rw [Finset.mem_biUnion] at hy
+    obtain ⟨a, ha, hya⟩ := hy
+    rw [Finset.mem_biUnion]
+    refine ⟨a.map e.toEmbedding, ?_, ?_⟩
+    · rw [vertexTransport, Finset.mem_image]
+      exact ⟨a, ha, rfl⟩
+    · change x ∈ a.map e.toEmbedding
+      rw [Finset.mem_map]
+      exact ⟨y, hya, hyx⟩
+
+theorem biglineCost_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (B : Finset (Finset (Fin 13))) :
+    biglineCost (vertexTransport e B) = biglineCost B := by
+  classical
+  rw [biglineCost, biglineCost, vertexTransport]
+  rw [Finset.sum_image]
+  · refine Finset.sum_congr rfl ?_
+    intro a ha
+    rw [Finset.card_map]
+  · intro a ha b hb hab
+    exact Finset.map_injective e.toEmbedding hab
+
+theorem denseBiglineInput_vertexTransport (e : Fin 13 ≃ Fin 13)
+    {B : Finset (Finset (Fin 13))} (hB : DenseBiglineInput B) :
+    DenseBiglineInput (vertexTransport e B) := by
+  classical
+  obtain ⟨hsize, hlin, hK6, hK11, hsupp, hcost⟩ := hB
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro x hx
+    rw [vertexTransport, Finset.mem_image] at hx
+    obtain ⟨b, hb, rfl⟩ := hx
+    have hbsize := hsize b hb
+    rw [Finset.card_map]
+    exact hbsize
+  · intro x hx y hy hne
+    rw [vertexTransport, Finset.mem_image] at hx hy
+    obtain ⟨a, ha, rfl⟩ := hx
+    obtain ⟨b, hb, rfl⟩ := hy
+    have hab : a ≠ b := by
+      intro heq
+      apply hne
+      rw [heq]
+    have h := hlin a ha b hb hab
+    rw [← Finset.map_inter, Finset.card_map]
+    exact h
+  · rw [card_vertexTransport]
+    exact hK6
+  · rw [card_vertexTransport]
+    exact hK11
+  · rw [support_vertexTransport, Finset.card_map]
+    exact hsupp
+  · rw [biglineCost_vertexTransport]
+    exact hcost
+
+#print axioms support_vertexTransport
+#print axioms biglineCost_vertexTransport
+#print axioms denseBiglineInput_vertexTransport
+
+
+def sizeCount (B : Finset (Finset (Fin 13))) (s : ℕ) : ℕ :=
+  (B.filter fun b => b.card = s).card
+
+theorem filter_size_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (B : Finset (Finset (Fin 13))) (s : ℕ) :
+    (vertexTransport e B).filter (fun b => b.card = s) =
+      (B.filter fun b => b.card = s).image fun a => a.map e.toEmbedding := by
+  classical
+  apply Finset.ext
+  intro x
+  constructor
+  · intro hx
+    rw [Finset.mem_filter] at hx
+    rw [vertexTransport, Finset.mem_image] at hx
+    obtain ⟨⟨a, ha, rfl⟩, hxcard⟩ := hx
+    rw [Finset.mem_image]
+    refine ⟨a, ?_, rfl⟩
+    rw [Finset.mem_filter]
+    rw [Finset.card_map] at hxcard
+    exact ⟨ha, hxcard⟩
+  · intro hx
+    rw [Finset.mem_image] at hx
+    obtain ⟨a, ha, rfl⟩ := hx
+    rw [Finset.mem_filter] at ha
+    rw [Finset.mem_filter]
+    constructor
+    · rw [vertexTransport, Finset.mem_image]
+      exact ⟨a, ha.1, rfl⟩
+    · rw [Finset.card_map]
+      exact ha.2
+
+theorem sizeCount_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (B : Finset (Finset (Fin 13))) (s : ℕ) :
+    sizeCount (vertexTransport e B) s = sizeCount B s := by
+  classical
+  rw [sizeCount, sizeCount, filter_size_vertexTransport]
+  exact Finset.card_image_of_injective _ (Finset.map_injective e.toEmbedding)
+
+#print axioms sizeCount_vertexTransport
+
+
+lemma map_symm_map13 (e : Fin 13 ≃ Fin 13) (x : Finset (Fin 13)) :
+    (x.map e.symm.toEmbedding).map e.toEmbedding = x := by
+  ext y
+  simp
+
+lemma map_map_symm13 (e : Fin 13 ≃ Fin 13) (x : Finset (Fin 13)) :
+    (x.map e.toEmbedding).map e.symm.toEmbedding = x := by
+  ext y
+  simp
+
+theorem uncoveredPairs_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (B : Finset (Finset (Fin 13))) :
+    uncoveredPairs (vertexTransport e B) =
+      (uncoveredPairs B).image fun a => a.map e.toEmbedding := by
+  classical
+  apply Finset.ext
+  intro x
+  constructor
+  · intro hx
+    rw [uncoveredPairs, Finset.mem_filter] at hx
+    rw [allPairs13, Finset.mem_powersetCard] at hx
+    let y := x.map e.symm.toEmbedding
+    have hxy : y.map e.toEmbedding = x := map_symm_map13 e x
+    have hy : y ∈ uncoveredPairs B := by
+      rw [uncoveredPairs, Finset.mem_filter]
+      constructor
+      · rw [allPairs13, Finset.mem_powersetCard]
+        constructor
+        · exact Finset.subset_univ _
+        · change (x.map e.symm.toEmbedding).card = 2
+          rw [Finset.card_map]
+          exact hx.1.2
+      · intro b hb hysub
+        have hb' : b.map e.toEmbedding ∈ vertexTransport e B := by
+          rw [vertexTransport, Finset.mem_image]
+          exact ⟨b, hb, rfl⟩
+        have hsub : y.map e.toEmbedding ⊆ b.map e.toEmbedding := by
+          exact Finset.map_subset_map.mpr hysub
+        rw [hxy] at hsub
+        exact hx.2 _ hb' hsub
+    rw [Finset.mem_image]
+    exact ⟨y, hy, hxy⟩
+  · intro hx
+    rw [Finset.mem_image] at hx
+    obtain ⟨p, hp, hpx⟩ := hx
+    rw [uncoveredPairs, Finset.mem_filter] at hp
+    rw [allPairs13, Finset.mem_powersetCard] at hp
+    rw [uncoveredPairs, Finset.mem_filter]
+    constructor
+    · rw [allPairs13, Finset.mem_powersetCard]
+      constructor
+      · exact Finset.subset_univ _
+      · rw [← hpx, Finset.card_map]
+        exact hp.1.2
+    · intro b' hb' hxsub
+      rw [vertexTransport, Finset.mem_image] at hb'
+      obtain ⟨b, hb, rfl⟩ := hb'
+      rw [← hpx] at hxsub
+      have hpsub : p ⊆ b := Finset.map_subset_map.mp hxsub
+      exact hp.2 b hb hpsub
+
+theorem vertexTransport_biglineCompletion (e : Fin 13 ≃ Fin 13)
+    (B : Finset (Finset (Fin 13))) :
+    vertexTransport e (biglineCompletion B) =
+      biglineCompletion (vertexTransport e B) := by
+  classical
+  rw [biglineCompletion, vertexTransport, Finset.image_union, biglineCompletion,
+    uncoveredPairs_vertexTransport]
+  rfl
+
+
+lemma vertexTransport_symm_vertexTransport (e : Fin 13 ≃ Fin 13)
+    (L : Finset (Finset (Fin 13))) :
+    vertexTransport e.symm (vertexTransport e L) = L := by
+  classical
+  apply Finset.ext
+  intro a
+  constructor
+  · intro ha
+    rw [vertexTransport, Finset.mem_image] at ha
+    obtain ⟨x, hx, hax⟩ := ha
+    rw [vertexTransport, Finset.mem_image] at hx
+    obtain ⟨y, hy, hxy⟩ := hx
+    subst x
+    rw [map_map_symm13] at hax
+    subst a
+    exact hy
+  · intro ha
+    rw [vertexTransport, Finset.mem_image]
+    refine ⟨a.map e.toEmbedding, ?_, ?_⟩
+    · rw [vertexTransport, Finset.mem_image]
+      exact ⟨a, ha, rfl⟩
+    · exact map_map_symm13 e a
+
+lemma vertexTransport_vertexTransport_symm (e : Fin 13 ≃ Fin 13)
+    (L : Finset (Finset (Fin 13))) :
+    vertexTransport e (vertexTransport e.symm L) = L := by
+  classical
+  apply Finset.ext
+  intro a
+  constructor
+  · intro ha
+    rw [vertexTransport, Finset.mem_image] at ha
+    obtain ⟨x, hx, hax⟩ := ha
+    rw [vertexTransport, Finset.mem_image] at hx
+    obtain ⟨y, hy, hxy⟩ := hx
+    subst x
+    rw [map_symm_map13] at hax
+    subst a
+    exact hy
+  · intro ha
+    rw [vertexTransport, Finset.mem_image]
+    refine ⟨a.map e.symm.toEmbedding, ?_, ?_⟩
+    · rw [vertexTransport, Finset.mem_image]
+      exact ⟨a, ha, rfl⟩
+    · exact map_symm_map13 e a
+
+theorem completionColorable_of_edgeColorable13
+    (B : Finset (Finset (Fin 13)))
+    (h : EdgeColorable13 (biglineCompletion B)) : CompletionColorable B := by
+  classical
+  obtain ⟨c0, hc0⟩ := h
+  refine ⟨fun x => if hx : x ∈ biglineCompletion B then c0 ⟨x, hx⟩ else 0, ?_⟩
+  intro a ha b hb hne hint
+  simp [ha, hb]
+  have hnesub : (⟨a, ha⟩ : biglineCompletion B) ≠ ⟨b, hb⟩ := by
+    intro heq
+    exact hne (congrArg Subtype.val heq)
+  exact hc0 ⟨a, ha⟩ ⟨b, hb⟩ hnesub hint
+
+
+
+
+theorem completionColorable_vertexTransport (e : Fin 13 ≃ Fin 13)
+    {B : Finset (Finset (Fin 13))} (h : CompletionColorable B) :
+    CompletionColorable (vertexTransport e B) := by
+  classical
+  apply completionColorable_of_edgeColorable13
+  rw [← vertexTransport_biglineCompletion e B]
+  have hedge : EdgeColorable13 (biglineCompletion B) := by
+    obtain ⟨c, hc⟩ := h
+    exact edgeColorable13_of_completionColorable_eq (biglineCompletion B) B rfl ⟨c, hc⟩
+  apply edgeColorable13_of_vertexTransport e.symm (vertexTransport e (biglineCompletion B))
+  rw [vertexTransport_symm_vertexTransport]
+  exact hedge
+
+#print axioms uncoveredPairs_vertexTransport
+#print axioms vertexTransport_biglineCompletion
+#print axioms completionColorable_of_edgeColorable13
+#print axioms completionColorable_vertexTransport
+def initialSegment (s : ℕ) (h : s ≤ 13) : Finset (Fin 13) :=
+  Finset.univ.map (Fin.castLEEmb h)
+
+/-- Any vertex subset of size `s` can be transported onto the fixed initial segment.
+This is the object-level WLOG anchor step; it makes no claim about compatibility with
+canonical lexicographic minimization unless the surrounding constraints are invariant. -/
+theorem exists_vertexTransport_eq_initialSegment
+    (b : Finset (Fin 13)) {s : ℕ} (hs : b.card = s) (h13 : s ≤ 13) :
+    ∃ e : Fin 13 ≃ Fin 13, b.map e.toEmbedding = initialSegment s h13 := by
+  classical
+  let enum := Finset.orderIsoOfFin b hs
+  let f : Fin s → Fin 13 := fun i => (enum i).val
+  let g : Fin s → Fin 13 := fun i => Fin.castLE h13 i
+  have hf : Function.Injective f := by
+    intro i j hij
+    apply enum.injective
+    apply Subtype.ext
+    exact hij
+  have hg : Function.Injective g := (Fin.castLEEmb h13).injective
+  obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_extending_pair f g hf hg
+  refine ⟨σ, ?_⟩
+  apply Finset.ext
+  intro v
+  constructor
+  · intro hv
+    rw [Finset.mem_map] at hv
+    obtain ⟨z, hz, hzv⟩ := hv
+    let zs : b := ⟨z, hz⟩
+    let i : Fin s := enum.symm zs
+    have henum : enum i = zs := enum.apply_symm_apply zs
+    have hzvi : σ (f i) = v := by
+      change σ (enum i).val = v
+      rw [henum]
+      exact hzv
+    rw [← hzvi, hσ]
+    rw [initialSegment, Finset.mem_map]
+    refine ⟨i, Finset.mem_univ _, ?_⟩
+    rfl
+  · intro hv
+    rw [initialSegment, Finset.mem_map] at hv
+    obtain ⟨i, -, hiv⟩ := hv
+    let z := (enum i).val
+    have hz : z ∈ b := (enum i).property
+    rw [Finset.mem_map]
+    refine ⟨z, hz, ?_⟩
+    have hσi := hσ i
+    change σ (enum i).val = Fin.castLE h13 i at hσi
+    rw [← hiv]
+    exact hσi
+
+
+#print axioms exists_vertexTransport_eq_initialSegment
+
+/-- Object-level anchored input: some big line is exactly an initial segment.
+No positional ordering of other edges is imposed. -/
+def HasInitialEdge (B : Finset (Finset (Fin 13))) : Prop :=
+  ∃ (s : ℕ) (h : s ≤ 13), initialSegment s h ∈ B
+
+/-- Anchored computational input. -/
+def AnchoredBiglineCompletionSAT : Prop :=
+  ∀ B : Finset (Finset (Fin 13)), DenseBiglineInput B → HasInitialEdge B →
+    CompletionColorable B
+
+/-- Type-uniform anchoring reduction.  Every dense bigline input has at least one big edge;
+some vertex relabeling sends that edge onto an initial segment.  All dense constraints,
+the completion, and colorability transport back, so proving only anchored inputs suffices.
+This is not a single-representative argument: the quantifier is uniformly eliminated for
+every input `B`. -/
+theorem biglineCompletionDenseSAT_of_anchored
+    (hanch : AnchoredBiglineCompletionSAT) : BiglineCompletionDenseSAT := by
+  classical
+  intro B hB
+  have hB0 : DenseBiglineInput B := hB
+  obtain ⟨hsize, hlin, hK6, hK11, hsupp, hcost⟩ := hB
+  have hne : B.Nonempty := by
+    rw [← Finset.card_pos]
+    omega
+  obtain ⟨b, hb⟩ := hne
+  let s := b.card
+  have hsle13 : s ≤ 13 := by
+    have hb5 := (hsize b hb).2
+    omega
+  have hscard : b.card = s := rfl
+  obtain ⟨e, he⟩ := exists_vertexTransport_eq_initialSegment b hscard hsle13
+  let B' := vertexTransport e B
+  have hB'dense : DenseBiglineInput B' := denseBiglineInput_vertexTransport e hB0
+  have hinitmem : initialSegment s hsle13 ∈ B' := by
+    change initialSegment s hsle13 ∈ vertexTransport e B
+    rw [vertexTransport, Finset.mem_image]
+    exact ⟨b, hb, he⟩
+  have hanchor : HasInitialEdge B' := ⟨s, hsle13, hinitmem⟩
+  have hcol' : CompletionColorable B' := hanch B' hB'dense hanchor
+  have hback := completionColorable_vertexTransport e.symm hcol'
+  change CompletionColorable (vertexTransport e.symm (vertexTransport e B)) at hback
+  rw [vertexTransport_symm_vertexTransport] at hback
+  exact hback
+
+theorem finiteDenseH4_of_anchoredBiglineCompletionSAT
+    (hanch : AnchoredBiglineCompletionSAT) : FiniteDenseH4 :=
+  finiteDenseH4_of_biglineCompletionSAT (biglineCompletionDenseSAT_of_anchored hanch)
+
+
+#print axioms biglineCompletionDenseSAT_of_anchored
+#print axioms finiteDenseH4_of_anchoredBiglineCompletionSAT
+
 /-- Exact big/pair clause witness shape: the pair exists as an uncovered completion line,
 has the fixed color of the big line, and exactly one endpoint is incident with the big line. -/
 def BigPairEncodingConflict (B : Finset (Finset (Fin 13)))

@@ -12,6 +12,21 @@
 'SAT2023EFLInterface.exists_classified_conflict_of_not_completionColorable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'SAT2023EFLInterface.support_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.biglineCost_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.denseBiglineInput_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.sizeCount_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.uncoveredPairs_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.vertexTransport_biglineCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.completionColorable_of_edgeColorable13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.completionColorable_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.exists_vertexTransport_eq_initialSegment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SAT2023EFLInterface.biglineCompletionDenseSAT_of_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.finiteDenseH4_of_anchoredBiglineCompletionSAT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'SAT2023EFLInterface.exists_encoding_conflict_of_not_completionColorable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
