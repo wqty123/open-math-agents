@@ -745,3 +745,22 @@ but with an important mechanism correction: the successful one-cross systems are
 obtained by locally altering a rank-11 low-conflict loop backbone.  They are global hybrid
 linear-system solutions.  Dropping or replacing one loop equation changes the algebraic solution
 space itself; it is not a small repair of a fixed loop labeling.
+
+## Random thirty-row one-cross hybrid audit (2026-12-11)
+
+To avoid row-order/type bias in the first-twenty test, thirty deterministic pseudo-random rows were
+sampled uniformly from the `915889` reference rows.  All thirty rows have a zero/one-cross hybrid
+linear-system witness.  The independent audit rechecked every equation, shield coverage,
+label injectivity, and intersection properness: `30/30` pass (`hybrid_hits_rand30_audit.txt`).
+
+This is strong row-level evidence for the exact structural proposition
+
+```
+hybridLoopCrossTriangularSystemExistenceStatement 1
+```
+
+across the full depth-eleven/support-thirteen exact-five census.  The evidence is not yet a proof:
+the search is still finite-configuration enumeration, and hit density inside the orientation space
+is low (row 0 has ten witnesses among about 8.2 million zero/one-cross systems).  A structural
+proof must explain why at least one of these rare global linear-system configurations always lies
+in the injective/proper region.
