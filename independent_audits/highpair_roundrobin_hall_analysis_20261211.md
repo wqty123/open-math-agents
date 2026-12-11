@@ -1261,3 +1261,58 @@ The depth11 rows have a major structural simplification: all 1,127,335 canonical
 and the low-rep distributions are tightly constrained.  For example `(8,1,7)` leaves five low vertices with total rep only 18, hence distributions `(5,4,3,3,3)` or `(4,4,4,3,3)` in the sample.  This is a promising finite local obstruction classification, much narrower than the general graph-factor problem.
 
 A dummy-clique observation reduces the pure uniform-four-degree theorem significantly when cited dense-factor theorems are allowed.  If `|X|≤7`, adjoin three dummy vertices and make the low vertices plus dummies a clique, adding no edge incident to `X`; the resulting 16-vertex graph has minimum degree at least eight, so the Katerinis–Egawa–Enomoto theorem yields a 4-factor.  Deleting dummy/added edges preserves degree four at every vertex of `X`.  For `|X|≥11`, the induced graph on `X` is dense enough for the same theorem.  The genuine core is therefore concentrated at `|X|=8,9` (with the `|X|=10` boundary requiring care), exactly where the triple-system incidence constraints are strongest.
+
+### Depth-11 exact-demand Euler half-selection proof skeleton
+
+The general uniform-four-degree problem is now largely superseded in the pure-triple depth-11 case by a sharper exact-demand construction.  In a pure-triple row, write `r(v)` for the number of large triples through `v`.  Then
+
+```
+deg_G(v) = 12 - 2r(v),
+```
+
+so every pair-graph degree is even.  High vertices are exactly `r=1` (deg10) and `r=2` (deg8); lows have degree at most6.  The exact strengthened demands are 4 at deg10/rep1 and only 3 at deg8/rep2.  This one-unit slack at deg8 is crucial.
+
+Because all degrees are even, every component of the pair graph is Eulerian.  All high vertices lie in one component: a vertex of degree at least8 has a component of size at least9, and two disjoint such components cannot fit in13 vertices.  Choose Euler circuits componentwise; in the high component choose a deg10 vertex as source when one exists.  Alternate the edges of each circuit into two classes.  In an odd circuit the first/last edges lie in the majority class; choosing the minority class makes the source receive `deg/2-1` selected edges, while every non-source receives exactly half.  Thus the selected half-subgraph `H0` can be arranged so that:
+
+* uncorrected deg10 vertices have degree5, except an odd-circuit deg10 source already has degree4;
+* deg8 vertices have degree4, or possibly3 at a source when there is no deg10 vertex, already sufficient for demand3;
+* lows have degree at most3 (hence at most4).
+
+Correction of deg10 vertices is then a finite five-neighbor greedy argument.  An uncorrected deg10 vertex still has five distinct selected neighbors.  Already corrected deg10 endpoints cannot lose another edge, and a deg8 endpoint can lose at most one edge (4→3).  For `q=n1≤3`, at most two corrected deg10 endpoints and at most two exhausted deg8 buffers are forbidden, so one of the five neighbors remains usable; deleting that edge corrects the current deg10 and never violates the deg8/lower or low/upper bounds.  If the edge joins two uncorrected deg10 vertices, it corrects both.
+
+For `q≥4`, direct deletion is forced by the count types.  If an uncorrected deg10 vertex has no selected edge to a low or another deg10, its five distinct selected neighbors are all deg8 vertices, impossible when `n2≤4`.  This direct edge persists dynamically: edges to lows cannot be deleted by corrections of other vertices, and if an edge to another deg10 is deleted then the current vertex is corrected too.  The counting theorem below shows every `q≥4` case has `n2≤4`.
+
+Let `h=q+n2`, `eHH,eHL,eLL` count pair edges by endpoint type, and `T=11`.  High/low pair-degree sums and incidence arithmetic give
+
+```
+P_H = 8h+2q,
+P_L = 90-8h-2q,
+eHH-eLL = 8h+2q-45.
+```
+
+If `m` is the number of high-high pairs absent from the pair graph (equivalently contained in triples), then `eLL≥0` gives
+
+```
+m ≤ binom(h,2) - (8h+2q-45).
+```
+
+On the other hand high large incidences are `I=2h-q`.  If `r_j` is the number of high vertices in triple `j`, then
+
+```
+I = sum r_j
+  ≤ T + sum max(r_j-1,0)
+  ≤ T + sum binom(r_j,2)
+  ≤ T+m,
+```
+
+because the high-high pairs inside distinct triples are distinct by linearity, and each is one of the `m` missing high-high pair edges.  Substitution yields the uniform count inequality
+
+```
+q ≤ binom(h,2) - 10h + 56.
+```
+
+Consequently `h=8` gives `q≤4` (with `q=4` forcing `n2=4`); `h=9` gives `q≤2`; `h=10,11` give `q≤1`; and `h≥12` is impossible since `P_L<0`.  For `h≤7`, any `q≥4` already gives `n2=h-q≤3`.  Hence all `q≥4` cases have direct deletion, and all remaining cases have `q≤3` and are covered by the greedy buffer count.
+
+After correction the uncolored subgraph `H` has maximum degree at most4, deg10 vertices have degree at least4, and deg8 vertices have degree at least3.  Vizing colors `H` properly with at most five colors.  Deleting edges whose color is forbidden at either endpoint loses at most `r(v)` edges at `v` (the incident large colors are distinct), so deg10/rep1 retains at least3 and deg8/rep2 retains at least1 covered incidence.  Thus every residual pair degree is at most7.  This is now a coherent mathematical proof skeleton for the depth-11 pure-triple uncolored layer.
+
+Caveats for formalization: Euler circuit existence/alternating edge classes are the largest missing Lean library units.  The two clarifications above (unique high component and persistence of direct non-deg8 edges) must be explicit in any formal proof.  Depth8–10 mixed-size rows are not covered by this pure-triple argument.
