@@ -502,3 +502,27 @@ certificates compose whenever every edge colored by one certificate is vertex-di
 every edge colored by the other.  It is rc0 and uses only the standard three axioms.  This is
 the composition step needed to combine rainbow-star deletions with an internal maximal
 matching in a support12 or low-replication Fournier adapter.
+
+## 16. Bipartite genbg representation and reverse-closure size
+
+The pure-triple leafless dual can be represented directly as a bicoloured incidence graph:
+support points are the first part and big lines are degree-three vertices in the second part.
+The constraints are exactly `genbg -d2:3 -D13:3 -Z1 p K 3K:3K`: minimum support degree two,
+minimum/maximum big-line degree three, and at most one common neighbour for any two big-line
+vertices (linearity).  Independent recomputation reproduced the exact K10 census counts:
+support13 = 6,084 and support12 = 13,010.  The `genbg` source says that `-l` has respected the
+input partition since 2003, and the generator works by adding one second-part vertex at a time.
+
+This representation makes the combinatorial object much simpler than compressed ordinary-graph
+plus branch-hyperedge decompositions.  A reverse-closure experiment on canonical K10 outputs
+gives small layer sizes:
+
+- support13: 24,222 states total; after deleting one big line the first reverse layer has
+  15,721 canonical states, then 6,805, 1,367, 250, 54, ...
+- support12: 23,885 states total; first reverse layer 17,472, then 5,089, 1,035, 213, 51, ...
+
+These are reverse ancestor closures, not yet positive-extension certificates.  They nevertheless
+suggest that a proof-oriented bipartite catalog may be substantially easier to specify and
+transport than the original row-tree encoding.  Nauty's own no-omission proof is still an
+orderly-canonical-augmentation argument and should not be treated as a Lean proof; the useful
+direction is an independently closed positive-extension catalog with permutation witnesses.
