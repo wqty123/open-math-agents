@@ -283,6 +283,57 @@ theorem exists_coloring_of_apexAnchoredRoundRobinColoring
     (fun B hB => cyclicCoveredSafeColor_of_tripleAnchor L hB (hanchors B hB))
     hlargeproper hnotinside
 
+
+/-- Coefficients of the explicit parametric labeling of the unique nonstar `K5` exact-five
+critical core.  Vertex `i` receives label `t * coeff[i]` in `Z13`. -/
+def nonstarCoreCoeff (v : Fin 7) : Fin 13 :=
+  ![0, 1, 9, 12, 2, 4, 8] v
+
+/-- The parametric nonstar-core vertex labeling. -/
+def nonstarCoreLabel (t : Fin 13) (v : Fin 7) : Fin 13 :=
+  t * nonstarCoreCoeff v
+
+theorem nonstarCoreCoeff_injective : Function.Injective nonstarCoreCoeff := by
+  decide
+
+theorem nonstarCoreLabel_injective (t : Fin 13) (ht : t ≠ 0) :
+    Function.Injective (nonstarCoreLabel t) := by
+  fin_cases t <;> first | contradiction | decide
+
+/-- Coefficients of the five induced core colors, in the canonical block order
+`012,034,056,135,146`. -/
+def nonstarCoreColorCoeff (v : Fin 5) : Fin 13 :=
+  ![9, 1, 12, 3, 10] v
+
+/-- The induced nonstar-core colors are pairwise distinct for every nonzero scale. -/
+theorem nonstarCoreColorCoeff_injective : Function.Injective nonstarCoreColorCoeff := by
+  decide
+
+theorem nonstarCoreColor_injective (t : Fin 13) (ht : t ≠ 0) :
+    Function.Injective fun v : Fin 5 => t * nonstarCoreColorCoeff v := by
+  fin_cases t <;> first | contradiction | decide
+
+/-- The five cross-shield equations of the nonstar core.  In order they correspond to
+apex/anchor choices `1|02`, `0|34`, `0|56`, `1|35`, and `1|46`. -/
+theorem nonstarCore_crossShieldEquations (t : Fin 13) :
+    t * nonstarCoreCoeff 0 + t * nonstarCoreCoeff 2 =
+      t * nonstarCoreCoeff 1 + t * nonstarCoreCoeff 6 ∧
+    t * nonstarCoreCoeff 3 + t * nonstarCoreCoeff 4 =
+      t * nonstarCoreCoeff 0 + t * nonstarCoreCoeff 1 ∧
+    t * nonstarCoreCoeff 5 + t * nonstarCoreCoeff 6 =
+      t * nonstarCoreCoeff 0 + t * nonstarCoreCoeff 3 ∧
+    t * nonstarCoreCoeff 3 + t * nonstarCoreCoeff 5 =
+      t * nonstarCoreCoeff 1 + t * nonstarCoreCoeff 4 ∧
+    t * nonstarCoreCoeff 4 + t * nonstarCoreCoeff 6 =
+      t * nonstarCoreCoeff 1 + t * nonstarCoreCoeff 2 := by
+  simp [nonstarCoreCoeff]
+  omega
+
+#print axioms nonstarCoreCoeff_injective
+#print axioms nonstarCoreLabel_injective
+#print axioms nonstarCoreColor_injective
+#print axioms nonstarCore_crossShieldEquations
+
 #print axioms exists_coloring_of_cyclicCoveredSafe_largeColors
 #print axioms exists_coloring_of_apexAnchoredRoundRobinColoring
 #print axioms cyclic_pair_color_proper
