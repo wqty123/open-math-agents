@@ -1,0 +1,2 @@
+'SAT2023EFLInterface.efl13_dense_of_sat2023' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.finiteDenseH4_of_sat2023' depends on axioms: [propext, Classical.choice, Quot.sound]

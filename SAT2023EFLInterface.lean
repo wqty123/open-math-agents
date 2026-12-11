@@ -12,9 +12,8 @@ from an ordinary counterexample to a reduced counterexample with at least as man
 hyperedges.  The interface below keeps those two inputs separate, so no reduction
 step is hidden inside the computational theorem.
 
-The only additional mathematical input is the elementary fact that a linear
-hypergraph on 13 vertices whose edges have size at least 2 has at most `C(13,2)=78`
-edges.  It is isolated as `hpairmax` rather than smuggled into the SAT statement.
+The elementary upper bound of `C(13,2)=78` edges is proved below as
+`card_le_78_of_linearSpace13`, so it is not an external hypothesis.
 -/
 
 namespace SAT2023EFLInterface
@@ -52,11 +51,51 @@ def SAT2023Theorem14N13Dense : Prop :=
   ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced12 L →
     55 ≤ L.card → L.card ≤ 78 → EdgeColorable13 L
 
+theorem card_le_78_of_linearSpace13 (L : Finset (Finset (Fin 13)))
+    (hL : LinearSpace13 L) : L.card ≤ 78 := by
+  classical
+  obtain ⟨hsize, hlin, -⟩ := hL
+  have hdisj : (↑L : Set (Finset (Fin 13))).PairwiseDisjoint
+      (fun a => a.powersetCard 2) := by
+    intro a ha b hb hab
+    change Disjoint (a.powersetCard 2) (b.powersetCard 2)
+    rw [Finset.disjoint_left]
+    intro p hpa hpb
+    rw [Finset.mem_powersetCard] at hpa hpb
+    have hsub : p ⊆ a ∩ b := by
+      intro x hx
+      exact Finset.mem_inter.mpr ⟨hpa.1 hx, hpb.1 hx⟩
+    have hcard : 2 ≤ (a ∩ b).card := by
+      rw [← hpa.2]
+      exact Finset.card_le_card hsub
+    have hle := hlin a ha b hb hab
+    omega
+  have hcardT : (L.biUnion fun a => a.powersetCard 2).card = ∑ a ∈ L, (a.powersetCard 2).card := by
+    exact Finset.card_biUnion hdisj
+  have hleT : L.card ≤ (L.biUnion fun a => a.powersetCard 2).card := by
+    rw [hcardT, Finset.card_eq_sum_ones]
+    refine Finset.sum_le_sum ?_
+    intro a ha
+    rw [Finset.card_powersetCard]
+    have hpos := Nat.choose_pos (hsize a ha)
+    omega
+  have hTsub : (L.biUnion fun a => a.powersetCard 2) ⊆ Finset.univ.powersetCard 2 := by
+    intro p hp
+    rw [Finset.mem_biUnion] at hp
+    obtain ⟨a, -, hpa⟩ := hp
+    rw [Finset.mem_powersetCard] at hpa ⊢
+    exact ⟨Finset.subset_univ _, hpa.2⟩
+  have hUcard : (Finset.univ.powersetCard 2 : Finset (Finset (Fin 13))).card = 78 := by
+    rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin, Nat.choose_two_right]
+  have hTle : (L.biUnion fun a => a.powersetCard 2).card ≤ 78 := by
+    rw [← hUcard]
+    exact Finset.card_le_card hTsub
+  exact le_trans hleT hTle
+
 /-- Combine Theorem 14 with the Proposition 9 reduction.  The dense-range ordinary
 EFL conclusion follows by contradiction: any counterexample would reduce to a
 reduced counterexample whose edge count still lies in `[55,78]`. -/
 theorem efl13_dense_of_sat2023
-    (hpairmax : ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → L.card ≤ 78)
     (hprop9 : SAT2023Proposition9Reduction)
     (hthm14 : SAT2023Theorem14N13Dense)
     (L : Finset (Finset (Fin 13))) (hL : LinearSpace13 L) (hm : 55 ≤ L.card) :
@@ -65,19 +104,18 @@ theorem efl13_dense_of_sat2023
   by_contra hno
   obtain ⟨L', hL', hred, hge, hno'⟩ := hprop9 L hL hno
   have hm' : 55 ≤ L'.card := le_trans hm hge
-  have hle' : L'.card ≤ 78 := hpairmax L' hL'
+  have hle' : L'.card ≤ 78 := card_le_78_of_linearSpace13 L' hL'
   exact hno' (hthm14 L' hL' hred hm' hle')
 
 /-- If the SAT 2023 dense-range theorem and its reduction are available, the exact
 finite dense H4 leaf follows immediately.  All additional dense-H4 hypotheses are
 irrelevant once the input is already a complete linear space with at least 55 lines. -/
 theorem finiteDenseH4_of_sat2023
-    (hpairmax : ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → L.card ≤ 78)
     (hprop9 : SAT2023Proposition9Reduction)
     (hthm14 : SAT2023Theorem14N13Dense) :
     FiniteDenseH4 := by
   intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
-  exact efl13_dense_of_sat2023 hpairmax hprop9 hthm14 L ⟨hsize, hlin, hcov⟩ hcard55
+  exact efl13_dense_of_sat2023 hprop9 hthm14 L ⟨hsize, hlin, hcov⟩ hcard55
 
 #print axioms efl13_dense_of_sat2023
 #print axioms finiteDenseH4_of_sat2023
