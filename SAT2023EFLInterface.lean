@@ -107,6 +107,24 @@ theorem efl13_dense_of_sat2023
   have hle' : L'.card ≤ 78 := card_le_78_of_linearSpace13 L' hL'
   exact hno' (hthm14 L' hL' hred hm' hle')
 
+
+/-- Direct reduction for the exact finite dense H4 leaf.  Its critical-core hypothesis
+already supplies a selected family containing all large lines with intersection degree at
+least 13, hence in particular at least 12.  Thus the input is already `(13−1)`-reduced and
+Theorem 14 applies directly; Proposition 9 and the `m′≥m` reduction are unnecessary here. -/
+theorem finiteDenseH4_of_sat2023_direct
+    (hthm14 : SAT2023Theorem14N13Dense) :
+    FiniteDenseH4 := by
+  intro L hsize hlin hcov hmax5 hcard55 hm6 hm11 hsupport12 hcore hpairdeg4 hnosharp
+  obtain ⟨S, hsub, hlarge, hdeg, -, -, -⟩ := hcore
+  have hred : IsReduced12 L := by
+    refine ⟨S, hsub, hlarge, ?_⟩
+    intro a ha
+    have hd := hdeg a ha
+    omega
+  exact hthm14 L ⟨hsize, hlin, hcov⟩ hred hcard55
+    (card_le_78_of_linearSpace13 L ⟨hsize, hlin, hcov⟩)
+
 /-- If the SAT 2023 dense-range theorem and its reduction are available, the exact
 finite dense H4 leaf follows immediately.  All additional dense-H4 hypotheses are
 irrelevant once the input is already a complete linear space with at least 55 lines. -/
@@ -118,6 +136,7 @@ theorem finiteDenseH4_of_sat2023
   exact efl13_dense_of_sat2023 hprop9 hthm14 L ⟨hsize, hlin, hcov⟩ hcard55
 
 #print axioms efl13_dense_of_sat2023
+#print axioms finiteDenseH4_of_sat2023_direct
 #print axioms finiteDenseH4_of_sat2023
 
 end SAT2023EFLInterface
