@@ -648,3 +648,18 @@ These satisfy linearity, support leaflessness, and exact pair completion; the un
 example was independently reconstructed and direct-13-colored successfully.  Unless low-support
 cases are covered by a separate structural theorem, terminal/no-omission certificates limited
 to support12/13 are incomplete.  Mixed-size compositions need the same support audit.
+
+## 21. Complete 20-composition support census
+
+The full composition/support census (20 compositions with cost≤23 and K≥6) has now been
+independently enumerated with exact degree-multiset filtering.  The grand total is **643,993**
+terminal leafless configurations.  Rows restricted to support12/13 total exactly **602,457**,
+matching the previously announced lane.  Thus the scope gap is exactly **41,536 rows**:
+41,329 low-support rows in the ten higher-incidence compositions plus 207 rows in the ten
+low-incidence compositions.
+
+The largest family is `(x3,x4,x5)=(9,1,0)` with 238,728 rows total: support10/11/12/13 counts
+222/15,631/107,886/114,989.  Pure K11 has 363,401 rows total, including 1/113/11,285 rows at
+support9/10/11.  Small low-incidence compositions are indeed tiny, but they are not zero.
+These counts reconcile exactly, so any terminal certificate claiming all dense leafless cases
+must either include all 643,993 rows or separately prove the missing lanes structurally.
