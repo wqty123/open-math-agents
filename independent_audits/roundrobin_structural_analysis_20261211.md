@@ -444,3 +444,41 @@ These are interfaces rather than completed proofs, but they pin down the exact m
 The file compiles with no warnings and the proved glue/nonstar lemmas retain only
 `[propext, Classical.choice, Quot.sound]`.
 
+
+## Triangular branch validation and exact finite witness formalization
+
+Using R1's same-version reference package, random triangular branches were tested for the first five
+rows of each of the twelve K4 hypertypes.  For every one of the sixty rows, an injective core
+labeling satisfying a self-anchored/proper core branch and a full attachment completion was found
+within at most 316 random trials.  Conditional completion after a core hit was often immediate.
+This is strong evidence for the triangular extension theorem, but remains computational validation,
+not proof.
+
+The correct canonical core witnesses have small affine solution dimensions:
+
+```
+hypertype: core-support vertices / equations / rank / affine solution dimension
+1:  10/7/7/3
+2:  12/8/8/4
+3:  11/8/7/4
+4:  11/8/8/3
+5:  11/8/8/3
+6:  11/8/8/3
+7:  12/8/8/4
+8:  11/8/8/3
+9:  11/8/8/3
+10: 10/8/7/3
+11: 10/8/8/2
+12: 10/8/8/2
+```
+
+Since translation and scaling consume two of these dimensions, some types have little or no continuous
+freedom for a fixed orientation system.  Type-uniform proofs therefore need orientation branching and
+the attachment structure, not merely dimension counting.
+
+`lean_interfaces/LowcliqueCyclicRoundRobinGlue.lean` now includes machine-verified finite witness
+theorems for all twelve canonical K4 hypertype cores.  For each type there are explicit extended
+labels, small kernel `decide` theorems for injectivity, each ideal/cross-shield anchor relation, and
+proper color separation on intersecting canonical core blocks.  The witnesses are therefore available
+as exact Lean facts rather than JSON search metadata.
+

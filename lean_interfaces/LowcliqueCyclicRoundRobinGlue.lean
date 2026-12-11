@@ -547,6 +547,972 @@ def triangularLinearSystemExistenceStatement : Prop :=
 
 #print triangularLinearSystemExistenceStatement
 
+
+
+
+/-! ## Explicit finite core witness tables
+
+The following witness theorems are finite computational verifications of the canonical core
+constructions.  They are split into small units so kernel `decide` does not traverse a large nested
+conjunction or a classical decidability instance. -/
+
+/-- Extended injective labels for canonical K4 hypertype `1`. -/
+
+def k4Hyper1Labels (v : Fin 13) : Fin 13 :=
+  ![6, 1, 8, 4, 0, 9, 11, 2, 3, 5, 12, 7, 10] v
+
+theorem k4Hyper1Labels_injective : Function.Injective k4Hyper1Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_0 :
+    (k4Hyper1Labels 0 + k4Hyper1Labels 2 = 1 ∧ ((1 : Fin 13) - k4Hyper1Labels 1 = k4Hyper1Labels 4 ∧ (1 : Fin 13) ∈ ({1, 4, 11} : Finset (Fin 13)) ∧ (4 : Fin 13) ∈ ({1, 4, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_1 :
+    (k4Hyper1Labels 3 + k4Hyper1Labels 4 = 4 ∧ ((4 : Fin 13) - k4Hyper1Labels 0 = k4Hyper1Labels 6 ∧ (0 : Fin 13) ∈ ({0, 6, 9} : Finset (Fin 13)) ∧ (6 : Fin 13) ∈ ({0, 6, 9} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_2 :
+    (k4Hyper1Labels 1 + k4Hyper1Labels 5 = 10 ∧ ((10 : Fin 13) - k4Hyper1Labels 3 = k4Hyper1Labels 0 ∧ (3 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_3 :
+    (k4Hyper1Labels 6 + k4Hyper1Labels 9 = 3 ∧ ((3 : Fin 13) - k4Hyper1Labels 0 = k4Hyper1Labels 12 ∧ (0 : Fin 13) ∈ ({0, 5, 12} : Finset (Fin 13)) ∧ (12 : Fin 13) ∈ ({0, 5, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_4 :
+    (k4Hyper1Labels 2 + k4Hyper1Labels 6 = 6 ∧ ((6 : Fin 13) - k4Hyper1Labels 4 = k4Hyper1Labels 0 ∧ (4 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_5 :
+    (k4Hyper1Labels 4 + k4Hyper1Labels 11 = 7 ∧ ((7 : Fin 13) - k4Hyper1Labels 1 = k4Hyper1Labels 0 ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_anchor_6 :
+    (k4Hyper1Labels 5 + k4Hyper1Labels 12 = 6 ∧ ((6 : Fin 13) - k4Hyper1Labels 0 = k4Hyper1Labels 4 ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (4 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `1`. -/
+
+theorem k4Hyper1Core_properColors :
+    ((1 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (7 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `2`. -/
+
+def k4Hyper2Labels (v : Fin 13) : Fin 13 :=
+  ![5, 12, 6, 9, 3, 2, 0, 8, 10, 7, 11, 4, 1] v
+
+theorem k4Hyper2Labels_injective : Function.Injective k4Hyper2Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_0 :
+    (k4Hyper2Labels 0 + k4Hyper2Labels 2 = 11 ∧ (11 : Fin 13) - k4Hyper2Labels 1 = k4Hyper2Labels 1) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_1 :
+    (k4Hyper2Labels 5 + k4Hyper2Labels 7 = 10 ∧ (10 : Fin 13) - k4Hyper2Labels 0 = k4Hyper2Labels 0) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_2 :
+    (k4Hyper2Labels 8 + k4Hyper2Labels 9 = 4 ∧ ((4 : Fin 13) - k4Hyper2Labels 1 = k4Hyper2Labels 0 ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_3 :
+    (k4Hyper2Labels 3 + k4Hyper2Labels 6 = 9 ∧ ((9 : Fin 13) - k4Hyper2Labels 8 = k4Hyper2Labels 1 ∧ (8 : Fin 13) ∈ ({1, 8, 9} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 8, 9} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_4 :
+    (k4Hyper2Labels 2 + k4Hyper2Labels 7 = 1 ∧ ((1 : Fin 13) - k4Hyper2Labels 8 = k4Hyper2Labels 11 ∧ (8 : Fin 13) ∈ ({8, 11, 12} : Finset (Fin 13)) ∧ (11 : Fin 13) ∈ ({8, 11, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_5 :
+    (k4Hyper2Labels 7 + k4Hyper2Labels 10 = 6 ∧ ((6 : Fin 13) - k4Hyper2Labels 1 = k4Hyper2Labels 9 ∧ (1 : Fin 13) ∈ ({1, 8, 9} : Finset (Fin 13)) ∧ (9 : Fin 13) ∈ ({1, 8, 9} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_6 :
+    (k4Hyper2Labels 11 + k4Hyper2Labels 12 = 5 ∧ ((5 : Fin 13) - k4Hyper2Labels 8 = k4Hyper2Labels 7 ∧ (8 : Fin 13) ∈ ({2, 7, 8} : Finset (Fin 13)) ∧ (7 : Fin 13) ∈ ({2, 7, 8} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_anchor_7 :
+    (k4Hyper2Labels 3 + k4Hyper2Labels 11 = 0 ∧ ((0 : Fin 13) - k4Hyper2Labels 7 = k4Hyper2Labels 0 ∧ (7 : Fin 13) ∈ ({0, 5, 7} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 5, 7} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `2`. -/
+
+theorem k4Hyper2Core_properColors :
+    ((11 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (9 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (0 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `3`. -/
+
+def k4Hyper3Labels (v : Fin 13) : Fin 13 :=
+  ![4, 1, 11, 12, 8, 9, 6, 2, 5, 3, 10, 7, 0] v
+
+theorem k4Hyper3Labels_injective : Function.Injective k4Hyper3Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_0 :
+    (k4Hyper3Labels 1 + k4Hyper3Labels 2 = 12 ∧ ((12 : Fin 13) - k4Hyper3Labels 0 = k4Hyper3Labels 4 ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (4 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_1 :
+    (k4Hyper3Labels 0 + k4Hyper3Labels 3 = 3 ∧ (3 : Fin 13) - k4Hyper3Labels 4 = k4Hyper3Labels 4) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_2 :
+    (k4Hyper3Labels 1 + k4Hyper3Labels 5 = 10 ∧ ((10 : Fin 13) - k4Hyper3Labels 3 = k4Hyper3Labels 2 ∧ (3 : Fin 13) ∈ ({2, 3, 7} : Finset (Fin 13)) ∧ (2 : Fin 13) ∈ ({2, 3, 7} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_3 :
+    (k4Hyper3Labels 0 + k4Hyper3Labels 9 = 7 ∧ ((7 : Fin 13) - k4Hyper3Labels 6 = k4Hyper3Labels 1 ∧ (6 : Fin 13) ∈ ({1, 4, 6} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 4, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_4 :
+    (k4Hyper3Labels 2 + k4Hyper3Labels 9 = 1 ∧ ((1 : Fin 13) - k4Hyper3Labels 12 = k4Hyper3Labels 1 ∧ (12 : Fin 13) ∈ ({1, 10, 12} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 10, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_5 :
+    (k4Hyper3Labels 2 + k4Hyper3Labels 7 = 0 ∧ ((0 : Fin 13) - k4Hyper3Labels 3 = k4Hyper3Labels 1 ∧ (3 : Fin 13) ∈ ({1, 3, 5} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 3, 5} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_6 :
+    (k4Hyper3Labels 1 + k4Hyper3Labels 10 = 11 ∧ ((11 : Fin 13) - k4Hyper3Labels 12 = k4Hyper3Labels 2 ∧ (12 : Fin 13) ∈ ({2, 9, 12} : Finset (Fin 13)) ∧ (2 : Fin 13) ∈ ({2, 9, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_anchor_7 :
+    (k4Hyper3Labels 4 + k4Hyper3Labels 6 = 1 ∧ ((1 : Fin 13) - k4Hyper3Labels 1 = k4Hyper3Labels 12 ∧ (1 : Fin 13) ∈ ({1, 10, 12} : Finset (Fin 13)) ∧ (12 : Fin 13) ∈ ({1, 10, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `3`. -/
+
+theorem k4Hyper3Core_properColors :
+    ((12 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (1 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `4`. -/
+
+def k4Hyper4Labels (v : Fin 13) : Fin 13 :=
+  ![5, 10, 0, 3, 6, 4, 7, 2, 9, 1, 12, 11, 8] v
+
+theorem k4Hyper4Labels_injective : Function.Injective k4Hyper4Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_0 :
+    (k4Hyper4Labels 1 + k4Hyper4Labels 2 = 10 ∧ (10 : Fin 13) - k4Hyper4Labels 0 = k4Hyper4Labels 0) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_1 :
+    (k4Hyper4Labels 3 + k4Hyper4Labels 4 = 9 ∧ ((9 : Fin 13) - k4Hyper4Labels 0 = k4Hyper4Labels 5 ∧ (0 : Fin 13) ∈ ({0, 5, 6} : Finset (Fin 13)) ∧ (5 : Fin 13) ∈ ({0, 5, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_2 :
+    (k4Hyper4Labels 5 + k4Hyper4Labels 6 = 11 ∧ ((11 : Fin 13) - k4Hyper4Labels 0 = k4Hyper4Labels 4 ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (4 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_3 :
+    (k4Hyper4Labels 3 + k4Hyper4Labels 9 = 4 ∧ ((4 : Fin 13) - k4Hyper4Labels 1 = k4Hyper4Labels 6 ∧ (1 : Fin 13) ∈ ({1, 4, 6} : Finset (Fin 13)) ∧ (6 : Fin 13) ∈ ({1, 4, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_4 :
+    (k4Hyper4Labels 4 + k4Hyper4Labels 6 = 0 ∧ ((0 : Fin 13) - k4Hyper4Labels 1 = k4Hyper4Labels 3 ∧ (1 : Fin 13) ∈ ({1, 3, 9} : Finset (Fin 13)) ∧ (3 : Fin 13) ∈ ({1, 3, 9} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_5 :
+    (k4Hyper4Labels 1 + k4Hyper4Labels 12 = 5 ∧ ((5 : Fin 13) - k4Hyper4Labels 11 = k4Hyper4Labels 6 ∧ (11 : Fin 13) ∈ ({6, 9, 11} : Finset (Fin 13)) ∧ (6 : Fin 13) ∈ ({6, 9, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_6 :
+    (k4Hyper4Labels 6 + k4Hyper4Labels 10 = 6 ∧ ((6 : Fin 13) - k4Hyper4Labels 12 = k4Hyper4Labels 11 ∧ (12 : Fin 13) ∈ ({1, 11, 12} : Finset (Fin 13)) ∧ (11 : Fin 13) ∈ ({1, 11, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_anchor_7 :
+    (k4Hyper4Labels 6 + k4Hyper4Labels 9 = 8 ∧ ((8 : Fin 13) - k4Hyper4Labels 11 = k4Hyper4Labels 1 ∧ (11 : Fin 13) ∈ ({1, 11, 12} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 11, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `4`. -/
+
+theorem k4Hyper4Core_properColors :
+    ((10 : Fin 13) ≠ (9 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((0 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((0 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((0 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (8 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `5`. -/
+
+def k4Hyper5Labels (v : Fin 13) : Fin 13 :=
+  ![10, 5, 6, 0, 8, 11, 4, 3, 12, 2, 9, 7, 1] v
+
+theorem k4Hyper5Labels_injective : Function.Injective k4Hyper5Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_0 :
+    (k4Hyper5Labels 0 + k4Hyper5Labels 1 = 2 ∧ ((2 : Fin 13) - k4Hyper5Labels 2 = k4Hyper5Labels 10 ∧ (2 : Fin 13) ∈ ({2, 10, 11} : Finset (Fin 13)) ∧ (10 : Fin 13) ∈ ({2, 10, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_1 :
+    (k4Hyper5Labels 0 + k4Hyper5Labels 4 = 5 ∧ ((5 : Fin 13) - k4Hyper5Labels 3 = k4Hyper5Labels 1 ∧ (3 : Fin 13) ∈ ({1, 3, 5} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 3, 5} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_2 :
+    (k4Hyper5Labels 3 + k4Hyper5Labels 5 = 11 ∧ ((11 : Fin 13) - k4Hyper5Labels 1 = k4Hyper5Labels 2 ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (2 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_3 :
+    (k4Hyper5Labels 2 + k4Hyper5Labels 9 = 8 ∧ (8 : Fin 13) - k4Hyper5Labels 6 = k4Hyper5Labels 6) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_4 :
+    (k4Hyper5Labels 10 + k4Hyper5Labels 11 = 3 ∧ ((3 : Fin 13) - k4Hyper5Labels 2 = k4Hyper5Labels 0 ∧ (2 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_5 :
+    (k4Hyper5Labels 0 + k4Hyper5Labels 6 = 1 ∧ ((1 : Fin 13) - k4Hyper5Labels 10 = k4Hyper5Labels 1 ∧ (10 : Fin 13) ∈ ({1, 4, 10} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 4, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_6 :
+    (k4Hyper5Labels 5 + k4Hyper5Labels 12 = 12 ∧ (12 : Fin 13) - k4Hyper5Labels 2 = k4Hyper5Labels 2) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_anchor_7 :
+    (k4Hyper5Labels 1 + k4Hyper5Labels 4 = 0 ∧ ((0 : Fin 13) - k4Hyper5Labels 10 = k4Hyper5Labels 6 ∧ (10 : Fin 13) ∈ ({0, 6, 10} : Finset (Fin 13)) ∧ (6 : Fin 13) ∈ ({0, 6, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `5`. -/
+
+theorem k4Hyper5Core_properColors :
+    ((2 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (0 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `6`. -/
+
+def k4Hyper6Labels (v : Fin 13) : Fin 13 :=
+  ![8, 0, 5, 10, 2, 9, 11, 4, 12, 7, 1, 3, 6] v
+
+theorem k4Hyper6Labels_injective : Function.Injective k4Hyper6Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_0 :
+    (k4Hyper6Labels 1 + k4Hyper6Labels 2 = 5 ∧ ((5 : Fin 13) - k4Hyper6Labels 0 = k4Hyper6Labels 3 ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (3 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_1 :
+    (k4Hyper6Labels 3 + k4Hyper6Labels 4 = 12 ∧ ((12 : Fin 13) - k4Hyper6Labels 0 = k4Hyper6Labels 7 ∧ (0 : Fin 13) ∈ ({0, 7, 12} : Finset (Fin 13)) ∧ (7 : Fin 13) ∈ ({0, 7, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_2 :
+    (k4Hyper6Labels 7 + k4Hyper6Labels 9 = 11 ∧ (11 : Fin 13) - k4Hyper6Labels 8 = k4Hyper6Labels 8) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_3 :
+    (k4Hyper6Labels 10 + k4Hyper6Labels 11 = 4 ∧ ((4 : Fin 13) - k4Hyper6Labels 7 = k4Hyper6Labels 1 ∧ (7 : Fin 13) ∈ ({1, 3, 7} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 3, 7} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_4 :
+    (k4Hyper6Labels 1 + k4Hyper6Labels 3 = 10 ∧ ((10 : Fin 13) - k4Hyper6Labels 7 = k4Hyper6Labels 12 ∧ (7 : Fin 13) ∈ ({0, 7, 12} : Finset (Fin 13)) ∧ (12 : Fin 13) ∈ ({0, 7, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_5 :
+    (k4Hyper6Labels 3 + k4Hyper6Labels 11 = 0 ∧ ((0 : Fin 13) - k4Hyper6Labels 2 = k4Hyper6Labels 0 ∧ (2 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_6 :
+    (k4Hyper6Labels 1 + k4Hyper6Labels 9 = 7 ∧ ((7 : Fin 13) - k4Hyper6Labels 11 = k4Hyper6Labels 7 ∧ (11 : Fin 13) ∈ ({7, 10, 11} : Finset (Fin 13)) ∧ (7 : Fin 13) ∈ ({7, 10, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_anchor_7 :
+    (k4Hyper6Labels 0 + k4Hyper6Labels 12 = 1 ∧ ((1 : Fin 13) - k4Hyper6Labels 7 = k4Hyper6Labels 3 ∧ (7 : Fin 13) ∈ ({1, 3, 7} : Finset (Fin 13)) ∧ (3 : Fin 13) ∈ ({1, 3, 7} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `6`. -/
+
+theorem k4Hyper6Core_properColors :
+    ((5 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((0 : Fin 13) ≠ (7 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `7`. -/
+
+def k4Hyper7Labels (v : Fin 13) : Fin 13 :=
+  ![10, 7, 0, 11, 3, 12, 4, 6, 2, 9, 1, 5, 8] v
+
+theorem k4Hyper7Labels_injective : Function.Injective k4Hyper7Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_0 :
+    (k4Hyper7Labels 1 + k4Hyper7Labels 2 = 7 ∧ (7 : Fin 13) - k4Hyper7Labels 0 = k4Hyper7Labels 0) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_1 :
+    (k4Hyper7Labels 5 + k4Hyper7Labels 6 = 3 ∧ ((3 : Fin 13) - k4Hyper7Labels 0 = k4Hyper7Labels 7 ∧ (0 : Fin 13) ∈ ({0, 7, 8} : Finset (Fin 13)) ∧ (7 : Fin 13) ∈ ({0, 7, 8} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_2 :
+    (k4Hyper7Labels 0 + k4Hyper7Labels 8 = 12 ∧ (12 : Fin 13) - k4Hyper7Labels 7 = k4Hyper7Labels 7) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_3 :
+    (k4Hyper7Labels 1 + k4Hyper7Labels 3 = 5 ∧ (5 : Fin 13) - k4Hyper7Labels 9 = k4Hyper7Labels 9) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_4 :
+    (k4Hyper7Labels 1 + k4Hyper7Labels 5 = 6 ∧ (6 : Fin 13) - k4Hyper7Labels 4 = k4Hyper7Labels 4) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_5 :
+    (k4Hyper7Labels 7 + k4Hyper7Labels 9 = 2 ∧ (2 : Fin 13) - k4Hyper7Labels 10 = k4Hyper7Labels 10) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_6 :
+    (k4Hyper7Labels 6 + k4Hyper7Labels 7 = 10 ∧ ((10 : Fin 13) - k4Hyper7Labels 1 = k4Hyper7Labels 4 ∧ (1 : Fin 13) ∈ ({1, 4, 5} : Finset (Fin 13)) ∧ (4 : Fin 13) ∈ ({1, 4, 5} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_anchor_7 :
+    (k4Hyper7Labels 5 + k4Hyper7Labels 12 = 7 ∧ ((7 : Fin 13) - k4Hyper7Labels 7 = k4Hyper7Labels 10 ∧ (7 : Fin 13) ∈ ({7, 9, 10} : Finset (Fin 13)) ∧ (10 : Fin 13) ∈ ({7, 9, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `7`. -/
+
+theorem k4Hyper7Core_properColors :
+    ((7 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (5 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((5 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (7 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `8`. -/
+
+def k4Hyper8Labels (v : Fin 13) : Fin 13 :=
+  ![9, 11, 5, 4, 12, 7, 10, 0, 2, 3, 6, 1, 8] v
+
+theorem k4Hyper8Labels_injective : Function.Injective k4Hyper8Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_0 :
+    (k4Hyper8Labels 1 + k4Hyper8Labels 2 = 3 ∧ ((3 : Fin 13) - k4Hyper8Labels 0 = k4Hyper8Labels 5 ∧ (0 : Fin 13) ∈ ({0, 5, 6} : Finset (Fin 13)) ∧ (5 : Fin 13) ∈ ({0, 5, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_1 :
+    (k4Hyper8Labels 0 + k4Hyper8Labels 4 = 8 ∧ (8 : Fin 13) - k4Hyper8Labels 3 = k4Hyper8Labels 3) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_2 :
+    (k4Hyper8Labels 0 + k4Hyper8Labels 6 = 6 ∧ ((6 : Fin 13) - k4Hyper8Labels 5 = k4Hyper8Labels 4 ∧ (5 : Fin 13) ∈ ({4, 5, 8} : Finset (Fin 13)) ∧ (4 : Fin 13) ∈ ({4, 5, 8} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_3 :
+    (k4Hyper8Labels 0 + k4Hyper8Labels 7 = 9 ∧ ((9 : Fin 13) - k4Hyper8Labels 8 = k4Hyper8Labels 5 ∧ (8 : Fin 13) ∈ ({4, 5, 8} : Finset (Fin 13)) ∧ (5 : Fin 13) ∈ ({4, 5, 8} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_4 :
+    (k4Hyper8Labels 3 + k4Hyper8Labels 9 = 7 ∧ ((7 : Fin 13) - k4Hyper8Labels 1 = k4Hyper8Labels 0 ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_5 :
+    (k4Hyper8Labels 5 + k4Hyper8Labels 10 = 0 ∧ ((0 : Fin 13) - k4Hyper8Labels 3 = k4Hyper8Labels 0 ∧ (3 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_6 :
+    (k4Hyper8Labels 1 + k4Hyper8Labels 7 = 11 ∧ (11 : Fin 13) - k4Hyper8Labels 4 = k4Hyper8Labels 4) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_anchor_7 :
+    (k4Hyper8Labels 4 + k4Hyper8Labels 8 = 1 ∧ (1 : Fin 13) - k4Hyper8Labels 5 = k4Hyper8Labels 5) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `8`. -/
+
+theorem k4Hyper8Core_properColors :
+    ((3 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (9 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (9 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (9 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((0 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (1 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `9`. -/
+
+def k4Hyper9Labels (v : Fin 13) : Fin 13 :=
+  ![1, 0, 7, 4, 3, 12, 5, 2, 11, 10, 9, 8, 6] v
+
+theorem k4Hyper9Labels_injective : Function.Injective k4Hyper9Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_0 :
+    (k4Hyper9Labels 0 + k4Hyper9Labels 2 = 8 ∧ ((8 : Fin 13) - k4Hyper9Labels 1 = k4Hyper9Labels 11 ∧ (1 : Fin 13) ∈ ({1, 3, 11} : Finset (Fin 13)) ∧ (11 : Fin 13) ∈ ({1, 3, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_1 :
+    (k4Hyper9Labels 5 + k4Hyper9Labels 6 = 4 ∧ ((4 : Fin 13) - k4Hyper9Labels 1 = k4Hyper9Labels 3 ∧ (1 : Fin 13) ∈ ({1, 3, 11} : Finset (Fin 13)) ∧ (3 : Fin 13) ∈ ({1, 3, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_2 :
+    (k4Hyper9Labels 7 + k4Hyper9Labels 9 = 12 ∧ ((12 : Fin 13) - k4Hyper9Labels 5 = k4Hyper9Labels 1 ∧ (5 : Fin 13) ∈ ({1, 5, 6} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 5, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_3 :
+    (k4Hyper9Labels 0 + k4Hyper9Labels 11 = 9 ∧ ((9 : Fin 13) - k4Hyper9Labels 10 = k4Hyper9Labels 1 ∧ (10 : Fin 13) ∈ ({1, 9, 10} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 9, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_4 :
+    (k4Hyper9Labels 1 + k4Hyper9Labels 9 = 10 ∧ ((10 : Fin 13) - k4Hyper9Labels 10 = k4Hyper9Labels 0 ∧ (10 : Fin 13) ∈ ({0, 10, 11} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 10, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_5 :
+    (k4Hyper9Labels 6 + k4Hyper9Labels 9 = 2 ∧ ((2 : Fin 13) - k4Hyper9Labels 12 = k4Hyper9Labels 10 ∧ (12 : Fin 13) ∈ ({7, 10, 12} : Finset (Fin 13)) ∧ (10 : Fin 13) ∈ ({7, 10, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_6 :
+    (k4Hyper9Labels 3 + k4Hyper9Labels 11 = 12 ∧ ((12 : Fin 13) - k4Hyper9Labels 1 = k4Hyper9Labels 5 ∧ (1 : Fin 13) ∈ ({1, 5, 6} : Finset (Fin 13)) ∧ (5 : Fin 13) ∈ ({1, 5, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_anchor_7 :
+    (k4Hyper9Labels 7 + k4Hyper9Labels 10 = 11 ∧ ((11 : Fin 13) - k4Hyper9Labels 12 = k4Hyper9Labels 6 ∧ (12 : Fin 13) ∈ ({6, 9, 12} : Finset (Fin 13)) ∧ (6 : Fin 13) ∈ ({6, 9, 12} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `9`. -/
+
+theorem k4Hyper9Core_properColors :
+    ((8 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (9 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((9 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (11 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `10`. -/
+
+def k4Hyper10Labels (v : Fin 13) : Fin 13 :=
+  ![1, 11, 5, 3, 9, 6, 4, 2, 0, 8, 7, 10, 12] v
+
+theorem k4Hyper10Labels_injective : Function.Injective k4Hyper10Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_0 :
+    (k4Hyper10Labels 1 + k4Hyper10Labels 2 = 3 ∧ ((3 : Fin 13) - k4Hyper10Labels 0 = k4Hyper10Labels 7 ∧ (0 : Fin 13) ∈ ({0, 7, 8} : Finset (Fin 13)) ∧ (7 : Fin 13) ∈ ({0, 7, 8} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_1 :
+    (k4Hyper10Labels 3 + k4Hyper10Labels 4 = 12 ∧ ((12 : Fin 13) - k4Hyper10Labels 0 = k4Hyper10Labels 1 ∧ (0 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_2 :
+    (k4Hyper10Labels 0 + k4Hyper10Labels 5 = 7 ∧ ((7 : Fin 13) - k4Hyper10Labels 6 = k4Hyper10Labels 3 ∧ (6 : Fin 13) ∈ ({3, 6, 10} : Finset (Fin 13)) ∧ (3 : Fin 13) ∈ ({3, 6, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_3 :
+    (k4Hyper10Labels 7 + k4Hyper10Labels 8 = 2 ∧ (2 : Fin 13) - k4Hyper10Labels 0 = k4Hyper10Labels 0) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_4 :
+    (k4Hyper10Labels 2 + k4Hyper10Labels 5 = 11 ∧ ((11 : Fin 13) - k4Hyper10Labels 10 = k4Hyper10Labels 6 ∧ (10 : Fin 13) ∈ ({3, 6, 10} : Finset (Fin 13)) ∧ (6 : Fin 13) ∈ ({3, 6, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_5 :
+    (k4Hyper10Labels 1 + k4Hyper10Labels 7 = 0 ∧ ((0 : Fin 13) - k4Hyper10Labels 5 = k4Hyper10Labels 10 ∧ (5 : Fin 13) ∈ ({2, 5, 10} : Finset (Fin 13)) ∧ (10 : Fin 13) ∈ ({2, 5, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_6 :
+    (k4Hyper10Labels 3 + k4Hyper10Labels 10 = 10 ∧ ((10 : Fin 13) - k4Hyper10Labels 6 = k4Hyper10Labels 5 ∧ (6 : Fin 13) ∈ ({0, 5, 6} : Finset (Fin 13)) ∧ (5 : Fin 13) ∈ ({0, 5, 6} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_anchor_7 :
+    (k4Hyper10Labels 4 + k4Hyper10Labels 7 = 11 ∧ ((11 : Fin 13) - k4Hyper10Labels 6 = k4Hyper10Labels 10 ∧ (6 : Fin 13) ∈ ({3, 6, 10} : Finset (Fin 13)) ∧ (10 : Fin 13) ∈ ({3, 6, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `10`. -/
+
+theorem k4Hyper10Core_properColors :
+    ((3 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (2 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((2 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (0 : Fin 13))
+    ∧ ((11 : Fin 13) ≠ (10 : Fin 13))
+    ∧ ((0 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((10 : Fin 13) ≠ (11 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `11`. -/
+
+def k4Hyper11Labels (v : Fin 13) : Fin 13 :=
+  ![1, 7, 12, 2, 3, 11, 5, 6, 10, 9, 0, 4, 8] v
+
+theorem k4Hyper11Labels_injective : Function.Injective k4Hyper11Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_0 :
+    (k4Hyper11Labels 0 + k4Hyper11Labels 1 = 8 ∧ ((8 : Fin 13) - k4Hyper11Labels 2 = k4Hyper11Labels 9 ∧ (2 : Fin 13) ∈ ({2, 8, 9} : Finset (Fin 13)) ∧ (9 : Fin 13) ∈ ({2, 8, 9} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_1 :
+    (k4Hyper11Labels 0 + k4Hyper11Labels 4 = 4 ∧ (4 : Fin 13) - k4Hyper11Labels 3 = k4Hyper11Labels 3) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_2 :
+    (k4Hyper11Labels 5 + k4Hyper11Labels 6 = 3 ∧ ((3 : Fin 13) - k4Hyper11Labels 0 = k4Hyper11Labels 3 ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (3 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_3 :
+    (k4Hyper11Labels 0 + k4Hyper11Labels 7 = 7 ∧ (7 : Fin 13) - k4Hyper11Labels 8 = k4Hyper11Labels 8) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_4 :
+    (k4Hyper11Labels 1 + k4Hyper11Labels 9 = 3 ∧ ((3 : Fin 13) - k4Hyper11Labels 3 = k4Hyper11Labels 0 ∧ (3 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 3, 4} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_5 :
+    (k4Hyper11Labels 4 + k4Hyper11Labels 5 = 1 ∧ (1 : Fin 13) - k4Hyper11Labels 1 = k4Hyper11Labels 1) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_6 :
+    (k4Hyper11Labels 8 + k4Hyper11Labels 9 = 6 ∧ ((6 : Fin 13) - k4Hyper11Labels 2 = k4Hyper11Labels 1 ∧ (2 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_anchor_7 :
+    (k4Hyper11Labels 6 + k4Hyper11Labels 7 = 11 ∧ (11 : Fin 13) - k4Hyper11Labels 2 = k4Hyper11Labels 2) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `11`. -/
+
+theorem k4Hyper11Core_properColors :
+    ((8 : Fin 13) ≠ (4 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (3 : Fin 13))
+    ∧ ((4 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (11 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (11 : Fin 13)) := by
+  decide
+
+/-- Extended injective labels for canonical K4 hypertype `12`. -/
+
+def k4Hyper12Labels (v : Fin 13) : Fin 13 :=
+  ![3, 12, 0, 1, 7, 5, 9, 6, 10, 4, 2, 8, 11] v
+
+theorem k4Hyper12Labels_injective : Function.Injective k4Hyper12Labels := by
+  decide
+
+/-- Anchor `0` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_0 :
+    (k4Hyper12Labels 0 + k4Hyper12Labels 2 = 3 ∧ ((3 : Fin 13) - k4Hyper12Labels 1 = k4Hyper12Labels 9 ∧ (1 : Fin 13) ∈ ({1, 9, 11} : Finset (Fin 13)) ∧ (9 : Fin 13) ∈ ({1, 9, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `1` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_1 :
+    (k4Hyper12Labels 7 + k4Hyper12Labels 8 = 3 ∧ ((3 : Fin 13) - k4Hyper12Labels 9 = k4Hyper12Labels 1 ∧ (9 : Fin 13) ∈ ({1, 9, 11} : Finset (Fin 13)) ∧ (1 : Fin 13) ∈ ({1, 9, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `2` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_2 :
+    (k4Hyper12Labels 7 + k4Hyper12Labels 10 = 8 ∧ ((8 : Fin 13) - k4Hyper12Labels 11 = k4Hyper12Labels 2 ∧ (11 : Fin 13) ∈ ({2, 3, 11} : Finset (Fin 13)) ∧ (2 : Fin 13) ∈ ({2, 3, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `3` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_3 :
+    (k4Hyper12Labels 3 + k4Hyper12Labels 7 = 7 ∧ ((7 : Fin 13) - k4Hyper12Labels 1 = k4Hyper12Labels 11 ∧ (1 : Fin 13) ∈ ({1, 9, 11} : Finset (Fin 13)) ∧ (11 : Fin 13) ∈ ({1, 9, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `4` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_4 :
+    (k4Hyper12Labels 9 + k4Hyper12Labels 10 = 6 ∧ (6 : Fin 13) - k4Hyper12Labels 0 = k4Hyper12Labels 0) := by
+  decide
+
+/-- Anchor `5` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_5 :
+    (k4Hyper12Labels 2 + k4Hyper12Labels 3 = 1 ∧ ((1 : Fin 13) - k4Hyper12Labels 11 = k4Hyper12Labels 7 ∧ (11 : Fin 13) ∈ ({7, 10, 11} : Finset (Fin 13)) ∧ (7 : Fin 13) ∈ ({7, 10, 11} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `6` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_6 :
+    (k4Hyper12Labels 9 + k4Hyper12Labels 11 = 12 ∧ ((12 : Fin 13) - k4Hyper12Labels 1 = k4Hyper12Labels 2 ∧ (1 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)) ∧ (2 : Fin 13) ∈ ({0, 1, 2} : Finset (Fin 13)))) := by
+  decide
+
+/-- Anchor `7` of canonical K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_anchor_7 :
+    (k4Hyper12Labels 2 + k4Hyper12Labels 4 = 7 ∧ ((7 : Fin 13) - k4Hyper12Labels 9 = k4Hyper12Labels 0 ∧ (9 : Fin 13) ∈ ({0, 9, 10} : Finset (Fin 13)) ∧ (0 : Fin 13) ∈ ({0, 9, 10} : Finset (Fin 13)))) := by
+  decide
+
+/-- Proper color separation on intersecting canonical blocks of K4 hypertype `12`. -/
+
+theorem k4Hyper12Core_properColors :
+    ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (8 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((3 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (6 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((8 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (1 : Fin 13))
+    ∧ ((7 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((6 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (12 : Fin 13))
+    ∧ ((1 : Fin 13) ≠ (7 : Fin 13))
+    ∧ ((12 : Fin 13) ≠ (7 : Fin 13)) := by
+  decide
+
 #print axioms nonstarCoreCoeff_injective
 #print axioms nonstarCoreLabel_injective
 #print axioms nonstarCoreColor_injective
