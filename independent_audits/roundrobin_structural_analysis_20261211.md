@@ -2044,3 +2044,48 @@ before entropy/framing optimizations.  Kernel checking remains simple: compute t
 arithmetically, apply explicit overrides, and validate split+properness.  See
 `test_endpoint_minpatch.py`, `test_endpoint_patch_library2.py`, and
 `analyze_endpoint_patch_structure.py` in this audit directory.
+
+## Exact reflection/slack formulation of endpoint-template conflicts
+
+For the endpoint-cyclic coloring, the conflict structure has an exact geometric description.  Let a
+large block have endpoint positions `a=minpos(B)` and `b=maxpos(B)`, hence endpoint color
+`c=a+b-1 mod13`.  At a vertex position `x`, the color-`c` partner in the cyclic pair factorization is
+
+```text
+r(x) = a+b-x mod13,
+```
+
+the circular reflection of `x` about the midpoint of the block endpoints.  A pair/large conflict at `x`
+occurs exactly when this reflected partner is neither `x` itself nor covered with `x` inside a large
+block.  Thus pair-side repair is a reflection-closure correction problem rather than arbitrary edge
+coloring.
+
+Large-large endpoint equality is a relaxed local antimagic labeling problem: intersecting large blocks
+must receive distinct endpoint sums `min+max mod13`.  In the first200 sample rows, some member of the
+small fixed nine-label library already eliminated all large-large conflicts in173 rows; all27 remaining
+hard rows had zero large-large conflicts for many random labelings (27–56 successes out of200).  This
+part therefore looks like an easy labeling existence layer, not the core obstruction.
+
+The underlying edge-coloring slack is strong.  Let `r(v)` be the number of large blocks through `v` and
+`deg_P(v)` the residual pair degree.  Since every large block through `v` covers at least two pairs at
+`v`,
+
+```text
+deg_P(v) ≤ 12 - 2r(v).
+```
+
+In any proper 13-edge-coloring of the residual pair graph `P`, the number of missing colors at `v` is
+therefore at least
+
+```text
+13 - deg_P(v) ≥ 1 + 2r(v).
+```
+
+Only `r(v)` of those missing slots are forced by incident large-block colors, leaving at least `r(v)+1`
+additional slack colors at every vertex.  This is a substantial local fan/Vizing margin.  The difficult
+part is not raw color count but simultaneous properness, reflection-structure constraints, and split
+legality.
+
+Patch color shifts in the full1000-row sample are highly local: cyclic ±1 accounts for55.5% of patched
+line colors and ±2 for another26.9%.  This supports the fan/Kempe-chain interpretation: most repairs are
+small cyclic rotations around the endpoint template rather than wholesale recoloring.
