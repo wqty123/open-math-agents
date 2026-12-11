@@ -51,3 +51,12 @@ for every one of:
 ## Cross-session witness serialization warning
 
 Independent of the PR audit, the depth11 row-file hashes differ across sessions even though counts agree (`1127335` lines, `915889` support13 rows). Therefore support13 occurrence indices are not portable across sessions. The keyed witness format that stores the normalized row and colors in sorted block order is the correct comparison unit; direct index reuse is unsafe.
+
+## Follow-up witness audits (2026-12-11)
+
+- q0 exact-cover scan was independently rerun on this session's local depth11 file: `Counter({(8, True): 16849, (9, True): 7030, (7, True): 4136, (10, True): 386})`, total `28401/28401`. The verifier is semantically adequate for q0 because edges are disjoint, every high vertex is rep2/demand1, low vertices occur at most once, and each edge has a nonempty available color independently.
+- Local h/q census exactly matches the reported aggregate: total `480774`, including `(7,0)=4136`, `(7,1)=109869`, `(7,2)=172309`, `(8,1)=71749`, `(9,1)=8297`, `(10,1)=92`.
+- Canonical tuple-repr hashes on this session's file do **not** match the main/R1 hashes: all sorted `16caec2ec4e41b697ebdb38cbf19733d60c2ee973175d6c38eff567573cd8e4d`, support13 sorted `1ae3e11dfc232088e53535f36ce4f8cfe925f02f7e6f740d5468e582a7a89311`, masks-only support13 sorted `86850e020b6a9ae3b4d96ac6014149fa48bf6442d5191a31c849cd2a34b677cf`.
+- Two concrete R1-cited rows (`...98 161 266 1552 6656...` and `...98 168 769 3136 4368...`) are absent from this session's file even after within-row sorted-mask normalization. Thus exact rows differ despite equal counts/census; isomorphism or generation-canonicalization alignment remains open.
+- `stronglow_to_exactfive` bridge audit: pair order matches `SplitCert.pairMasks`; palette separation is semantically sound. However `TestExactFiveConverted3.lean` contains only `#eval`, not a kernel proof. A first-row test shows `by decide` does kernel-compile with axioms `[propext]`, while `native_decide` introduces a private native axiom and is not acceptable. Naive one-row compilation cost was about `1.77s/842MB`, so scalable kernelization requires batching/checker optimization.
+- `greedy8` is a per-row certificate search, not a universal greedy proof: 8-color greedy edge coloring is not guaranteed for every maxdegree-7 simple graph. Failure of greedy search is not an endpoint counterexample; use Vizing augmentation or exact fallback if full-stream gaps appear.
