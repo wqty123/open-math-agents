@@ -1,0 +1,5 @@
+0 MISS basecount 19 code -1 cb -1 w -1 conf -1 rank -1
+1 MISS basecount 18 code -1 cb -1 w -1 conf -1 rank -1
+2 MISS basecount 28 code -1 cb -1 w -1 conf -1 rank -1
+3 MISS basecount 0 code -1 cb -1 w -1 conf -1 rank -1
+4 MISS basecount 23 code -1 cb -1 w -1 conf -1 rank -1

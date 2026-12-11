@@ -579,3 +579,27 @@ means random strict witnesses cannot be used as evidence for a small cross budge
 The Lean interface now contains `hybridLoopCrossTriangularSystemExistenceStatement budget`, so
 budgets 0,1,2,... can be attacked or refuted as precise propositions.
 
+
+## Corrected loop-backbone alteration audit (2026-12-11)
+
+The first one-cross scanner had an implementation error unrelated to the mathematics: the apex coefficient was written to the outer row-index variable rather than the local apex variable.  After correction, the scanner agrees with the independent modular-RREF audit on loop backbones.
+
+Corrected exhaustive alteration results:
+
+- Rows 0--19: every rank-11 injective loop orientation with at most two properness conflicts was tested.  Replacing any one block equation by any valid covered cross-shield equation never produced an injective proper witness.
+- Rows 0,1,2,4: the same exhaustive test for unordered pairs of two altered blocks also never produced an injective proper witness.
+- For the fixed row-0 backbone orientation code 17951, there are 492 legal two-cross alterations.  An independent Python modular-RREF audit reproduced the C++ result exactly: rank histogram `{11:491,10:1}`, injective alterations `0`, proper alterations `0`.
+
+This is negative evidence for the simple local theorem
+
+> choose a low-conflict rank-11 injective loop-AP backbone, then repair it by changing at most two equations to cross-shield equations.
+
+It does **not** disprove the broader hybrid triangular system with one or two cross anchors, because such a hybrid need not be reachable by altering a low-conflict loop backbone while keeping all other orientations fixed.  The evidence instead suggests a threshold phenomenon: low-cross witnesses are algebraically rigid or nonexistent, whereas the validated strict witnesses use substantially more cross anchors (typically five or more).
+
+Reproducibility files:
+
+- `test_loop_alter_corrected.cpp`
+- `test_two_cross_alter.cpp`
+- `check_fixedbase_twocross.py`
+- `loopalter_corrected_first20.txt`
+- `twocross_first5.txt`
