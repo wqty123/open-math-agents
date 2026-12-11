@@ -114,3 +114,15 @@ parent cost               max 23    5 bits
 These are observed exact maxima on the full frozen stream's scan space, not merely loose mathematical bounds. They are sufficient for choosing fixed-width bitplane lanes if the implementation reproduces the same scan domain.
 
 A tertiary lexicographic key using `sum(codeg^3)` was also evaluated as a possible compression improvement. Among 5,641,033 primary-tied candidates, 1,646,476 passed strictly on qsec and 583,847 exactly tied qsec; the cube tiebreak would reject only 734 additional candidates. Thus stronger arithmetic tiebreaks are not worth their extra kernel complexity: qsig is already near its practical compression limit, and even perfect resolution of every qsec tie could remove at most 583,847 of 9,255,517 edges.
+
+## Filter selectivity by batch
+
+Full-scan filter selectivity (`strict` = accepted inside a primary tie by strict qsec, `sectie` = accepted with exact qsec tie; candidates with strict primary inequality are not in `primtie`):
+
+```
+LS 9,3  legal 37,846,688 primtie 816,421 strict 225,483 sectie 96,695 accept 574,744
+LS 9,4  legal 3,920,465  primtie 910     strict 0       sectie 0      accept 3,919,511
+LS 10,3 legal 32,216,157 primtie 4,398,335 strict 1,267,792 sectie 431,265 accept 3,021,455
+```
+
+Notably, all legal size-5 candidates are accepted in every batch, and high-level size-4 candidates are almost all strict-primary acceptances with negligible qsec use. The qsec-heavy control flow is concentrated in triple insertion at levels 9–10, especially level 10.
