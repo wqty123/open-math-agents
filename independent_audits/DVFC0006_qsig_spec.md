@@ -103,6 +103,29 @@ The exact-child-tied-max deletion completeness theorem applies because `(primary
 - `InvariantSignatureDeletionGeneral.lean`: deletion/reachability theorem generalized to any linearly ordered invariant signature;
 - `QSIGInvariance.lean`: permutation invariance of `qprimary`, `codeg`, and `qsec`.
 
+
+## Parent-side incremental implementation of the exact qsig comparison
+
+The exact child computation has a much cheaper equivalent parent-side form. Let parent degrees be `d[x]`, parent codegrees `c[x]`, and parent primaries `p[u]`. For a legal size-`s` candidate `S`, write `D=sum_{x in S}d[x]`.
+
+Primary keys in the child are:
+
+```
+primary'(u) = p[u] + |u∩S|       for existing u
+primary'(S) = D + 6s
+```
+
+Legality implies every intersection `|u∩S|` is 0 or 1. For codegree, let `a[x]` be the number of parent lines containing `x` and intersecting `S`; equivalently the number of `y in S` such that pair `(x,y)` is already covered. Then:
+
+```
+codeg'(x) = c[x] + D - d[x] + s - 1   if x in S
+codeg'(x) = c[x] + a[x]               if x notin S
+```
+
+Thus qsec can be evaluated using only parent `(d,c,p)`, line intersections with `S`, and the small arrays of at most 13 vertices / 11 lines. No child-wide degree or codegree recomputation is needed.
+
+An independent scalar validator using this direct exact incremental comparison (with no weighted-hitmax prefilter) replays the same stream as `VALID` in about `3.4 s`, faster than the weighted-primary baseline despite producing fewer edges. The formulas were also compared against direct child recomputation for all `85,550,529` legal candidates across all scan states; there were zero mismatches and exactly `9,255,517` acceptances.
+
 ## Terminal row extraction
 
 The dense target rows are extracted in the same state order. Each row record is:

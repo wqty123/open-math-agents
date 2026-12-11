@@ -1274,3 +1274,22 @@ dense target rows: terminal 6,059,617, extendable 1,097,623
 ```
 
 The often-quoted `6,109,290` includes 49,673 low-support/scaffold states and is not the dense-target terminal count.
+
+## 45. Key-selection audit: pure qsec is smaller but not worth it
+
+Because exact-child deletion completeness applies to any vertex-permutation-invariant key, pure `qsec` without the primary first component is mathematically valid. Measured exact transition counts:
+
+```
+weighted primary only       12,666,227
+primary + endpoint deg^2    11,213,230
+primary + qsec (DVFC0006)    9,255,517
+pure qsec                    8,947,275
+qsec then primary            8,928,743
+codeg moment3                8,826,077
+codeg moment4                8,782,365
+full pair-vector reference   9,279,537
+```
+
+A complete pure-qsec stream was generated and validated: states unchanged, edges `8,947,275`, raw about 24 MB. However its validator must evaluate qsec for every legal candidate, raising scalar replay time to about 10.9 s. DVFC0006 uses the primary component as a cheap exact first-stage filter and replays in about 3.4 s using the parent-side incremental implementation. The 3.3% edge reduction is therefore not worth the roughly threefold scan cost. DVFC0006 remains the preferred kernel route.
+
+A transposed bitplane prototype DVFL0006 was also exact-checked: raw `20,266,584` bytes versus `28,384,608` interleaved, with 2 type planes, 23 child planes and 52 permutation planes.
