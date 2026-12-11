@@ -1934,3 +1934,33 @@ extend to a one-factorization of `K14`.
 
 Even if(B) is difficult as a general theorem, the highly structured matchings from(A) may make it easier;
 and for the finite prize problem explicit certificate generation may bypass a general proof.
+
+## Internal-factorization hole SDR: exact proof for depth-11 triple rows
+
+The internal-factorization route first needs a system of distinct block-hole vertices.  For an odd
+large block (size3 or5) the hole must lie inside the block; for size4 it can lie outside.  The hardest
+case is therefore the depth-11 all-triple lane: choose a distinct vertex inside each of the11 triples.
+
+There is a short exact proof under only the linear/support hypotheses.  Suppose a Hall violator `T`
+exists: a set of `t` triples whose union `U` has `u<t` vertices.
+
+1. A linear triple system with more blocks than vertices needs at least9 vertices.  Indeed, for `u≤7`
+   the pair count gives at most `u` triples; on8 vertices every vertex has degree at most3, so at most
+   `8·3/3=8` triples.  Hence `u≥9`.
+2. Since there are only11 triples total and `u<t≤11`, the only numerical possibilities are
+   `(u,t)=(9,10),(9,11),(10,11)`.
+3. The triples outside `T` number `11-t`, hence the full large-block support has size at most
+   `u+3(11-t)`.  In all three cases this is at most12, contradicting the support-13 hypothesis.
+
+Therefore no Hall violator exists, and the hole-SDR always exists for depth-11 support13 linear triple
+rows.  This does not rely on cyclic labels, anchors, exact cost, or high-pair degree.  I independently
+confirmed the computation on the reference population: all **915,889/915,889** depth-11 support13 rows
+have such an SDR; the 28,955 residual11 rows are included (`test_hole_sdr_residual11.py`,
+`holesdr_res11_out`).
+
+For generalized size3–5 rows the size4/5 cases should be easier rather than harder: size5 blocks have
+larger inside neighborhoods and size4 blocks have nine outside-hole candidates.  A complete proof still
+needs a finite mixed-size Hall analysis, but the depth11 argument removes the densest and most rigid
+case.  Crucially, pairing the non-hole vertices inside each block imposes no additional global constraint:
+linearity prevents the same pair from occurring in two blocks, and distinct block colors make shared
+vertices harmless.  Thus internal precoloring existence is exactly equivalent to this hole-SDR.
