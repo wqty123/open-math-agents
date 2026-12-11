@@ -1,0 +1,78 @@
+# Highpair leaf/hub architecture audit (2026-12-11)
+
+## Exact model
+
+The strongest current compatible-coloring model is a leaf/hub exact cover:
+
+- every rep1/A vertex has degree exactly3;
+- every rep2/B vertex has degree exactly1;
+- every low vertex has degree at most1;
+- every selected pair edge receives at most one of five colors;
+- colors are proper at every endpoint and are excluded by either endpoint's incident large blocks.
+
+AA edges may exist, but all non-A vertices have capacity one.  Thus every component is either:
+
+- part of a small AA-coupled hub core;
+- an A-centered star whose leaves are non-A vertices;
+- an isolated edge between two non-A vertices.
+
+Independent audit confirms the compatibility experiment: under the lexicographic large coloring, the first300 mixed depth11 highpair rows all have such a compatible leaf/hub solution.  The uncolored version exists in the first500 rows.  Rows986/992, which were width-one bottlenecks for the older high-core-only width>=2 shape, are feasible in this model.  The h7 AAA missing-triangle example
+
+```
+ms=[7,25,224,290,74,545,146,321,7168,784,52]
+```
+
+is also feasible.  In one valid solution its three A vertices use all four high B vertices as leaves and fill the remaining five leaf ports with low vertices; every low vertex is a leaf.
+
+## Counting constraints
+
+Let `q` be the number of rep1/A vertices and `e` the number of selected AA edges.  Since every non-A vertex has capacity one,
+
+```
+3q - 2e <= 13 - q,
+```
+
+so
+
+```
+e >= ceil((4q-13)/2).
+```
+
+In particular:
+
+- q<=3 permits e=0;
+- q=4 requires at least2 AA edges;
+- q=5 requires at least4 AA edges.
+
+Thus a completely AA-free independent-star model cannot cover q4/q5.  For q3 with e=0 there are exactly `13-4q=1` unused non-A vertices after filling A leaf ports, so no nonA-nonA edge can fit.  Consequently every B must be covered as an A leaf.  The same tight all-B-as-leaves phenomenon occurs for the minimal AA-count constructions at q4/e=2 and q5/e=4.  Extra AA edges are not merely coloring complications: they free non-A capacity that can be used to match difficult B vertices outside the stars.
+
+## q3 geometric complement case
+
+The pure degree-only version of q3 bipartite leaf allocation is false: if all three A vertices miss the same mandatory B, that B cannot be used as a leaf.  Triple geometry supplies the rescue.  If a rep2/B vertex misses all three rep1/A vertices, its two triples must cover all three A vertices, so two of the A vertices share one triple and are missing each other.  The third A vertex, being rep1, cannot share another triple with either of those two; hence it is pair-adjacent to both.  Therefore a bad B forces usable AA edges.  Selecting one AA edge lowers the leaf-port count from9 to7 and frees three non-A vertices, enough to cover the bad B by a nonA-nonA matching edge.
+
+Hence the correct q3 theorem is hybrid, not no-AA-only:
+
+- if every B has an adjacent A, try the tight bipartite leaf allocation;
+- if a bad B exists, use an AA edge guaranteed by the same obstruction and match the bad B in the freed non-A layer.
+
+## Coloring reduction
+
+The coloring problem is greatly simplified by the leaf/cap-one shape:
+
+- isolated nonA-nonA edges are independent and only need one available color;
+- leaf edges conflict only at their A hub;
+- without AA edges, different hubs decouple completely and each hub needs only a three-edge list-SDR;
+- AA edges reintroduce a small amount of coupling, but q<=5 keeps this core finite.
+
+This is more faithful to the problem than direct Borodin–Erdos–Rubin–Taylor degree-choosability.  In arbitrary exact-degree solutions, width-deficient edges are systematic rather than accidental: different-color AA edges can have width3 versus line-graph degree4, and width2 A-B edges have line-graph degree3 when the B endpoint has degree2.  The leaf/hub shape removes most of those line-graph degree problems instead of trying to color a general subcubic graph.
+
+## Large-coloring caveat
+
+All fixed-lexicographic-coloring obstructions must be treated carefully.  Rows986/992 and the h6 row214 obstruction are rescued by other proper large five-colorings.  The endpoint allows an existential proper large coloring, so large-coloring choice is a genuine degree of freedom.  In first100 h>=7 rows, even one randomly generated proper large coloring sufficed for the older strict width>=2 shape in every case.  This does not prove the endpoint, but it indicates that fixed-lex failures should not be promoted to intrinsic counterexamples.
+
+## Remaining proof problems
+
+1. Prove the uncolored hybrid leaf/hub support theorem from the missing-degree/triple geometry, with q=0..5 finite cases.
+2. Prove that the large coloring and leaf choices can be made simultaneously so every hub has a three-color SDR.
+3. Classify the tight cases where every B must be an A leaf.
+4. Treat q4/q5 separately because AA edges are forced by counting.
