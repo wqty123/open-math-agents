@@ -1617,3 +1617,31 @@ structural observation.  Package:
 
 This is finite type-level evidence, not yet a leaf-extension proof.  It is precisely the finite-core
 input needed by the proposed “residual nullity2 + reverse peel fills weight holes” induction route.
+
+## Hierarchy-aware anchored witnesses respect reverse leaf peeling
+
+A direct criticism of ordinary anchored CP witnesses is that cross-shields often depend on leaf
+blocks that are only inserted later.  I therefore added explicit hierarchy constraints: for a cross
+anchor of block `B`, at least one shield block `D` covering `(apex,shield)` must already be present
+when `B` is reinserted in reverse leaf-peeling order.  Core blocks have insertion time0; peeled
+blocks are inserted in reverse deletion order.
+
+Independent results:
+
+```
+random100: 100/100 OPTIMAL, explicit certificates audit 0 errors
+random500 feasibility scan: 500/500 OPTIMAL, no failures
+average about0.06s/row in the first100 scan
+```
+
+The audit checks injectivity, exact modular loop/cross equations, shield coverage, canonical
+endpoint-sum colors, intersection properness, and the insertion-time hierarchy.  Package:
+`independent_audits/hierarchical_anchor_certs_random100_20261211.tar.xz`, sha256
+`62ac55266957b039f08cef468164ce17fadb12162bccc636a74c83d6502fc825`; solver:
+`independent_audits/cpsat_hierarchical_anchor_test.py`.
+
+This removes the immediate objection that direct CP witnesses cannot respect leaf order.  It does
+**not** yet prove the leaf-extension theorem: a global hierarchical witness restricts to a valid
+chain, but an inductive proof still needs a local/affine-hole extension theorem showing that such a
+chain can be constructed without knowing future blocks.  In particular future properness constraints
+are exactly the remaining nonlocal content.
