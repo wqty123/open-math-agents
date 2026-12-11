@@ -173,6 +173,110 @@ theorem qsec_insert_candidate
 
 #print axioms qsec_insert_candidate
 
+
+theorem innerCodeg_insert_outside
+    (W : Fam) (B U : Finset (Fin 13)) (hB : B ∉ W)
+    {x : Fin 13} (hxB : x ∉ B) :
+    innerCodeg (insert B W) U x = innerCodeg W U x + (U ∩ B).card := by
+  unfold innerCodeg
+  calc
+    (∑ y ∈ U.erase x, deg (insert B W) y)
+        = ∑ y ∈ U.erase x, (deg W y + (if y ∈ B then 1 else 0)) := by
+          apply Finset.sum_congr rfl
+          intro y hy
+          exact deg_insert_line W B hB y
+    _ = (∑ y ∈ U.erase x, deg W y) +
+          (∑ y ∈ U.erase x, if y ∈ B then 1 else 0) := by
+          rw [Finset.sum_add_distrib]
+    _ = (∑ y ∈ U.erase x, deg W y) +
+          (∑ y ∈ U, if y ∈ B then 1 else 0) := by
+          congr 1
+          exact Finset.sum_erase U (f := fun y => if y ∈ B then 1 else 0) (by simp [hxB])
+    _ = (∑ y ∈ U.erase x, deg W y) + (U ∩ B).card := by
+          rw [E19WeightedDegreeDeletion.sum_indicator_card_inter]
+
+theorem card_inter_eq_hit_indicator
+    (B U : Finset (Fin 13)) (hle : (B ∩ U).card ≤ 1) :
+    (U ∩ B).card = if (U ∩ B).Nonempty then 1 else 0 := by
+  have hle' : (U ∩ B).card ≤ 1 := by
+    rwa [Finset.inter_comm] at hle
+  by_cases hn : (U ∩ B).Nonempty
+  · simp only [hn, if_true]
+    have hpos : 0 < (U ∩ B).card := Finset.card_pos.mpr hn
+    omega
+  · simp only [hn, if_false]
+    have hempty : U ∩ B = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+    simp [hempty]
+
+/-- Parent-side hit increment for an endpoint outside the inserted candidate. -/
+def parentHitInc (W : Fam) (B : Finset (Fin 13)) (x : Fin 13) : ℕ :=
+  ∑ U ∈ W, if x ∈ U ∧ (U ∩ B).Nonempty then 1 else 0
+
+#print axioms innerCodeg_insert_outside
+#print axioms card_inter_eq_hit_indicator
+
+
+theorem codeg_insert_outside
+    (W : Fam) (B : Finset (Fin 13)) (hB : B ∉ W)
+    (hlegal : ∀ V ∈ W, (B ∩ V).card ≤ 1)
+    {x : Fin 13} (hxB : x ∉ B) :
+    codeg (insert B W) x = codeg W x + parentHitInc W B x := by
+  unfold codeg parentHitInc
+  rw [Finset.sum_insert hB]
+  simp only [hxB, if_false, zero_add]
+  have hpoint : ∀ U ∈ W,
+      (if x ∈ U then innerCodeg (insert B W) U x else 0) =
+        (if x ∈ U then innerCodeg W U x else 0) +
+          (if x ∈ U ∧ (U ∩ B).Nonempty then 1 else 0) := by
+    intro U hU
+    by_cases hxU : x ∈ U
+    · simp only [hxU, if_true]
+      rw [innerCodeg_insert_outside W B U hB hxB]
+      rw [card_inter_eq_hit_indicator B U (hlegal U hU)]
+      by_cases hn : (U ∩ B).Nonempty
+      · simp [hn]
+      · simp [hn]
+    · simp [hxU]
+  calc
+    (∑ U ∈ W, if x ∈ U then ∑ y ∈ U.erase x, deg (insert B W) y else 0)
+        = ∑ U ∈ W, if x ∈ U then innerCodeg (insert B W) U x else 0 := by
+          rfl
+    _ = ∑ U ∈ W,
+          ((if x ∈ U then innerCodeg W U x else 0) +
+            (if x ∈ U ∧ (U ∩ B).Nonempty then 1 else 0)) := by
+          apply Finset.sum_congr rfl
+          intro U hU
+          exact hpoint U hU
+    _ = (∑ U ∈ W, if x ∈ U then innerCodeg W U x else 0) +
+          (∑ U ∈ W, if x ∈ U ∧ (U ∩ B).Nonempty then 1 else 0) := by
+          rw [Finset.sum_add_distrib]
+    _ = (∑ U ∈ W, if x ∈ U then ∑ y ∈ U.erase x, deg W y else 0) +
+          (∑ U ∈ W, if x ∈ U ∧ (U ∩ B).Nonempty then 1 else 0) := by
+          rfl
+
+#print axioms codeg_insert_outside
+
+
+theorem qsec_insert_line_parentside
+    (W : Fam) (B u : Finset (Fin 13)) (hB : B ∉ W)
+    (hlegal : ∀ V ∈ W, (B ∩ V).card ≤ 1) :
+    qsec (insert B W) u =
+      ∑ x ∈ u,
+        (if x ∈ B then
+          codeg W x + (((∑ y ∈ B, deg W y) - deg W x) + (B.card - 1))
+        else
+          codeg W x + parentHitInc W B x) ^ 2 := by
+  unfold qsec
+  apply Finset.sum_congr rfl
+  intro x hx
+  by_cases hxB : x ∈ B
+  · simp only [hxB, if_true]
+    rw [codeg_insert_candidate W B hB hlegal hxB]
+  · simp only [hxB, if_false]
+    rw [codeg_insert_outside W B hB hlegal hxB]
+
+#print axioms qsec_insert_line_parentside
+
 #print axioms deg_insert_line
 #print axioms sig_insert_line
 #print axioms qprimary_insert_line
