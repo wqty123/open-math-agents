@@ -43,6 +43,28 @@ theorem hindmanSupport12Endpoint_of_packedRowCompleteness
   exact PackedPermSemantics.exists_fin13SubtypeColoring_of_packedRowCertificate
     L w targetBlocks certBlocks packedColors hrowcert htarget h.hsize h.hlin h.hcov
 
+/-- Exact-five row certificates can also close the support-twelve lane directly.  This is a
+proper-coloring route, not the Hindman split-coloring route: the completion-family certificate
+already covers the star pairs incident with the unsupported thirteenth vertex. -/
+def HindmanSupport12ExactFiveRowCompleteness : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    ExactH4Input L →
+    ((largeBlocks L).biUnion id).card = 12 →
+    ∃ (σ : Fin 13 ≃ Fin 13) (blocks : List Nat) (packedLarge packedPair : Nat),
+      exactFivePackedKernelCertificateOK blocks packedLarge packedPair = true ∧
+      blocks.toFinset.image (decode 13) =
+        (largeBlocks L).image (Finset.map σ.toEmbedding)
+
+/-- Packed exact-five row completeness implies the support-twelve Hindman endpoint. -/
+theorem hindmanSupport12Endpoint_of_exactFiveRowCompleteness
+    (hcomplete : HindmanSupport12ExactFiveRowCompleteness) :
+    HindmanSupport12Endpoint := by
+  intro L h hsupport12
+  obtain ⟨σ,blocks,packedLarge,packedPair,hrowcert,htarget⟩ :=
+    hcomplete L h hsupport12
+  exact ExactFiveIsomorphicRowTransport.exists_subtype_coloring_of_isomorphicPackedExactFiveRowCertificate
+    L σ blocks packedLarge packedPair hrowcert htarget h.hsize h.hlin h.hcov
+
 /-- Remaining support-thirteen highpair census obligation: every instance satisfying the sharpened
 highpair endpoint hypotheses has a packed exact-five row certificate whose masks are exactly its
 large blocks. -/
@@ -75,6 +97,7 @@ theorem highPairSupport13ColorableEndpoint_of_exactFiveRowCompleteness
     L σ blocks packedLarge packedPair hrowcert htarget hsize hlin hcov
 
 #print axioms hindmanSupport12Endpoint_of_packedRowCompleteness
+#print axioms hindmanSupport12Endpoint_of_exactFiveRowCompleteness
 #print axioms highPairSupport13ColorableEndpoint_of_exactFiveRowCompleteness
 
 end ConstructiveRowEndpointInterfaces
