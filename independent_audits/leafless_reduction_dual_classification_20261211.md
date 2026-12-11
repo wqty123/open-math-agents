@@ -1152,3 +1152,66 @@ Although shallow levels have very high reference share, most reference payloads 
 9–11.  At levels 10/11 the reference share is only about 11%/9% for sig2.  Since even an ideal
 strict deletion order cannot go below one incoming edge per nonroot state, sig2 is already within
 about 16% of the theoretical edge-count minimum.
+
+## 40. Full labeled-DAG streams generated and validated
+
+Two complete unified enumeration DAGs were generated externally with nauty canonical labels and
+replayed without canonicalization.
+
+Plain degree-sum DVFEC0003:
+
+```
+states 7,256,376
+edges 15,214,695
+D/R-id/R-perm = 7,256,375 / 2,621,476 / 5,336,844
+raw 89,742,791 bytes; xz 28,406,848 bytes
+stream replay VALID exact end alignment/levelcounts
+```
+
+Weighted `sumdeg+5*size` DVFEC0004:
+
+```
+states 7,256,376
+edges 12,666,227
+D/R-id/R-perm = 7,256,375 / 1,489,182 / 3,920,670
+raw 56,340,537 bytes; xz 18,249,476 bytes
+stream replay VALID exact end alignment/levelcounts
+```
+
+Both use first-discovery state order, implicit definitions, identity-reference compression and
+u24/u56 reference payloads in the final weighted version.  Weighted DVFEC0004 is the preferred
+mainline because kernel has already formalized the corresponding max-deletion theorem with clean
+axioms.
+
+Terminal coloring certificates were reindexed into each DVFEC row order.  For DVFEC0004 the sole
+fallback row is terminal ordinal 53,403 and the reindexed certificate again validates all
+7,157,240 dense rows.
+
+## 41. Scan simplifications relevant to kernel bit-slicing
+
+Candidate legality can be reduced to pair coverage: a candidate line is illegal exactly when one
+of its internal vertex pairs is already covered by a parent big line.  Thus legality is
+`pairmask(t) & coveredPairs = 0`, not a loop over existing lines.
+
+The hit flag can be reduced to a union test: it is exactly whether the candidate intersects the
+union of vertices belonging to parent lines attaining the maximum signature.  No per-max-line loop
+is required.
+
+For the weighted signature,
+
+```
+sig_child(t) = sum_{v in t} deg_parent(v) + 6*|t|
+```
+
+because every endpoint degree increases by one and the format uses `+5*|t|` in the signature.
+These facts make fixed-candidate, multi-state bit-sliced validation much simpler than the nested
+line scan suggests.
+
+## 42. Non-invariant strict orders are not a valid compression shortcut
+
+Label-dependent strict tie-breaks such as integer mask order can produce very low transition counts
+in a naive scan, but they do not support the required `hstep` transport.  The abstract max-deletion
+theorem itself does not need invariant deletion, yet the certificate scan is performed on one
+representative labeling and must answer for every isomorphic labeling.  Therefore the effective
+filter used for scan compression must be isomorphism-invariant unless additional transport evidence
+is supplied.  This rules out simple mask-integer tie-breaks as a compression shortcut.
