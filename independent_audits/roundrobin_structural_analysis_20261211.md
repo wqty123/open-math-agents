@@ -860,3 +860,18 @@ one-cross hybrid theorem in this sample.  This motivates a two-case structural a
 1. pure loop-AP case: prove the AP-list-coloring theorem;
 2. exceptional case: prove a finite/low-cross hybrid extension theorem, with rank-ten systems
    explicitly included.
+
+## Exact Lean interfaces for the two-case architecture (2026-12-11)
+
+The Lean interface file now states the sharp propositions directly:
+
+* `pureLoopAPLabelingWitness`: injective labeling plus valid ideal/AP anchors and equations for
+  every block;
+* `apListColoringTheoremStatement`: every pure loop/AP witness induces a generalized safe-list
+  coloring;
+* `pureLoopAPRow`: the pure-row predicate;
+* `pureOrOneCrossHybridArchitectureStatement`: pure rows are handled by AP-list-coloring, while
+  non-pure rows have a triangular hybrid witness with cross budget at most one.
+
+These are interfaces, not proved theorems, but they now exactly match the experimentally isolated
+architecture and compile cleanly.

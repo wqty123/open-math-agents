@@ -724,6 +724,54 @@ def generalizedSafeListColoringExistenceStatement : Prop :=
       Function.Injective x ∧ generalizedSafeListColoring L x
 
 
+/-- A pure loop/AP anchor system under a labeling: every block uses an ideal arithmetic-progression
+equation and the labeling is injective. -/
+def pureLoopAPLabelingWitness
+    (L : Finset (Finset (Fin 13)))
+    (anchor : Finset (Fin 13) → AnchorShape13)
+    (x : Fin 13 → ZMod 13) : Prop :=
+  Function.Injective x ∧
+  (∀ B ∈ L, validAnchorShape L B (anchor B)) ∧
+  (∀ B ∈ L, anchorShapeIsCross (anchor B) = false) ∧
+  ∀ B ∈ L, evalLinearForm13 (anchorShapeForm (anchor B)) x = 0
+
+/-- Exact AP-list-coloring proposition: whenever a pure loop/AP injective affine labeling exists,
+its induced generalized safe-color lists color the block-intersection graph.  This is the sharp
+structural theorem isolated by the row scans. -/
+def apListColoringTheoremStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    ∀ anchor : Finset (Fin 13) → AnchorShape13,
+      ∀ x : Fin 13 → ZMod 13,
+        depth11Support13ExactFiveRow L →
+        pureLoopAPLabelingWitness L anchor x →
+        generalizedSafeListColoring L x
+
+/-- Rows of the pure loop/AP type.  A positive-density but not universal family of rows has this
+form; exceptional rows are expected to need a low-cross hybrid system. -/
+def pureLoopAPRow (L : Finset (Finset (Fin 13))) : Prop :=
+  ∃ anchor : Finset (Fin 13) → AnchorShape13,
+    ∃ x : Fin 13 → ZMod 13,
+      pureLoopAPLabelingWitness L anchor x
+
+/-- Combined structural target: pure rows are handled by the AP-list-coloring theorem, while every
+remaining row has a one-cross hybrid triangular witness. -/
+def pureOrOneCrossHybridArchitectureStatement : Prop :=
+  (∀ L : Finset (Finset (Fin 13)),
+    ∀ anchor : Finset (Fin 13) → AnchorShape13,
+      ∀ x : Fin 13 → ZMod 13,
+        depth11Support13ExactFiveRow L →
+        pureLoopAPLabelingWitness L anchor x →
+        generalizedSafeListColoring L x) ∧
+  (∀ L C : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    minimumFiveCriticalSubfamily L C →
+    smallClassifiedCoreType C →
+    ¬ pureLoopAPRow L →
+    ∃ coreAnchor attachAnchor x,
+      triangularLinearExtensionWitness L C coreAnchor attachAnchor x ∧
+      hybridCrossCount L C coreAnchor attachAnchor ≤ 1)
+
+
 
 
 /-! ## Explicit finite core witness tables
