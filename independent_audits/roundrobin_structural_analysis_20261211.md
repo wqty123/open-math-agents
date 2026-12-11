@@ -2089,3 +2089,25 @@ legality.
 Patch color shifts in the full1000-row sample are highly local: cyclic ±1 accounts for55.5% of patched
 line colors and ±2 for another26.9%.  This supports the fan/Kempe-chain interpretation: most repairs are
 small cyclic rotations around the endpoint template rather than wholesale recoloring.
+
+## Enumeration completeness: positive extension versus negative scan
+
+R1's aligned-parent audit suggests an important semantic simplification.  Canonical isomorphism witnesses
+need not enter the kernel if the theorem only requires one representative of each isomorphism type; the
+aligned rows themselves can be those representatives.  The literal-prefix/max-score parent witness then
+serves as a compression of the positive constructive backbone.
+
+The remaining completeness obligation should be stated carefully.  Abstract inverse-extension induction
+does **not** require proving that ungenerated rows are negative in the sense of a deterministic scan.
+It requires only:
+
+1. every depth-one type is represented;
+2. for every represented parent row and every legal added block, some generated child representing the
+   resulting extended isomorphism type is present;
+3. each represented child has a verified parent link and max-score deleted block.
+
+Then any abstract row is reached by deleting a maximum-score block (finite maximum), applying the
+inductive hypothesis to the parent, transporting the deleted block through the parent isomorphism, and
+using positive-extension coverage.  Thus the kernel target can be a positive extension-coverage stream,
+not a negative no-hit scan over all unselected rows.  This distinction may substantially reduce the
+certificate burden, although the extension stream itself still needs compression/orbit analysis.
