@@ -663,3 +663,14 @@ The largest family is `(x3,x4,x5)=(9,1,0)` with 238,728 rows total: support10/11
 support9/10/11.  Small low-incidence compositions are indeed tiny, but they are not zero.
 These counts reconcile exactly, so any terminal certificate claiming all dense leafless cases
 must either include all 643,993 rows or separately prove the missing lanes structurally.
+
+## 22. VFEC0002 K10 pilot
+
+A max-signature forward certificate prototype has been generated and independently validated
+for K10.  The second-order signature reduces transitions to 67,969 (support13) and 58,980
+(support12).  Both binary validators report exact transition alignment, valid support
+permutations, terminal leaflessness, and zero unreached states.  Compressed sizes are only
+514,188 bytes and 479,672 bytes respectively, roughly a factor five smaller than the
+corresponding all-viable VFEC0001 certificates.  SHA256 values are
+`b2ae565adba4f3e04b25b57d2d4a4aa2ff0c30b66ae10b98dda6f69396bb9ac5` and
+`68bd097c48e423d3fc65f49b3d6ff639488bca683d97050e8ad27bb21aa77cc1`.
