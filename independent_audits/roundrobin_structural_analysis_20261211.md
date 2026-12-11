@@ -1645,3 +1645,40 @@ This removes the immediate objection that direct CP witnesses cannot respect lea
 chain, but an inductive proof still needs a local/affine-hole extension theorem showing that such a
 chain can be constructed without knowing future blocks.  In particular future properness constraints
 are exactly the remaining nonlocal content.
+
+## Literature bridge: strong coloring, EFL, and orientation/Nullstellensatz methods
+
+The dual terminal object can be viewed as a strong vertex coloring problem: dual vertices are the
+primal blocks, dual hyperedges are the primal support vertices, and intersecting primal blocks must
+receive distinct colors.  In isolation this is ordinary coloring of the clique/2-section graph, but
+round-robin adds rigid additive constraints: pair-block colors are sums of incident hyperedge labels,
+while large-block colors must be safe and are preferably witnessed by loop/cross anchors.
+
+A useful literature anchor is Janzer–Nagy, *Coloring linear hypergraphs: the Erdős–Faber–Lovász
+conjecture and the Combinatorial Nullstellensatz*.  That paper encodes strong coloring of linear
+hypergraphs by Vandermonde-type polynomials and relates nonzero coefficients to signed bounded-degree
+orientations of auxiliary graphs.  The numerical EFL bound itself is not sufficient here — our colors
+have cyclic additive structure and degree3–5 anchor constraints — but the proof technology is closely
+aligned with the current matrix-minor/forest approach:
+
+1. injectivity of the 13 hyperedge labels is a Vandermonde nonvanishing condition;
+2. properness of intersecting large blocks adds further linear difference factors;
+3. loop/cross anchor equations restrict labels to an affine-linear solution space;
+4. Cauchy–Binet minors expand as signed forest/orientation sums;
+5. degree-one leaf peeling should triangularize or factor most of these signed sums.
+
+This suggests a precise structural programme: encode anchored round-robin colorability as nonvanishing
+of a product of linear forms restricted to the anchored solution space, then use leaf peeling to reduce
+the relevant coefficient/orientation sum to the small residual core.  The key difference from classical
+EFL is that anchor orientations themselves are part of the choice; a proof may choose them to make the
+signed forest sum nonzero, rather than orientations being fixed in advance.
+
+## Status caveat on online reverse-extension experiments
+
+A small experiment stripped hierarchical witnesses to their residual-core restriction and then greedily
+reinserted leaf blocks using only already-present shields.  The first50 sample rows all extended with
+very little backtracking, and extracted witnesses semantically audited clean.  This is useful evidence
+that one-new-vertex hole constraints are usually easy **after a compatible core/orientation has been
+chosen**, but it is circular as an existence proof: the initial core restriction was taken from a global
+hierarchical witness and may already encode future-compatible orientation choices.  It should not be
+cited as a leaf-extension theorem.
