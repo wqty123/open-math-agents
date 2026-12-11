@@ -27,7 +27,7 @@ Thus the required insertion lemma has the following exact form:
 
 > For every coloring of the stripped completion, either the unique missing color at the stripped leaf is missing at all endpoints of the shrunken big edge, or there is a recoloring/fan/Kempe modification producing that situation without losing properness elsewhere.
 
-No theorem of this form was found in Hindman, JSW, or Kang–Kelly–Kühn–Methuku–Osthus.
+No general arbitrary-leaf/arbitrary-coloring insertion theorem was found in Hindman, JSW, or Kang–Kelly–Kühn–Methuku–Osthus; however, Hindman does give the special color-zero insertion mechanism documented in Section 2B.
 
 Important bookkeeping under stripping:
 
@@ -52,6 +52,47 @@ The Annals proof is asymptotic and uses nibble/absorption/regularity plus graph 
 ### 2026 AI-assisted small-n preprint
 
 The Hughes preprint is relevant but is explicitly not journal-refereed and cannot be treated as a trusted theorem source.  Its useful structural ideas are greedy/list coloring of uniform linear hypergraphs, critical cores, Fano elimination, and STS(13) coloring.  It does not directly solve the present mixed big-edge/pair-completion problem and gives no leaf-insertion theorem.  It should be mined only for independently re-proved ideas, not cited as a black-box result.
+
+## 2A. Revision: exact triple insertion is easier than first stated
+
+The first version of the insertion analysis understated the available simplifications.
+For a triple leaf, stripping turns the big triple into a pair line `A={a,b}` and adds the
+two pair lines `va,vb`; reverse insertion merges **three pair lines** `ab,va,vb` into one
+triple.  It is not insertion into an already-large edge.  Consequently, if the unique missing
+color `z` at the stripped vertex already occurs on a pair line `ab`, insertion of `{v,a,b}`
+is immediate.
+
+More importantly, in the twelve-point restriction obtained by deleting the leaf vertex, the
+shrunken edge `A` may keep its old color when enlarged.  It is the same line for coloring
+purposes, and properness of the restriction already guarantees that no other line of that
+color meets `A`.  Therefore the big edge does not need a common endpoint-missing color.  The
+remaining problem is only a rainbow/SDR problem for the pair-star, with one universal new
+thirteenth color available and with the inherited color of `A` forbidden at the new vertex.
+This weakens the Hall requirement by one compared with forcing the enlarged edge to use the
+new color.
+
+## 2B. Hindman color-zero insertion route
+
+Hindman's split one-point extension is more relevant than initially assessed.  In his
+construction, old color-zero high lines move to the new top color `n`, while every new star
+pair `{x,n+1}` receives an old color `x-1<n`.  Hence, if the shrunken edge `A` has color
+zero in a split coloring of the residual completion, the Hindman extension colors `A` with
+the new top color and colors the star pairs injectively with old colors.  The endpoint star
+pairs can then be merged into `A` without any additional fan argument.
+
+The exact boundary is sharp: a positive color `q>0` is shifted to `q-1`, which can collide
+with the star permutation.  The clean direct insertion case is therefore precisely color
+zero.  The weak leaf-reduction problem can accordingly be reformulated as:
+
+> For every non-leafless dense configuration, there exists a leaf vertex and a split
+> twelve-coloring of the corresponding twelve-point restriction in which the shrunken leaf
+> edge lies in the color-zero class.
+
+This is weaker than asking every leaf or every restriction coloring to extend.  It is also
+closely aligned with the already formalized `HindmanSplitColoring.lean` shifting theorem.
+Whether such a color-zero leaf edge always exists remains open; color-zero classes may a
+priori consist only of pair lines, and arbitrary color permutation does not preserve
+splitness.
 
 ## 3. Leafless pure-triple list-edge-coloring route
 
@@ -184,7 +225,7 @@ d6590d830dbd97c03bb41a1e69d1770cfbd23037d9c5d9a324f1de4a4ba448fb
 
 ## 7. Precise remaining blockers
 
-1. **Leaf insertion:** prove or refute the exact missing-color endpoint-clearing lemma in Section 1.  This is the only missing step for reducing general configurations to leafless cores.
+1. **Leaf insertion:** prove or refute the weak existence proposition in Section 2B: some leaf admits some restriction coloring with the shrunken edge in color zero (or, more generally, a fan-recolored rainbow pair-star).  This is the only missing step for reducing general configurations to leafless/smaller-vertex cores.
 2. **Induction invariants:** if stripping a triple reduces `K` and can reduce support below twelve, the target leafless class must be widened or an additional support-preserving case analysis is required.
 3. **Leafless coloring:** the list arithmetic is necessary structure but not sufficient; use triangular forbidden-list structure, or complete the degree-three dual classification plus finite witnesses.
 4. **K11 type count:** resolve 23 arithmetic candidates versus the circulated 22 types.
