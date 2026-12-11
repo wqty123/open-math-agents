@@ -1293,3 +1293,28 @@ full pair-vector reference   9,279,537
 A complete pure-qsec stream was generated and validated: states unchanged, edges `8,947,275`, raw about 24 MB. However its validator must evaluate qsec for every legal candidate, raising scalar replay time to about 10.9 s. DVFC0006 uses the primary component as a cheap exact first-stage filter and replays in about 3.4 s using the parent-side incremental implementation. The 3.3% edge reduction is therefore not worth the roughly threefold scan cost. DVFC0006 remains the preferred kernel route.
 
 A transposed bitplane prototype DVFL0006 was also exact-checked: raw `20,266,584` bytes versus `28,384,608` interleaved, with 2 type planes, 23 child planes and 52 permutation planes.
+
+## 46. Final dense-H4 reduction compiled
+
+`QSIGFinalReduction.lean` now compiles with only `[propext, Classical.choice, Quot.sound]`.  It closes the entire mathematical reduction chain and leaves exactly two executable-certificate obligations:
+
+```
+hscan : ∀ i B, SigGood qkey (states i) B →
+  ∃ j π, states j = img π (insert B (states i))
+
+hterm : ∀ i,
+  6 ≤ #(states i) ∧ #(states i) ≤ 11 ∧ 12 ≤ support(states i) →
+  TerminalCertificateColoring (states i)
+```
+
+The final theorem is:
+
+```
+finiteDenseH4_of_qsig_certificates : FiniteDenseH4
+```
+
+conditional only on those two interfaces.  This eliminates canonicalization, leaf insertion, line-splitting, weighted hitmax and all other mathematical dependencies from the remaining proof obligations.  The terminal greedy eligible-like coloring semantics was also bridged exactly to `biglineCompletion`/`CompletionColorable`.
+
+## 47. Strong fixed-color line-splitting is false
+
+Independent tests now agree with the main session's random-sample observation: keeping a super-family coloring fixed and only recoloring the internal pairs of a split big line fails in real terminal witnesses.  This route must not be used as an induction step.  The compiled final reduction above does not use it.
