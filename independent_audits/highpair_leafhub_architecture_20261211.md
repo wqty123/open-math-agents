@@ -76,3 +76,17 @@ All fixed-lexicographic-coloring obstructions must be treated carefully.  Rows98
 2. Prove that the large coloring and leaf choices can be made simultaneously so every hub has a three-color SDR.
 3. Classify the tight cases where every B must be an A leaf.
 4. Treat q4/q5 separately because AA edges are forced by counting.
+
+## q3 allocation proof and q4/q5 missing-quota tradeoff
+
+R1's q3 tight-allocation proof is archived beside this file as `q3_tight_allocation_proof.md`.  Audit verdict: the no-bad-B Hall argument is essentially correct.  Minor additions needed are the trivial dummy-only case/nonemptiness of low vertices, explicit use of pure triple size three, and uniqueness of a bad B in the complementary case.
+
+The bad-B reduction is also structurally sound.  If a B vertex misses all three A vertices, the relevant triples are forced to be `{A1,A2,beta}` and `{beta,A3,x}`; after deleting beta from the non-A universe it misses only `x`.  Choosing one of the forced AA edges lowers the number of leaf ports from9 to7, leaves two low vertices unused, and at least one of them is adjacent to beta.
+
+For q4/q5 the key exact identity is
+
+```
+miss_U(a)=2-miss_A(a)
+```
+
+because every rep1/A vertex has pair degree10 and therefore exactly two missing neighbors among the other twelve vertices.  Thus internal A-density and external leaf availability exactly compensate.  In q5, five-vertex graphs of minimum degree2 fall into eleven isomorphism classes; all but three have a Hamilton cycle.  A Hamilton cycle gives five AA edges and reduces total leaf demand to five.  The three exceptional classes are close to `K2,3` or a butterfly and therefore have dense A-U adjacency instead.  In q4, a bad B missing all four A vertices forces the A-induced graph to be a four-cycle, again supplying more AA edges rather than causing an obstruction.  This makes a finite q=0..5 proof of the uncolored leaf/hub theorem plausible without invoking a general factor theorem.
