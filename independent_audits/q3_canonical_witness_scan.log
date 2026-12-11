@@ -1,0 +1,4 @@
+full q3 canonical witness scan Counter({(3, 7, True): 38735, (2, 7, True): 5809, (3, 8, True): 3153, (2, 8, True): 365, (0, 7, 'skipped'): 7, (2, 7, False): 3}) tested 48065 time 114.36351990699768 failsaved 3
+FAIL ('11 1fff 7 25 98 140 266 1538 146 2088 2177 4116 4168', (False, 'none'))
+FAIL ('11 1fff 7 25 98 392 672 1057 1034 6152 44 304 196', (False, 'none'))
+FAIL ('11 1fff 7 25 98 161 266 1552 6656 146 321 304 84', (False, 'none'))

@@ -35,3 +35,11 @@ This independently reproduces R1's small-sample claims. R1's q4 full log reports
 I independently extracted the ten depth11 h>=7/q5 rows. All are h7 with exactly two rep2/B vertices. I implemented a canonical `AA C5 + one leaf at each A` generator and verifier: the two B vertices are leaves, and the other three leaf slots are distinct low vertices. All ten rows generate witnesses verified by the same exact degree/color semantics. Notably, all ten use the deterministic lexicographic large coloring (`colorindex=0`), so no random recoloring is needed. Compact witness data is in `q5_c5_witnesses.json`; generator script is `scan_q5_c5_witnesses.py`.
 
 This closes the q5 branch as a finite constructive certificate family, assuming the census/proof that these are the only q5 rows and that the A-induced graph is complete enough to contain the recorded C5. It remains a finite certificate route rather than a uniform q5 theorem.
+
+## q3 full/exception closure audit
+
+R1's full scan reports 48062 canonical witnesses plus three adj2 canonical failures and seven skipped adj0 rows. The ten exception/general witnesses in `q3_exception_witnesses.json` were independently rechecked here with `verify_general_witnesses.py`: all 10 pass exact large-coloring, pair-adjacency, forbidden-color, degree, and same-color-intersection checks. Thus the depth11 h7/h8 q3 branch is computationally closed as finite constructive certificates: 48062 canonical + 10 general exceptions.
+
+Correction: the unique geometric badB row is
+`11 1fff 7 25 98 161 266 1552 6656 146 321 304 84`.
+The row previously quoted in this session (`[7,25,42,84,194,97,140,328,3584,4616,385]`) was an extraction/transcription error and is not in `biglines_K5_d11.txt`.
