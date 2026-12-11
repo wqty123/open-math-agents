@@ -284,3 +284,44 @@ core pair, because then it would intersect that core triple in two vertices and 
 Hence the six attachment triples form a sparse linear triple system on twelve vertices that is a
 partial transversal of the leaf-pair matching.
 
+
+## Nonstar-K5 parametric core construction
+
+The unique nonstar canonical core
+
+```text
+A={0,1,2}, B={0,3,4}, C={0,5,6}, D={1,3,5}, E={1,4,6}
+```
+
+has an exact parametric round-robin anchor construction.  Use the five cross-shield equations
+
+```text
+a0+a2=a1+a6
+a3+a4=a0+a1
+a5+a6=a0+a3
+a3+a5=a1+a4
+a4+a6=a1+a2.
+```
+
+After affine normalization `a0=0`, `a1=t`, their solution is
+
+```text
+(a0,a1,a2,a3,a4,a5,a6) = (0,t,9t,12t,2t,4t,8t)  in Z13.
+```
+
+For every nonzero `t`, the seven coefficients `0,1,9,12,2,4,8` are distinct, so the core vertices
+receive distinct labels.  The induced anchor colors are
+
+```text
+(9t, t, 12t, 3t, 10t),
+```
+
+which are also distinct.  Thus the entire nonstar K5 core is anchored internally, without using
+attachment blocks.  This is a finite algebraic proof, not a probabilistic experiment.
+
+Preliminary extension evidence is strong: in a 17-row nonstar sample, fixing this core construction
+and randomly assigning only the remaining six labels completed the attachment ordinary proper
+coloring within 500 trials for **17/17 rows**, with mean first hit 6.24 and max 37.  As in the
+star case, this is not yet an extension proof, but the remaining problem is now clearly isolated:
+a sparse attachment system outside a rigid algebraically anchored K5 core.
+
