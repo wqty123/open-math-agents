@@ -614,3 +614,37 @@ is modest, though the intrinsic K11 state count is still large.
 State records themselves compress well: reverse K11 support13 masks are 12.67 MB raw but only
 1.94 MB xz; support12 are 5.45 MB raw and 0.86 MB xz.  Transition witnesses are therefore the
 main storage and kernel-reflection cost.
+
+## 20. Max-signature compression and low-support scope warning
+
+A second-order invariant signature reduces K11 forward transition obligations to nearly the
+structural lower bound.  The signature of a triple is the ordered triple of endpoint vertex
+signatures, where each vertex signature records its incidence degree and the ordered degree
+pairs of the other endpoints of its incident triples.  Allowing every tied maximal signature
+gives:
+
+| support | states | all viable transitions | max-signature transitions |
+|---|---:|---:|---:|
+|13|633,828|7,502,928|784,165|
+|12|256,660|2,866,605|305,139|
+
+Thus the two lanes together have only 1,089,304 obligations, versus 889,934 non-root states.
+Since every non-root state needs at least one incoming maximal-deletion edge, this is within
+about 22% of the minimum possible for this certificate style.  The ordering on signatures may
+be arbitrary, but the signature must be incidence-isomorphism invariant and evaluated in the
+extended child.
+
+A separate scope audit found that support12/13 are not all leafless pure-triple cases.  genbg
+finds low-support rows as well:
+
+| K | support counts below 12 |
+|---|---|
+|8|p8 1, p9 20, p10 84, p11 42|
+|9|p9 11, p10 260, p11 883|
+|10|p9 4, p10 282, p11 5,170|
+|11|p9 1, p10 113, p11 11,285|
+
+These satisfy linearity, support leaflessness, and exact pair completion; the unique K11/p9
+example was independently reconstructed and direct-13-colored successfully.  Unless low-support
+cases are covered by a separate structural theorem, terminal/no-omission certificates limited
+to support12/13 are incomplete.  Mixed-size compositions need the same support audit.
