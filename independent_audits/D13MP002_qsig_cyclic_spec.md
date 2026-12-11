@@ -134,6 +134,13 @@ K11 4442677..7157239 2,714,563 rows
 
 Exact-composition contiguous runs are much fewer in candidate-major order (`14,399`) than parent-major order (`125,325`), another reason candidate-major is preferable for batched terminal reflection.
 
+
+## Fast equivalent availability computation (exactly validated)
+
+The nested color/pair scan in the semantic oracle can be reduced to small bitmask arithmetic. For each relabeled vertex `x`, define a 13-bit safe-color mask `safe[x]`. Bit `c` is set exactly when the cyclic partner `z=(c-x) mod 13` is either `x` itself or a vertex already paired with `x` by a big block. Since `c=(x+z) mod 13`, this mask is constructed by initializing bit `(2x) mod 13` and, for every big-block endpoint pair `{x,y}`, setting bit `(x+y) mod 13` in both `safe[x]` and `safe[y]`. The available-color mask of a block is then simply the bitwise AND of `safe[x]` over its endpoints. The input-order first-fit greedy stage is unchanged.
+
+This is not an approximation: `/tmp/check_cyclic_fastavail.cpp` recomputed all candidate-major rows with this optimized availability computation and reproduced the exact packed assignment of every one of the 7,157,240 rows (`VALID fastavail rows 7157240 exact 7157240`). It eliminates the inner scan over all big blocks inside the color loop and is the recommended kernel implementation structure.
+
 ## Lean executable oracle specification
 
 `CyclicTerminalOracle.lean` is a compilable scalar Lean specification of the exact input-order oracle. It defines `cyclicOracle` and proves `cyclicOracle_sound` with only `[propext, Classical.choice, Quot.sound]`. A smoke test concatenating this file with the first 12 real qsig rows verified by kernel `rfl` that the Lean oracle reproduces the exact C++ packed assignments and that `termRowOK` accepts them. This file is the semantic reference for any bitpacked or batched implementation.
