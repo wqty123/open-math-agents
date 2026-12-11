@@ -290,3 +290,85 @@ For h8 this gives exactly four leaf slots for four `B` vertices and no low fille
 
 There are only ten depth11 h≥7/q5 rows.  In all ten, the `A`-induced graph is complete `K5`; in particular it has a Hamiltonian 5-cycle.  These rows are suitable for direct finite certification.
 
+
+## 12. New finite coloring certificates and large-coloring freedom
+
+### aaCount2 endpoint-width3 theorem
+
+For the AA-path tree core, exhaustive finite enumeration over all structured core lists and width2/3 pendant leaf lists shows:
+
+\[
+10{,}880{,}000/10{,}880{,}000
+\]
+
+endpoint cases are list-edge-colorable when every pendant leaf has width at least2 and at least one endpoint leaf has width at least3.  The endpoint condition is essential; counterexamples exist when the only width3 leaf is at the center.
+
+Thus the adj2 coloring goal is not general list diversity but the following much simpler existential condition:
+
+> choose the large-block coloring and leaf allocation so that some endpoint `A` has a leaf of width at least3.
+
+In fixed lex colorings this fails for some h7 rows, but in the first100 rows randomized proper recolorings always found one within20 random trials.  This suggests using large-coloring freedom as an existential variable rather than proving width properties for a fixed coloring.
+
+### q4 exact canonical tests
+
+Exact canonical q4 search fixing a Hamiltonian `C4`, assigning all `B` vertices as leaves, and adding one low filler in h7 succeeded in the first200 rows even when the filler was allowed width1.  Therefore q4 is close to a finite allocation-plus-coloring certificate.  For h8 the four `B` leaves exactly fill the four leaf slots and every `A–B` leaf has width at least2, so the universal `C4` finite theorem closes coloring once injection exists.
+
+### badB counting in the triangle branch
+
+Under lex coloring, the full h7/q3/aaTriangle census of 38735 rows has badB counts
+
+```
+0: 34712
+1: 3990
+2: 33
+```
+
+No row had all four `B` vertices bad.  More importantly, exact-3 canonical allocation does not need a strong badB count theorem: because only three `B` leaves are needed, all bad `B` vertices can be included among the leaves unless **all four** are bad.  Thus the sole triangle/h7 coloring-geometric endpoint is:
+
+> there exists a proper large coloring for which at least one `B` has a color-compatible low neighbor.
+
+The large coloring may be chosen with the construction; it is not fixed in advance.
+
+
+### aaCount2 uncolored allocation proof
+
+Let the missing AA pair be the endpoints `x,z` and let `y` be the center.  Since `x,z` miss each other, their unique triple is the same triple `T0`.  `T0` has size3 and therefore has only one non-`A` position.
+
+* A `B` outside `T0` is adjacent in the pair graph to both endpoints.
+* At most one `B` lies in `T0`.  Such a `B` misses both endpoints.  It is either center-only, or bad when it also lies in the center triple `T_y`.
+* Excluding the bad case, a `T0` leaf uses the center slot and every other `B` can go to either endpoint.
+* If there is no `T0` leaf, all `B` vertices are adjacent to both endpoints.  In h8 there are five `B` vertices, so one must use the center slot.  At most two `B` vertices lie in `T_y` and hence miss the center, so at least three are center-adjacent; choose one.
+
+Thus the capacitated uncolored tree allocation is proved in the no-badB main case.  The unique badB exception is precisely the case where the sole `T0` vertex also lies in `T_y`.
+
+
+### Packing proof of disjoint B-triples in aaCount2
+
+Let `T0={x,y,z}` be the triple shared by the two endpoints, where `z` is its unique non-`A` vertex.  Every other triple meeting `T0` must pass through `z`; hence the number of triples disjoint from `T0` is `d=11-r(z)`, one of `9,8,7,6`.
+
+Suppose all these disjoint triples avoided `B`.  They would use only the center and low vertices.  Linearity makes their internal pairs distinct, so `m` such triples on `v` available vertices need `3m ≤ binom(v,2)`.
+
+* h8: `v=1+5=6` and `d≥6`, impossible since `18>15`.
+* h7: `v=1+6=7`.  `d=9,8` violate the pair bound.  `d=7` would be an STS(7), impossible because the center has replication1 rather than3.  For `d=6`, the center occurs in at most one triple; if unused the six triples need18 pairs on six lows, and if used once the remaining five triples would form an STS(6), impossible since each vertex would have odd degree5.
+
+Therefore some triple disjoint from `T0` contains a `B`.  If such a triple can be given the color of `T0` in a proper large coloring, its `B` vertices provide endpoint width3 leaves.  Thus adj2 is reduced to a small precoloring-extension theorem.
+
+### q4 full computational status
+
+The exact canonical `C4` construction—Hamiltonian AA-cycle, all `B` vertices as leaves, plus one low filler in h7—was checked with exact list-coloring backtracking on all depth11 h≥7/q4 rows.  All **2116/2116** rows are feasible.
+
+
+### h7 triangle BB-internal alternative avoids good-B
+
+The h7/q3 triangle branch can use
+
+\[
+\text{AA triangle}+2 B\text{-leaves}+1\text{ low filler}+1 BB\text{ internal edge}.
+\]
+
+The uncolored `B` allocation is forced by the maximum matching structure.  Since `b=4` is even, the maximum matching leaves either0 or2 unmatched vertices.  If it is perfect, keep one matching edge as the internal BB edge and use the endpoints of another matching edge as the two `B` leaves.  If two vertices are unmatched, they are exactly the two `B` leaves and the unique matching edge is internal.  The two leaf `B` vertices inject into distinct `A` hubs by the same small Hall lemma.
+
+Consequently the BL/good-B problem disappears.  The only color-sensitive geometric condition is that the remaining `A` slot have a low filler of width at least2.  Under a fixed lexicographic large coloring this holds in **38561/38735** full census rows; the first few exceptions are immediately repairable by random proper recoloring.  Thus the remaining problem is an existential large-coloring/filler lemma or a finite width1 exception analysis, not the much harder good-B problem.
+
+For h8/q3 triangle, `b=5` and exactly three `B` leaves suffice.  Breaking at most one matching edge gives three leaf `B` vertices and leaves the remaining two `B` vertices paired by a BB edge.  Hence no low filler or BL edge is needed.  Since every `A–B` leaf has width at least2 and every BB edge has nonempty color list, the triangle finite coloring table closes this branch once the leaf injection exists.
+

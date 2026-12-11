@@ -1,0 +1,31 @@
+# Independent audit of R1 canonical witness generator (2026-12-11)
+
+Source: `canonical_witness_r1_20261211.py`.
+
+## Verifier semantics
+
+The verifier is semantically aligned with `LowMatchingCertificate` + residual-degree endpoint:
+
+- selected edges are required to be pair-adjacent (no common large block);
+- endpoint forbidden colors are exactly the colors of large blocks containing an endpoint, so avoiding them implements the block-compatibility clause;
+- duplicate edge colors at a vertex are rejected, implementing the low-edge disjointness clause;
+- degree demands are exactly 3 at each rep1/A vertex, 1 at each rep2/B vertex, and at most 1 at low vertices.
+
+Because the ambient hypergraph is linear and pair-covering, non-large-block adjacency implies the two vertices form an actual pair block. Thus pair-adjacency is the correct finite witness condition.
+
+## Independent replication
+
+I reimplemented the missing local setup and ran the unchanged witness/verifier logic on this session's independent biglines data:
+
+- q3 triangle/adj2 first300 depth11 h>=7 rows: 300/300 witnesses generated and verifier accepted;
+- q4 C4 first200 depth11 h>=7 rows: 200/200 witnesses generated and verifier accepted.
+
+This independently reproduces R1's small-sample claims. R1's q4 full log reports 2116/2116 exact-color canonical allocations.
+
+## Caveats
+
+- This is a constructive finite certificate route, not yet a uniform mathematical proof.
+- The generator uses randomized/large-coloring search. Verifier soundness is good, but completeness still needs either proof or compact machine-checkable coverage data.
+- The h7/q4 low filler may have width1. Width2-only filler is false in 32/2082 independent h7/q4 rows.
+- q3 adj0 (seven rows) and q5 ten rows are outside this generator so far.
+- The witness format does not yet include a kernel-oriented canonical serialization, but the verifier logic is simple enough to port to Lean as a finite checker.
