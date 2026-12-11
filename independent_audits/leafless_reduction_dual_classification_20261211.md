@@ -849,3 +849,23 @@ This suggests that even degree-sum maximality can be evaluated by bit-sliced com
 nested second-order signature is much less attractive and probably should not be the kernel
 format.  The right tradeoff may be more transition data with degree-sum ties versus much cheaper
 bit-parallel filtering; this tradeoff should be measured before rejecting VFEC entirely.
+
+## 29. Complete mixed-core VFEC scale
+
+All twenty K≥6 cost compositions have now been scanned with the unified optional-support
+viability rule.  Terminal counts exactly reproduce the 643,993-row census.  Aggregate scale is:
+
+```
+states           1,801,810
+terminal rows      643,993
+maxsig2 edges    2,539,604
+viable candidates 22,224,451
+raw candidates   376,077,130
+```
+
+The two dominant lanes are pure K11 (879,670 states, 1,073,998 maxsig2 edges) and mixed
+`(9,1,0)` (752,675 states, 1,015,236 edges).  All other lanes together contribute fewer than
+70,000 states.  The variable-size scanner also reproduces the pure K10 relaxed closure exactly
+(81,676 states and 24,550 terminals), cross-validating the mixed implementation.  Thus external
+enumeration is completely manageable; the only serious question is whether the 376 million
+candidate-filter decisions can be compressed into bit-parallel Nat arithmetic.
