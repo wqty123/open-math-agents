@@ -93,6 +93,33 @@ theorem cyclicCoveredSafeColor_triple_anchor
   · subst v
     exact hzsafe
 
+/-- A chosen cyclic color of a triple is apex-anchored when it is the color of one internal edge
+`x,y`, while the opposite apex `z` is either the loop vertex or is cross-block shielded. -/
+def cyclicTripleAnchorColor (L : Finset (Finset (Fin 13))) (B : Finset (Fin 13))
+    (c : Fin 13) : Prop :=
+  ∃ x y z : Fin 13,
+    B = ({x, y, z} : Finset (Fin 13)) ∧
+    c = cycColor13 x y ∧
+    (cyclicPartner13 c z = z ∨
+      ∃ D : Finset (Fin 13), D ∈ L ∧ z ∈ D ∧ cyclicPartner13 c z ∈ D)
+
+theorem cyclicCoveredSafeColor_of_tripleAnchor
+    (L : Finset (Finset (Fin 13))) {B : Finset (Fin 13)} {c : Fin 13}
+    (hB : B ∈ L) (h : cyclicTripleAnchorColor L B c) :
+    cyclicCoveredSafeColor L B c := by
+  obtain ⟨x, y, z, hBeq, hceq, hzsafe⟩ := h
+  subst B
+  subst c
+  exact cyclicCoveredSafeColor_triple_anchor L hB hzsafe
+
+/-- The remaining structural object: an ordinary proper coloring of the large-block intersection
+graph in which every triple color is apex-anchored. -/
+def apexAnchoredRoundRobinColoring (L : Finset (Finset (Fin 13))) : Prop :=
+  ∃ cl : Finset (Fin 13) → Fin 13,
+    (∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).Nonempty → cl A ≠ cl B) ∧
+    ∀ B ∈ L, cyclicTripleAnchorColor L B (cl B)
+
+
 theorem eq_pair_of_card_two_of_mem_of_mem {e : Finset (Fin 13)} (he : e.card = 2)
     {x y : Fin 13} (hxy : x ≠ y) (hx : x ∈ e) (hy : y ∈ e) :
     e = {x, y} := by
@@ -240,7 +267,24 @@ theorem exists_coloring_of_cyclicCoveredSafe_largeColors
         · exact hbP'
       exact cyclic_pair_color_proper P cp hpair hcp haP hbP hne hmeet
 
+/-- Apex-anchored round-robin large-block colorings complete to proper colorings of the
+large/pair union. -/
+theorem exists_coloring_of_apexAnchoredRoundRobinColoring
+    (L P : Finset (Finset (Fin 13)))
+    (cp : Finset (Fin 13) → Fin 13)
+    (hpair : ∀ e ∈ P, e.card = 2)
+    (hcp : ∀ e ∈ P, ∀ x ∈ e, ∀ y ∈ e, x ≠ y → cp e = cycColor13 x y)
+    (hnotinside : ∀ B ∈ L, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → {x, y} ∉ P)
+    (hanchor : apexAnchoredRoundRobinColoring L) :
+    ∃ c : Finset (Fin 13) → Fin 13,
+      ∀ a ∈ L ∪ P, ∀ b ∈ L ∪ P, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b := by
+  obtain ⟨cl, hlargeproper, hanchors⟩ := hanchor
+  exact exists_coloring_of_cyclicCoveredSafe_largeColors L P cl cp hpair hcp
+    (fun B hB => cyclicCoveredSafeColor_of_tripleAnchor L hB (hanchors B hB))
+    hlargeproper hnotinside
+
 #print axioms exists_coloring_of_cyclicCoveredSafe_largeColors
+#print axioms exists_coloring_of_apexAnchoredRoundRobinColoring
 #print axioms cyclic_pair_color_proper
 
 end LowcliqueCyclicRoundRobinGlue
