@@ -725,3 +725,53 @@ before compression, hundreds of megabytes at 7.16 million rows.  Greedy replay r
 storage by a deterministic linear-time computation.  Direct full-assignment verification is
 simpler logically but not obviously cheaper end-to-end once data size and Lean elaboration are
 counted.
+
+## 25. Direct-row census and leaf-core peeling
+
+The direct degree-at-least-one census was independently recomputed over the twenty cost≤23,
+K≥6 compositions.  Restricting to support12/13 gives exactly **7,157,240**, matching the main
+session's direct catalog.  Including support≤11 gives **7,254,409**, so there is still a
+97,169-row low-support scope gap unless low support is excluded by a separate theorem.
+
+Leaf peeling has a clean exact algebra on the fixed thirteen vertices.  Removing a degree-one
+vertex from a triple turns that triple back into three pair lines; removing it from a quadruple
+or quintuple shrinks that line by one size.  The composition/cost changes are
+`(x3,x4,x5)->(x3-1,x4,x5)`, `(x3+1,x4-1,x5)`, or `(x3,x4+1,x5-1)`, with cost decreasing by
+2/3/4 respectively.  Thus the invariant `m+cost=78` is preserved and the peeled object remains
+in the dense finite universe.  Empirically the peeling order does not affect the canonical core;
+this is expected for a terminating, locally confluent 2-core peeling operation, though it still
+needs a formal proof.
+
+For pure triples the operation is especially simple: stripping a leaf triple unfolds it into a
+triangle of pair lines, while reverse insertion merges a pair-graph triangle into one big
+triple.  Samples show that direct rows are mostly insertion descendants of much smaller cores:
+in the first 2000 pure K10 rows, 1689 peel to the unique pure K4/support6 core; in the first
+1000 pure K11 rows, 545 peel to pure K7/support9.  The low-K leafless census is tiny: besides
+the empty core there are only five nonempty cost≤23 cores with K<6.  Hence the complete
+leafless-core universe is only **643,999** iso classes (643,993 with K≥6, five nonempty low-K,
+plus empty), while direct rows explode to millions primarily through insertion multiplicity.
+
+This suggests a hierarchical architecture: prove completeness for leafless cores, prove the
+peeling factorization once, and handle inserted descendants either by a coloring-lifting theorem
+or by explicit local insertion certificates.  Even if terminal validation continues to use
+direct greedy witnesses, this factorization is a much better enumeration model than a flat list
+of seven million rows.
+
+## 26. Kernel-cost measurements
+
+A first optimized direct13 checker was prototyped in Lean.  The key semantic simplification is
+that big-big, pair-pair, and cross constraints do not need separate intersections: inserting
+each line color into the color masks of all its endpoints detects every intersecting equal-color
+pair exactly once.  Packing the thirteen vertex color masks into one Nat gives a marginal cost
+of roughly **0.11 seconds per row** under `by decide` (0.29s total versus 0.18s empty-file
+baseline).  This is far better than the early list/tuple prototype but still implies roughly
+20 CPU-hours for 644k rows and 220 CPU-hours for 7.16m rows.  VFEC candidate scanning is worse:
+even a viability-only optimized scan is about 0.1–0.35s per state, and max-signature filtering
+adds more.  Therefore neither terminal validation nor enumeration validation can be kernel
+replayed row-by-row/state-by-state in the naive style.
+
+The most promising terminal-checker direction is bit-sliced or arithmetic validation.  Instead
+of branching insertion, maintain thirteen 4-bit counters per vertex, add `1<<(4c)` for every
+incident line of color `c`, and test whether any color counter exceeds one.  This has no search
+and is well suited to transposed multi-row Nat packing.  Certificate layout should therefore be
+chosen for bit-parallel validation, not merely for byte compression.
