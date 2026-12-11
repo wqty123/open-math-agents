@@ -129,3 +129,14 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/DVWM0004_batch_index.md`: exact per-candidate-batch scan/edge offset table separating cost-feasible scan-lane ordinals from accepted-edge payload ordinals.
 - `independent_audits/DVLC0004_chunked_lanes.md`: chunk-interleaved 4096-lane reencoding of DVLM0004, with exact inverse validation; batch index v2 also includes definition/reference/permutation ordinal offsets.
 - `independent_audits/DVLP0004_position_lanes.md`: explicit edge→scan-position bitplanes plus scan-chunk index, enabling mux-tree/popcount alignment proofs without compaction.
+
+## Size/intersection dense-H4 kernel lane (2026-12-12, preferred mainline)
+
+- `independent_audits/SICM0001_kernel_suite.md`: complete byte-level specification for the SI candidate-major artifact suite. SI uses exact key `(|L|, intersectionCount)`; smaller-than-current-max candidates are skipped before legality, reducing the scan-lane domain to `231,703,329`.
+- `sicm0001.bin.xz`: candidate-major transition stream, raw sha256 `436cc4acb09df5322713f9c3b2b495b91274cceaa26b861fb44538fe1f9436e8`; independent replay `VALID states 7256376 edges 12664768 types 7256375,1603266,3805127 scanstates 1147086 candidates 231703329 legal 45108155`.
+- `sicm0001_batch_index.csv` and `sicm0001_scanchunk_index.csv`: exact SI scan-lane/edge offset indexes; scan-chunk totals `74503` chunks, `231703329` lanes, `12664768` edges.
+- `silc0001_chunks.bin.xz`: chunk-interleaved transition lanes; inverse reconstruction exact.
+- `silp0001_poslanes.bin.xz`: edge→scan-position bitplanes; inverse decode exact, max position `482567`, per-batch monotonic/range errors zero.
+- `d13mp002_sicm_cyclic.bin.xz`: SI-aligned cyclic terminal certificate on candidate-major first-discovery rows; independently validated `7157240/7157240` rows, no greedy failures.
+- `SIExactKey.lean`, `SICorrectness.lean`, `SIFinalReduction.lean`: direct generalized maximal-invariant instantiation and final dense-H4 reduction. All compile rc0 with only `[propext, Classical.choice, Quot.sound]`.
+- `validate_dvfec_sizeinter.cpp`: independently rewritten validator for the original parent-major `DVFECSI01`; replay gives exactly `states7256376 trans12664768 defs7256375 refs5408393 bad0 extra0`.
