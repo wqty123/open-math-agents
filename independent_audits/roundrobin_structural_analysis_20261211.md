@@ -561,3 +561,21 @@ found exact core-shielded witnesses for all six rows.  The witnesses are exporte
 `nonstar_deterministic_witnesses.json`.  This is a much stronger finite-parameter signal than random
 representative witnesses, though still not yet a uniform proof over all attachment patterns.
 
+
+### Loop-AP backbone versus cross budget
+
+A local replication of the loop-only orientation scan on the first fifty reference rows gave
+`rank11` in 49/50 rows, an injective nonzero null direction in 33/50, and full properness in 5/50.
+Among the injective rows the best conflict counts were `0:5, 1:22, 2:5, 3:1`.  This supports the
+mother session's observation that loop-only backbones are often one properness conflict away.
+
+However, a labels-first exact minimum-cross search paints a cautionary picture.  For the first ten
+rows, 100 random injective labelings per row were tested; whenever a complete anchored/proper choice
+existed, the exact minimum number of cross anchors for that labeling was usually 5–8 (best observed
+4).  Low-cross witnesses therefore do not occupy the generic part of labeling space.  This does not
+refute the hybrid backbone theorem, because loop-AP solutions are highly structured and rare, but it
+means random strict witnesses cannot be used as evidence for a small cross budget.
+
+The Lean interface now contains `hybridLoopCrossTriangularSystemExistenceStatement budget`, so
+budgets 0,1,2,... can be attacked or refuted as precise propositions.
+

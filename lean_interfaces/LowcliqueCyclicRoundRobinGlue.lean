@@ -564,6 +564,29 @@ def coreShieldedTriangularLinearExtensionWitness
   triangularLinearExtensionWitness L C coreAnchor attachAnchor x ∧
     ∀ B ∈ L, B ∉ C → validCoreShieldedAttachShape L C B (attachAnchor B)
 
+/-- Whether an anchor shape is a cross-shield equation rather than a loop/AP equation. -/
+def anchorShapeIsCross : AnchorShape13 → Bool
+  | .ideal _ _ _ => false
+  | .cross _ _ _ _ => true
+
+/-- Number of cross-shield equations used in a hybrid loop/cross anchor assignment. -/
+def hybridCrossCount
+    (L C : Finset (Finset (Fin 13)))
+    (coreAnchor attachAnchor : Finset (Fin 13) → AnchorShape13) : Nat :=
+  (L.filter fun B =>
+      if B ∈ C then anchorShapeIsCross (coreAnchor B) else anchorShapeIsCross (attachAnchor B)).card
+
+/-- Budgeted hybrid form of the triangular theorem: loop/AP anchors are the backbone and at most
+`budget` blocks use cross-shield correction equations. -/
+def hybridLoopCrossTriangularSystemExistenceStatement (budget : Nat) : Prop :=
+  ∀ L C : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    minimumFiveCriticalSubfamily L C →
+    smallClassifiedCoreType C →
+    ∃ coreAnchor attachAnchor x,
+      triangularLinearExtensionWitness L C coreAnchor attachAnchor x ∧
+      hybridCrossCount L C coreAnchor attachAnchor ≤ budget
+
 /-- Strong form of the triangular extension theorem suggested by row-level experiments. -/
 def coreShieldedTriangularLinearSystemExistenceStatement : Prop :=
   ∀ L C : Finset (Finset (Fin 13)),
@@ -575,6 +598,7 @@ def coreShieldedTriangularLinearSystemExistenceStatement : Prop :=
 
 #print triangularLinearSystemExistenceStatement
 #print coreShieldedTriangularLinearSystemExistenceStatement
+#print hybridLoopCrossTriangularSystemExistenceStatement
 
 
 
