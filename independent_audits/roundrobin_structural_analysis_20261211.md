@@ -603,3 +603,114 @@ Reproducibility files:
 - `check_fixedbase_twocross.py`
 - `loopalter_corrected_first20.txt`
 - `twocross_first5.txt`
+
+## Apex-SDR separation theorem (2026-12-11)
+
+A further structural simplification separates the loop-backbone problem into a trivial combinatorial
+part and a genuinely algebraic part.
+
+For a loop/AP anchor `x+y=2z`, the induced color is `2label(z)`.  Since multiplication by two is
+injective in `ZMod 13`, injective labels make loop-color properness exactly a combinatorial
+distinct-apex condition.  In particular, if the eleven triples have a system of distinct
+representatives chosen as apices, every loop-only properness requirement is automatic.
+
+There is a short counting proof that such an apex-SDR always exists for the depth-eleven/support-
+thirteen rows, using only linearity and full support.  Suppose a Hall violator consists of `k`
+triples whose union has at most `k-1` vertices.
+
+* For `k≤8`, linearity gives `3k` distinct internal pairs, so `6k≤(k-1)(k-2)`, impossible.
+* For `k=9`, pair counting forces union size exactly eight.  In a linear triple system on eight
+  vertices every vertex has degree at most three, so nine triples would have only `27` incidences
+  against a maximum of `8·3=24`, impossible.
+* For `k=10`, the union has at most nine vertices, leaving at least four support vertices to be
+  covered by the one remaining triple, impossible.
+* For `k=11`, the union has at most ten vertices and there is no remaining triple to cover the at
+  least three outside support vertices, impossible.
+
+Hence no Hall violator exists.  The matching audit confirms this end-to-end: all `915889/915889`
+reference rows have an eleven-block vertex-SDR (`apex_sdr_audit.txt`).
+
+Consequences:
+
+1. Loop-only properness is never the real combinatorial obstruction.
+2. The rarity of loop-only witnesses is entirely algebraic: most proper apex orientations produce
+   homogeneous AP systems with no injective nonconstant null direction.
+3. Cross anchors should not be viewed as repairing a properness defect in an otherwise valid loop
+   coloring.  They are needed to change the algebra itself.  This explains the negative one/two
+   cross local-alteration result above and weakens the motivation for a low-cross loop-backbone
+   theorem.
+
+The Lean file now contains the proved kernel-level separation lemma
+`loopApexColorsProperOfDistinct` and `loopApexBackbonePropernessStatement_proved`; multiplication
+by two is proved injective directly through its inverse `7` in `ZMod 13`.  The SDR existence
+proof itself is currently recorded mathematically here rather than formalized through a Hall
+matching development.
+
+## Generalized safe-color lists and vertex sumsets (2026-12-11)
+
+The terminal-safe colors for a block factorize through vertices.  For a fixed injective labeling
+`ℓ`, define the closed coverage neighborhood `N[v]` using the union graph of the large blocks.
+Then the colors locally safe at `v` are exactly
+
+```
+S_v = { ℓ(v)+ℓ(y) : y ∈ N[v] }.
+```
+
+A color is safe for a triple `B={u,v,w}` exactly when it lies in `S_u∩S_v∩S_w`.  Thus the terminal
+problem after choosing a labeling is a list-coloring problem whose lists are intersections of
+algebraically structured vertex sumsets.  This is broader than the apex-anchor interface: a safe
+color need not be the sum of an internal pair of the block.  In validated colorings, several
+blocks indeed use such “external” safe colors.
+
+Lean now contains this factorization interface: `labeledVertexSafeColor`,
+`labeledCoveredSafeColor`, `labeledCoveredSafeColor_iff_vertexwise`,
+`generalizedSafeListColoring`, and `generalizedSafeListColoringExistenceStatement`.
+
+Independent replication on the first twenty rows used loop-AP rank-11 injective affine labelings.
+Up to twenty emitted injective labelings per row were tested.  Rows without any injective loop
+labeling are absent; for the eleven rows having such labelings, every row had at least one
+safe-list-colorable labeling.  Per-label success rates were high (12/20 to 19/20 depending on
+row).  Lists often have size one to four, but singleton constraints are usually consistent rather
+than immediately contradictory.
+
+Important structural observations:
+
+* If a vertex has incidence one, its closed coverage neighborhood is just its unique block.  Hence
+  that block's safe list is constrained to the three internal pair-sum colors.  Private vertices
+  therefore restore part of the anchor structure even in generalized safe-list semantics.
+* Incidence-two vertices have closed neighborhoods of size five, so their sumsets have at most
+  five colors and still impose strong local constraints.
+* Blocks can nevertheless receive externally generated safe colors.  These are essential in some
+  successful list colorings and cannot be captured by apex anchors alone.
+
+## Direct one-cross hybrid witness for row 0
+
+Direct mixed-radix exhaustive search over all systems with at most one cross anchor found a row-0
+witness after `1,060,411` systems (`subsetMask=2`, flat encoding `52122`), with no skipped
+nullspaces.  The single cross equation is on block 1:
+
+```
+block [0,3,4], internal pair (3,4), apex 0, shield partner 1
+```
+
+The shield pair `{0,1}` is covered by block `[0,1,2]`.  The independent audit verifies all eleven
+linear equations, injectivity, and properness.  In fact all eleven induced colors are distinct:
+
+```
+labels = [6,10,2,11,5,12,9,8,7,4,3,1,0]
+colors = [12,3,5,1,8,7,11,2,6,4,10]
+```
+
+Thus one-cross hybrids can exist even when no low-conflict loop backbone can be locally altered
+into them.  The correct interpretation of the earlier negative experiment is narrower: small-cross
+witnesses are not reached by preserving a prechosen loop backbone, but they can arise globally in
+the hybrid linear system.
+
+Reproducibility files:
+
+* `audit_apex_sdr.py`, `apex_sdr_audit.txt`
+* `search_hybrid_budget2.cpp`
+* `decode_hybrid_hit.py`, `hybrid_hit_audit.txt`
+* `emit_loop_labels.cpp`, `emit_loop_labels20.cpp`
+* `analyze_safe_lists20.py`, `aggregate_safe_colorability.py`
+* `safe_success_examples.json`, `safe_analysis20.txt`

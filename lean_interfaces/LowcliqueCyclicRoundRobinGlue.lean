@@ -601,6 +601,129 @@ def coreShieldedTriangularLinearSystemExistenceStatement : Prop :=
 #print hybridLoopCrossTriangularSystemExistenceStatement
 
 
+/-! ## Loop-apex combinatorial properness
+
+For a loop/AP anchor, the induced color is twice the label of the chosen apex.  Consequently,
+once the vertex labeling is injective, properness of a loop-only backbone is independent of the
+linear algebra: it is exactly the combinatorial requirement that intersecting blocks receive
+distinct apices.  In particular, a system of distinct representatives for the apex choices gives
+proper loop colors automatically.  The remaining difficulty is purely algebraic: whether the
+associated homogeneous AP equations have an injective direction in their null space. -/
+
+/-- An apex choice inside every block. -/
+def apexChoiceInBlocks (L : Finset (Finset (Fin 13))) (apex : Finset (Fin 13) → Fin 13) : Prop :=
+  ∀ B ∈ L, apex B ∈ B
+
+/-- Distinct blocks receive distinct apices.  This stronger SDR form implies the intersectionwise
+properness condition needed by a loop-only backbone. -/
+def apexChoiceDistinct (L : Finset (Finset (Fin 13))) (apex : Finset (Fin 13) → Fin 13) : Prop :=
+  ∀ A ∈ L, ∀ B ∈ L, A ≠ B → apex A ≠ apex B
+
+/-- Doubling is injective on `ZMod 13`. -/
+theorem zmod13_two_mul_injective : Function.Injective fun a : ZMod 13 => 2 * a := by
+  intro a b h
+  have h7 : (7 : ZMod 13) * 2 = 1 := by decide
+  have hscale := congrArg (fun t : ZMod 13 => 7 * t) h
+  have hrw : 7 * (2 * a) = 7 * (2 * b) := hscale
+  rw [← mul_assoc, ← mul_assoc, h7, one_mul, one_mul] at hrw
+  exact hrw
+
+/-- If distinct blocks receive distinct apices, then their loop/AP colors are distinct for every
+injective vertex labeling.  This isolates the purely combinatorial part of the loop-backbone
+problem. -/
+theorem loopApexColorsProperOfDistinct
+    (L : Finset (Finset (Fin 13))) (apex : Finset (Fin 13) → Fin 13)
+    (x : Fin 13 → ZMod 13)
+    (hinj : Function.Injective x) (hdistinct : apexChoiceDistinct L apex) :
+    ∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).Nonempty →
+      2 * x (apex A) ≠ 2 * x (apex B) := by
+  intro A hA B hB hne _
+  have hapex : apex A ≠ apex B := hdistinct A hA B hB hne
+  have hlabels : x (apex A) ≠ x (apex B) := fun h => hapex (hinj h)
+  intro hcolor
+  exact hlabels (zmod13_two_mul_injective hcolor)
+
+/-- The same conclusion phrased in terms of actual loop-anchor edge colors after using the AP
+equation `x+y=2z`. -/
+def loopApexBackbonePropernessStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    ∀ apex : Finset (Fin 13) → Fin 13,
+      apexChoiceInBlocks L apex →
+      apexChoiceDistinct L apex →
+      ∀ x : Fin 13 → ZMod 13,
+        Function.Injective x →
+        ∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).Nonempty →
+          2 * x (apex A) ≠ 2 * x (apex B)
+
+theorem loopApexBackbonePropernessStatement_proved : loopApexBackbonePropernessStatement := by
+  intro L apex _ hdistinct x hinj A hA B hB hne hinter
+  exact loopApexColorsProperOfDistinct L apex x hinj hdistinct A hA B hB hne hinter
+
+
+/-- Exact finite Hall/SDR statement for depth-eleven/support-thirteen linear triple rows.
+The short counting proof is recorded in the structural analysis artifact; this Lean interface
+separates that finite matching input from the algebraic anchor problem. -/
+def linearTripleFullSupport11ApexSDRStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    L.card = 11 →
+    linearTripleFamily L →
+    fullSupport13 L →
+    ∃ apex : Finset (Fin 13) → Fin 13,
+      apexChoiceInBlocks L apex ∧ apexChoiceDistinct L apex
+
+
+/-! ## Vertex-factorized generalized safe-color lists
+
+The generalized terminal safety condition factorizes through individual vertices.  For a fixed
+injective vertex labeling `x`, the colors locally safe at a vertex `v` are exactly the pair sums
+`x v + x y` where `y` ranges over the closed coverage neighborhood of `v` in the large-block
+family.  Consequently the safe list of a triple is the intersection of its three vertex sumsets.
+This is the precise algebraic structure input to the block-intersection list-coloring problem. -/
+
+/-- Two vertices are covered together by a large block. -/
+def coveredTogether (L : Finset (Finset (Fin 13))) (u v : Fin 13) : Prop :=
+  ∃ D : Finset (Fin 13), D ∈ L ∧ u ∈ D ∧ v ∈ D
+
+/-- Colors locally safe at one vertex under a vertex labeling.  They are precisely sums with the
+closed coverage neighborhood of that vertex. -/
+def labeledVertexSafeColor
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
+    (u : Fin 13) (c : ZMod 13) : Prop :=
+  ∃ v : Fin 13,
+    c = x u + x v ∧
+    (v = u ∨ coveredTogether L u v)
+
+/-- Generalized safety of a cyclic color for a large block under a vertex labeling. -/
+def labeledCoveredSafeColor
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
+    (B : Finset (Fin 13)) (c : ZMod 13) : Prop :=
+  ∀ u ∈ B, labeledVertexSafeColor L x u c
+
+/-- The safe list of a block is the intersection of its vertex-wise safe colors.  This is a
+definitional theorem, but it is the central factorization used by the structural analysis. -/
+theorem labeledCoveredSafeColor_iff_vertexwise
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13)
+    (B : Finset (Fin 13)) (c : ZMod 13) :
+    labeledCoveredSafeColor L x B c ↔
+      ∀ u ∈ B, labeledVertexSafeColor L x u c :=
+  Iff.rfl
+
+/-- A proper generalized safe-list coloring of the large-block intersection graph. -/
+def generalizedSafeListColoring
+    (L : Finset (Finset (Fin 13))) (x : Fin 13 → ZMod 13) : Prop :=
+  ∃ cl : Finset (Fin 13) → ZMod 13,
+    (∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).Nonempty → cl A ≠ cl B) ∧
+    ∀ B ∈ L, labeledCoveredSafeColor L x B (cl B)
+
+/-- Structural target suggested by the loop-backbone experiments: find an injective labeling whose
+induced vertex-sumset lists color the block-intersection graph. -/
+def generalizedSafeListColoringExistenceStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    ∃ x : Fin 13 → ZMod 13,
+      Function.Injective x ∧ generalizedSafeListColoring L x
+
+
 
 
 /-! ## Explicit finite core witness tables
