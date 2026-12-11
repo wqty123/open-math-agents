@@ -482,3 +482,24 @@ labels, small kernel `decide` theorems for injectivity, each ideal/cross-shield 
 proper color separation on intersecting canonical core blocks.  The witnesses are therefore available
 as exact Lean facts rather than JSON search metadata.
 
+
+### Correction: strict all-block anchor validation
+
+An earlier triangular validation script fixed only the core colors and allowed attachment blocks to
+use arbitrary ordinary list colors.  That was *not* a validation of the triangular anchor theorem.
+A corrected strict test now requires every attachment block to use one of its own ideal/cross
+apex-anchor colors, then verifies properness and residual-pair completion.
+
+Using the same-version reference package, the strict test was run on the first five rows of each of
+the twelve K4 hypertypes.  All sixty rows produced a strict full witness within at most 521 random
+trials.  Thus the triangular extension theorem remains empirically plausible even in the strong
+all-block anchored form.  This is still computational evidence, not a proof.
+
+Important qualitative observations from the strict run:
+
+- some core hits fail because at least one attachment has no anchor at all;
+- some orientation combinations fail properness/list completion;
+- nevertheless every tested row had a successful branch;
+- the search often succeeds within tens to hundreds of trials, suggesting a nontrivial positive-density
+  branching phenomenon rather than an isolated coincidence.
+
