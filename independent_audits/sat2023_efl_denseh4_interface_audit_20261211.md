@@ -66,6 +66,9 @@ the theorem is only about reduced EFL′ spaces.  Proposition 9 is an essential 
   least 12 and hence `m≤66`.  Therefore the exact leaf needs only the twelve buckets
   `55≤m≤66`, not all of `55≤m≤78`.  The theorem
   `finiteDenseH4_of_sat2023_strong66` isolates exactly that smaller computational input.
+  The interface also splits this into per-bucket propositions `SAT2023StrongBucket m`
+  and a kernel-clean combinator `strong66_of_buckets`, so verified artifacts for
+  m62–m66 can be integrated immediately while m55–m61 remain separate proof obligations.
 
 This is an interface theorem, not yet a verification of the SAT computation itself.
 

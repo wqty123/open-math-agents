@@ -2,6 +2,7 @@
 'SAT2023EFLInterface.edgeColorable13_of_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SAT2023EFLInterface.linearSpace13_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SAT2023EFLInterface.isReduced13_vertexTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAT2023EFLInterface.strong66_of_buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SAT2023EFLInterface.finiteDenseH4_of_sat2023_strong66' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SAT2023EFLInterface.efl13_dense_of_sat2023' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SAT2023EFLInterface.finiteDenseH4_of_sat2023_strong' depends on axioms: [propext, Classical.choice, Quot.sound]

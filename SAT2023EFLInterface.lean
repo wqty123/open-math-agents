@@ -171,6 +171,10 @@ def SAT2023Theorem14N13DenseStrong : Prop :=
     55 ≤ L.card → L.card ≤ 78 → EdgeColorable13 L
 
 
+def SAT2023StrongBucket (m : ℕ) : Prop :=
+  ∀ L : Finset (Finset (Fin 13)), LinearSpace13 L → IsReduced13 L →
+    L.card = m → EdgeColorable13 L
+
 /-- Strong dense-range computational theorem restricted to the twelve buckets that can
 actually occur in finite dense H4: `55≤m≤66`. -/
 def SAT2023Theorem14N13DenseStrong66 : Prop :=
@@ -384,6 +388,33 @@ theorem efl13_dense_of_sat2023
 
 
 
+theorem strong66_of_buckets
+    (h55 : SAT2023StrongBucket 55) (h56 : SAT2023StrongBucket 56)
+    (h57 : SAT2023StrongBucket 57) (h58 : SAT2023StrongBucket 58)
+    (h59 : SAT2023StrongBucket 59) (h60 : SAT2023StrongBucket 60)
+    (h61 : SAT2023StrongBucket 61) (h62 : SAT2023StrongBucket 62)
+    (h63 : SAT2023StrongBucket 63) (h64 : SAT2023StrongBucket 64)
+    (h65 : SAT2023StrongBucket 65) (h66 : SAT2023StrongBucket 66) :
+    SAT2023Theorem14N13DenseStrong66 := by
+  intro L hlin hred hlo hhi
+  let m := L.card
+  have hm : m = L.card := rfl
+  have hlo' : 55 ≤ m := hlo
+  have hhi' : m ≤ 66 := hhi
+  interval_cases m
+  · exact h55 L hlin hred hm.symm
+  · exact h56 L hlin hred hm.symm
+  · exact h57 L hlin hred hm.symm
+  · exact h58 L hlin hred hm.symm
+  · exact h59 L hlin hred hm.symm
+  · exact h60 L hlin hred hm.symm
+  · exact h61 L hlin hred hm.symm
+  · exact h62 L hlin hred hm.symm
+  · exact h63 L hlin hred hm.symm
+  · exact h64 L hlin hred hm.symm
+  · exact h65 L hlin hred hm.symm
+  · exact h66 L hlin hred hm.symm
+
 /-- Direct reduction for finite dense H4 using only the twelve buckets `m=55…66`.
 The upper bound is not an extra hypothesis: at least six large lines force cost at least 12,
 hence `m≤66`. -/
@@ -449,6 +480,7 @@ theorem finiteDenseH4_of_sat2023
 #print axioms edgeColorable13_of_vertexTransport
 #print axioms linearSpace13_vertexTransport
 #print axioms isReduced13_vertexTransport
+#print axioms strong66_of_buckets
 #print axioms finiteDenseH4_of_sat2023_strong66
 #print axioms efl13_dense_of_sat2023
 #print axioms finiteDenseH4_of_sat2023_strong
