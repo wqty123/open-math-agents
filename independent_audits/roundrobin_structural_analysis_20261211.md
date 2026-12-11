@@ -397,3 +397,29 @@ slack to complete real rows, and reduces the remaining size7/8 problem to only f
 attachment triples per row.  This is currently the most promising route to a large unconditional
 structural closure.
 
+
+### Parameter-space structure of the finite witnesses
+
+The exported size7/size8 witnesses are not isolated accidents.  Extracting the homogeneous
+`Z13` anchor equations from each witness gives:
+
+```text
+size7 rank1:  support12, 7 equations, rank7, solution dimension5
+size8 rank2:  support13, 8 equations, rank8, solution dimension5
+size8 rank3:  support13, 8 equations, rank8, solution dimension5
+size8 rank4:  support12, 8 equations, rank8, solution dimension4
+size8 rank5:  support12, 8 equations, rank8, solution dimension4
+size8 rank6:  support12, 8 equations, rank8, solution dimension4
+size8 rank7:  support13, 8 equations, rank8, solution dimension5
+size8 rank18: support13, 8 equations, rank8, solution dimension5
+```
+
+Translation and scaling of all labels are symmetries of the cyclic round-robin coloring, so these
+families still have roughly two to three essential degrees of freedom after quotienting affine
+symmetry; support12 types additionally leave one outside-support label to assign.  This is exactly
+the right order of magnitude to absorb the three size8 or four size7 attachment triples.  The next
+structural step is therefore not more random searching: it is a triangular linear-system theorem.
+First solve the finite core subsystem, then choose the remaining parameters so that each attachment
+triple receives one internal-edge anchor whose apex is either a loop or is shielded by the already
+anchored core.
+
