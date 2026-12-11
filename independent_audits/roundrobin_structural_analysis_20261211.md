@@ -423,3 +423,24 @@ First solve the finite core subsystem, then choose the remaining parameters so t
 triple receives one internal-edge anchor whose apex is either a loop or is shielded by the already
 anchored core.
 
+
+## Lean finite-classification and triangular-extension interfaces
+
+`lean_interfaces/LowcliqueCyclicRoundRobinGlue.lean` now also contains compiled interface definitions for:
+
+- canonical K5 star/nonstar cores;
+- canonical representatives of the twelve K4-only hypertypes (one size7 type and eleven size8 types);
+- hypergraph isomorphism by explicit vertex permutation;
+- exact five-critical intersection-core and minimum-critical-subfamily predicates;
+- `smallCriticalCoreClassificationStatement`, the precise finite-classification proposition for
+  size5/7/8 minimum critical cores in depth11/support13 exact-five rows;
+- homogeneous `ZMod 13` linear forms and ideal/cross anchor equations;
+- `triangularLinearExtensionWitness`, with unknown injective labeling `x : Fin13 → ZMod13`,
+  explicit equation satisfaction, cross-shield ambient-cover correctness, injectivity, and proper
+  color separation on intersecting blocks;
+- `triangularLinearSystemExistenceStatement`, the hard existence proposition to be proved.
+
+These are interfaces rather than completed proofs, but they pin down the exact mathematical target.
+The file compiles with no warnings and the proved glue/nonstar lemmas retain only
+`[propext, Classical.choice, Quot.sound]`.
+

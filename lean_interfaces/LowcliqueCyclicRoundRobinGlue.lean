@@ -329,6 +329,224 @@ theorem nonstarCore_crossShieldEquations (t : Fin 13) :
   simp [nonstarCoreCoeff]
   omega
 
+
+/-! ## Finite small-critical-core classification interfaces
+
+The following definitions state the exact finite case split used by the structural round-robin
+proof.  They are interfaces: the census-backed classification proposition is stated separately from
+the finite witnesses and does not yet include a proof term. -/
+
+/-- Canonical star `K5` core: five triples through one center. -/
+
+def canonicalK5StarCore : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {0, 7, 8}, {0, 9, 10}}
+
+/-- Canonical nonstar `K5` core. -/
+
+def canonicalK5NonstarCore : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {1, 3, 5}, {1, 4, 6}}
+
+/-- Canonical representative of K4-only hypertype `1`. -/
+
+def canonicalK4Hyper1Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {1, 3, 5}, {0, 6, 9}, {2, 4, 6}, {1, 4, 11}, {0, 5, 12}}
+
+/-- Canonical representative of K4-only hypertype `2`. -/
+
+def canonicalK4Hyper2Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 5, 7}, {1, 8, 9}, {3, 6, 8}, {2, 7, 8}, {1, 7, 10}, {8, 11, 12}, {3, 7, 11}}
+
+/-- Canonical representative of K4-only hypertype `3`. -/
+
+def canonicalK4Hyper3Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {1, 3, 5}, {0, 6, 9}, {2, 9, 12}, {2, 3, 7}, {1, 10, 12}, {1, 4, 6}}
+
+/-- Canonical representative of K4-only hypertype `4`. -/
+
+def canonicalK4Hyper4Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {1, 3, 9}, {1, 4, 6}, {1, 11, 12}, {6, 10, 12}, {6, 9, 11}}
+
+/-- Canonical representative of K4-only hypertype `5`. -/
+
+def canonicalK4Hyper5Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {1, 3, 5}, {2, 6, 9}, {2, 10, 11}, {0, 6, 10}, {2, 5, 12}, {1, 4, 10}}
+
+/-- Canonical representative of K4-only hypertype `6`. -/
+
+def canonicalK4Hyper6Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {7, 8, 9}, {7, 10, 11}, {1, 3, 7}, {2, 3, 11}, {1, 9, 11}, {0, 7, 12}}
+
+/-- Canonical representative of K4-only hypertype `7`. -/
+
+def canonicalK4Hyper7Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 5, 6}, {0, 7, 8}, {1, 3, 9}, {1, 4, 5}, {7, 9, 10}, {1, 6, 7}, {5, 7, 12}}
+
+/-- Canonical representative of K4-only hypertype `8`. -/
+
+def canonicalK4Hyper8Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {0, 7, 8}, {1, 3, 9}, {3, 5, 10}, {1, 4, 7}, {4, 5, 8}}
+
+/-- Canonical representative of K4-only hypertype `9`. -/
+
+def canonicalK4Hyper9Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {1, 5, 6}, {5, 7, 9}, {0, 10, 11}, {1, 9, 10}, {6, 9, 12}, {1, 3, 11}, {7, 10, 12}}
+
+/-- Canonical representative of K4-only hypertype `10`. -/
+
+def canonicalK4Hyper10Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {0, 7, 8}, {2, 5, 10}, {1, 5, 7}, {3, 6, 10}, {4, 6, 7}}
+
+/-- Canonical representative of K4-only hypertype `11`. -/
+
+def canonicalK4Hyper11Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {0, 3, 4}, {0, 5, 6}, {0, 7, 8}, {1, 3, 9}, {1, 4, 5}, {2, 8, 9}, {2, 6, 7}}
+
+/-- Canonical representative of K4-only hypertype `12`. -/
+
+def canonicalK4Hyper12Core : Finset (Finset (Fin 13)) :=
+  {{0, 1, 2}, {7, 8, 9}, {7, 10, 11}, {1, 3, 7}, {0, 9, 10}, {2, 3, 11}, {1, 9, 11}, {2, 4, 9}}
+
+
+/-- Vertex-permutation isomorphism of triple-block hypergraphs.  Block order is irrelevant because
+both sides are finite sets. -/
+def hypergraphIsomorphic (C D : Finset (Finset (Fin 13))) : Prop :=
+  ∃ e : Fin 13 ≃ Fin 13,
+    D = C.image (Finset.map e.toEmbedding)
+
+/-- A coloring of the block-intersection graph by fewer than `k` abstract colors. -/
+def properIntersectionColoringBounded (C : Finset (Finset (Fin 13))) (k : Nat) : Prop :=
+  ∃ cl : Finset (Fin 13) → Nat,
+    (∀ B ∈ C, cl B < k) ∧
+    ∀ A ∈ C, ∀ B ∈ C, A ≠ B → (A ∩ B).Nonempty → cl A ≠ cl B
+
+/-- Exact five-criticality of a block-intersection hypergraph: five colors suffice, four do not,
+and deleting any single block makes the rest four-colorable. -/
+def fiveCriticalIntersectionCore (C : Finset (Finset (Fin 13))) : Prop :=
+  properIntersectionColoringBounded C 5 ∧
+  ¬ properIntersectionColoringBounded C 4 ∧
+  ∀ B ∈ C, properIntersectionColoringBounded (C.erase B) 4
+
+/-- Linear triple-system side condition for lowclique rows. -/
+def linearTripleFamily (C : Finset (Finset (Fin 13))) : Prop :=
+  (∀ B ∈ C, B.card = 3) ∧
+  ∀ A ∈ C, ∀ B ∈ C, A ≠ B → (A ∩ B).card ≤ 1
+
+/-- Full support on thirteen vertices. -/
+def fullSupport13 (L : Finset (Finset (Fin 13))) : Prop :=
+  ∀ v : Fin 13, ∃ B ∈ L, v ∈ B
+
+/-- Exact-five depth-eleven/support-thirteen row conditions relevant to the census. -/
+def depth11Support13ExactFiveRow (L : Finset (Finset (Fin 13))) : Prop :=
+  L.card = 11 ∧ linearTripleFamily L ∧ fullSupport13 L ∧
+    properIntersectionColoringBounded L 5 ∧ ¬ properIntersectionColoringBounded L 4
+
+/-- Minimum-cardinality five-critical subfamily. -/
+def minimumFiveCriticalSubfamily (L C : Finset (Finset (Fin 13))) : Prop :=
+  C ⊆ L ∧ fiveCriticalIntersectionCore C ∧
+    ∀ D : Finset (Finset (Fin 13)), D ⊆ L → fiveCriticalIntersectionCore D → C.card ≤ D.card
+
+/-- The finite type union verified for small minimum critical cores. -/
+def smallClassifiedCoreType (C : Finset (Finset (Fin 13))) : Prop :=
+  hypergraphIsomorphic C canonicalK5StarCore ∨
+  hypergraphIsomorphic C canonicalK5NonstarCore ∨
+  hypergraphIsomorphic C canonicalK4Hyper1Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper2Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper3Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper4Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper5Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper6Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper7Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper8Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper9Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper10Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper11Core ∨
+  hypergraphIsomorphic C canonicalK4Hyper12Core
+
+/-- Exact finite-classification proposition for small minimum critical cores in the depth-eleven,
+support-thirteen exact-five census.  This is a statement interface, not yet a proved theorem. -/
+def smallCriticalCoreClassificationStatement : Prop :=
+  ∀ L C : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    minimumFiveCriticalSubfamily L C →
+    (C.card = 5 ∨ C.card = 7 ∨ C.card = 8) →
+    smallClassifiedCoreType C
+
+
+
+/-! ## Triangular linear-system extension interface
+
+The finite core constructions are meant to be the first triangular block of a larger homogeneous
+linear system over `ZMod 13`.  The unknown is an injective vertex labeling.  Every chosen anchor
+contributes either an ideal arithmetic-progression equation `x+y=2z` or a cross-shield equation
+`x+y=z+w`.  Nondegeneracy means injectivity of the labeling plus distinct induced colors on
+intersecting blocks. -/
+
+/-- A homogeneous linear form on thirteen `ZMod 13` vertex labels. -/
+def LinearForm13 := Fin 13 → ZMod 13
+
+/-- Evaluate a linear form on a vertex labeling. -/
+def evalLinearForm13 (a : LinearForm13) (x : Fin 13 → ZMod 13) : ZMod 13 :=
+  ∑ v : Fin 13, a v * x v
+
+/-- Coordinate linear form. -/
+def coordForm13 (u : Fin 13) : LinearForm13 :=
+  fun v => if v = u then 1 else 0
+
+/-- The two possible anchor equation shapes.  `ideal x y z` represents `x+y=2z`; `cross x y z w`
+represents `x+y=z+w`.  In both cases `x,y` is the internal anchor edge and `z` is the opposite
+apex of the triple. -/
+inductive AnchorShape13 where
+  | ideal (x y z : Fin 13)
+  | cross (x y z w : Fin 13)
+
+/-- Homogeneous linear equation associated with an anchor shape. -/
+def anchorShapeForm : AnchorShape13 → LinearForm13
+  | .ideal x y z => fun v => coordForm13 x v + coordForm13 y v - 2 * coordForm13 z v
+  | .cross x y z w => fun v =>
+      coordForm13 x v + coordForm13 y v - coordForm13 z v - coordForm13 w v
+
+/-- Cyclic color induced by the internal anchor edge. -/
+def anchorShapeColor (x : Fin 13 → ZMod 13) : AnchorShape13 → ZMod 13
+  | .ideal u v _ => x u + x v
+  | .cross u v _ _ => x u + x v
+
+/-- The shape anchors exactly the triple `{x,y,z}`.  For a cross-shielded anchor, the partner
+vertex `w` is required to be covered together with the apex `z` in some ambient large block. -/
+def validAnchorShape (L : Finset (Finset (Fin 13))) (B : Finset (Fin 13)) : AnchorShape13 → Prop
+  | .ideal x y z => B = ({x, y, z} : Finset (Fin 13)) ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z
+  | .cross x y z w =>
+      B = ({x, y, z} : Finset (Fin 13)) ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ z ≠ w ∧
+        ∃ D ∈ L, z ∈ D ∧ w ∈ D
+
+/-- A triangular extension witness.  The core anchors are solved first; the attachment anchors use
+the remaining degrees of freedom.  Injectivity and properness are explicit nondegeneracy
+requirements. -/
+def triangularLinearExtensionWitness
+    (L C : Finset (Finset (Fin 13)))
+    (coreAnchor attachAnchor : Finset (Fin 13) → AnchorShape13)
+    (x : Fin 13 → ZMod 13) : Prop :=
+  Function.Injective x ∧
+  (∀ B ∈ C, validAnchorShape L B (coreAnchor B)) ∧
+  (∀ B ∈ L, B ∉ C → validAnchorShape L B (attachAnchor B)) ∧
+  (∀ B ∈ C, evalLinearForm13 (anchorShapeForm (coreAnchor B)) x = 0) ∧
+  (∀ B ∈ L, B ∉ C → evalLinearForm13 (anchorShapeForm (attachAnchor B)) x = 0) ∧
+  (∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).Nonempty →
+    (if A ∈ C then anchorShapeColor x (coreAnchor A) else anchorShapeColor x (attachAnchor A)) ≠
+    (if B ∈ C then anchorShapeColor x (coreAnchor B) else anchorShapeColor x (attachAnchor B)))
+
+/-- Hard existence half of the triangular extension theorem for small classified critical cores.
+The core equations are triangularly preconditioned by the finite core construction, while the
+attachment equations absorb the remaining degrees of freedom. -/
+def triangularLinearSystemExistenceStatement : Prop :=
+  ∀ L C : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    minimumFiveCriticalSubfamily L C →
+    smallClassifiedCoreType C →
+    ∃ coreAnchor attachAnchor x,
+      triangularLinearExtensionWitness L C coreAnchor attachAnchor x
+
+#print triangularLinearSystemExistenceStatement
+
 #print axioms nonstarCoreCoeff_injective
 #print axioms nonstarCoreLabel_injective
 #print axioms nonstarCoreColor_injective
