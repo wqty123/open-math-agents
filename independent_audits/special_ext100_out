@@ -1,0 +1,11 @@
+10 True CpSolverStatus.OPTIMAL
+20 True CpSolverStatus.OPTIMAL
+30 True CpSolverStatus.OPTIMAL
+40 True CpSolverStatus.OPTIMAL
+50 True CpSolverStatus.OPTIMAL
+60 True CpSolverStatus.OPTIMAL
+70 True CpSolverStatus.OPTIMAL
+80 True CpSolverStatus.OPTIMAL
+90 True CpSolverStatus.OPTIMAL
+100 True CpSolverStatus.OPTIMAL
+SUMMARY {('CpSolverStatus.OPTIMAL', True): 100} cases 100 attempts 186

@@ -1850,3 +1850,40 @@ Although arbitrary completions need not exist, this counting refinement may make
 possible: the special matchings are only5 of13 color classes, and the remaining8 colors are completely
 unrestricted.  Any fan/Kempe/symmetric-Latin completion argument should use this degree-sequence rigidity
 rather than treating all13 colors symmetrically.
+
+## K14 one-factorization reformulation
+
+There is a standard exact reformulation of the proper13-edge-coloring of `K13`: add one infinity vertex
+`∞` and join it to the unique hole of every color class.  This gives a one-factorization of `K14`.
+Under the fixed-five-special-color split, the preceding counting argument shows that the five special
+near-matchings on `K13` must have distinct holes.  Hence each becomes a perfect matching of `K14` after
+adding its distinct hole edge to `∞`.
+
+Deleting those five perfect matchings from `K14` leaves an **8-regular graph on14 vertices**.  Completing
+the remaining eight unrestricted colors is exactly the problem of one-factorizing that 8-regular graph.
+Thus the compatible-pair endpoint has the following purely factorial form:
+
+> choose five edge-disjoint perfect matchings of `K14` (the special colors), subject to the coverage
+> compatibility conditions, so that their holes at `∞` are distinct; equivalently, arrange that the
+> complementary 8-regular graph is 1-factorable.
+
+A striking experimental fact is that the second condition may not be the real obstruction.  In100 random
+tests, five arbitrary edge-disjoint near-perfect matchings of `K13` with distinct holes always left an
+8-colorable complement.  In30 random connected 5-regular graphs on14 vertices that were themselves
+1-factorizable, their 8-regular complements were also always 1-factorizable.  This suggests the small-order
+extension statement
+
+> every five edge-disjoint perfect matchings of `K14` with distinct infinity edges extend to a
+> one-factorization of `K14`
+
+may actually hold.  Proving it in general is a finite but apparently nontrivial instance of the
+one-factorization/overfull problem; it is not currently a theorem we can cite.  Nevertheless, even if the
+general statement fails, the matchings arising from exact-five coverage have much more structure, so this
+reduction is sharper than the original slack-one list-coloring formulation.
+
+The overfull route explains why the statement is plausible but not trivial.  The complement is 8-regular
+on14 vertices; the deletion of any one vertex leaves exactly48 edges, which is only Δ-full rather than
+strictly overfull.  General high-degree/overfull theorems do not cover degree8 on14 vertices, and the
+one-factorization conjecture is only known asymptotically/for small orders below14.  Thus this finite
+extension statement is either a small independent computational theorem or must use the special geometry
+of the five prescribed matchings.
