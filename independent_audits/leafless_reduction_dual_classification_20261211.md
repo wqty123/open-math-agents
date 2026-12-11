@@ -588,3 +588,29 @@ leaflessness, and reachability: support13 503,025/503,025 transitions in 15.69 s
 458,080/458,080 in 10.76 s, with zero unreached states.  SHA256 of the compressed artifacts:
 `c704d0742e5c6d106a8b70bfd57713385740e9c7149a894d489923048f0482b6` and
 `c5492c44958c0954da15817fbca603e14f2d1e133e9abe175ef0b7dbc43a2781`.
+
+## 19. K11 reverse catalogs and scaling audit
+
+Exact reverse closures for K11 have been independently measured:
+
+| support | total states | k7 | k8 | k9 | k10 | terminal k11 |
+|---|---:|---:|---:|---:|---:|---:|
+|13|589,869|1,419|9,737|65,030|281,748|231,606|
+|12|252,326|1,039|5,518|27,120|97,964|120,396|
+
+These reverse totals are important lower bounds for any positive forward-induction certificate:
+if a partial object is completable, deleting one more line leaves a completable parent, so the
+inductive completeness argument forces every completable partial isomorphism class to appear.
+Deletion rules can compress transition obligations but not the underlying state set.
+
+The first proposed arithmetic strengthenings are redundant in the triple-only setting.  The
+excess inequality follows algebraically from the total-deficit inequality because
+`excess-deficit=3k-2p`; the degree cap already follows from linearity.  Nevertheless the simple
+forward-viable closure is close to exact reverse closure at K11.  For support13 the forward
+counts at k8/k9/k10 are 9,765/70,677/320,032 versus reverse counts 9,737/65,030/281,748.  A
+random exact-completion sample at k8 confirmed 198/200 completable.  Thus dead-state inflation
+is modest, though the intrinsic K11 state count is still large.
+
+State records themselves compress well: reverse K11 support13 masks are 12.67 MB raw but only
+1.94 MB xz; support12 are 5.45 MB raw and 0.86 MB xz.  Transition witnesses are therefore the
+main storage and kernel-reflection cost.
