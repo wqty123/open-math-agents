@@ -991,3 +991,42 @@ explains the otherwise surprising tension in the data:
 
 This is currently the clearest structural narrative for why the pure-AP and safe-list-coloring
 theorems should be true together.
+
+### Exact shared-midpoint star amplification
+
+There is a simple exact counting explanation for positive correlation in the extreme star case.  Let
+`r` triples share one vertex `a`, be otherwise vertex-disjoint, and orient `a` as midpoint in every
+triple.  After affine normalization `ℓ(a)=0`, each equation says that the other two vertices of a
+block have labels `d` and `-d`.  The twelve nonzero residues split into six antipodal pairs.
+Consequently the number of injective label assignments on the `2r+1` star vertices satisfying all
+`r` equations is exactly
+
+```
+13 · (6)_r · 2^r,
+```
+
+where `(6)_r` is the falling factorial.  Since the total number of injective label assignments is
+`(13)_{2r+1}`, the ratio of the true joint probability to the independent-equation baseline
+`(1/11)^r` is
+
+```
+R_r = 22^r (6)_r / (12)_{2r}.
+```
+
+Numerically:
+
+```
+r=1  1
+r=2  11/9       ≈ 1.222
+r=3  250/??     ≈ 1.921
+r=4               ≈ 4.225
+r=5               ≈ 15.493
+r=6               ≈ 170.424
+```
+
+Thus shared-midpoint star constraints are strongly mutually reinforcing rather than independent.
+The first successful row orientations show a matching aggregate trend: the fraction of incident
+blocks in which a vertex is midpoint rises with incidence degree (about `0.196` at degree one,
+`0.445` at degree five, versus `1/3` under random orientation).  The mechanism is therefore real in
+aggregate, although actual witnesses are not pure one-center stars; mixed intersections and low-rank
+dependencies still need a full theory.
