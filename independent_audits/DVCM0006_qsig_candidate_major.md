@@ -42,3 +42,55 @@ maximum_existing_primary = parent_max_primary + (candidate intersects any parent
 ```
 
 Only candidates passing this exact primary comparison need the qsec tiebreak. The qsec tiebreak uses the formally proved parent-side increments in `QSIGIncremental.lean`.
+
+## Exact scan histogram
+
+The following histogram was recomputed independently from the candidate-major stream. `cand` counts cost-feasible candidate/parent pairs actually considered, `legal` counts those passing size/linearity legality, and `accept` counts emitted edges. Rows with zero candidates are omitted.
+
+Scanning states by parent level:
+
+```
+0:1 1:3 2:12 3:54 4:256 5:1199 6:6177 7:32367 8:72336 9:552113 10:482568 11:0
+```
+
+Scanning states by parent cost:
+
+```
+0:1 2:1 4:2 5:1 6:5 7:2 8:16 9:8 10:56 11:33 12:257 13:174 14:1461 15:1068 16:10040 17:7962 18:73442 19:63602 20:501024 21:487931
+```
+
+Per `(level,candidate-size)` batches:
+
+```
+LS 0,3 cand 286 legal 286 accept 286
+LS 0,4 cand 715 legal 715 accept 715
+LS 0,5 cand 1287 legal 1287 accept 1287
+LS 1,3 cand 858 legal 679 accept 255
+LS 1,4 cand 2145 legal 1382 accept 1032
+LS 1,5 cand 3861 legal 1918 accept 1918
+LS 2,3 cand 3432 legal 2055 accept 284
+LS 2,4 cand 8580 legal 3227 accept 1862
+LS 2,5 cand 12870 legal 3172 accept 3085
+LS 3,3 cand 15444 legal 7373 accept 416
+LS 3,4 cand 28600 legal 8059 accept 4158
+LS 3,5 cand 33462 legal 5607 accept 5343
+LS 4,3 cand 73216 legal 30041 accept 771
+LS 4,4 cand 143715 legal 27659 accept 12086
+LS 4,5 cand 111969 legal 11936 accept 11936
+LS 5,3 cand 342914 legal 126415 accept 1662
+LS 5,4 cand 451880 legal 78105 accept 36574
+LS 5,5 cand 284427 legal 23862 accept 23862
+LS 6,3 cand 1766622 legal 578943 accept 4756
+LS 6,4 cand 2399540 legal 309315 accept 158779
+LS 6,5 cand 321750 legal 24075 accept 24075
+LS 7,3 cand 9256962 legal 2735306 accept 19226
+LS 7,4 cand 6581575 legal 767900 accept 473501
+LS 7,5 cand 1826253 legal 78202 accept 78202
+LS 8,3 cand 20688096 legal 5966924 accept 101173
+LS 8,4 cand 6984120 legal 772776 accept 772563
+LS 9,3 cand 157904318 legal 37846688 accept 574744
+LS 9,4 cand 50987365 legal 3920465 accept 3919511
+LS 10,3 cand 138014448 legal 32216157 accept 3021455
+```
+
+This distribution is important for kernel batching: levels 9 and 10 dominate candidate scans, while level-9 quadruples have an unusually high acceptance ratio.
