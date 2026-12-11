@@ -798,3 +798,32 @@ This explains both the rarity of witnesses and why local alteration was the wron
 
 This finite projective-line selection problem is now the sharpest structural formulation of the
 one-cross theorem.
+
+## Properly edge-colored shadow-graph reformulation (2026-12-11)
+
+The vertex-sumset safe-list structure has an equivalent graph-theoretic form.  Let `G` be the
+shadow graph of the large-block family: an edge is present exactly when its two vertices are
+covered together by some large block.  Under an injective labeling `ℓ`, give every shadow edge
+`uv` the round-robin color `ℓ(u)+ℓ(v)`.  Because each round-robin color class is a matching, this
+is a proper edge-coloring of `G` using thirteen round colors.
+
+A round color `c` is safe for a large triple `B` exactly when every vertex of `B` is either
+
+* the idle/fixed vertex of round `c`, or
+* incident to a shadow edge of round `c`.
+
+Thus terminal large-block coloring becomes:
+
+> color each constituent triangle of the shadow graph by a round whose matching/loop covers all
+> three vertices, with distinct round colors on intersecting triangles.
+
+External safe colors are essential.  Restricting to colors of internal edges makes most successful
+sample rows uncolorable, even though those rows are colorable in the full generalized semantics.
+Hence apex-anchor-only constructions are inherently too narrow for the AP-list-coloring theorem.
+The extra power comes exactly from outward matching edges in the properly edge-colored shadow
+graph.
+
+Bounded-round tests further caution against a simple five-class reduction: successful sample rows
+typically need at least seven or eight distinct round colors in their list coloring, even though
+the abstract block-intersection graph is five-colorable.  Any proof of the AP-list-coloring theorem
+must therefore use the algebraic/matching structure rather than only abstract five-colorability.
