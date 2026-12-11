@@ -28,10 +28,10 @@ all `s`-subsets of the 13 vertices in lexicographic tuple order.  A candidate is
 implicit sequence only if `C+cost(s)<=23`.
 
 A candidate is legal if its intersection with every existing line has size at most one.  The
-recommended deletion filter is exact degree-sum tied-maximality.  Let `MS` be the maximum parent
+recommended deletion filter is exact degree-sum tied-maximality.  For a nonempty parent, let `MS` be the maximum parent
 endpoint-degree sum over existing lines and let `hit` indicate that the candidate intersects a
-parent line attaining `MS`.  The candidate passes when its child endpoint-degree sum is at least
-`MS+hit`.  No viability, leafless, support, or colorability test is used.
+parent line attaining `MS`.  For the empty root, define `MS=0` and `hit=false`.  The candidate
+passes when its child endpoint-degree sum is at least `MS+hit`.  No viability, leafless, support, or colorability test is used.
 
 The kernel recomputes the number of passing candidates for each state and consumes exactly that
 many edge records from the stream.  Therefore no per-state transition count needs to be stored.
@@ -74,15 +74,26 @@ external generator normally deduplicates them.
 Let `H` be any linear cost-bounded family.  Induct on `|H|`.  The empty case is the root.  For
 nonempty `H`, delete a line `e` attaining the maximum child endpoint-degree-sum signature.  By
 induction the parent is isomorphic to a certificate state `p`.  Transporting `e` along that
-isomorphism gives a candidate at `p` that is legal, cost-feasible, and tied-maximal.  The scan at
+isomorphism gives a candidate at `p` that is legal, cost-feasible, and maximum-or-tied.  The scan at
 `p` therefore consumes a record for it, and the checked transition lands in a state isomorphic to
 `H`.  No canonicalization theorem is required.
 
-## Terminal alignment
+## Dense-branch scope and terminal alignment
 
-Terminal coloring certificates use the same state indices.  Rows with `k<6` are scaffold states
-and need no terminal witness for the dense branch.  Rows with `k>=6` form a contiguous suffix and
-can share a separate greedy replay bitstream.
+The existing `DenseBiglineInput` interface additionally requires `6<=k<=11` and support at least
+12.  Thus rows with `k<6` are not terminal objects for this branch; they are only induction
+scaffold.  Low-support rows are likewise outside the original dense interface, but including them
+in the enumeration is a harmless superset and avoids support-sensitive parent reasoning.  The
+support-12/13 terminal census of 7,157,240 rows is therefore the exact required terminal scope,
+not a missing slice of the larger 7,254,409 `k>=6` census.
+
+Terminal coloring certificates use state indices.  Two alignments are acceptable: either certify
+the whole contiguous `k>=6` superset, or store an eligibility bitset selecting exactly the
+support-at-least-12 rows and compress the terminal stream in increasing state order.  The former
+is simpler; the latter matches the existing interface exactly.
+
+The state count 7,256,375 is an exactness/compression audit metric, not a soundness requirement:
+duplicate isomorphic states only waste space and do not invalidate completeness.
 
 ## Compression rationale
 
@@ -91,3 +102,6 @@ would require about 120 MB raw even at 13 bits per line.  In this DAG format, de
 carry almost no data.  Only reference edges beyond the first incoming edge need child/permutation
 payloads.  This removes most of the storage and all runtime canonical-key comparison from the
 kernel proof.
+
+
+The highest remaining risk is the Lean streaming implementation: online reconstruction must be chunked/bitpacked to avoid proof-term memory explosion.
