@@ -1558,3 +1558,39 @@ Package: `independent_audits/random_label_terminal_certs_20261211.tar.xz`, sha25
 This does not prove the structural theorem, but it is a complete finite terminal-certificate layer for
 the depth11/support13 case.  It may substantially reduce the need for millions of AP/cross terminal
 certificates: only enumeration completeness/transport still has to connect rows to this exact row order.
+
+## Transported terminal certificates in exact aligned-closure row order
+
+The filtered random-label certificates have now been transported from the reference
+`biglines_K5_d11.txt` support13 filtered order into the exact row order of
+`aligned_closure_d11.rows.bin`.
+
+Method:
+
+1. canonicalize every filtered biglines triple row with the independent WL+tie refinement canonicalizer;
+2. canonicalize every support13 row of `exact5_closure_d11.rows.bin` with the same canonicalizer;
+3. match canonical keys — exactly `915889/915889` keys hit, no duplicate collision;
+4. use the canonicalizing permutations to construct an explicit biglines→closure vertex isomorphism;
+5. compose it with the released canonical→aligned 16-byte witness for the same closure row;
+6. permute the 13 vertex labels and 11 block colors accordingly.
+
+Outputs:
+
+```
+transport hit 915889 miss 0 transbad 0
+aligned dense rows 1127335: support13 certificates 915889, nonsupport rows zero-filled 211446
+independent aligned semantic audit: bad 0, errors none, runtime 0.53s
+```
+
+Files in `independent_audits/aligned_terminal_certificates_20261211.tar.xz` sha256
+`b7727ec0e6ffbdbfcd7dd6af98bf157141d41b346f3c9912c5102077e05d9790`:
+
+- `random_label_terminal_certs_aligned_dense.bin`: 12 bytes per depth11 closure row, in exact
+  `aligned_closure_d11.rows.bin` order; zero record for nonsupport13 rows;
+- `d11s13_certrow_to_closure.bin`: uint32le per original filtered support13 reference row giving
+  the matched exact closure row index;
+- generator/auditor source and audit log.
+
+Thus the terminal certificates are now directly compatible with the aligned parent-prefix
+construction backbone.  This is still a finite certificate layer, not a structural proof, but it
+removes the row-order/isomorphism transport gap for depth11/support13.
