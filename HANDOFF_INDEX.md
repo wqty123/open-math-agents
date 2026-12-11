@@ -75,3 +75,4 @@ The kernel/proofcert session reports the highclique lane locally closed with roo
 ## Highclique status update
 
 The packaged `highclique_proofcert_full.tar.gz` evidence indicates the highclique exact-support lane is closed: final endpoint rc0, axioms clean, no circularity found in the included structural audit. Treat highclique as solved pending parent acceptance/recompilation, not as a remaining mathematical endpoint.
+- 2026-12-11 lowclique: generic semantic scan bridge closed in `LowcliqueForwardSemanticScan.lean`; computational replay kernel-accepted through depth3 (4,330 events), semantic depth1 replay accepted (2,288 events). Remaining gap is finite data engineering: row tables/catalog indices, chunking 17.9m events, extraction, and terminal interface. Audit archived at `independent_audits/lowclique_forward_kernel_audit.md`.
