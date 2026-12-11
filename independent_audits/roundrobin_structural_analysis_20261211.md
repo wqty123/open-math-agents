@@ -909,3 +909,36 @@ The vertex-sumset Lean interface was also sharpened: `closedCoverageNeighborhood
 apex-SDR computational audit script was corrected to use the proper scipy matching orientation;
 the corrected audit still confirms `915889/915889` rows have an apex-SDR, matching the independent
 counting proof.
+
+## AP13 interface and direct labeled terminal glue (2026-12-11)
+
+The Lean interface now states the central pure embedding conjecture exactly:
+
+```
+arithmeticProgressionEmbeddingStatement
+```
+
+namely that every depth-eleven/full-support/exactly-five-chromatic linear triple row is a
+`pureLoopAPRow`.  A direct labeled-coordinate terminal bridge is now proved:
+
+```
+exists_zmod_coloring_of_generalizedSafeListColoring
+```
+
+This theorem takes:
+
+1. an injective vertex labeling `x : Fin 13 → ZMod 13`;
+2. a generalized safe-list coloring of the large-block intersection graph;
+3. residual pair edges colored by `cp {u,v} = x u + x v`;
+4. the usual no-covered-pair-residual condition;
+
+and returns a proper coloring of the whole large/pair union in `ZMod 13`.  The proof is kernel
+elaborated and depends only on `[propext, Classical.choice, Quot.sound]`; no `native_decide` or
+unverified reflection is involved.  Thus the remaining mathematical gap is exactly the existence
+of AP embeddings plus the safe-list coloring theorem—not a semantic glue gap.
+
+First successful-orientation statistics across the independent hundred-row sample show rank eleven
+for 96 rows and rank ten for the four formerly exceptional rows.  Midpoint-multiplicity sequences
+are highly nonuniform but fall into a small set of patterns, with maximum midpoint multiplicity
+between two and five.  These statistics are a clue for orientation-selection structure, not yet a
+proof.

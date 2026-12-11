@@ -747,6 +747,128 @@ def generalizedSafeListColoring
     (∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).Nonempty → cl A ≠ cl B) ∧
     ∀ B ∈ L, labeledCoveredSafeColor L x B (cl B)
 
+/-- Properness of the labeled cyclic coloring on residual pair edges. -/
+theorem labeled_pair_color_proper
+    (x : Fin 13 → ZMod 13) (hinj : Function.Injective x)
+    (P : Finset (Finset (Fin 13))) (cp : Finset (Fin 13) → ZMod 13)
+    (hpair : ∀ e ∈ P, e.card = 2)
+    (hcp : ∀ e ∈ P, ∀ u ∈ e, ∀ v ∈ e, u ≠ v → cp e = x u + x v)
+    {e f : Finset (Fin 13)} (heP : e ∈ P) (hfP : f ∈ P)
+    (hef : e ≠ f) (hmeet : (e ∩ f).Nonempty) :
+    cp e ≠ cp f := by
+  classical
+  obtain ⟨u, hu⟩ := hmeet
+  have hue : u ∈ e := (Finset.mem_inter.mp hu).1
+  have huf : u ∈ f := (Finset.mem_inter.mp hu).2
+  obtain ⟨v, hve, hvu⟩ := Finset.exists_mem_ne (by rw [hpair e heP]; norm_num) u
+  obtain ⟨w, hwf, hwu⟩ := Finset.exists_mem_ne (by rw [hpair f hfP]; norm_num) u
+  have hepair := eq_pair_of_card_two_of_mem_of_mem (hpair e heP) hvu.symm hue hve
+  have hfpair := eq_pair_of_card_two_of_mem_of_mem (hpair f hfP) hwu.symm huf hwf
+  have hvw : v ≠ w := by
+    intro h
+    subst w
+    have : e = f := by rw [hepair, hfpair]
+    exact hef this
+  intro hcolors
+  rw [hcp e heP u hue v hve hvu.symm, hcp f hfP u huf w hwf hwu.symm] at hcolors
+  have hxvw : x v = x w := by
+    exact add_left_cancel hcolors
+  have hveqw : v = w := hinj hxvw
+  exact hvw hveqw
+
+/-- Terminal glue in labeled coordinates.  A generalized safe-list coloring of the large blocks,
+together with the labeled cyclic coloring of residual pair edges, gives a proper coloring of the
+whole large/pair family.  This is the direct semantic output of the AP-list-coloring route. -/
+theorem exists_zmod_coloring_of_generalizedSafeListColoring
+    (L P : Finset (Finset (Fin 13)))
+    (x : Fin 13 → ZMod 13)
+    (cp : Finset (Fin 13) → ZMod 13)
+    (hinj : Function.Injective x)
+    (hpair : ∀ e ∈ P, e.card = 2)
+    (hcp : ∀ e ∈ P, ∀ u ∈ e, ∀ v ∈ e, u ≠ v → cp e = x u + x v)
+    (hnotinside : ∀ B ∈ L, ∀ u ∈ B, ∀ v ∈ B, u ≠ v → {u, v} ∉ P)
+    (hgencolor : generalizedSafeListColoring L x) :
+    ∃ c : Finset (Fin 13) → ZMod 13,
+      ∀ a ∈ L ∪ P, ∀ b ∈ L ∪ P, a ≠ b → (a ∩ b).Nonempty → c a ≠ c b := by
+  classical
+  obtain ⟨cl, hlargeproper, hsafe⟩ := hgencolor
+  use fun a => if a ∈ L then cl a else cp a
+  intro a ha b hb hne hmeet
+  change (if a ∈ L then cl a else cp a) ≠ (if b ∈ L then cl b else cp b)
+  have ha' : a ∈ L ∨ a ∈ P := by simpa [Finset.mem_union] using ha
+  have hb' : b ∈ L ∨ b ∈ P := by simpa [Finset.mem_union] using hb
+  by_cases haL : a ∈ L
+  · by_cases hbL : b ∈ L
+    · rw [if_pos haL, if_pos hbL]
+      exact hlargeproper a haL b hbL hne hmeet
+    · rw [if_pos haL, if_neg hbL]
+      have hbP : b ∈ P := by
+        rcases hb' with hbL' | hbP'
+        · exact False.elim (hbL hbL')
+        · exact hbP'
+      obtain ⟨u, hu⟩ := hmeet
+      have hua : u ∈ a := (Finset.mem_inter.mp hu).1
+      have hub : u ∈ b := (Finset.mem_inter.mp hu).2
+      obtain ⟨v, hvb, hvu⟩ := Finset.exists_mem_ne (by rw [hpair b hbP]; norm_num) u
+      have hbpair := eq_pair_of_card_two_of_mem_of_mem (hpair b hbP) hvu.symm hub hvb
+      intro hcolors
+      have hcpb : cp b = x u + x v := hcp b hbP u hub v hvb hvu.symm
+      have huvcolor : x u + x v = cl a := by
+        rw [← hcpb]
+        exact hcolors.symm
+      obtain ⟨w, hweq, hwcov⟩ := hsafe a haL u hua
+      have hxvw : x v = x w := by
+        have hsum : x u + x v = x u + x w := by rw [huvcolor, hweq]
+        exact add_left_cancel hsum
+      have hveqw : v = w := hinj hxvw
+      subst w
+      rcases hwcov with hwself | hwcovered
+      · exact hvu hwself
+      · obtain ⟨D, hDL, huD, hvD⟩ := hwcovered
+        have hnotinP : ({u, v} : Finset (Fin 13)) ∉ P :=
+          hnotinside D hDL u huD v hvD hvu.symm
+        rw [← hbpair] at hnotinP
+        exact hnotinP hbP
+  · by_cases hbL : b ∈ L
+    · rw [if_neg haL, if_pos hbL]
+      have haP : a ∈ P := by
+        rcases ha' with haL' | haP'
+        · exact False.elim (haL haL')
+        · exact haP'
+      obtain ⟨u, hu⟩ := hmeet
+      have hua : u ∈ a := (Finset.mem_inter.mp hu).1
+      have hub : u ∈ b := (Finset.mem_inter.mp hu).2
+      obtain ⟨v, hva, hvu⟩ := Finset.exists_mem_ne (by rw [hpair a haP]; norm_num) u
+      have hapair := eq_pair_of_card_two_of_mem_of_mem (hpair a haP) hvu.symm hua hva
+      intro hcolors
+      have hcpa : cp a = x u + x v := hcp a haP u hua v hva hvu.symm
+      have huvcolor : x u + x v = cl b := by
+        rw [← hcpa]
+        exact hcolors
+      obtain ⟨w, hweq, hwcov⟩ := hsafe b hbL u hub
+      have hxvw : x v = x w := by
+        have hsum : x u + x v = x u + x w := by rw [huvcolor, hweq]
+        exact add_left_cancel hsum
+      have hveqw : v = w := hinj hxvw
+      subst w
+      rcases hwcov with hwself | hwcovered
+      · exact hvu hwself
+      · obtain ⟨D, hDL, huD, hvD⟩ := hwcovered
+        have hnotinP : ({u, v} : Finset (Fin 13)) ∉ P :=
+          hnotinside D hDL u huD v hvD hvu.symm
+        rw [← hapair] at hnotinP
+        exact hnotinP haP
+    · rw [if_neg haL, if_neg hbL]
+      have haP : a ∈ P := by
+        rcases ha' with haL' | haP'
+        · exact False.elim (haL haL')
+        · exact haP'
+      have hbP : b ∈ P := by
+        rcases hb' with hbL' | hbP'
+        · exact False.elim (hbL hbL')
+        · exact hbP'
+      exact labeled_pair_color_proper x hinj P cp hpair hcp haP hbP hne hmeet
+
 /-- Structural target suggested by the loop-backbone experiments: find an injective labeling whose
 induced vertex-sumset lists color the block-intersection graph. -/
 def generalizedSafeListColoringExistenceStatement : Prop :=
@@ -784,6 +906,15 @@ def pureLoopAPRow (L : Finset (Finset (Fin 13))) : Prop :=
   ∃ anchor : Finset (Fin 13) → AnchorShape13,
     ∃ x : Fin 13 → ZMod 13,
       pureLoopAPLabelingWitness L anchor x
+
+/-- **Conjecture AP13.**  Every depth-eleven, full-support, exactly-five-chromatic linear
+triple row admits a pure arithmetic-progression embedding: an injective labeling of its thirteen
+vertices by `ZMod 13` under which every triple, after a suitable choice of midpoint, satisfies the
+AP equation.  Equivalently, every such row is a `pureLoopAPRow`. -/
+def arithmeticProgressionEmbeddingStatement : Prop :=
+  ∀ L : Finset (Finset (Fin 13)),
+    depth11Support13ExactFiveRow L →
+    pureLoopAPRow L
 
 /-- Combined structural target: pure rows are handled by the AP-list-coloring theorem, while every
 remaining row has a one-cross hybrid triangular witness. -/
@@ -1777,5 +1908,7 @@ theorem k4Hyper12Core_properColors :
 #print axioms exists_coloring_of_cyclicCoveredSafe_largeColors
 #print axioms exists_coloring_of_apexAnchoredRoundRobinColoring
 #print axioms cyclic_pair_color_proper
+#print axioms labeled_pair_color_proper
+#print axioms exists_zmod_coloring_of_generalizedSafeListColoring
 
 end LowcliqueCyclicRoundRobinGlue
