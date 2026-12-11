@@ -775,3 +775,44 @@ of branching insertion, maintain thirteen 4-bit counters per vertex, add `1<<(4c
 incident line of color `c`, and test whether any color counter exceeds one.  This has no search
 and is well suited to transposed multi-row Nat packing.  Certificate layout should therefore be
 chosen for bit-parallel validation, not merely for byte compression.
+
+## 27. What a genbg no-omission proof must certify
+
+Inspection of `genbg.c` shows that generation is canonical augmentation, not simple forward
+closure.  Big vertices are appended in nondecreasing cardinality order.  At each extension the
+program enumerates support subsets in that order, filters simple/degree/common-neighbor
+constraints, uses support automorphisms to skip non-minimal orbit representatives, and then
+`accept1`/`accept2` tests whether the newly added big vertex is in the correct canonical orbit.
+The final `-l` output is a nauty canonical labeling.  Consequently a proof of completeness cannot
+be obtained merely by checking that each output row is a valid incidence graph.
+
+A useful certificate must distinguish three different claims:
+
+1. every emitted row is valid;
+2. no emitted isomorphism class is duplicated;
+3. every valid isomorphism class is emitted.
+
+The first is local and easy.  The second can be witnessed by canonical labeling or by pairwise
+non-isomorphism, but is not the hard part.  The third is intrinsically negative evidence: for
+some construction-path parent, a missing child must have been legal but rejected or never
+considered.  A child-to-parent permutation witness is not sufficient by itself, because a
+completely missing child would leave no evidence; this is the missing-component circularity.
+Any sound canonical-generation certificate therefore needs either parent-side canonical-child
+coverage or a global counting/mass argument.
+
+A mass argument would compare two independently evaluated quantities: the number of labeled
+valid incidence structures, and the orbit mass `Σ_H 13!/|Aut(H)|` over emitted canonical rows.
+Equality would prove no missing iso class without replaying every rejected canonical candidate.
+This is conceptually attractive, but both sides are hard.  The labeled count is a fixed-size
+edge-disjoint clique-packing count on `K13`; naive dynamic programming over pair-use masks is
+infeasible.  Orbit mass also requires certifying automorphism group sizes.  Most rows may be
+rigid or have only obvious isolated-vertex swaps, in which case invariant refinement can certify
+the orbit size locally, but symmetric rows still need group certificates.  Mass generation is
+therefore a promising research direction, not yet a short kernel path.
+
+The leaf-core factorization changes the calculus.  If arbitrary configurations can be peeled to
+a small leafless core inside Lean, then inserted descendants do not need to be canonically
+enumerated as independent primitive objects at all.  The enumeration no-omission problem is
+pushed back to 643,999 cores, while the insertion relation is object-level and local.  This is
+currently the strongest structural compression available.  Its cost is that terminal colorability
+must either be lifted through insertion or handled by explicit insertion-aware witnesses.
