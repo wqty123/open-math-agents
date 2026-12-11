@@ -469,3 +469,21 @@ formulation of failure is useful: if no rainbow-four exists, then after deleting
 vertices/colors all endpoint availability disappears; in particular some big color classes must
 cover almost all of the twelve support vertices.  This is a strong high-coverage/cost condition,
 not a generic list-coloring obstruction.
+
+## 14. Computational evidence for spread recoloring in support12
+
+A scan of all K10 support12 pure-type raw compressed completions using one fixed exact
+five-coloring found 28,473 cases with rainbow-five, 171 with rainbow-four, and only74 with
+rainbow-three.  Those small rainbow numbers are not intrinsic obstructions: in the first ten
+rainbow-three examples, a trivial spread recoloring of the big-line intersection graph (often
+moving just one line to color2) immediately produced rainbow-four.  The correct target is
+therefore not an arbitrary-coloring rainbow theorem but the stronger existential statement:
+
+> every support12 leafless core has some proper five-coloring of its big-line intersection
+> graph for which the isolated vertex admits a rainbow-four star.
+
+The failure of rainbow-four has a rigid cover interpretation.  Some colors must be unavailable
+at almost every support vertex; equivalently their big-line color classes cover almost all of
+the twelve support vertices.  Such colors are large parallel-class-like matchings.  Thus the
+remaining hard support12 cases should split into (i) generic spread colorings and (ii) rigid
+high-coverage parallel-class configurations, rather than arbitrary list-coloring instances.
