@@ -382,3 +382,39 @@ In particular overfull/class-II behavior of the unmodified pair leave is irrelev
 matching is chosen precisely to destroy the high-degree core before applying Fournier.  The
 remaining pure-triple terminal cases are only those whose intersection graph requires six
 colors, a very small high-clique/critical class in the K10 census.
+
+## 11. Exact Δ/q correspondence in the dual decomposition
+
+In the compressed dual representation, a branch hyperedge of size `r` is precisely a primal
+support vertex of big-incidence `r(v)=r`.  Hence JSW's `ΔS` is exactly the maximum branch size,
+not a degree in the residual graph.  `ΔS≤3` means that the decomposition has no branch of size
+four or more.
+
+The chromatic number `q(S)` is the strong chromatic number of this dual hypergraph: dual
+vertices are the primal triples, and every support hyperedge must receive pairwise distinct
+colors.  Equivalently it is the ordinary chromatic number of the primal big-line intersection
+graph.  High `q` relative to `Δ` is therefore not generic graph noise.  It is caused by large
+pairwise-intersecting families of triples.  There are only two basic shapes:
+
+1. a star clique, where all triples share one support point;
+2. a non-star linear intersecting clique, whose extremal form is a subconfiguration of the
+   Fano plane.
+
+The unique K10 type `(3,3,3,3)` χ=6 clique example is exactly the Fano plane minus one line:
+on points relabeled `A={3,4,5}`, `B={9,10,11}`, `C={12}`-mixed positions, its six clique
+triples are
+`3912, 4911, 5910, 3 10 11, 4 10 12, 5 11 12` (concatenated point labels).
+The missing seventh Fano line is `{3,4,5}`; it is not itself one of the ten triples.  Thus the
+non-star order-six obstruction is not an arbitrary critical graph but a very rigid truncated
+Fano plane.
+
+The type `(6)` χ=6 examples are instead star cliques: six triples share a common support
+vertex of incidence6.  Consequently K10's four canonical χ=6 classes split into three star
+classes and one truncated-Fano class.  The sole raw χ=5/maxclique4 representative is a small
+critical gadget built around a star K4 (four triples through support vertex10) plus additional
+pairwise connectors; it is finite and explicit, not evidence of a large unstructured family.
+
+This supports the refined architecture: use the q=5 maximal-matching/Fournier closure for all
+5-colorable intersection graphs, and route χ=6/χ=5-critical exceptions through the existing
+highclique/order6 machinery or very small finite certificates.  There is no need to generalize
+JSW to arbitrary dense rows.
