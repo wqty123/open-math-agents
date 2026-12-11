@@ -163,13 +163,11 @@ Equivalently, for every high vertex,
 
 while low vertices need no lower demand.
 
-By Vizing's theorem, since \(\Delta(H)\le4\), the edges of \(H\) have a proper coloring with at most five colors. Delete every edge whose color is forbidden at either endpoint. Since the coloring is proper, at most \(r(v)\) incident edges at \(v\) are deleted. Hence every high vertex retains at least
+**Important correction (2026-12-11):** the Euler construction closes only this *uncolored* degree factor. It does **not** by itself close `StrongLowMatchingEndpoint`. If an edge \(uv\) is assigned a color forbidden at \(u\) but not at \(v\), deleting it still removes an incident edge at \(v\); that loss cannot be charged to \(r(v)\). Thus the following older inference is invalid:
 
-\[
-  \deg_G(v)-7
-\]
+> Delete every edge whose color is forbidden at either endpoint. Since the coloring is proper, at most \(r(v)\) incident edges at \(v\) are deleted.
 
-incident low edges, so its residual uncovered-pair degree is at most \(7\). This is the depth-11 pure-triangle case of the strong low-matching endpoint.
+That statement controls only colors forbidden at \(v\) itself. The separate compatible-coloring problem remains open: one must properly color (or otherwise construct) low-edge layers so that every high vertex retains enough incident edges after colors forbidden at either endpoint are removed. In particular, an edge with \(|F(u)\cup F(v)|=5\) is completely unusable in every color, so uncolored degree lower bounds alone are insufficient.
 
 ## Lean-formalization units
 
@@ -180,4 +178,4 @@ The proof decomposes into the following finite units:
 3. alternating edge classes of an Euler circuit and the source defect bound;
 4. the greedy five-neighbor correction argument;
 5. the high-count inequality \(q\le\binom h2-10h+56\);
-6. Vizing edge coloring plus deletion-counting, already represented in the existing Lean glue.
+6. a still-open compatible low-coloring layer; ordinary Vizing coloring plus deletion-counting is insufficient because cross-endpoint forbidden colors are not controlled.

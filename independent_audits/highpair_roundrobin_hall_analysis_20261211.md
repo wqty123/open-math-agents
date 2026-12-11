@@ -1242,7 +1242,7 @@ This uniform condition is stronger than the strengthened demand `q+largeRep`, bu
 * deg8/r2-two-triples: remaining at least 2, while demand is 1;
 * deg8/r1-size5: remaining at least 3, while demand is 1.
 
-Thus residual pair degree is at most seven.  This eliminates list-edge-coloring and reduces the problem to ordinary edge-coloring plus one pure uncolored factor theorem.
+Thus residual pair degree is at most seven.  **Correction (2026-12-11): this deletion argument is invalid.**  An edge can be deleted because its color is forbidden only at the *other* endpoint; that loss is not bounded by `largeRep` at the vertex being measured.  Consequently the uniform uncolored factor does not eliminate the compatible/list-edge-coloring layer, and ordinary edge-coloring plus one pure uncolored factor theorem is not sufficient for `StrongLowMatchingEndpoint`.
 
 The factor theorem may not need any exact-five geometry.  Candidate pure statement: if `G` is a 13-vertex simple graph and `X` is a set of vertices of degree at least eight, then `G` has a maximum-degree-four subgraph in which every vertex of `X` has degree four.  Random dense and adversarial complement tests (1000+1000 instances, plus 200 adversarial instances for each possible `|X|`) found no counterexample.  In exact depth11 rows, a simple deterministic greedy algorithm—process high vertices in increasing pair degree and choose neighbors with largest residual capacity—succeeded in 500/500 cases; randomized greedy succeeded within four attempts in all rows and on the first attempt in 477/500.
 
@@ -1252,7 +1252,7 @@ A proof skeleton is visible but incomplete.  For `|X|≥11`, the induced graph o
 
 A proposed maximum-coverage proof for the uniform four-degree theorem was audited and found to have a key flaw: if a neighbor `z` of the deficient root `x` is already joined to `x` in `H`, the exchange “delete `zw`, add `xz`” is unavailable because `xz` is already present.  Consequently only neighbors in `N_G(x)\setminus N_H(x)` are controlled.  The valid counting inequality is `4(s-d)≤4(h-1)`, not `4s-d≤4(h-1)`; the claimed proof of `h=8` and the sharp equality-case reduction therefore must be withdrawn.
 
-Independent Lean glue is nevertheless complete: `StrongLowDeletion.lean` (handoff commit `02150d988`) proves, with only the standard three axioms, that deleting forbidden-color edges from a proper five-edge-coloring lowers the degree at a vertex by at most the number of forbidden colors.  Combined with the already compiled `SimpleGraphVizing.vizing_edge_coloring`, the only missing mathematical component is the uncolored factor construction.
+Independent Lean glue exists but must be interpreted narrowly: `StrongLowDeletion.lean` (handoff commit `02150d988`) proves only that deleting colors forbidden **at the vertex itself** lowers its degree by at most its number of forbidden colors.  It does not control deletions caused solely by the other endpoint.  Combined with `SimpleGraphVizing.vizing_edge_coloring`, it therefore does **not** reduce StrongLow to the uncolored factor construction; the missing mathematical component is still a compatible coloring/matching layer.
 
 The depth11 rows have a major structural simplification: all 1,127,335 canonical rows are pure triple rows.  Hence in the main r1 branch `pairdeg=12-2·largeRep`; high vertices are exactly rep1/deg10 and rep2/deg8, while low vertices have rep at least three.  In the first 2000 mixed rows the hard high-count cases are limited to five types,
 ```
@@ -1313,6 +1313,23 @@ q ≤ binom(h,2) - 10h + 56.
 
 Consequently `h=8` gives `q≤4` (with `q=4` forcing `n2=4`); `h=9` gives `q≤2`; `h=10,11` give `q≤1`; and `h≥12` is impossible since `P_L<0`.  For `h≤7`, any `q≥4` already gives `n2=h-q≤3`.  Hence all `q≥4` cases have direct deletion, and all remaining cases have `q≤3` and are covered by the greedy buffer count.
 
-After correction the uncolored subgraph `H` has maximum degree at most4, deg10 vertices have degree at least4, and deg8 vertices have degree at least3.  Vizing colors `H` properly with at most five colors.  Deleting edges whose color is forbidden at either endpoint loses at most `r(v)` edges at `v` (the incident large colors are distinct), so deg10/rep1 retains at least3 and deg8/rep2 retains at least1 covered incidence.  Thus every residual pair degree is at most7.  This is now a coherent mathematical proof skeleton for the depth-11 pure-triple uncolored layer.
+After correction the uncolored subgraph `H` has maximum degree at most4, deg10 vertices have degree at least4, and deg8 vertices have degree at least3.  This is a coherent mathematical proof skeleton for the depth-11 pure-triple **uncolored** layer only.  It does not close StrongLow: deleting edges whose colors are forbidden at either endpoint can remove edges at `v` because of colors forbidden only at the other endpoint, so the loss is not bounded by `r(v)`.  A separate compatible low-coloring/matching theorem remains necessary.
 
 Caveats for formalization: Euler circuit existence/alternating edge classes are the largest missing Lean library units.  The two clarifications above (unique high component and persistence of direct non-deg8 edges) must be explicit in any formal proof.  Depth8–10 mixed-size rows are not covered by this pure-triple argument.
+
+### Compatible-coloring correction and permutation evidence (2026-12-11)
+
+The earlier inference from an uncolored maxdegree-four factor to StrongLow was withdrawn: edge loss at `v` can be caused by colors forbidden only at the other endpoint, so it is not bounded by `largeRep(v)`.  This also means `StrongLowDeletion.lean` is only vertex-local glue, not a complete reduction.
+
+A refined static model was tested:
+
+1. construct an exact-demand depth11 subgraph `H` (deg10 at least4, deg8 at least3, maximum degree at most4);
+2. properly edge-color `H` with five abstract colors;
+3. allow only a global permutation mapping abstract color classes to the five real low colors;
+4. count loss correctly using the union of endpoint-forbidden colors.
+
+For one fixed edge-coloring, only 58/100 sampled mixed rows had a successful permutation.  Allowing up to 20 random greedy recolorings raised this to 96/100, and up to 100 recolorings to 99/100.  Thus recoloring flexibility is essential; the permutation model is evidence of large solution space, not yet a proof.
+
+A hard edge is dead when `|F(u) union F(v)|=5`, because every real color is forbidden at at least one endpoint.  In particular all pair edges incident to a rep5 vertex are dead.  Restricting to non-dead edges, CP-SAT still found the exact uncolored degree factor in the first 200 sampled mixed depth11 rows.  The eligible-edge graph is therefore a better uncolored object than the raw pair graph, but it may have odd degrees and does not preserve the pure Euler parity argument.
+
+Current priority remains a dynamic compatible construction, especially linear-deficiency weighted matching.  Binary weights are fragile under adversarial tie-breaking; linear deficiency gives the strict exchange implication `def(w) >= def(v)` when an unmatched deficient `v` can replace edge `uw` by `uv`.
