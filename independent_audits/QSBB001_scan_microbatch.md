@@ -55,4 +55,4 @@ Then fixed 72-byte records:
 | 68 | u16 | candidate new qsec when primary-tied, else zero |
 | 70 | u16 | maximum existing tied-line qsec when primary-tied, else zero |
 
-The parent states themselves were reconstructed from the independently validated `DVCM0006` stream. Decision semantics are exactly the qsig parent-side incremental arithmetic in `QSIGIncremental.lean` and the scan order in `DVCM0006`.
+The parent states themselves were reconstructed from the independently validated `DVCM0006` stream. Decision semantics are exactly the qsig parent-side incremental arithmetic in `QSIGIncremental.lean` and the scan order in `DVCM0006`. As a stream-level cross-check, the 601 decision-3 lane positions exactly match the 601 accepted edge positions emitted by the real `DVCM0006` scan for this candidate batch.
