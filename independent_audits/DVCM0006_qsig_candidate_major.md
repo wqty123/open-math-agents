@@ -150,3 +150,15 @@ edge-weighted moved-point profile:
 ```
 
 Thus 903,239 of 1,877,855 nonidentity references (about 48.1%) are mere transpositions. The top three permutations are single adjacent transpositions `(11 12)`, `(9 10)`, and `(7 8)` with frequencies 233,052, 217,460, and 200,916. This may justify a future specialized transposition-reference type, but it is not required for correctness and should not complicate the first kernel implementation.
+
+## Rigorous fixed-width headroom
+
+The scan-specific observed maxima above are much smaller, but simple mathematical bounds already justify 16-bit qsec arithmetic on every valid scan lane:
+
+1. `deg(x)≤6`: lines through `x` have at least two other endpoints, and linearity makes all those incident neighbor occurrences distinct among only 12 other vertices.
+2. `∑_x deg(x)=∑_{u∈W}|u|≤34`, since `2|u|≤3cost(u)` for sizes 3/4/5 and total cost is at most 23.
+3. Hence `codeg(x)≤34`: linearity means each other vertex contributes its degree at most once to `codeg(x)`.
+4. For a size-5-or-smaller candidate, `D≤5*6=30`; any updated codegree is at most `34+30+4=68`.
+5. Therefore any line qsec is at most `5*68²=23120 < 2^15`, and primary keys are at most `5*6+25=55 < 2^6`.
+
+These loose bounds are proof-oriented rather than tuned; they show that 16-bit unsigned arithmetic lanes have rigorous headroom even before using the sharper observed maxima.
