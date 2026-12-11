@@ -142,3 +142,4 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `validate_dvfec_sizeinter.cpp`: independently rewritten validator for the original parent-major `DVFECSI01`; replay gives exactly `states7256376 trans12664768 defs7256375 refs5408393 bad0 extra0`.
 - `independent_audits/SIPP0001_parent_planes.md`: `(lev,sz)` prefiltered parent-row/plane artifact. Exactly `661684` parent rows cover all `231703329` SI scan lanes; bitplane inverse validation errors0. This removes dynamic parent gather from scan dataflow.
 - `independent_audits/SISB001_scan_microbatch.md`: canonical SI scan microbatch for level10 triple mask145; `illegal3134 reject497 accept465`, exactly matching SICM first4096 accepted positions.
+- `independent_audits/SI_microbatches.md`: SI-aligned reference and cyclic terminal microbatches for kernel prototypes, including first4096 level10 nonidentity references and K6/K11 terminal batches.
