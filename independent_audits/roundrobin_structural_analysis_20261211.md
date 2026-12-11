@@ -1244,3 +1244,30 @@ faithfully through a unique affine AP witness, so their witnesses must use lower
 freedom or multiple independent solution families.
 
 Raw enumeration: `independent_audits/prefix_completion_automorphisms.txt`.
+
+## Orientation fixed-point structure of automorphisms
+
+A further computation counted how many midpoint-orientation patterns are fixed by each automorphism.
+The sharp distinction is:
+
+- in the two abelian hard completions `(1,9,12)` and `(2,6,10)`, every order-3 and order-6
+  automorphism has **zero fixed orientations**;
+- in the two nonabelian hard completions `(3,5,11)` and `(4,5,7)`, order-3 elements fix 2187
+  orientations and order-6 elements fix 81;
+- the feasible aut8 completion `(1,8,10)` has only involutions, with fixed counts up to 19683.
+
+This suggests a two-branch classification rather than a single symmetry argument:
+
+1. abelian hard rows: 3/6-torsion acts without fixed orientations, so orientation patterns occur in
+   larger forced orbits;
+2. nonabelian hard rows: invariant orientations exist and may be exactly the branch captured by the
+   sign-tetrahedron/forest-cancellation obstruction.
+
+A simple affine-rigidity argument is still insufficient by itself: an automorphism usually maps one
+orientation pattern to a different one, and feasible high-symmetry rows often use rank9/10 witnesses
+rather than rigid rank11 affine families.  Independently scanned symmetric reference rows confirm
+this: row24 (aut24) has rank9 witnesses, row26 (aut8) rank10, rows65/92 rank9, and all are pure-AP
+feasible and list-colorable.
+
+Raw fixed-count summary: `independent_audits/orientation_fixed_counts.txt`; symmetric scan output:
+`independent_audits/ap_symmrankout`.

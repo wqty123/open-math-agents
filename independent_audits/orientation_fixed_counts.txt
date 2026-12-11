@@ -1,0 +1,21 @@
+Orientation-pattern fixed-point counts under individual automorphisms.
+Notation: (order, number of fixed midpoint-orientation patterns among 3^11).
+
+Hard abelian completion (1,9,12):
+order1 177147; three involutions 6561,6561,19683;
+all order3 elements 0; all six order6 elements 0.
+
+Hard abelian completion (2,6,10):
+order1 177147; three involutions 6561,6561,19683;
+all order3 elements 0; all six order6 elements 0.
+
+Hard nonabelian completion (3,5,11):
+order1 177147;
+involutions fixed counts 81,81,81,2187,2187,2187,6561;
+order3 elements 2187,2187; order6 elements 81,81.
+
+Hard nonabelian completion (4,5,7):
+same distribution as (3,5,11).
+
+Feasible aut8 completion (1,8,10):
+order1 177147; involutions fixed counts 27,27,81,729,6561,6561,19683.
