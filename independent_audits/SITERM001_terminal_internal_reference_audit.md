@@ -404,3 +404,23 @@ width8192:  885 batches, 92,999 padding lanes (1.30%),
 Width8192 is therefore closed as a mainline option.  Rows contribute about305MB hex of the width4096 payload versus about381MB colors-only; whether terminal leaves may reference shared catalog row modules is consequently a first-order architecture decision, not just an optimization.
 
 `TerminalPairSlotAlignment.lean` compiles rc0 with no axioms for four alignment facts: `TerminalBP.pairIndicesX` is definitionally `E19Split.pairIndicesX`, the13-vertex pair list has length78, all entries are ordered/bounded, and it has no duplicates.  This fixes the fixed89 `11+p` slot order.  The reflection should preferably construct colors directly by pair endpoint rather than depend on active-pair subsequence extraction.
+
+## Scan state-major completeness, active-row invariant, and parent-segment compression
+
+Independent audit of the frozen uniform scan interface found the critical no-omission direction already present in the latest `BitplaneTakeScanBridge`: `LaneInput.takePlane_true_of_scanInsertionOK` proves semantic `ScanInsertionOK ⇒` reflected take-plane bit true, under the same aligned base/max/argmax and pair-list soundness inputs.  Therefore a state-major leaf that validates full `TAKE`/`E` plane equality covers both accepted and rejected candidates: the forward derived-take theorem reflects accepted bits into `ScanInsertionOK`, while the reverse theorem excludes semantic insertions for rejected bits.  This is the correct production unit; it is not enough to validate accepted edges only.
+
+The derived-uniform triple theorem removes trusted cost, nonmembership, size dominance, size range, and legality witnesses for uniform pure-triple states (`K≤10`, all active rows card3), but it is not hypothesis-free.  Certificate-facing inputs remain `huniform`, `hfull`, `hpairs`, and `htake`; the first two must be generated once per state from exact active rows and derived max/base validation, while pair-list Complete+Sound should be static per candidate size.  Reverse adaptation should expose the forward proof's local `basecorrect` and tied-consistency facts as standalone lemmas.
+
+A hard scan-format invariant follows: scan `LaneInput.lineVertexPlanes` must be exact active rows only.  Terminal fixed11 zero padding cannot be reused in scan lanes, because an empty padded row has cardinality0 and violates `huniform` for triple states.  Scan and terminal row layouts therefore need an explicit active-row adapter even when they share underlying scalar catalog rows.
+
+The terminal parent-segment compression prototype was independently reconstructed from the exported scan stream.  The reconstructed generator produced the same character counts reported by the parent session:
+
+```
+BenchBitGreedyExpand32768.lean       137857 chars
+BenchBitGreedyExpandProd32768...lean 139705 chars
+reconstructed prod sha256 3c69f58be611c6429eb797703b936a84ca201501ce66d11ab29346ab6df0d004
+```
+
+The production expansion layer is mathematically simple but requires explicit shape invariants.  `spreadParent` broadcasts scalar parent-row bits over `[start,start+len)`; `expandParentsGo` overlays disjoint segments.  A generic lane-wise theorem needs uniqueness/coverage of the segment containing each lane.  Because implementation uses `zipWith`, malformed short parent row lists could silently truncate rows; production reflection must enforce fixed parent row count and13 vertex planes.  Row order can remain a construction detail because the semantic target is the active row Finset, but exact active row count/no duplicates and candidate freshness remain necessary.
+
+OMA lint source audit confirms that large proof whitelist is per-problem and capped at4096KiB, but its wording requires the proof's “smallest known/form” to exceed512KiB.  Since terminal width4096 is already about438KB and scan286 width4096 at534,049B exceeds the cap by only about9.5KB, large widths are performance optimizations rather than logical necessity.  A no-whitelist baseline should remain available with slightly narrower scan leaves or small payload compression; width16384 terminal and width32768 scan are optional accelerations if an Erdos19 whitelist is approved.
