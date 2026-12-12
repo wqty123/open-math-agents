@@ -1,0 +1,16 @@
+{
+  "schema": "erdos19-coloring-minparent-modpoly3-keycomplete-cap12288-v1",
+  "key_spec": "modpoly-r3-w64:v0(v)=deg(v)+12*c3(v)+144*c4(v)+1728*c5(v);e0(a)=card(a);vs(vc,ec,v)=(vc(v)+\u03a3_{a\u220bv}(ec(a)^2+1234577*ec(a)+891011))%2^64;es(vc,ec,a)=(ec(a)+\u03a3_{v\u2208a}(vc(v)^2+314159*vc(v)+271828))%2^64;(v1,e1)=sync(v0,e0),(v2,e2)=sync(v1,e1),(v3,e3)=sync(v2,e2);s=card(biUnion id F);low=(card(F)+13*s+\u03a3_v(v3(v)^2+161803*v3(v))+\u03a3_{a\u2208F}(3*e3(a)^2+891011*e3(a)))%2^64;key3(F)=(s*16+card(F))*2^64+low",
+  "row_count": 7157240,
+  "shard_count": 585,
+  "cap": 12288,
+  "ordinals_u32_sha256": "91aa9d40a7b8668f1f9ce557e7657fc20b4eb5a530975a93c6f93f3309c59413",
+  "assignments_sha256": "b9f9bc6fafe35f95f047a2275c59bd667edf00e6404e2f257c297d4801638bb1",
+  "target_rows_sha256": "81f8cf938434b6634ce161a232113b8c78834463eed4d213c01170f175bacc24",
+  "support12_shards": 92,
+  "support13_shards": 493,
+  "hard_rows_integrated": 319,
+  "shards_with_hard_rows": 49,
+  "max_rows": 12288,
+  "min_rows": 7567
+}
