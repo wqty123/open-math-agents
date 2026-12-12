@@ -39,6 +39,15 @@ def mem3158 (t : List Nat) : Bool :=
 def t1877 : List Nat := [0, 34, 141, 241, 490, 1340]
 def perms1877 : List Nat := [0xc5a928398a418820]
 
+
+theorem parent3158_validBlocks :
+    E19ValidBlocksBitsReflection.validBlocksBits (blocksOf [] (candList []) t3158) = true := by
+  decide +kernel
+
+theorem parent1877_validBlocks :
+    E19ValidBlocksBitsReflection.validBlocksBits (blocksOf [] (candList []) t1877) = true := by
+  decide +kernel
+
 set_option maxRecDepth 1000000 in
 theorem micro3158_final_stream_ok :
     checkNodeScanStream (candList []) perms3158 mem3158
@@ -53,6 +62,8 @@ theorem micro1877_final_stream_ok :
       (candCost (candList [])) [] = true := by
   decide +kernel
 
+#print axioms parent3158_validBlocks
+#print axioms parent1877_validBlocks
 #print axioms micro3158_final_stream_ok
 #print axioms micro1877_final_stream_ok
 
