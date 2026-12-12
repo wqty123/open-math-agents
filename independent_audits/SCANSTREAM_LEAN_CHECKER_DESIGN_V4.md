@@ -178,6 +178,16 @@ take 112,628 bytes for the same test and naive list lookup did not finish above
 17GB. The block representation adds only a small selector skeleton beyond the raw
 permutation payload, so the independent scan shard byte budget remains viable.
 
+## Batch bitplane permutation validation
+
+Scalar permutation validation is not production-viable even after constant-time
+bit slicing: all 8,159 shard0 entries cost 55-60s / 13.4-13.6GB. The replacement
+validated in `scanstream_v4_batchperm/` is a transposed plane format: blocks of
+64 entries, five 832-bit planes per block, and lane-parallel range/distinctness
+checks. It validates all shard0 entries in 5.19s / 6.88GB rc0, essentially the
+fixed import baseline, with no payload-bit expansion. Production scanstream
+should therefore carry transposed permutation planes wherever possible.
+
 ## Open semantic theorem boundary
 
 Still not proved here:
