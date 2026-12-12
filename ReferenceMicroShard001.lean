@@ -92,7 +92,78 @@ theorem lane0_scan_pass_to_certOrbit :
   change familyAt out 0 = E19UnorderedFamilyImageBridge.img e0 (familyAt inp 0)
   exact lane0_reference_exact
 
+theorem hones1 : ones.testBit 1 = true := by decide
+theorem hpermplanes1 : PermPlanesAt peq 1 e1 := by
+  intro x y
+  fin_cases x <;> fin_cases y <;> decide
+
+theorem lane1_reference_exact :
+    familyAt out 1 = E19UnorderedFamilyImageBridge.img e1 (familyAt inp 1) := by
+  apply reference_family_eq_of_coverage_planes inp out peq ones 1 hones1 e1 hpermplanes1
+  · intro i
+    rw [hfwd_full i]
+    exact hones1
+  · intro j
+    rw [hbwd_full j]
+    exact hones1
+
+def Certified1 (F : Finset (Finset (Fin 13))) : Prop := F = familyAt out 1
+
+theorem lane1_scan_pass_to_certOrbit :
+    CertOrbitStream Certified1 (familyAt inp 1) := by
+  refine ⟨familyAt out 1, rfl, e1, ?_⟩
+  change familyAt out 1 = E19UnorderedFamilyImageBridge.img e1 (familyAt inp 1)
+  exact lane1_reference_exact
+
+theorem hones2 : ones.testBit 2 = true := by decide
+theorem hpermplanes2 : PermPlanesAt peq 2 e2 := by
+  intro x y
+  fin_cases x <;> fin_cases y <;> decide
+
+theorem lane2_reference_exact :
+    familyAt out 2 = E19UnorderedFamilyImageBridge.img e2 (familyAt inp 2) := by
+  apply reference_family_eq_of_coverage_planes inp out peq ones 2 hones2 e2 hpermplanes2
+  · intro i
+    rw [hfwd_full i]
+    exact hones2
+  · intro j
+    rw [hbwd_full j]
+    exact hones2
+
+def Certified2 (F : Finset (Finset (Fin 13))) : Prop := F = familyAt out 2
+
+theorem lane2_scan_pass_to_certOrbit :
+    CertOrbitStream Certified2 (familyAt inp 2) := by
+  refine ⟨familyAt out 2, rfl, e2, ?_⟩
+  change familyAt out 2 = E19UnorderedFamilyImageBridge.img e2 (familyAt inp 2)
+  exact lane2_reference_exact
+
+theorem hones3 : ones.testBit 3 = true := by decide
+theorem hpermplanes3 : PermPlanesAt peq 3 e3 := by
+  intro x y
+  fin_cases x <;> fin_cases y <;> decide
+
+theorem lane3_reference_exact :
+    familyAt out 3 = E19UnorderedFamilyImageBridge.img e3 (familyAt inp 3) := by
+  apply reference_family_eq_of_coverage_planes inp out peq ones 3 hones3 e3 hpermplanes3
+  · intro i
+    rw [hfwd_full i]
+    exact hones3
+  · intro j
+    rw [hbwd_full j]
+    exact hones3
+
+def Certified3 (F : Finset (Finset (Fin 13))) : Prop := F = familyAt out 3
+
+theorem lane3_scan_pass_to_certOrbit :
+    CertOrbitStream Certified3 (familyAt inp 3) := by
+  refine ⟨familyAt out 3, rfl, e3, ?_⟩
+  change familyAt out 3 = E19UnorderedFamilyImageBridge.img e3 (familyAt inp 3)
+  exact lane3_reference_exact
 
 #print axioms lane0_scan_pass_to_certOrbit
+#print axioms lane1_scan_pass_to_certOrbit
+#print axioms lane2_scan_pass_to_certOrbit
+#print axioms lane3_scan_pass_to_certOrbit
 
 end E19ReferenceMicroShard001
