@@ -237,3 +237,8 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 
 - `independent_audits/ModPolyMaskKeyBench.lean`: pure mask/list implementation; exact 100-row key batch passes but still costs roughly 34–36ms/row incremental.
 - `independent_audits/MODPOLY_ENUM_KEY_COST_AUDIT.md`: argues finite-enumeration shards should not compute row keys in production leaves; key intervals are transported through invariance and untrusted scan/catalog evidence.
+
+### Existential parent-key audit (2026-12-13)
+
+- `independent_audits/EXISTENTIAL_PARENT_KEY_AUDIT.md`: full-scale evidence that scan incoming parent-key sets exactly equal maximal-deletion parent-key sets; quantifies existential parent-key shard multiplicity.
+- `independent_audits/audit_parentkey_maximal_exact.cpp`, `independent_audits/analyze_parentkey_shards.cpp`: reproduction/analyzer sources.
