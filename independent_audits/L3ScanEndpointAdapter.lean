@@ -94,6 +94,32 @@ theorem endpoint_scanClosure_of_representative
 #print axioms validBigline_of_endpoint
 #print axioms endpoint_scanClosure_of_representative
 
+/-- Split constructor for representative scan steps.
+
+The SS01 stream proves internal edges directly only while the child cost is at most 21.
+High-cost children (22 or 23) must therefore come from an independent terminal/dense
+coverage theorem.  This adapter makes that required architecture explicit. -/
+theorem scanStep_of_internal_and_terminalCoverage
+    {C0 : Finset Fam13}
+    (internalStep : ∀ R x, R ∈ C0 → x ∉ R →
+      ValidBigline (insert x R) → MaximalSI (insert x R) x →
+      familyCost (insert x R) ≤ 21 →
+      CertOrbit (fun Q => Q ∈ C0) (insert x R))
+    (terminalCoverage : ∀ H : Fam13, ValidBigline H → 22 ≤ familyCost H →
+      CertOrbit (fun Q => Q ∈ C0) H) :
+    ∀ R x, R ∈ C0 → x ∉ R →
+      ValidBigline (insert x R) → MaximalSI (insert x R) x →
+      CertOrbit (fun Q => Q ∈ C0) (insert x R) := by
+  intro R x hR hxnot hvalid hmax
+  have hcostle : familyCost (insert x R) ≤ 23 := hvalid.2.2
+  by_cases hlow : familyCost (insert x R) ≤ 21
+  · exact internalStep R x hR hxnot hvalid hmax hlow
+  · have hhigh : 22 ≤ familyCost (insert x R) := by omega
+    exact terminalCoverage (insert x R) hvalid hhigh
+
+#print axioms scanStep_of_internal_and_terminalCoverage
+
+
 /-- Representative scan closure plus root membership proves the endpoint's strong literal
 coverage over the orbit-closed catalog.  Bucket predicates can only make the endpoint
 coverage antecedent stronger, so they need not appear in this generic adapter. -/
