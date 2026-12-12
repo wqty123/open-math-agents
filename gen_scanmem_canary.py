@@ -65,10 +65,10 @@ def permOK5 (w : Nat) : Bool :=
   (List.range 13).all fun i => pos5 w i < 13 &&
     (List.range 13).all (fun j => i == j || pos5 w i != pos5 w j)
 def popc13 (x0 : Nat) : Nat :=
-  let x1 := x0 - ((x0 >>> 1) &&& 0x5555)
-  let x2 := (x1 &&& 0x3333) + ((x1 >>> 2) &&& 0x3333)
-  let x3 := (x2 + (x2 >>> 4)) &&& 0x0f0f
-  (x3 + (x3 >>> 8)) &&& 15
+  let x1 := x0 - ((x0 >>> 1) &&& 0x55555555)
+  let x2 := (x1 &&& 0x33333333) + ((x1 >>> 2) &&& 0x33333333)
+  let x3 := (x2 + (x2 >>> 4)) &&& 0x0f0f0f0f
+  (((x3 * 0x01010101) &&& 0xffffffff) >>> 24)
 def costofLocal (sz : Nat) : Nat :=
   if sz = 3 then 2 else if sz = 4 then 5 else if sz = 5 then 9 else 99
 def costLLocal (bs : List Nat) : Nat := (bs.map fun u => costofLocal (popc13 u)).sum

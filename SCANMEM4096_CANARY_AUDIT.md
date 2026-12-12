@@ -15,8 +15,9 @@ Lean computational prototype:
 - Verifies the 8-entry permutation table with `permOK5`.
 - Adds a finite scalar reflection check comparing the expected accept bit with `quickScanMaskL` for every one of the 4096 lanes.
 
-Measured optimized prototype (fast parallel popcount + hoisted candidate intersection count):
-- rc0 in 45.01s, peak RSS 2.37GB, file 213,658 bytes.
+Measured optimized prototype (corrected parallel popcount + hoisted candidate intersection count):
+- rc0 in 42.81s, peak RSS 2.45GB, file 216,355 bytes, sha256 `7303d3450e44562dc5ccba2188246b4cf1cd839fb438a8c5bfafabd32013fa5d`.
+- An earlier draft used an incorrect final horizontal-sum step in `popc13`; the current implementation was externally checked against `Nat.bit_count` for all 8192 masks. This correction is essential: the older reflection was internally consistent but not semantically meaningful as a cardinality reflection.
 - `scanmem_canary_compute`, representative scan-reflection chunks, and all four edge chunks report only `[propext]`.
 - Important implementation rule: lookups must use the constant expected plane (`expAccept`); re-expanding the `accept` DAG inside every lookup is the difference between roughly 2.4GB and more than 13GB.
 
