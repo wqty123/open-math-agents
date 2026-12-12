@@ -573,3 +573,12 @@ candidate.
 The corrected `OneHotCountBitplane` now masks both mux branches and has explicit
 outside-width false lemmas.  It independently compiles cleanly.  The remaining k=0
 contract is correctly documented: the caller must pass a zero previous plane.
+
+## Independent quick-scan mask reflection
+
+`QuickScanMaskReflection.lean` compiles cleanly and gives an exact executable/semantic iff:
+`quickScanMask bs (encode x) = true ↔ SIScanInsertionOK (decoded bs) x`, assuming
+`wfBlocks bs`.  It combines legality, size dominance, and tied pass.  Intersection counts
+explicitly exclude the row itself with a mask inequality and never use subtract-one; tied
+pass is conditional on equal size, avoiding the confirmed mixed-size completeness defect.
+This is a reference implementation for the remaining `quickScan` completeness obligation.
