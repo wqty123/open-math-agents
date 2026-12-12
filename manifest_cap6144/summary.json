@@ -1,0 +1,13 @@
+{
+  "schema": "erdos19-scan-rebuilt-minparent-modpoly3-keycomplete-cap6144-v1",
+  "row_count": 7157240,
+  "shard_count": 1173,
+  "cap": 6144,
+  "ordinals_u32_sha256": "91aa9d40a7b8668f1f9ce557e7657fc20b4eb5a530975a93c6f93f3309c59413",
+  "assignments_sha256": "b9f9bc6fafe35f95f047a2275c59bd667edf00e6404e2f257c297d4801638bb1",
+  "target_rows_sha256": "81f8cf938434b6634ce161a232113b8c78834463eed4d213c01170f175bacc24",
+  "support12_shards": 184,
+  "support13_shards": 989,
+  "max_rows": 6144,
+  "min_rows": 3727
+}
