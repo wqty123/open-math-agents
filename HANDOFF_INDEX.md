@@ -246,3 +246,4 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/LeafMinParentShapeTest.lean`: compile-tested round3 minimum-parent shard proposition, about 1873 chars whitespace-minified before endpoints.
 - `independent_audits/ExistentialMinParentKey.lean`: standard-axiom Lean proofs for MaximalSI equivalence, permutation invariance of the minimum-parent predicate, and existence of a minimal maximal-deletion witness.
 - `independent_audits/EXACT_MAXDELETION_SCAN_ALIGNMENT.md` and `audit_maxdel_nauty_exact_fast.cpp`: nauty-level full audit confirming exact scan-parent/maximal-deletion orbit alignment for all 7,157,240 terminal rows.
+- `independent_audits/NeededScanCoverage.lean` and `NEEDED_SCAN_COVERAGE.md`: standard-axiom need-guarded deletion/orbit induction interface for shard-local scan evidence.
