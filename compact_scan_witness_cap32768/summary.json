@@ -1,0 +1,1 @@
+{"schema":"erdos19-compact-scan-witness-parentkey-cap32768-v1","shards":388,"events":12664768,"format":"header96+u64perm5dictionary+parent-records(state,linecount,eventcount,lines,witnessids)","witness_order":"parent-state asc, candidate mask numeric asc"}
