@@ -19,6 +19,7 @@ open FiniteH4MasterIntegration
 open Order8LowcliqueOMAAdapter
 open SAT2023EFLInterface
 open E19TerminalColoringBridge
+open E19AtomicMask
 
 theorem largeBlocks_eq_bigLinesOf (L : Finset (Finset (Fin 13))) :
     largeBlocks L = bigLinesOf L := rfl
@@ -76,10 +77,58 @@ theorem coverProperColoring_of_exactH4Input_certified_image
     terminalCertificateColoring_of_image (largeBlocks L) e hcertimg
   exact coverProperColoring_of_exactH4Input_terminal_largeBlocks h hcertH
 
+
+/-- Encoding each line of a finite family and decoding the resulting mask list recovers the
+family exactly.  In particular, the ordering of `Finset.toList` is semantically irrelevant. -/
+theorem decode_encoded_toList_eq (W : Finset (Finset (Fin 13))) :
+    ((W.toList.map encode).toFinset.image (decode 13)) = W := by
+  ext A
+  simp [decode_encode]
+
+/-- Decoded mask lists depend only on their underlying finite set, so any permutation of the
+row order represents the same big-line family. -/
+theorem decoded_finset_eq_of_perm {bs cs : List ℕ} (hperm : bs.Perm cs) :
+    bs.toFinset.image (decode 13) = cs.toFinset.image (decode 13) := by
+  rw [List.toFinset_eq_of_perm bs cs hperm]
+
+/-- If a row mask list is any permutation of the encoded lines of `W`, it decodes exactly to
+`W`; no canonical ordering side condition is needed. -/
+theorem decoded_finset_eq_of_perm_encoded
+    {W : Finset (Finset (Fin 13))} {bs : List ℕ}
+    (hperm : bs.Perm (W.toList.map encode)) :
+    bs.toFinset.image (decode 13) = W := by
+  rw [decoded_finset_eq_of_perm hperm, decode_encoded_toList_eq]
+
+/-- Mask-level certified-image terminal transport.  This is the endpoint form needed by a
+compressed catalog row: the row may store representative masks in any order; only the decoded
+finite family and the permutation relation to `largeBlocks L` matter. -/
+theorem coverProperColoring_of_exactH4Input_certified_masks
+    {L : Finset (Finset (Fin 13))} (h : ExactH4Input L) (e : Fin 13 ≃ Fin 13)
+    (bs : List ℕ)
+    (hrep : bs.toFinset.image (decode 13) =
+      (largeBlocks L).image (Finset.map e.toEmbedding))
+    (hcert : TerminalCertificateColoring (bs.toFinset.image (decode 13))) :
+    CoverProperColoring L := by
+  exact coverProperColoring_of_exactH4Input_certified_image h e hrep hcert
+
+/-- Mask-level representative-image form, for the opposite CertOrbit orientation. -/
+theorem coverProperColoring_of_exactH4Input_representative_masks
+    {L : Finset (Finset (Fin 13))} (h : ExactH4Input L) (e : Fin 13 ≃ Fin 13)
+    (bs : List ℕ)
+    (hrep : (largeBlocks L) =
+      (bs.toFinset.image (decode 13)).image (Finset.map e.toEmbedding))
+    (hcert : TerminalCertificateColoring (bs.toFinset.image (decode 13))) :
+    CoverProperColoring L := by
+  exact coverProperColoring_of_exactH4Input_representative_image h e hrep hcert
+
 #print axioms biglineCompletion_largeBlocks_eq_of_exactH4Input
 #print axioms coverProperColoring_of_exactH4Input_terminal_largeBlocks
 #print axioms coverProperColoring_of_completionColorable_exactH4Input
 #print axioms coverProperColoring_of_exactH4Input_representative_image
 #print axioms coverProperColoring_of_exactH4Input_certified_image
+#print axioms decode_encoded_toList_eq
+#print axioms decoded_finset_eq_of_perm_encoded
+#print axioms coverProperColoring_of_exactH4Input_certified_masks
+#print axioms coverProperColoring_of_exactH4Input_representative_masks
 
 end ExactH4CompletionReconstruction
