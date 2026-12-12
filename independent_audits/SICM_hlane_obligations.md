@@ -1,0 +1,165 @@
+# Exact artifact obligations for `hlane` in the SI compressed certificate
+
+This note isolates what the SICM/DVFEC artifacts must prove in Lean in order to instantiate
+`E19SIBatchCertificateInterface.BatchScanCertificate`.
+
+## Target interface
+
+For a compressed certificate predicate `Cert`, the only scan edge obligation is
+
+```
+∀ R x, Cert R → ValidFam R →
+  x ∉ R ∧ Legal R x ∧ SizeDominates R x ∧ TiedPass R x →
+  ∃ child π, Cert child ∧ child = img π (insert x R)
+```
+
+plus the global invariant
+
+```
+∀ R, Cert R → ValidFam R.
+```
+
+No deletion induction, orbit induction, canonical-catalog correctness, or support-horizon
+proof is part of the lane obligation; those are already proved abstractly.
+
+## Candidate-domain completeness
+
+For each parent at level `lev`, the generator enumerates every mask of size exactly
+`sz ∈ {3,4,5}` in lexicographic combinations.  It prefilters a parent/candidate-size row
+only by
+
+```
+cost(parent) + costof(sz) ≤ 23.
+```
+
+This is a necessary consequence of `Legal`: `Legal` contains exactly the same additive
+cost inequality.  Candidate masks are not otherwise restricted.  In particular there is no
+support, colorability, endpoint-degree, or depth filter.
+
+The level bound `lev≤10` is sound because a level-11 family already has cost at least 22
+and no positive-cost insertion can fit under 23; a level-12 family would have cost at least
+24.  Thus the finite loop does not omit a valid insertion chain under the cost bound.
+
+## Arithmetic scan equivalence
+
+After the cost-domain prefilter, the executable scan rejects exactly when one of these
+fails:
+
+1. every existing line intersects the candidate in at most one vertex (`Legal` linearity);
+2. candidate size is at least the maximum parent line size (`SizeDominates`);
+3. for equal size, candidate intersection count is at least every tied line's updated
+   intersection count (`TiedPass`).
+
+The update orientation is correct: a tied existing line gains one exactly when it
+intersects the inserted candidate.  Duplicate candidates are illegal by self-intersection,
+so freshness is automatic in the executable scan, although it should remain explicit in
+the semantic interface.
+
+The already compiled bridges reduce this obligation to bitplane reflection:
+
+- `legalBits ↔ Legal` (reported but file not yet available for audit);
+- plane conflict absence ↔ pairwise intersection cardinality at most one;
+- lane hit-count ↔ `icnt`/`interCount`;
+- CSA comparator output ↔ `cc>mb ∨ (cc=mb ∧ ¬hit)`;
+- `SIScanInsertionOK → SigGood sikey`;
+- `MaximalSI ↔ SigMax sikey`.
+
+## Edge/representation obligations
+
+For every lane certified as passing, the certificate must contain exactly one edge in the
+scan-chunk edge-order stream.
+
+### Definition/type-0 edge
+
+At first discovery the generator stores the labeled sorted insertion as the child row.
+The required Lean fact is the direct finite-set equality
+
+```
+childMasks = insert x parentMasks
+```
+
+with permutation `Equiv.refl`.  Because rows store sorted masks, this is a finite mask-list
+equality/insertion-sort reflection, not a nauty/canonicalization proof.
+
+### Reference/type-1 edge
+
+For an already discovered child, the generator emits a packed 4-bit permutation and
+validates in C++ that applying it to every labeled insertion line gives exactly the stored
+child row.  The Lean obligation is the same statement:
+
+```
+childMasks = img π (insert x parentMasks)
+```
+
+proved by `imageMaskFold`/permutation-mask reflection (`PermMaskBridge`) plus finite sorted
+mask equality.  Orientation is forward:
+
+```
+child = img π (insert x R)
+```
+
+This matches `CertOrbitStream` and `hlane` directly.  The inverse orientation is needed
+only for interfaces phrased as orbit membership from child back to labeled insertion.
+
+No proof is required that nauty canonicalization is correct.  The artifact only needs the
+explicit permutation equality for each reference edge; canonical labels are a discovery
+mechanism, not a semantic assumption.
+
+## Parent-plane obligations
+
+The scan arithmetic must be computed from the same parent masks that constitute `R`.
+`SIPP0001/SIPQ0001` therefore need bitwise consistency proofs for:
+
+- line masks;
+- per-line intersection counts;
+- maximum line size;
+- cost;
+- tied/maxbase masks.
+
+The prototype `parent_planes_exact` demonstrates this shape.  These consistency proofs are
+shared across all candidate lanes using the same parent row; they are not per-edge proof
+terms.
+
+## Compaction/edge-order obligations
+
+`SILC/SILP` lane payloads and `sicm0001_edgepos.bin` must establish:
+
+1. accepted-lane positions are strictly increasing within each scan chunk;
+2. stable delta-bit compaction sends accepted lane at scan position `q_i` to output rank
+   `i` without collision;
+3. the compacted edge record at that rank is the edge whose labeled candidate is `x` and
+   whose parent is `R`.
+
+The strengthened `DeltaBitCompaction` theorem already proves the purely arithmetic part:
+strictly increasing source positions imply injective stage positions and final rank
+compaction.  Remaining work is connecting lane order, bit decoding, and edge metadata.
+
+## Certified-valid invariant obligations
+
+For root, `ValidFam ∅` is trivial.
+
+For a definition child, `ValidFam` follows from parent validity plus candidate legality
+(`validFam_insert_of_legal`).
+
+For a reference child, validity first holds for the labeled insertion and then transports
+through the explicit permutation (`ValidFamPermutation.validFam_img`).
+
+Thus `hcertvalid` can be maintained locally per edge.  It does not require a global valid
+catalog assumption.
+
+## Current unaudited/missing pieces
+
+The following files have been referenced in session messages but are not yet available in
+the parent attachment index, so their exact field order and side conditions remain
+unverified here:
+
+- `SizeInterScanSemantics.lean`
+- `SizeInterCoverageInterface.lean`
+- `E19LegalBitsReflect.lean`
+- `E19ScanBridge.lean`
+- `PermutationAction.lean`
+- `BiglineFamilyBasic.lean`
+
+Until those are independently compiled, the main unaudited risk is a field-order or
+freshness mismatch in `ScanInsertionOK`, not a scan-coverage omission in the actual SICM
+generator.
