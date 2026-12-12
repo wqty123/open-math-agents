@@ -28,3 +28,15 @@ These are integration hazards in the local source snapshot, not mathematical cou
 ## OMA shard-size consequence
 
 The semantic proof infrastructure can fit in roughly 95 KiB per leaf before shard-specific bitplane data and endpoint glue. With packed scan witness payload estimated at up to about 337 KiB per cap32768 shard, the naive worst-case total is already about 432 KiB before decoders, candidate-order checking, catalog lookup, endpoint glue, and comments. This is inside 512 KiB only with careful sharing/minimization; it is not a comfortable margin.
+
+## SIUnion scalar-scan semantic closure (stronger production candidate)
+
+A second concatenation was made for the transitive dependencies of `SIUnionRowsStepInterface.lean` (17 modules, 193,155 bytes before stripping). After comment stripping and syntactic DCE with roots `sat_step_scanStreamRows` and `checkNodeScanStream2_sound`, the closure is only **33,331 bytes** and compiles rc0 in **5.36 s / 6,717,292 KiB RSS**. The roots and `quickScanMask_iff_scanInsertionOK` depend only on `[propext, Classical.choice, Quot.sound]`; `checkNodeScanStream2_sound` itself reports only `[propext]`.
+
+This is smaller and more general than the bitplane-derived uniform-triple closure: the scalar `quickScanMask` reflection already covers mixed candidate sizes 3/4/5, including legality, cost, size dominance, and tied pass. Consequently the production semantic layer should use SIUnion scalar reflection as the soundness target, with bitplanes only as an untrusted or separately reflection-checked computational accelerator. There is no need to duplicate the 95 KiB uniform-triple semantic proof stack in every scan leaf unless that route is specifically retained.
+
+Integration hazards found in concatenation: `E19m.MaxDeletionWeighted.lean` and `E19m.MaskPermutationCore.lean` rely on end-of-file to close namespaces. Inline packaging must explicitly append `end E19WeightedDegreeDeletion` and `end E19AtomicMask`; otherwise later declarations are nested under the wrong namespace.
+
+## cap16384 direct compressed coloring estimate
+
+Exact direct compressed-generation plus comment stripping plus DCE over all 439 cap16384 coloring shards: DCE size min 201,845, p50 548,458, p90 595,988, p99 598,821, max 625,228 bytes; 349/439 are over 512 KiB, mean 550,377. The tightest cases straddle the cap almost exactly: shard126 is under by 338 bytes and shard145 over by 395 bytes. Thus cap16384 is not merely a rankmux artifact and is not viable as the default coloring leaf width; cap12288 remains the production fixed point.
