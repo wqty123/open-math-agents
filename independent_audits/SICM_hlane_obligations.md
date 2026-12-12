@@ -321,3 +321,18 @@ inherent in the definitions and must be explicit in the certificate:
 
 `fullMask width` correctly makes inactive partial-chunk lanes fail; scan semantics should
 therefore only be asserted for active lanes satisfying `lane < width`.
+
+## Lane-domain cost and size certificates
+
+Because cost-failing and size-dominated candidates are removed before lane numbering, the
+bitplane `takePlane` does not need to re-evaluate those predicates lane-by-lane.  However
+the parent-row certificate must prove the active-row domain facts for each `(lev,sz)` row:
+
+```
+cost(parent)+costof(sz) ≤ 23
+sz ≥ maxLineSize(parent)
+```
+
+These are semantic obligations, not just generator metadata: without the first, bitplane
+legality does not imply `Legal`; without the second, lane existence does not imply
+`SizeDominates`.
