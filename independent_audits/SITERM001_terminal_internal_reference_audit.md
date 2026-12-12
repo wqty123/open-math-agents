@@ -171,3 +171,87 @@ The executable scan predicate is now exactly bridged both ways:
 `SIScanInsertionOK R x ↔ SigGood sikey R x`, rc0/official axioms.  A production-facing theorem `finiteDenseH4_of_scanInsertionOK_completable_coverage` therefore accepts coverage in the executable form `fresh + Legal + SizeDominates + TiedPass`, with `CompletableDense` as the only dead-branch filter.  This is the clean current final certificate contract.
 
 `SIFinalReductionPartition.lean` is the current end-to-end OMA tree interface, rc0/official axioms.  It defines `ProductionAccepted = executable scan acceptance ∧ CompletableDense`, partitions that predicate over `(parent,candidate)`, and uses `CatalogCertified states F := exists i, states i = F` so reference leaves share child theorem vertices instead of copying DAG branches.  Binary/quaternary OMA nodes only compose coverage; scan leaves own the chunk proofs.
+
+## Module-owner deconfliction and end-to-end integration
+
+The production module chain must freeze exactly one owner for each shared constant:
+
+```
+E19m.Sat:                    img
+E19m.ReferenceCertCore:      CertOrbitStream
+E19m.MaskPermutationCore:    posEquiv
+```
+
+The handoff copies now implement that ownership.  `Sat.lean` no longer imports `ReferenceCertCore`; `ReferenceCertCore` imports `Sat` and does not redefine `img`; `Bridge` imports `MaskPermutationCore` and does not redefine `posEquiv`.  The chain through `ReferenceEdgeTransport`, `SIScanStepInterface`, `ScanStepPartitionCore`, and `SIFinalReductionPartition` was recompiled locally rc0 after the change.
+
+## Internal-reference identity-count correction
+
+The correct raw52 identity packing in the authoritative stream is `0x000cba9876543210` when low nibbles correspond to vertex order `0..12`.  A corrected uint64 shift audit gives:
+
+```
+internal refs total       1,307,940
+identity refs               214,716  (16.42%)
+nonidentity refs          1,093,224
+```
+
+The alternative nibble order `0x0000123456789abc` occurs zero times.  Thus identity is a minority fast path; internal reference validation is dominated by nonidentity permutations, but the exact count remains `214,716`, not `202,993`, under the cost<22 terminal/internal split.
+
+Permutation repetition is substantial despite 102,188 distinct internal reference permutations:
+
+```
+top10 permutations     563,804 refs  (43.11%)
+top100                 777,749       (59.46%)
+top1000                982,771       (75.14%)
+top10000             1,149,791       (87.91%)
+singleton permutations  57,652 distinct
+```
+
+This supports a hybrid high-frequency permutation-cluster path plus scalar/direct long tail, rather than either extreme alone.
+
+## Bitplane-window shift audit and negative verdict as main path
+
+A local `ReferenceWindowShiftCore.lean` prototype compiles rc0/official axioms.  It proves that fixed-shift bitplane equality has exact row-family semantics: if
+
+```
+childRows[i][x] &&& active = (stateRows[i][x] <<< d) &&& active
+```
+
+then at an active lane with `d<=lane`, `familyAt child lane = familyAt state (lane-d)`.  Masking the child side is essential; otherwise the same child planes cannot be reused across multiple sparse delta groups.
+
+Width4096/K11 benchmark (`decide +kernel`, random sparse planes, source about283–346KB):
+
+```
+G1   1.98s / 1.65GB
+G5   2.56s / 1.76GB
+G10  3.54s / 1.89GB
+G20  5.23s / 2.16GB
+G50 10.65s / 2.93GB
+```
+
+The arithmetic is therefore affordable per distinct shift, but the positional discipline is strict.  Plane positions must be a unified absolute ordinal for both definitions and references.  Compacting only reference lanes destroys `lane-d` alignment.  Uniformly filtering to internal edge events is valid only if distances are also measured in that filtered ordinal.
+
+The decisive exact internal-ordinal histogram reported independently by the kernel session is unfavorable:
+
+```
+distinct deltas:       461,579 / 1,307,940 refs
+delta mean:            198,566
+p50/p90/p99/max:        73,828 / 598,764 / 909,101 / 1,061,728
+share d<4096:             18.50%
+share d<16384:            32.56%
+share d<65536:            48.27%
+4096-position windows:     598
+distinct delta/window mean/p50/max: 1627.5 / 1384 / 3958
+```
+
+Since each 4096-position window contains only about2188 references on average, most references have almost unique shifts.  Uniform-shift window compression is therefore not a viable main reference-equality path without a new two-dimensional coordinate design or a scan-order redesign.  It remains useful only as a short-distance/high-frequency special case.  The main internal-reference path should stay direct cursor/canonical-child theorem references plus permutation replay.
+
+## Terminal explicit-color validator cost reversal
+
+Kernel benchmarking of the sparse-type fixed89 explicit-color validator at width4096:
+
+```
+sparse-type fast validator: 3.35s / 936MB / source461KB
+generic pairwise:           8.44s / 2.05GB
+```
+
+This is about0.82ms CPU/state, or roughly1.63 CPU-hour for7.16m final-hterm targets.  It is comparable to or cheaper than greedy replay alone and avoids trusting/reflection of the search procedure.  Current production preference should therefore be explicit fixed89/compact66 colors with sparse-type bitplane validation; deterministic greedy replay is a payload-compression backup, not the main path.  Remaining terminal work is lane-wise soundness reflection and exact active-pair/object-order derivation.
