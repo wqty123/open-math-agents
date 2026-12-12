@@ -164,3 +164,5 @@ exists j pi, states j = img pi (insert B (states i))
 ```
 
 and it concludes representative reachability for every completable family, hence every dense target.  This is stronger operationally than the merely endpoint-weakened bridge recovered from the parent session: edge coverage itself may omit non-completable/dead insertions.  The proof strengthens the deletion-path scan predicate to `SigGood ∧ CompletableDense` and uses permutation invariance of completability.
+
+`SIFinalReductionCompletable.lean` additionally connects that contract directly to `FiniteDenseH4`, rc0/official axioms.  Its scan hypothesis is completability-aware and its terminal hypothesis remains the exact `6<=K<=11 ∧ support>=12` trigger.  This is currently the cleanest end-to-end reduction interface for production.
