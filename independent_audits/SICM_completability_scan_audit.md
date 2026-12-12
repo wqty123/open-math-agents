@@ -139,3 +139,27 @@ Two semantic points are essential:
 `MaximalSI` cardinality/intersection comparisons are exactly lexicographic maximality of
 `sikey`, and `icnt` is definitionally the same as `interCount`.  Thus the new scan-step
 interface connects cleanly to the older `SigGood sikey` final-reduction chain.
+
+## Compressed batch-certificate interface
+
+`E19m/SIBatchCertificateInterface.lean` now gives the exact kernel-facing compressed
+certificate obligation:
+
+```
+structure BatchScanCertificate Cert where
+  hcertvalid : ∀ R, Cert R → ValidFam R
+  hlane : ∀ R x, Cert R → ValidFam R → SIScanInsertionOK R x →
+    ∃ child, Cert child ∧ ∃ π, child = img π (insert x R)
+```
+
+The file proves:
+
+```
+siggood_closure_of_batchScanCertificate
+si_reach_of_batchScanCertificate
+```
+
+Thus bitplane/chunk verification does not need to reproduce the deletion induction or
+canonical orbit proof.  It only needs to certify parent validity as an invariant and prove
+the lane proposition for every scan lane.  Those two facts instantiate the already-proved
+root coverage theorem.  Both theorems are rc0 with only `[propext, Classical.choice, Quot.sound]`.
