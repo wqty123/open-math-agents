@@ -7,8 +7,9 @@ support-horizon, depth, colorability, or endpoint-degree pruning.  The computed 
 array is never used.  For a parent `R`, candidate size `s in {3,4,5}`, and candidate mask
 `x`, the complete rejection logic is:
 
-1. `cost(R)+cost(s) > 23` — reject before occupying a scan lane;
-2. `s < maxLineSize(R)` — fail size domination;
+1. `cost(R)+cost(s) > 23` — the candidate is outside the scan-lane domain;
+2. `s < maxLineSize(R)` — fail size domination and likewise stay outside the active
+   scan-lane domain (the implementation increments and then decrements the lane counter);
 3. some existing line intersects `x` in at least two vertices — illegal;
 4. when `s = maxLineSize(R)`, compute candidate intersection count `cc` and maximum
    updated tied count `max_i(base_i + hit_i)`; reject if `cc` is smaller;

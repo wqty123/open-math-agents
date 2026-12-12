@@ -25,15 +25,15 @@ proof is part of the lane obligation; those are already proved abstractly.
 ## Candidate-domain completeness
 
 For each parent at level `lev`, the generator enumerates every mask of size exactly
-`sz ∈ {3,4,5}` in lexicographic combinations.  It prefilters a parent/candidate-size row
-only by
+`sz ∈ {3,4,5}` in lexicographic combinations.  A lane exists only when both
 
 ```
-cost(parent) + costof(sz) ≤ 23.
+cost(parent) + costof(sz) ≤ 23
+sz ≥ maxLineSize(parent).
 ```
 
-This is a necessary consequence of `Legal`: `Legal` contains exactly the same additive
-cost inequality.  Candidate masks are not otherwise restricted.  In particular there is no
+The first is a necessary consequence of `Legal`; the second is a necessary consequence of
+`MaximalSI`.  Candidate masks are not otherwise restricted.  In particular there is no
 support, colorability, endpoint-degree, or depth filter.
 
 The level bound `lev≤10` is sound because a level-11 family already has cost at least 22
