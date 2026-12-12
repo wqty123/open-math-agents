@@ -626,3 +626,13 @@ a mask→index table must prove the same membership/index equality without linea
 `idxOf` replay.  No semantic scan adaptation gap remains in this interface, apart from
 a possible namespace-level bridge between `SIScanInsertionOK` and upstream
 `ScanInsertionOK`.
+
+## Node-local prefilter inclusion bridge
+
+`NodeLocalPrefilterBridge.lean` compiles cleanly.  Because `legalBits` is the first
+component of SI `quickScanMask`, every semantic scan insertion necessarily belongs to
+`candList bs`; consequently `candCost (candList bs)` and any larger node-local candidate
+list are complete for scan insertions.  This closes the mathematical prefilter-inclusion
+obligation.  What remains is purely computational evidence that an optimized compressed
+candidate list contains that exact prefilter (or all passing lanes), not another semantic
+scan theorem.
