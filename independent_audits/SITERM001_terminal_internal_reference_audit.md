@@ -67,3 +67,17 @@ This is about 49 bits per terminal state before cursor/metadata, much smaller th
 Filtering the original edge stream to internal-target edges and keeping the natural candidate-by-parent scan rows gives 16,415 nonempty rows.  With an optimistic compact bit model (2 bits type, 21-bit internal child hint for references, 20-bit permutation/pool payload), the maximum row is only 12,486 bytes (about 25KiB hex), and the total internal witness payload is about 6.78MB (13.56MB hex).  The 512KiB leaf cap is therefore no longer the main reference-edge constraint.
 
 `scanpos` values in `sicm0001_edgepos.bin` are strictly increasing inside every candidate-by-parent scan row.  They are compacted scan-lane ordinals, not catalog parent IDs or raw qpi indices.  Consequently the edge stream order is already the ordered set-bit order of the scan passplane; plaintext per-edge positions are implementation conveniences, not independent semantic information.  A production cursor can in principle consume passplane set bits in order, or use a small first-position/delta hybrid.
+
+## Critical terminal-target口径 warning
+
+`cost >= 22` is the correct recursion-leaf/internal-catalog boundary, but it is not the final terminal-coloring target set.  `SIFinalReduction.hterm` requires `6 <= K <= 11` and support at least 12, with no cost condition.  Exact reconstruction of all definition-chain states gives:
+
+```
+cost>=22 states                 6,109,290
+final hterm support>=12 states  7,157,240
+both                            6,059,617
+cost>=22 but support<12            49,673
+cost<22 but support>=12         1,097,623
+```
+
+Thus a certificate index covering only cost-terminal states leaves a substantial final-coverage gap.  Conversely, some cost-terminal support<12 states may not be needed by the final theorem.  Terminal success rates must be re-audited under the support-based `hterm` target set.
