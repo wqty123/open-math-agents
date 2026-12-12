@@ -94,3 +94,31 @@ final-hterm objects:   55 = 3,190,881; 56 = 2,868,736;
 ```
 
 Therefore compacted-56 is valid only for the cost-terminal subset, not for the full final `hterm` certificate universe.  A compacted final format must support up to at least 66 objects, or use fixed89 slots first.
+
+## Internal cursor and OMA-DAG sharing audit
+
+The original generator orders edges as `lev -> candidate size -> candidate index -> parent scan lane`; each `scanpos` is the active-parent ordinal inside one candidate scan batch.  There are 25,168 candidate batches.  This ordering is structurally suited to bitplane scan chunks and to DAG references addressed by definition-event coordinates rather than raw child IDs.
+
+Internal reference target sharing:
+
+```
+identity refs      214,716 -> 187,418 distinct targets
+nonidentity refs 1,093,224 -> 512,199 distinct targets
+union refs       1,307,940 -> 586,235 distinct targets
+reference indegree mean/p50/p90/p99/max: 2.231 / 1 / 4 / 11 / 1286
+```
+
+Definition-event cursor locality:
+
+```
+type1 batchdelta mean75.5  p50/90/99/max = 64/159/219/509
+type2 batchdelta mean86.2  p50/90/99/max = 50/212/461/1286
+type2 same-scanpos fast path: 652,050 / 1,093,224 = 59.6%
+mean abs scanpos-delta bits: type1 13.96, type2 5.30
+```
+
+Thus target hints are semantically eliminable: a reference only needs a certified definition theorem/coordinate plus row-equality under the stated permutation.  A `(batchdelta, scanpos)` cursor is not always shorter than a compact internal child index, but it is topologically aligned with scan-batch proofs.  Do not store both in the final artifact.
+
+Internal-only witness payload is small: maximum natural candidate scan row about 12,486 binary payload bytes (about 24,972 hex chars), total optimistic witness payload about 6.78MB binary / 13.56MB hex.  The 512KiB leaf cap is therefore not the principal internal-reference bottleneck after terminal direct coloring.
+
+OMA sharing consequence: scan leaves should own candidate-batch coverage, while every type0 definition is a canonical DAG vertex.  References must point to those vertices/theorem constants rather than inline-copying child scan proofs.  The 2-4-way OMA partition algebra only composes coverage; it should not define ownership of shared child certificates.
