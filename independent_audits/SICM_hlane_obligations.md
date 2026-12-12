@@ -599,3 +599,11 @@ row-list validity and root membership.  `RootCatalogValidity.lean` also compiles
 empty row is well-formed and valid.  These are representation-level components only: the
 remaining artifact-specific step is extracting the compressed stream's definition states
 as the corresponding row list.
+
+## Terminal composition distribution cross-check
+
+Independent parsing confirms exactly 20 exact-composition classes.  The largest are
+3,140,338 rows `(9,1,0)` and 2,714,563 rows `(11,0,0)`, followed by 470,945 `(10,0,0)`,
+465,360 `(8,1,0)`, and 151,936 `(6,2,0)`.  This validates the proposed composition ×
+permutation batching as an execution-scheduling optimization only; it does not alter the
+per-row oracle semantics.
