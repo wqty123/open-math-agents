@@ -63,6 +63,7 @@ theorem indexedInterCount_eq_listInterCount
   · intro a _ha b _hb hab
     exact hnodup.injective_get hab
 
+
 #print axioms listInterCount_eq_finset_interCount
 #print axioms indexedInterCount_eq_listInterCount
 

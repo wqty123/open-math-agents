@@ -270,3 +270,36 @@ truncate real lines, so correct `n` remains an application obligation.
 
 This is the exact point where SIPP strict sortedness/injectivity enters the scan
 semantics.
+
+## Batch index numerical correction
+
+Independent recount of `sicm0001_batch_index.csv` gives 25,168 total batch rows:
+exactly 11 levels times 2,288 candidate masks.  Of these, 20,592 rows have nonzero
+active lanes and 4,576 rows are zero-active because their `(lev,sz)` group has no rows.
+Offsets are nevertheless continuous across all rows:
+
+```
+scan  end 231,703,329   bad 0
+edge  end 12,664,768    bad 0
+def   end 7,256,375     bad 0
+ref   end 5,408,393     bad 0
+perm  end 3,805,127     bad 0
+chunks end 231,703,329  bad 0 over 74,503 chunks
+```
+
+Thus the continuity/factorization conclusion is correct, but the nonzero-row count is
+20,592, not 25,167; zero-active rows are still present in the index and must be handled
+as empty batches or filtered consistently.
+
+## Erase-index base-count and vacuous-pass bridges
+
+`EraseIdxBaseCountBridge` compiles cleanly after the local indexed-count bridge.  Its
+approach is the correct circuit discipline: omit `j=i` from the adder inputs, with no
+inclusive-count subtraction or borrow logic.  It does not require duplicate-freeness for
+index-level equality; duplicate-freeness is needed only when later collapsing rows to a
+finite set.
+
+`TiedPassVacuity` is semantically correct after adjusting its import path for the E19m
+tree: if candidate size strictly exceeds every parent line size, there is no tied line,
+`TiedPass` is vacuous, and scan maximality follows.  This matches the zero-`maxbase`,
+zero-`ismax` encoding and confirms that no argmax witness may be required in that branch.
