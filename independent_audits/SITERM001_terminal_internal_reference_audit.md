@@ -523,3 +523,19 @@ active_reference_family_eq_of_coverage_planes
 It compiles rc0 with axioms `[propext, Classical.choice, Quot.sound]`.  This removes zero-padding rows before entering family semantics, avoiding the fixed11 empty-row soundness gap while still allowing padded bitplane inputs.
 
 Kernel lane-varying permutation measurements (width4096 mixed nonidentity reference shard299KB/1.75s/0.84GB) indicate that lane-varying permutation mux should be the reference mainline candidate; permutation clustering is only an optimization.  Orientation reoptimization cannot eliminate permutations because at least about48.5% of filtered references remain nonidentity even after making each target's largest permutation class identity.
+
+
+## Lane-bitplane canonical state-key reflection
+
+`PlaneRowKeyReflection.lean` closes the lane-level identity bridge:
+
+```
+gatherPlaneMask
+decode_gatherPlaneMask
+keyFamily_activeRowMasksAt_eq_activeFamilyAt
+laneStateKey_eq_iff_activeFamilyAt_eq
+```
+
+It compiles rc0 and the final theorem has only `[propext, Classical.choice, Quot.sound]`.  Given row bitplanes at two lanes, canonical sortedness of the gathered nonzero row masks makes fixed-width key equality exactly equivalent to equality of the active unordered row families.  This is the missing lightweight interface for exposing scan/reference/terminal state identity without placing row lists in theorem statements.  Zero padding is erased before family semantics, consistent with the active reference bridge.
+
+Kernel's terminal deduplication audit is independently consistent with the self-contained reconstruction: exactly6,059,617 distinct terminal-good states versus10,110,033 good terminal edges, a precise40.1% lane reduction if production is target-state/canonical-definition-only.  Kernel's full-Mathlib import measurement also changes production leaf economics: each official step pays several seconds and about7GB fixed semantic-environment cost, so multiple independent bitplane blocks should be packed per step file subject to the512KiB cap rather than using one small-width block per file.
