@@ -553,3 +553,19 @@ logic is correct.  However `selectPlane`'s first disjunct is not masked by `ones
 claimed outside-width zero property requires width-trimmed inputs or a definition change
 to `ones &&& cond &&& a`.  In addition `oneHotIncPlane` lacks the lane-wise step's `k>0`
 guard; the k=0 lane is correct only if the caller supplies a zero previous plane.
+
+## Confirmed mixed-size completeness defect
+
+The reverse completeness proof in `BitplaneTakeScanBridge` establishes `hmax` by
+`intro i _htie` and then `exact hcons.1`, never applying the same-size hypothesis.  Since
+this proof is reported to compile, the first component of `tiedMaxLineConsistent` must be
+an unconditional base-count upper bound.  This confirms the mixed-size mismatch inferred
+from SIPP: 6,163 equal-size scan rows have a smaller line whose base exceeds the filtered
+same-size `mb`.  Such rows are semantically valid but cannot satisfy the Lean premise, so
+the reverse theorem cannot cover the actual artifact.
+
+Required correction: make the base-bound component conditional,
+`line.card = candidate_size → base ≤ mb`, while keeping the argmax bit tied to
+`line.card = candidate_size ∧ base = mb`.  Using an unfiltered maximum over smaller lines
+is not a valid alternative because lexicographically smaller lines cannot tie the
+candidate.
