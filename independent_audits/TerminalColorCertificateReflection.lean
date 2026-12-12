@@ -1,4 +1,5 @@
 import E19m.SplitBridge
+import E19m.Bridge
 import E19m.TerminalColoringBridge
 
 /-!
@@ -84,6 +85,16 @@ theorem mem_decoded_completeBlocks_of_eligibleLike {large : List Nat} {A : Finse
     rw [List.mem_toFinset, completeBlocks, List.mem_append]
     exact Or.inr (encode_mem_implicitPairBlocks_of_pair_linear hcard hlin)
 
+
+/-- Direct adapter for the cyclic/modular terminal rows used by the actual artifacts.
+`termRowOK` already re-checks the untrusted vertex permutation internally; its semantic
+`Colored` conclusion is definitionally the same quantification as
+`TerminalCertificateColoring`. -/
+theorem terminalCertificateColoring_of_termRowOK {large : List Nat} {w packed : Nat}
+    (hrow : termRowOK 13 w large packed = true) :
+    TerminalCertificateColoring (large.toFinset.image (decode 13)) := by
+  exact termRow_sound (by norm_num) hrow
+
 /-- A kernel-checked packed colouring of the executable completion is exactly a terminal
 certificate coloring of the decoded large-line family. -/
 theorem terminalCertificateColoring_of_colorCertificateOK {large : List Nat} {packed : Nat}
@@ -99,6 +110,7 @@ theorem terminalCertificateColoring_of_colorCertificateOK {large : List Nat} {pa
 #print axioms coverCount_eq_zero_of_pair_linear
 #print axioms encode_mem_implicitPairBlocks_of_pair_linear
 #print axioms mem_decoded_completeBlocks_of_eligibleLike
+#print axioms terminalCertificateColoring_of_termRowOK
 #print axioms terminalCertificateColoring_of_colorCertificateOK
 
 end E19Split

@@ -1,6 +1,7 @@
 import FiniteH4MasterIntegration
 import BiglineCompletionInterface
 import E19m.TerminalColoringBridge
+import E19m.TerminalColorCertificateReflection
 
 /-!
 Exact-H4 large-block completion reconstruction glue.
@@ -121,6 +122,31 @@ theorem coverProperColoring_of_exactH4Input_representative_masks
     CoverProperColoring L := by
   exact coverProperColoring_of_exactH4Input_representative_image h e hrep hcert
 
+
+/-- Direct compressed-terminal endpoint: a checked cyclic/modular terminal row for the
+certified mask list colors the ambient exact-H4 input.  This is the certified-image
+orientation used when the row is a permutation image of the actual large blocks. -/
+theorem coverProperColoring_of_exactH4Input_certified_termRow
+    {L : Finset (Finset (Fin 13))} (h : ExactH4Input L) (e : Fin 13 ≃ Fin 13)
+    (bs : List ℕ) (w packed : ℕ)
+    (hrep : bs.toFinset.image (decode 13) =
+      (largeBlocks L).image (Finset.map e.toEmbedding))
+    (hrow : E19AtomicMask.termRowOK 13 w bs packed = true) :
+    CoverProperColoring L := by
+  exact coverProperColoring_of_exactH4Input_certified_masks h e bs hrep
+    (E19Split.terminalCertificateColoring_of_termRowOK hrow)
+
+/-- Opposite orbit orientation of the same compressed-terminal endpoint. -/
+theorem coverProperColoring_of_exactH4Input_representative_termRow
+    {L : Finset (Finset (Fin 13))} (h : ExactH4Input L) (e : Fin 13 ≃ Fin 13)
+    (bs : List ℕ) (w packed : ℕ)
+    (hrep : (largeBlocks L) =
+      (bs.toFinset.image (decode 13)).image (Finset.map e.toEmbedding))
+    (hrow : E19AtomicMask.termRowOK 13 w bs packed = true) :
+    CoverProperColoring L := by
+  exact coverProperColoring_of_exactH4Input_representative_masks h e bs hrep
+    (E19Split.terminalCertificateColoring_of_termRowOK hrow)
+
 #print axioms biglineCompletion_largeBlocks_eq_of_exactH4Input
 #print axioms coverProperColoring_of_exactH4Input_terminal_largeBlocks
 #print axioms coverProperColoring_of_completionColorable_exactH4Input
@@ -130,5 +156,7 @@ theorem coverProperColoring_of_exactH4Input_representative_masks
 #print axioms decoded_finset_eq_of_perm_encoded
 #print axioms coverProperColoring_of_exactH4Input_certified_masks
 #print axioms coverProperColoring_of_exactH4Input_representative_masks
+#print axioms coverProperColoring_of_exactH4Input_certified_termRow
+#print axioms coverProperColoring_of_exactH4Input_representative_termRow
 
 end ExactH4CompletionReconstruction
