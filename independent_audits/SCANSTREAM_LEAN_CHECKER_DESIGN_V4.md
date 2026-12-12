@@ -41,14 +41,11 @@ Per shard:
    prefix sums;
 4. decode permutation ids into the dictionary.
 
-The binary dictionary stores canonical scan 4-bit-nibble permutation words. Lean
-`permOK/applyMaskPos` expects the 5-bit `E19Atomic.pos` encoding. The generator must
-therefore emit converted 5-bit words (or an explicitly kernel-checked conversion).
-The identity conversion is
-
-```text
-0xcba9876543210  ->  0xc5a928398a418820
-```
+The binary dictionary already stores converted Lean 5-bit `E19Atomic.pos` permutation
+words; no conversion is needed in Lean. Index0 is the identity
+`0xc5a928398a418820`, corresponding to canonical scan identity `0xcba9876543210`.
+Direct validation of shard0 dictionary: all 8159 entries decode to distinct positions
+0..12 in every one of the 13 slots (bad 0).
 
 The maximum-payload shard0 parser canary has already compiled rc0:
 235,696 source bytes, 7.35s, peak RSS 3.78GB. That canary proves payload/list

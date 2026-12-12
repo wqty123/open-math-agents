@@ -100,7 +100,7 @@ remaining bytes zero
 
 Sections:
 
-1. Permutation dictionary: u64 canonical scan 4-bit-nibble words. Index0 is identity. Convert to Lean 5-bit `E19Atomic.pos` encoding by bit repacking.
+1. Permutation dictionary: u64 Lean 5-bit `E19Atomic.pos` words. Index0 is identity `0xc5a928398a418820`. The producer has already repacked the canonical scan 4-bit-nibble words, so no conversion is needed in Lean.
 2. Node metadata: fixed 8-byte records `u32 scan state id; u8 line count k; u8 zero; u16 internal witness count`. Scan state ids are audit metadata and need not enter Lean payload.
 3. Row bitstream: 13-bit canonical sorted parent row masks, LSB-first bitstream.
 4. Witness bitstream: witness-bitwidth permutation ids in ascending numeric insertion-candidate order within each node. This is exactly the order consumed by `candList`/`checkNodeScanStream2` after skipping terminal candidates.
