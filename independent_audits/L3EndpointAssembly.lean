@@ -87,4 +87,47 @@ theorem leafEndpoint_of_representativeCatalog
 #print axioms LeafEndpoint
 #print axioms leafEndpoint_of_representativeCatalog
 
+
+/-- Production-faithful endpoint assembly.
+
+Unlike `leafEndpoint_of_representativeCatalog`, scan and coverage evidence are required
+only for literal families inside the leaf bucket.  This matches the frozen endpoint
+quantifiers and avoids certifying scan transitions from out-of-bucket parents such as
+the root.  It also makes explicit that supplying such evidence from representative-only
+compression is a nontrivial production obligation when the bucket key is not orbit
+invariant. -/
+theorem leafEndpoint_of_bucketWitnesses
+    (LO HI : Nat)
+    (C0 : Finset Fam13)
+    (hroot : (∅ : Fam13) ∈ C0)
+    (hvalid0 : ∀ R ∈ C0, ValidBigline R)
+    (scanStep : ∀ F x, CertOrbit (fun Q => Q ∈ C0) F → x ∉ F →
+      ValidBigline (insert x F) → MaximalSI (insert x F) x →
+      LO ≤ bucketCode F → bucketCode F < HI →
+      CertOrbit (fun Q => Q ∈ C0) (insert x F))
+    (coverage : ∀ F : Fam13, ValidBigline F →
+      LO ≤ bucketCode F → bucketCode F < HI →
+      CertOrbit (fun Q => Q ∈ C0) F)
+    (hcolor0 : ∀ R ∈ C0, 6 ≤ R.card → R.card ≤ 11 →
+      (R.biUnion id).card = 12 → ProperColoring13 R) :
+    LeafEndpoint LO HI := by
+  refine ⟨orbitClosure C0, ?_, ?_, ?_, ?_, ?_⟩
+  · exact root_mem_orbitClosure hroot
+  · intro F hF
+    exact endpoint_member_validity_orbitClosure hvalid0 hF
+  · intro F hFC x hxnot hsize hlinear hcost hdom htied hbucket
+    exact endpoint_scanClosure_of_labeled C0 (fun G => LO ≤ bucketCode G ∧ bucketCode G < HI)
+      (fun G y hy hyn hv hm hb => scanStep G y hy hyn hv hm hb.1 hb.2)
+      hFC hxnot hsize hlinear hcost hdom htied hbucket
+  · intro F hF _hsize _hlinear _hcost hc6 hc11 hsupport
+    rcases properColoring13_orbitClosure_of_dense hcolor0 hF hc6 hc11 hsupport with ⟨c, hc⟩
+    exact ⟨c, hc⟩
+  · intro F hsize hlinear hcost hbucket
+    exact endpoint_coverage_of_certCoverage C0
+      (fun G => LO ≤ bucketCode G ∧ bucketCode G < HI)
+      (fun G hv hb => coverage G hv hb.1 hb.2)
+      hsize hlinear hcost hbucket
+
+#print axioms leafEndpoint_of_bucketWitnesses
+
 end L3EndpointAssembly

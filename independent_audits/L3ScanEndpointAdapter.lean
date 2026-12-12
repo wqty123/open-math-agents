@@ -94,6 +94,72 @@ theorem endpoint_scanClosure_of_representative
 #print axioms validBigline_of_endpoint
 #print axioms endpoint_scanClosure_of_representative
 
+
+/-- Endpoint-shaped scan closure from a labeled, bucket-conditional scan certificate.
+This is weaker and production-faithful: evidence is required only for the literal parent
+`F` when that parent lies in the leaf bucket.  It deliberately does not claim that such
+evidence can be sharded by a non-orbit-invariant representative key. -/
+theorem endpoint_scanClosure_of_labeled
+    (C0 : Finset Fam13)
+    (bucket : Fam13 → Prop)
+    (scanStep : ∀ F x, CertOrbit (fun Q => Q ∈ C0) F → x ∉ F →
+      ValidBigline (insert x F) → MaximalSI (insert x F) x → bucket F →
+      CertOrbit (fun Q => Q ∈ C0) (insert x F))
+    {F : Fam13} {x : Finset (Fin 13)}
+    (hF : F ∈ orbitClosure C0)
+    (hxnot : x ∉ F)
+    (hsize : ∀ a ∈ insert x F, 3 ≤ a.card ∧ a.card ≤ 5)
+    (hlinear : ∀ a ∈ insert x F, ∀ b ∈ insert x F, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcost : (∑ a ∈ insert x F, (a.card.choose 2 - 1)) ≤ 23)
+    (hdom : ∀ m ∈ insert x F, m.card ≤ x.card)
+    (htied : ∀ m ∈ insert x F, m.card = x.card →
+      ((insert x F).filter fun b => (b ∩ m).Nonempty).card ≤
+        ((insert x F).filter fun b => (b ∩ x).Nonempty).card)
+    (hbucket : bucket F) :
+    ∃ F' ∈ orbitClosure C0, ∃ e : Fin 13 ≃ Fin 13,
+      insert x F = F'.image (Finset.map e.toEmbedding) := by
+  have hvalid : ValidBigline (insert x F) :=
+    validBigline_of_endpoint hsize hlinear hcost
+  have hmemx : x ∈ insert x F := Finset.mem_insert_self x F
+  have hnonempty : ∀ a ∈ insert x F, a.Nonempty := by
+    intro a ha
+    exact nonempty_of_size_lower (hsize a ha).1
+  have hmaxpair := (maximalSI_iff_filterIntersects hmemx hnonempty).mp ⟨hdom, htied⟩
+  have hmax : MaximalSI (insert x F) x := ⟨hmemx, hmaxpair.1, hmaxpair.2⟩
+  have hparentOrbit : CertOrbit (fun Q => Q ∈ C0) F := by
+    rw [mem_orbitClosure] at hF
+    rcases hF with ⟨π, R, hR, himg⟩
+    refine ⟨R, hR, π, ?_⟩
+    rw [permFamily_eq_img]
+    exact himg
+  have hchildOrbit := scanStep F x hparentOrbit hxnot hvalid hmax hbucket
+  have hchildmem := mem_orbitClosure_of_certOrbit hchildOrbit
+  rw [mem_orbitClosure] at hchildmem
+  rcases hchildmem with ⟨e, R, hR, himg⟩
+  refine ⟨R, mem_orbitClosure_of_mem_base hR, e, ?_⟩
+  exact himg.symm
+
+/-- Direct literal coverage adapter.  Unlike scan-induction coverage, this is the form
+needed when certificates are sharded by a bucket predicate: scan evidence for paths
+outside the bucket is not required. -/
+theorem endpoint_coverage_of_certCoverage
+    (C0 : Finset Fam13)
+    (bucket : Fam13 → Prop)
+    (coverage : ∀ F : Fam13, ValidBigline F → bucket F →
+      CertOrbit (fun Q => Q ∈ C0) F)
+    {F : Fam13}
+    (hsize : ∀ a ∈ F, 3 ≤ a.card ∧ a.card ≤ 5)
+    (hlinear : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → (a ∩ b).card ≤ 1)
+    (hcost : (∑ a ∈ F, (a.card.choose 2 - 1)) ≤ 23)
+    (hbucket : bucket F) :
+    F ∈ orbitClosure C0 := by
+  exact mem_orbitClosure_of_certOrbit
+    (coverage F (validBigline_of_endpoint hsize hlinear hcost) hbucket)
+
+#print axioms endpoint_scanClosure_of_labeled
+#print axioms endpoint_coverage_of_certCoverage
+
+
 /-- Split constructor for representative scan steps.
 
 The SS01 stream proves internal edges directly only while the child cost is at most 21.
