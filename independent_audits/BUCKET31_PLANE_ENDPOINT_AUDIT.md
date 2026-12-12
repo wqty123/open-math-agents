@@ -66,3 +66,13 @@ Important packaging observations:
 2. The proof is only the H1 step of a toy reduction. The toy H2 is a lint-shaped auxiliary proposition and has not been separately checked; the production architecture result is the H1 endpoint witness packaging, not the toy root statement.
 3. The toy problem id had to be registered in local `data/extra.json` for lint. That registration is harness plumbing, not mathematical evidence.
 4. The check used the old non-invariant bucket31 interval `[31,32)` because this validates endpoint/certificate architecture. It does not endorse that key for production sharding.
+
+### H2 toy closure
+
+The auxiliary H2 step (bucket31 uniqueness) also passed the real local checker:
+
+- proof: `production_canary/proof-toy-scan-bucket31.R1.H2.lean`, 202,356 bytes
+- verdict: `accepted`; reason `kernel accepted; axioms within propext, Classical.choice, Quot.sound`
+- checker timing: lint 0.47 s, stage 1.36 s, imported-module build 3.75 s, final Lean 15.31 s, audit 0.06 s, total 21.07 s
+
+Thus both toy R1 step targets are independently kernel-accepted. H2 is intentionally auxiliary harness structure; H1 is the meaningful endpoint witness canary.
