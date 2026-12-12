@@ -236,3 +236,25 @@ After the main report was written, the coloring layer advanced significantly:
 This does not close Erdos19. The remaining hard work is plane-wise semantic
 assembly, scan/catalog membership, parent-bucket-aligned production shards, and
 the final reduction/checker pipeline.
+
+
+## Late-breaking update: scan stream and reference semantics
+
+The scan side also advanced materially after the main report:
+
+- The existing scalar micro stream leaf `ScanStreamV2RowsMicro3158` compiles in
+  about 8.57s/4.49GB for a single node, conclusively confirming that recursive
+  scalar stream validation cannot scale.
+- `ScanStreamAlignedBridge` now proves that candidate-aligned independent witness
+  validation implies the exact recursive SPEC-v2 `checkNodeScanStream2` after
+  compressing internal witness slots. This removes stream recursion from the
+  production compute path.
+- The same file proves that a catalog membership oracle can be order-insensitive:
+  validating only the unsorted permutation-image child rows is sufficient for the
+  exact sorted-row SPEC-v2 attempt. Plane-native sorting is therefore unnecessary.
+- `BitplaneLaneVaryingReference` and its dependency chain independently compile:
+  insertion, unordered row-set equality, permutation mux, representative lookup,
+  and `CertOrbit` semantic transport are already axiom-clean.
+
+Scan/catalog remain unclosed, but the main unresolved risk is now production
+computation and exact stream-data integration rather than missing semantic glue.
