@@ -507,3 +507,19 @@ encodeState_eq_iff_keyFamily_eq
 so, for strictly sorted nonzero 13-bit active rows of length at most eleven, key equality is exactly equivalent to equality of the unordered decoded row family.  Its axioms are the normal `[propext, Classical.choice, Quot.sound]`.
 
 This key is a compact cross-step identity/witness, not a replacement for scan lane row-bitplanes: scan lanes are distinct states, so per-lane keys would not compress row-plane input.  It should instead let scan leaves expose exact canonical state identity to reference/terminal/reduction steps without putting row lists in theorem statements.  Kernel run-compression measurements independently show direct row planes remain the production terminal baseline; generic segment expansion is not a free compression mechanism.
+
+
+## Dependency-agnostic state-key fix and active reference filtering
+
+Kernel independently found that the first `StateKeyFamilyReflection.lean` depended on which local implementation of `setEqB` was present (bitset equality versus list containment).  This is a concrete dependency/hash-binding hazard.  `StateKeyFamilyReflection_fixed.lean` now avoids `setEqB` entirely and proves sorted-list equality directly from `List.toFinset` equality.  It compiles rc0 locally with clean axioms; sha256 `348646d7c61139f000b77d67e88d77d7082f387da808f4a03942077999a2fcc5`.
+
+`ReferenceLaneCoverageActiveBridge.lean` adds the production-needed active-row interface:
+
+```
+activeFamilyAt lines lane = (familyAt lines lane).erase ∅
+active_reference_family_eq_of_coverage_planes
+```
+
+It compiles rc0 with axioms `[propext, Classical.choice, Quot.sound]`.  This removes zero-padding rows before entering family semantics, avoiding the fixed11 empty-row soundness gap while still allowing padded bitplane inputs.
+
+Kernel lane-varying permutation measurements (width4096 mixed nonidentity reference shard299KB/1.75s/0.84GB) indicate that lane-varying permutation mux should be the reference mainline candidate; permutation clustering is only an optimization.  Orientation reoptimization cannot eliminate permutations because at least about48.5% of filtered references remain nonidentity even after making each target's largest permutation class identity.
