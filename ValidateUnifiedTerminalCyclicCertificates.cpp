@@ -19,7 +19,7 @@ int main(){
  if(fs!=tes.size()*10ull){cerr<<"size mismatch file "<<fs<<" expected "<<tes.size()*10ull<<"\n";return 2;}
  atomic<long long> bad{0};vector<int> reason(16,0);
  auto fitsmask=[&](const uint16_t *bs,int k,int p){
-  for(int i=0;i<k;i++)if(bs[i]&p)return false;return true;
+  for(int i=0;i<k;i++)if(__builtin_popcount((unsigned)(bs[i]&p))>=2)return false;return true;
  };
  #pragma omp parallel for schedule(dynamic,256)
  for(long long z=0;z<(long long)tes.size();z++){

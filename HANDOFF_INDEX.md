@@ -156,3 +156,12 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `GenerateUnifiedTerminalCyclicCertificates.cpp`: full SS01 dense-terminal cyclic-certificate generator. Result: `10110033/10110033` oracle successes, fail0, maxperm811, mean20.6228. Output record format is `u16 permIdx + u64 packed5bitColors` in TE01 dense-edge order.
 - `/tmp/unified_terminal_cyclic_certificates.bin` sha256 `8aff8c572406bca319520fc7240dddfe20d00563cc1488f3fc39192f2e9679eb`, size `101100330` bytes. Not committed because of size.
 - `ValidateUnifiedTerminalCyclicCertificates.cpp`: independent termRowOK-equivalent validator checking `permOK`, color range, intersecting-row color inequality, and the empty-extension modular obstruction condition. Result: `validated 10110033 bad 0` in 2.59s/593MB.
+
+### Complete union cyclic coloring witnesses (2026-12-12)
+
+- `GenerateUnionCyclicCertificates.cpp`: generates the complete support-at-least-12 union coloring witness set, not only dense terminal endpoints. Terminal scope is TE01 order filtered by `support>=12` (`10114567` rows); internal scope is ascending internal-state order filtered by support (`1098456` rows).
+- `ValidateUnionCyclicCertificates.cpp`: strict termRowOK-equivalent validator. Correctly implements Lean `fits` as absence of two-point containment in a block. Result: terminal `10114567 bad0 maxperm811`; internal `1098456 bad0 maxperm962`.
+- `/tmp/unified_terminal_support12_cyclic_certificates.bin` sha256 `ae06249ee5c4a233c1ae6c340dbfa4173d73f445908dbfa4c33a4587f3d271e5`; xz sha256 `668b8fbc15607c5384de25825a2e4f8437733c3a5c3938f3c65c717c558508b1`.
+- `/tmp/internal_support12_cyclic_certificates.bin` sha256 `de551edb98a62d6ba3a0c6890cd0058180d5dce9f3cd98a438d202f2b380ecaf`; xz sha256 `652c519a1629289a7165b6047d5d046363183ffe853144140c699e4beeacb1a6`.
+- Union payload lower-bound statistics: `115851104` row slots; 4-bit colors `463404416` bits (55.24 MiB binary, 110.48 MiB hex), versus 5-bit slots 69.05 MiB binary or 138.11 MiB hex. Permutation indices need 10 fixed bits but have orderless entropy about 5.68 bits/terminal edge and 6.15 bits/internal row.
+- `ValidateUnifiedTerminalCyclicCertificates.cpp` has been corrected for the same strict `fits` semantics; the dense-only certificate remains `10110033 bad0` under the corrected validator.
