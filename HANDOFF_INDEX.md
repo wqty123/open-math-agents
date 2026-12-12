@@ -210,3 +210,9 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/InlineModpolyKeyTest.lean`: proves a fully inlined no-auxiliary-def key expression is definitionally equal (`rfl`) to the clean modular key. This addresses the OMA rule that reduction files cannot declare shared helper defs.
 - `independent_audits/CompressedEndpointShapeTest.lean` plus `lint-modpoly-endpoint-shape.json`: full endpoint-shaped H1 with local inline key and validity predicate compiles under strict reduction options and passes real lint with zero errors; 1,947 chars as written (<2,000 cap). This is lint/architecture validation only, not production shard evidence.
 - `independent_audits/MODPOLY_INLINE_KEY_AUDIT.md`: audit writeup and caveats.
+
+### Modular key scalar compute benchmark (2026-12-13)
+
+- `independent_audits/ModPolyKeyComputeBench.lean`: one-row K6/K11 key validation; first-row key independently matches kernel's value.
+- `independent_audits/ModPolyKeyBatch100Bench.lean`: 100 K11 rows in one `decide +kernel` list equality, rc0 9.93s/7.82GB versus 4.32s/6.80GB baseline. Increment is roughly 55–56ms per row, so naive per-row scalar key validation is not production-viable at leaf widths in the thousands.
+- `independent_audits/MODPOLY_KEY_COMPUTE_BENCH.md`: benchmark summary and architectural implication.
