@@ -133,6 +133,71 @@ theorem checkNodeScanStream2_of_alignedScanWitnessOK
 #print axioms checkNodeScanStream2_of_alignedScanWitnessOK
 
 
+
+/-- Unsorted child rows before the canonicalizing sort in SPEC v2. -/
+def deriveChildRowsUnsorted (perms : List Nat) (bs : List Nat) (b pid : Nat) : List Nat :=
+  (b :: bs).map (applyMaskPos 13 (perms.getD pid 0))
+
+theorem deriveChildRows_eq_sort_unsorted (perms : List Nat) (bs : List Nat) (b pid : Nat) :
+    deriveChildRows perms bs b pid = sortNatList (deriveChildRowsUnsorted perms bs b pid) := rfl
+
+/-- Concrete unordered rows-catalog membership oracle.  Catalog rows themselves may be
+canonical sorted lists, but membership is deliberately order-insensitive because all
+semantic consumers erase order through `toFinset`. -/
+def memRowsCatalog (catalog : List (List Nat)) (rows : List Nat) : Bool :=
+  catalog.any fun cat => setEqB cat rows
+
+theorem setEqB_of_toFinset_eq {xs ys : List Nat} (h : xs.toFinset = ys.toFinset) :
+    setEqB xs ys = true := by
+  simp only [setEqB, Bool.and_eq_true, List.all_eq_true]
+  constructor
+  · intro x hx
+    apply List.contains_iff_mem.mpr
+    have hs := congrArg (fun s : Finset Nat => x ∈ s) h
+    simpa [List.mem_toFinset, hx] using hs
+  · intro y hy
+    apply List.contains_iff_mem.mpr
+    have hs := congrArg (fun s : Finset Nat => y ∈ s) h
+    simpa [List.mem_toFinset, hy] using hs.symm
+
+theorem setEqB_sortNatList_iff (xs ys : List Nat) :
+    setEqB ys (sortNatList xs) = true ↔ setEqB ys xs = true := by
+  constructor
+  · intro h
+    apply setEqB_of_toFinset_eq
+    rw [setEqB_toFinset h, toFinset_sortNatList]
+  · intro h
+    apply setEqB_of_toFinset_eq
+    rw [setEqB_toFinset h, ← toFinset_sortNatList]
+
+theorem memRowsCatalog_sortNatList_iff (catalog : List (List Nat)) (rows : List Nat) :
+    memRowsCatalog catalog (sortNatList rows) = true ↔ memRowsCatalog catalog rows = true := by
+  unfold memRowsCatalog
+  constructor
+  · intro h
+    rcases List.any_eq_true.mp h with ⟨cat, hcat, hs⟩
+    apply List.any_eq_true.mpr
+    exact ⟨cat, hcat, (setEqB_sortNatList_iff rows cat).mp hs⟩
+  · intro h
+    rcases List.any_eq_true.mp h with ⟨cat, hcat, hs⟩
+    apply List.any_eq_true.mpr
+    exact ⟨cat, hcat, (setEqB_sortNatList_iff rows cat).mpr hs⟩
+
+/-- Production witness path: validate only the unsorted permutation image.  The exact
+SPEC-v2 attempt follows because the concrete catalog oracle is order-insensitive. -/
+theorem attemptOKDerived_of_unsorted_memRowsCatalog
+    {catalog : List (List Nat)} {perms : List Nat} (bs : List Nat) (b pid : Nat)
+    (hpid : pid < perms.length)
+    (hmem : memRowsCatalog catalog (deriveChildRowsUnsorted perms bs b pid) = true) :
+    attemptOKDerived perms (memRowsCatalog catalog) bs b pid = true := by
+  unfold attemptOKDerived
+  rw [Bool.and_eq_true, decide_eq_true_eq]
+  refine ⟨hpid, ?_⟩
+  rw [deriveChildRows_eq_sort_unsorted]
+  exact (memRowsCatalog_sortNatList_iff catalog _).mpr hmem
+
+#print axioms attemptOKDerived_of_unsorted_memRowsCatalog
+
 /-- Rows-as-keys catalog checker whose per-node witness arrays are candidate-aligned. -/
 def satOKScanStreamRowsAligned (candC : List (Nat × Nat)) (perms : List Nat) (mem : List Nat → Bool)
     (nodes : List (List Nat × List Nat)) : Bool :=
