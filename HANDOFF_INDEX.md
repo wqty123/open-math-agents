@@ -178,3 +178,10 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `CanonicalHard319ProductionLeaf.lean` independently compiled rc0 in this session at 17.82s / peak RSS 2.42GB.
 - Axiom recheck: `shardPackedOK` depends only on `[propext]`; semantic `row_properColoring` and `proper_coloring_completeBlocks_of_unionCertificateOK` depend only on `[propext, Classical.choice, Quot.sound]`.
 - The artifact uses explicit 4-bit completion colors and a self-contained union checker/soundness bridge. This is currently the strongest production-shape coloring canary, though it still lacks the real shard reduction target/import.
+
+## Bitplane scan semantic reflection chain (independent compile audit 2026-12-12)
+
+- `independent_audits/bitplane_scan_chain/bitplane_verified_src.tar.gz`: patched recursive audit-source bundle for the bitplane scan semantic chain, with `BITPLANE_AUDIT_NOTES.md` and `var_order.txt`.
+- `BitplaneScanVarTied` compiled rc0 after small reproducibility patches. Both directions are axiom-clean: `scanInsertionOK_of_scanVarPass_tied_lane` and `scanVarPass_true_of_scanInsertionOK_tied_lane` depend only on `[propext, Classical.choice, Quot.sound]`.
+- This establishes that generic circuit reflection can replace per-lane scalar quickScan replay: edge-variable bitplanes already reflect pair legality, size/cost alignment, SizeDominates, derived tied maxima, and full argmax coverage. `BitplanePlaneInput.ofRows` constructs LaneInput/BatchInput consistency from the executable duplicate-plane validation.
+- Tarball reproducibility fixes documented in the notes include missing `E19m/MaskPermutationCore`, stale `Sat/Bridge`, missing tactic/Mathlib imports, and one real completeness-proof bug in `BitplaneTakeScanBridge` (`hcons.1` missing the tie-cardinality argument).
