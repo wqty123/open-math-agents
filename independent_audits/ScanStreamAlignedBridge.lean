@@ -198,6 +198,111 @@ theorem attemptOKDerived_of_unsorted_memRowsCatalog
 
 #print axioms attemptOKDerived_of_unsorted_memRowsCatalog
 
+
+/-- Rows-as-keys catalog checker with the scan predicate explicitly parameterized.
+This is the production-relevant form: a plane-native scan predicate may replace the
+scalar `quickScanMask`, provided it is complete for semantic scan insertion. -/
+def satOKScanStreamRowsWith (candC : List (Nat × Nat)) (perms : List Nat) (mem : List Nat → Bool)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (nodes : List (List Nat × List Nat)) : Bool :=
+  decide (candC = candCost (candList [])) &&
+    nodes.all fun nw =>
+      E19ValidBlocksBitsReflection.validBlocksBits nw.1 &&
+        checkNodeScanStream2 perms mem nw.1 quickScan candC nw.2
+
+/-- One internal scan step for the parameterized rows-as-keys catalog checker. -/
+theorem sat_step_scanStreamRowsWith {candC : List (Nat × Nat)}
+    {perms : List Nat} {mem : List Nat → Bool}
+    {quickScan : List Nat → (Nat × Nat) → Bool}
+    {nodes : List (List Nat × List Nat)}
+    (hsat : satOKScanStreamRowsWith candC perms mem quickScan nodes = true)
+    (hperm : perms.all (permOK 13) = true)
+    (hquickcomplete : ∀ bs x,
+      E19SIScanInsertionBridge.SIScanInsertionOK (bs.toFinset.image (decode 13)) x →
+        quickScan bs (encode x, costof (popc (encode x))) = true)
+    (bs : List Nat) (ws : List Nat) (hws : (bs, ws) ∈ nodes)
+    (B : Finset (Fin 13))
+    (hscan : E19SIScanInsertionBridge.SIScanInsertionOK (bs.toFinset.image (decode 13)) B)
+    (hcost : costL bs + costof (popc (encode B)) ≤ 21) :
+    ∃ rows', mem rows' = true ∧ ∃ e' : Fin 13 ≃ Fin 13,
+      rows'.toFinset.image (decode 13) =
+        img e' (insert B (bs.toFinset.image (decode 13))) := by
+  classical
+  unfold satOKScanStreamRowsWith at hsat
+  rw [Bool.and_eq_true] at hsat
+  have hcc : candC = candCost (candList []) := of_decide_eq_true hsat.1
+  have hnode := (List.all_eq_true.mp hsat.2) (bs,ws) hws
+  rw [Bool.and_eq_true] at hnode
+  obtain ⟨hvalid, hchk⟩ := hnode
+  have hwf : wfBlocks bs = true := by
+    simp only [E19ValidBlocksBitsReflection.validBlocksBits, Bool.and_eq_true] at hvalid
+    exact hvalid.1.1.1
+  have hqscan : quickScan bs (encode B, costof (popc (encode B))) = true :=
+    hquickcomplete bs B hscan
+  have hlegalbits : legalBits bs (encode B) = true :=
+    legalBits_of_legal hwf hscan.2.1
+  have hin : encode B ∈ candList [] := mem_candList (legalBits_core hlegalbits)
+  have hinC : (encode B, costof (popc (encode B))) ∈ candC := by
+    rw [hcc]
+    exact List.mem_map.mpr ⟨encode B, hin, rfl⟩
+  obtain ⟨pid, hatt⟩ := checkNodeScanStream2_sound candC ws hchk _ hinC hqscan hcost
+  simp only [attemptOKDerived, Bool.and_eq_true, decide_eq_true_eq] at hatt
+  obtain ⟨hpid, hm'⟩ := hatt
+  have hp : permOK 13 (perms.getD pid 0) = true := by
+    rw [List.getD_eq_getElem _ _ hpid]
+    exact List.all_eq_true.mp hperm _ (List.getElem_mem hpid)
+  set g := posEquiv (by norm_num : 0 < 13) hp with hg
+  set rows' := deriveChildRows perms bs (encode B) pid with hrows
+  refine ⟨rows', hm', g, ?_⟩
+  have hsorted : rows'.toFinset =
+      (((encode B) :: bs).map (applyMaskPos 13 (perms.getD pid 0))).toFinset := by
+    ext x
+    simp [hrows, deriveChildRows, mem_sortNatList]
+  calc rows'.toFinset.image (decode 13)
+      = ((((encode B) :: bs).map (applyMaskPos 13 (perms.getD pid 0))).toFinset.image (decode 13)) := by
+          rw [hsorted]
+    _ = ((((encode B) :: bs).toFinset.image (decode 13)).image (Finset.map g.toEmbedding)) :=
+          image_relabel (by norm_num : 0 < 13) hp _
+    _ = img g (insert B (bs.toFinset.image (decode 13))) := by
+          rw [List.toFinset_cons, image_insert, decode_encode]
+
+#print axioms sat_step_scanStreamRowsWith
+
+
+/-- Candidate-aligned rows catalog checker with parameterized scan predicate. -/
+def satOKScanStreamRowsAlignedWith (candC : List (Nat × Nat)) (perms : List Nat) (mem : List Nat → Bool)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (nodes : List (List Nat × List Nat)) : Bool :=
+  decide (candC = candCost (candList [])) &&
+    nodes.all fun nw =>
+      E19ValidBlocksBitsReflection.validBlocksBits nw.1 &&
+        alignedScanWitnessOK perms mem nw.1 quickScan candC nw.2
+
+theorem satOKScanStreamRowsWith_of_aligned {candC : List (Nat × Nat)}
+    {perms : List Nat} {mem : List Nat → Bool}
+    {quickScan : List Nat → (Nat × Nat) → Bool}
+    {nodes : List (List Nat × List Nat)}
+    (h : satOKScanStreamRowsAlignedWith candC perms mem quickScan nodes = true) :
+    satOKScanStreamRowsWith candC perms mem quickScan
+      (nodes.map fun nw =>
+        (nw.1, compressAlignedWitnesses nw.1 quickScan candC nw.2)) = true := by
+  unfold satOKScanStreamRowsAlignedWith at h
+  rw [Bool.and_eq_true, decide_eq_true_eq] at h
+  unfold satOKScanStreamRowsWith
+  rw [Bool.and_eq_true, decide_eq_true_eq]
+  refine ⟨h.1, ?_⟩
+  apply List.all_eq_true.mpr
+  intro x hx
+  rw [List.mem_map] at hx
+  rcases hx with ⟨nw, hnw, rfl⟩
+  have hn := (List.all_eq_true.mp h.2) nw hnw
+  rw [Bool.and_eq_true] at hn
+  rw [Bool.and_eq_true]
+  refine ⟨hn.1, ?_⟩
+  exact checkNodeScanStream2_of_alignedScanWitnessOK candC nw.2 hn.2
+
+#print axioms satOKScanStreamRowsWith_of_aligned
+
 /-- Rows-as-keys catalog checker whose per-node witness arrays are candidate-aligned. -/
 def satOKScanStreamRowsAligned (candC : List (Nat × Nat)) (perms : List Nat) (mem : List Nat → Bool)
     (nodes : List (List Nat × List Nat)) : Bool :=
