@@ -1,23 +1,41 @@
-# Toy scan bucket candidate: exact bucket key 757
+# Toy scan bucket candidate audit: exact bucket key 757
 
-Independent parse of `/tmp/sicm0001.bin` found unusually small exact parent-bucket candidates. The best current scan/mem-oracle toy candidate is:
+Initial stream-representative audit found a promising candidate, but direct labeled enumeration invalidates it as a small toy bucket. This correction is important.
+
+## Initial stream-representative observation
+
+Independent parse of `/tmp/sicm0001.bin` found:
 
 - bucket predicate: `bucketCode F = 757`, hence `LO=757`, `HI=758`
 - unique type0 stream representative with this code: state `3662`
-- parent rows (decimal masks): `[7,56,73,82,145,394]`
+- parent rows: `[7,56,73,82,145,394]`
 - level/cost/support: `6/15/9`
 - exactly one positive scan outgoing edge in the real stream
 - insertion candidate: mask `228`
-- edge type: `1` (identity reference, no stored permutation)
+- edge type: `1` (identity reference)
 - child representative: state `23024`, rows `[7,56,73,82,145,228,394]`
 - child level/cost/support/code: `7/20/9/985`
 
-Why this is promising:
+A scalar Lean kernel test of this exact parent/child stream node passes (`toyNodes_sat`, about 12s/4.7GB), and the semantic scanStep adapter is axiom-clean.
 
-1. The endpoint scan closure is nonempty but minimal: one real scan insertion.
-2. The child cannot enter bucket 757 under any vertex permutation. Its vertex-multiplicity multiset is `[3,3,3,3,3,3,2,2,1]`; by rearrangement its minimum possible orbit bucket code is `3(1+2+4+8+16+32)+2(64+128)+256=829>757`.
-3. The root has invariant bucket code 0, so it is outside the bucket.
-4. Therefore bucket-local scan evidence is needed only for orbit variants of state3662 that land in code757. Representative scan evidence can be transported over those variants mathematically.
-5. Since state3662 has support9, the dense support12 coloring conjunct is vacuous for its orbit. The toy isolates scan/catalog/mem-oracle rather than coloring.
+## Direct labeled census correction
 
-Caveat: exact-code frequency was measured over the stream's type0 representative states, not over all labeled vertex-permutation variants. That is the correct compression layer if every valid labeled family is represented up to the stream's explicit permutation references, but the coverage proof still must use the mem-oracle/catalog certificate rather than this scalar audit directly.
+Because every valid family in bucket 757 must use only vertices 0..9 (vertex 10 alone has weight 1024), direct exhaustive line-combination enumeration is easy. It gives:
+
+- **14,952 labeled valid families** with exact bucket code 757
+- line-count distribution: `2:79, 3:690, 4:3439, 5:6626, 6:2666, 7:1452`
+- cost distribution: `6:127, 7:29, 8:729, 9:275, 10:3164, 11:1421, 12:1438, 13:3240, 14:1320, 15:1424, 16:281, 17:914, 18:574, 19:16`
+- total positive scan outgoing insertions from these labeled parents: **3,965,441**
+- nonzero-scan parents: 13,758; maximum outgoing count 877
+
+Thus bucket 757 is **not** a small scan/mem-oracle toy bucket. The singleton type0 representative frequency only reflects orbit/reference compression. Because the bucket key is not permutation-invariant, many literal labeled families in the bucket are represented in the stream by canonical/type0 states outside the bucket.
+
+## Architectural significance
+
+This is now a concrete quantified demonstration of the bucket-sharding risk:
+
+- representative-local scan frequency cannot estimate endpoint bucket workload;
+- even an exact singleton representative bucket can expand to thousands of labeled families and millions of scan edges;
+- production sharding must either validate enough representative evidence globally and transport it, duplicate scan evidence across bucket preimages, or redesign the shard assignment.
+
+The positive result is that direct bucket enumeration itself is computationally cheap for low codes. A toy endpoint could potentially use a direct exhaustive census certificate, but bucket 757 is too large to be called minimal.
