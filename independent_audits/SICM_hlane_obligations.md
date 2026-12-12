@@ -426,3 +426,13 @@ the cheaper form: it checks pairs of candidate vertices against parent lines, i.
 all child row pairs.  Therefore any implementation that additionally validates child
 parent-parent pairs per lane is redundant; the mathematically required lane workload is
 only candidate-parent conflicts plus scan maximality arithmetic.
+
+## Scan-to-maximality bridge audit
+
+`maximalSI_insert_of_scanTieFormula` is correct and keeps freshness explicit through
+`x ∉ F`.  The five semantic inputs are sufficient.  Although the size premise is written
+as `msz ≤ x.card`, the argmax premise makes the theorem effectively usable only in the
+equal-size branch: when `msz < x.card`, no same-size parent line can exist, so the correct
+nonvacuous greater-branch remains `maximalSI_insert_of_gt_maxsize`.  There is no hidden
+branch confusion, but callers should not waste work trying to synthesize an argmax witness
+in the greater branch.
