@@ -227,3 +227,8 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 
 - `independent_audits/WL3Shard626.pruned.lean`: uncompressed coloring leaf pruned 458,125→405,163 bytes, direct compile rc0 7.31s/7.16GB.
 - `independent_audits/COLORING_DECLARATION_DCE_AUDIT.md`: residual coloring proof-library estimate and fused-leaf implications when composed with kernel's compressed plane payload.
+
+### Compressed coloring declaration-level DCE (2026-12-13)
+
+- `independent_audits/WL3Shard626CompressedHybrid.pruned.lean`: compressed coloring hybrid pruned to 277,409 bytes, direct compile rc0 8.41s/7.36GB.
+- `independent_audits/COMPRESSED_COLORING_DCE_AUDIT.md`: exact compressed data split, scan/coloring intersection estimate (~405KiB naive union), and raw-row-sharing reduction target (~239KiB plus scan evidence).
