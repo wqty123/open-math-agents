@@ -1,5 +1,6 @@
 import E19m.PureTripleDegreeScan
 import E19m.QuickScanMaskReflection
+import E19m.ValidBiglineCostReflection
 import Mathlib.Tactic
 
 open Finset E19Atomic E19AtomicMask E19Sat
@@ -212,5 +213,69 @@ theorem quickScanDegPair_true_of_scanInsertionOK {bs : List ℕ}
   simp [quickScanDegMask_iff_scanInsertionOK hwf hvalid x, hscan]
 
 #print axioms quickScanDegPair_true_of_scanInsertionOK
+
+/-- Dense-H4 cost-convention version of the pair adapter completeness theorem. -/
+theorem quickScanDegPair_true_of_scanInsertionOK_validBiglineCost {bs : List ℕ}
+    (hwf : wfBlocks bs = true)
+    (hvalid : E19ValidBiglineCostReflection.ValidBiglineCost (bs.toFinset.image (decode 13)))
+    {x : Finset (Fin 13)}
+    (hscan : E19SIScanInsertionBridge.SIScanInsertionOK
+      (bs.toFinset.image (decode 13)) x) :
+    quickScanDegPair bs (encode x, costof (popc (encode x))) = true := by
+  have hv := (E19ValidBiglineCostReflection.validBiglineCost_iff_validFam _).mp hvalid
+  exact quickScanDegPair_true_of_scanInsertionOK hwf hv hscan
+
+#print axioms quickScanDegPair_true_of_scanInsertionOK_validBiglineCost
+
+
+theorem all_zip_self_prodmap (P : ℕ → ℕ → Bool) (f : ℕ → ℕ) (bs : List ℕ) :
+    ((bs.zip bs).all fun p => P p.1 (f p.2)) = bs.all fun m => P m (f m) := by
+  induction bs with
+  | nil => rfl
+  | cons m ms ih => simp [ih]
+
+/-- Hoisted version of the degree scan: parent-row degree sums are computed once per
+node rather than once per candidate.  This is the form that should be benchmarked in
+kernel artifacts; the unhoisted version above is the semantic convenience form. -/
+def degTiedPassBitsHoisted (bs rowSigs : List ℕ) (candSig b : ℕ) : Bool :=
+  (bs.zip rowSigs).all fun mr =>
+    if popc mr.1 = popc b then
+      decide (mr.2 - popc b + (if E19QuickScanMaskReflection.interBits mr.1 b then 1 else 0) ≤ candSig)
+    else true
+
+theorem degTiedPassBitsHoisted_eq (bs : List ℕ) (b : ℕ) :
+    degTiedPassBitsHoisted bs (bs.map (sigBits bs)) (sigBits bs b) b =
+      degTiedPassBits bs b := by
+  unfold degTiedPassBitsHoisted degTiedPassBits
+  rw [List.zip_map_right]
+  rw [List.all_map]
+  exact all_zip_self_prodmap
+    (fun m r =>
+      if popc m = popc b then
+        decide (r - popc b + (if E19QuickScanMaskReflection.interBits m b then 1 else 0) ≤ sigBits bs b)
+      else true)
+    (sigBits bs) bs
+
+/-- Complete hoisted degree scan. -/
+def quickScanDegMaskHoisted (bs rowSigs : List ℕ) (b : ℕ) : Bool :=
+  legalBits bs b && E19QuickScanMaskReflection.sizeDominatesBits bs b &&
+    degTiedPassBitsHoisted bs rowSigs (sigBits bs b) b
+
+theorem quickScanDegMaskHoisted_eq (bs : List ℕ) (b : ℕ) :
+    quickScanDegMaskHoisted bs (bs.map (sigBits bs)) b = quickScanDegMask bs b := by
+  unfold quickScanDegMaskHoisted quickScanDegMask
+  rw [degTiedPassBitsHoisted_eq]
+
+/-- Pair adapter for the hoisted scan. -/
+def quickScanDegPairHoisted (bs rowSigs : List ℕ) (bc : ℕ × ℕ) : Bool :=
+  decide (bc.2 = costof (popc bc.1)) && quickScanDegMaskHoisted bs rowSigs bc.1
+
+theorem quickScanDegPairHoisted_eq (bs : List ℕ) (bc : ℕ × ℕ) :
+    quickScanDegPairHoisted bs (bs.map (sigBits bs)) bc = quickScanDegPair bs bc := by
+  unfold quickScanDegPairHoisted quickScanDegPair
+  rw [quickScanDegMaskHoisted_eq]
+
+#print axioms degTiedPassBitsHoisted_eq
+#print axioms quickScanDegPairHoisted_eq
 
 end E19VertexDegreeMaskReflection
