@@ -173,3 +173,8 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `ScanStreamV2RowsMicro3158.lean`: concrete SS01 parent3158 semantic golden instance for rows-as-keys SPEC v2. Compiles rc0 in 11.80s/7.93GB; `micro3158_semantic_step` proves the actual scan insertion representative for candidate mask652 with only `[propext, Classical.choice, Quot.sound]`.
 
 - `TestOrbitMembership.cpp`: hypergraph-isomorphism audit for the noncatalog deletion family `[7,56,73,448,1537,2065]`. It finds six K6/support12 catalog states in the same labeled orbit; explicitly, swapping vertices3/4 maps the family exactly to state1561 rows. This supports canonical-orbit coverage but is only a single-family audit.
+
+## Canonical hard-row coloring production-shape leaf (independent recheck 2026-12-12)
+- `CanonicalHard319ProductionLeaf.lean` independently compiled rc0 in this session at 17.82s / peak RSS 2.42GB.
+- Axiom recheck: `shardPackedOK` depends only on `[propext]`; semantic `row_properColoring` and `proper_coloring_completeBlocks_of_unionCertificateOK` depend only on `[propext, Classical.choice, Quot.sound]`.
+- The artifact uses explicit 4-bit completion colors and a self-contained union checker/soundness bridge. This is currently the strongest production-shape coloring canary, though it still lacks the real shard reduction target/import.
