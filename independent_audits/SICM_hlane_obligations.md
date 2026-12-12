@@ -636,3 +636,18 @@ list are complete for scan insertions.  This closes the mathematical prefilter-i
 obligation.  What remains is purely computational evidence that an optimized compressed
 candidate list contains that exact prefilter (or all passing lanes), not another semantic
 scan theorem.
+
+## Exact-H4 completion reconstruction audit
+
+The semantic reconstruction gap is already closed by existing compiled interfaces:
+`biglineCompletion_bigLinesOf_eq` proves that a complete linear space is exactly the
+uncovered-pair completion of its large blocks, and `TerminalColoringBridge` already
+transports terminal certificate colorings both to and from vertex-permutation images.
+`SIFinalReduction` compiles these into `finiteDenseH4_of_si_certificates`.
+
+For direct use at the reduced `ExactH4Input` structure,
+`ExactH4CompletionReconstruction.lean` now compiles cleanly and instantiates:
+completion equality, terminal-certificate coloring of the ambient exact input, and both
+orientations of orbit/terminal transport.  Consequently ordering, sorting, and mask/list
+encoding are only certificate representation issues; no additional pair-reconstruction
+mathematics is needed downstream.
