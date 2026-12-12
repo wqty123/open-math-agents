@@ -221,3 +221,16 @@ decode every padding row as the empty line and incorrectly add `∅` to the repr
 family.  Therefore the unordered-coverage theorem must be applied only to the `lev+1`
 active child rows (or equivalently to a row-valid mask that excludes padding).  This is an
 application-side requirement, not a flaw in `familyAt_eq_img_of_bcover`.
+
+## SIPP row consistency validation
+
+An independent full pass over all 661,684 `SIPP0001` rows confirmed zero errors for:
+group level, nonzero strictly increasing active masks, zero padding, line sizes 3–5,
+cost, maxsize, self-excluded indexed intersection counts, size-filtered
+`maxbase/ismax/tiedcount`, reserved bytes, and absence of active rows with
+`sz < maxsize`.
+
+This is data consistency only.  The kernel still must reflect or recompute the same
+fields.  In particular sortedness/injectivity, active padding, cost, and maxsize are not
+optional metadata: sortedness/injectivity is needed to identify indexed row multiplicity
+with finite-set multiplicity, while cost/maxsize directly enter the scan predicate.
