@@ -1,4 +1,4 @@
-import E19m.SizeInterMaximality
+import SizeInterMaximality
 import E19m.MaxDeletionWeighted
 
 open Finset E19Atomic E19AtomicMask E19Sat
