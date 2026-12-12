@@ -684,3 +684,24 @@ so no additional deduplication is possible by merging parents up to vertex permu
 Cost-20 scan parents are exactly the 482,568 pure-triple K=10 states; cost-18 scan rows
 are pure-triple K=9 states.  This strengthens the case for a specialized pure-triple
 vertex-degree scan implementation for the dominant scan lanes.
+
+## Mask-node shard prototypes
+
+Two neutral mask-direct shard prototypes were generated because the newest upstream
+mask-direct Lean core is not visible in the parent attachment index:
+
+- `sicm_masknodes100.csv`: first 100 lowest state-id outgoing-pass parents, 36,520 edges;
+- `sicm_masknodes_cost20_stride100.csv`: 100 stride-sampled cost20/level10 parents, 1,296 edges.
+
+Edges preserve original candidate-major scan encounter order.  Fields are parent state,
+level, direct parent masks, candidate mask, child state, stream type, and raw 52-bit
+permutation.  The cost20 sample is for format/density estimation only; its type0 fraction
+is scan-order biased.  Global parent-cost type counts are:
+
+```
+cost18: type0 3,668,248 / type1 193,423 / type2 1,209,035
+cost20: type0 2,729,981 / type1 1,375,325 / type2 1,615,427
+```
+
+SIPP duplicate rows were checked for parent-mask consistency: 576,852 unique parents,
+zero inconsistent duplicates.
