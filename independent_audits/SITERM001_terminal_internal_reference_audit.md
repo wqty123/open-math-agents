@@ -382,3 +382,25 @@ canonical final-hterm state, once per state:
 ```
 
 Remaining critical terminal work is object-slot/order mapping into `completeBlocks`, fixed shape/width binding, and final Finset proper-coloring reflection.
+
+## Reflection-shaped validator frozen baseline and full payload estimate
+
+Kernel benchmarked the exact `TerminalBPValidateCore` production-shaped validator (`foldOr/conflictPlanes`, derived act, xor color equality, bad-color planes) on the stratified finaltarget/frozen-greedy width4096 mix:
+
+```
+BPTermProductionShapeK4096 rc0 4.18s / 894MB / source438,058B
+about1.02ms CPU/state; about2.03 CPU-hour for7.157m finaltarget states
+```
+
+Thus the reflection-friendly shape carries no kernel penalty and should be the frozen terminal validator.  Full payload estimates using `(K,objects)` homogeneous batches and frozen fixed89 colors for all7,156,921 greedy-success states (hard319 separate) are:
+
+```
+width4096: 1758 batches, 43,847 padding lanes (0.61%),
+           685,649,951 row/color hex chars, mean390,017 per leaf
+width8192:  885 batches, 92,999 padding lanes (1.30%),
+           694,061,817 row/color hex chars, mean784,251 per leaf
+```
+
+Width8192 is therefore closed as a mainline option.  Rows contribute about305MB hex of the width4096 payload versus about381MB colors-only; whether terminal leaves may reference shared catalog row modules is consequently a first-order architecture decision, not just an optimization.
+
+`TerminalPairSlotAlignment.lean` compiles rc0 with no axioms for four alignment facts: `TerminalBP.pairIndicesX` is definitionally `E19Split.pairIndicesX`, the13-vertex pair list has length78, all entries are ordered/bounded, and it has no duplicates.  This fixes the fixed89 `11+p` slot order.  The reflection should preferably construct colors directly by pair endpoint rather than depend on active-pair subsequence extraction.
