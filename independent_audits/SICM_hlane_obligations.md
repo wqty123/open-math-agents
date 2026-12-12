@@ -336,3 +336,16 @@ sz ≥ maxLineSize(parent)
 These are semantic obligations, not just generator metadata: without the first, bitplane
 legality does not imply `Legal`; without the second, lane existence does not imply
 `SizeDominates`.
+
+## Candidate-order completeness validation
+
+Independent validation confirms that all 11 levels contain exactly the same ordered
+2,288-row candidate sequence.  For sizes 3/4/5 the candidate counts are exactly
+286/715/1287; masks are unique, have the correct popcount, are below `2^13`, and use
+consecutive candidate indices.  There is no sentinel row: the final zero-active rows are
+real empty candidate batches whose offsets also serve as terminal offsets.
+
+This is strong data-level evidence of candidate-domain completeness.  The Lean proof still
+needs a reflection theorem showing that this artifact order enumerates every size-3/4/5
+`Finset (Fin 13)` exactly once, but no sparse sampling or level-dependent order mismatch
+is present in the data.
