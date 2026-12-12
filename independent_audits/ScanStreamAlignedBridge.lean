@@ -345,4 +345,24 @@ theorem satOKScanStreamRows_of_aligned {candC : List (Nat × Nat)}
 #print axioms satOKScanStreamRows_of_aligned
 
 
+
+/-- Semantic base catalog induced by rows-as-keys. -/
+def catalogFamilies (catalog : List (List Nat)) : Finset (Finset (Finset (Fin 13))) :=
+  (catalog.map fun rows => rows.toFinset.image (decode 13)).toFinset
+
+/-- A positive unordered rows-catalog hit is literal membership in the semantic base catalog.
+This is the boundary where the untrusted membership oracle becomes a statement about `C`. -/
+theorem memRowsCatalog_mem_catalogFamilies
+    {catalog : List (List Nat)} {rows : List Nat}
+    (h : memRowsCatalog catalog rows = true) :
+    rows.toFinset.image (decode 13) ∈ catalogFamilies catalog := by
+  unfold memRowsCatalog at h
+  rcases List.any_eq_true.mp h with ⟨cat, hcat, hset⟩
+  unfold catalogFamilies
+  rw [List.mem_toFinset]
+  refine List.mem_map.mpr ⟨cat, hcat, ?_⟩
+  exact congrArg (fun s => s.image (decode 13)) (setEqB_toFinset hset)
+
+#print axioms memRowsCatalog_mem_catalogFamilies
+
 end E19ScanStreamAlignedBridge
