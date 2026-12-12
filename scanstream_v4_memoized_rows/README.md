@@ -12,13 +12,21 @@ constructed from the already stored parent row, so ancestor chains are not re-ex
 Measured with lightweight `E19m.TerminalCompute` imports:
 
 ```text
-1,000 states:   rc0  2.30s RSS 801784KiB, source 20488B
+unpacked instruction list:
+ 1,000 states:  rc0  2.30s RSS 801784KiB, source 20488B
 10,000 states:  rc0 31.71s RSS2186996KiB, source 205203B
+50,000 states:  rc0 270.15s RSS8310776KiB, source 1099096B
+
+packed instruction bitstream:
+10,000 states:  rc0 15.98s RSS1609524KiB, source 88304B
+50,000 states:  rc0 95.71s RSS5119328KiB, source 463453B
 ```
 
-The 10,000-state test performs the full fold and validates several exact reconstructed
-rows. It does not include the roughly 7GB Mathlib/semantic import baseline, bitplane
-semantic reflection, or compressed instruction decoding. Those remain production work.
+The packed stream makes the child index implicit in instruction order and bitpacks the
+parent id and candidate mask. The 10,000-state test performs the full fold and validates
+several exact reconstructed rows; the 50,000-state test performs the corresponding full
+fold. These measurements do not include the roughly 7GB Mathlib/semantic import baseline
+or bitplane semantic reflection. Those remain production work.
 
 Important caveats:
 
