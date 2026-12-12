@@ -152,3 +152,15 @@ The terminal/internal cut changes the reference-cost calculus.  Type0 definition
 Target IDs/cursors are generation-time DAG sharing indices, not semantic witness lower bounds.  In a Lean theorem-DAG artifact the child theorem reference can be embedded directly in proof terms.  The unavoidable semantic work is the family equality under the permutation, not the child lookup itself.
 
 The new completable-scan contract further narrows no-omission coverage: only completable insertions need scan transitions, and cost22/23 states with support below 12 are provably non-completable dead branches.  They need neither terminal certificates nor outgoing reference replay.  This does not remove the separate requirement to cover cost<22/support>=12 final-hterm states.
+
+## Completable-aware reachability bridge
+
+A local independent module `SICompletableReach.lean` now closes the dead-branch integration gap, compiling rc0 with only `propext`, `Classical.choice`, and `Quot.sound`.  Its transition contract is:
+
+```
+SigGood sikey (states i) B ->
+CompletableDense (insert B (states i)) ->
+exists j pi, states j = img pi (insert B (states i))
+```
+
+and it concludes representative reachability for every completable family, hence every dense target.  This is stronger operationally than the merely endpoint-weakened bridge recovered from the parent session: edge coverage itself may omit non-completable/dead insertions.  The proof strengthens the deletion-path scan predicate to `SigGood ∧ CompletableDense` and uses permutation invariance of completability.
