@@ -40,3 +40,17 @@ Integration hazards found in concatenation: `E19m.MaxDeletionWeighted.lean` and 
 ## cap16384 direct compressed coloring estimate
 
 Exact direct compressed-generation plus comment stripping plus DCE over all 439 cap16384 coloring shards: DCE size min 201,845, p50 548,458, p90 595,988, p99 598,821, max 625,228 bytes; 349/439 are over 512 KiB, mean 550,377. The tightest cases straddle the cap almost exactly: shard126 is under by 338 bytes and shard145 over by 395 bytes. Thus cap16384 is not merely a rankmux artifact and is not viable as the default coloring leaf width; cap12288 remains the production fixed point.
+
+## Mixed-size bitplane scan reflection addendum (2026-12-13)
+
+`BitplaneDerivedMixedTake.lean` now proves both soundness and no-omission for the fully derived mixed-size take plane.  It covers the vacuous tied case where no parent row has candidate cardinality; the older uniform-triple theorem did not cover this case.  Both root theorems depend only on `[propext, Classical.choice, Quot.sound]` in modular compilation.
+
+Closure measurements:
+
+| artifact | bytes | compile | RSS | result |
+|---|---:|---:|---:|---|
+| `BitplaneMixedClosureInlineTest.lean` | 298,827 | 27.17s | 7,847,124KiB | rc0 |
+| comment/print-stripped inline | 281,692 | 20.31s | 7,904,036KiB | rc0 |
+| `BitplaneMixedClosureDCETest.lean` | 99,822 | 13.69s | 6,960,336KiB | rc0; both roots standard three axioms |
+
+Production consequence: mixed bitplane reflection is no longer a uniform-triple prototype.  It is the preferred scan filtering/reflection layer; scalar SI scan reflection remains useful as a compact semantic bridge but should not be the per-candidate production filter.
