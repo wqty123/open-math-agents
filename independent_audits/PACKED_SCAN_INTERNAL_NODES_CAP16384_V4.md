@@ -64,6 +64,19 @@ A cap32768 variant was measured but is not the recommended production width: 76 
 
 Archive `packed_scan_internal_nodes_cap16384_v4.tar.xz` sha256 `641b0d18fa7ef047c2ef3d4fccc2512af53b1bf30db007da339865cc3dcaaed5` (2.9 MiB; excludes the reproducible high-entropy assignments blob).
 
+## Important membership-oracle caveat
+
+`v4 scan nodes` are expansion nodes, not a closed membership catalog. Exact audit of the 2,455,025 internal edges:
+
+```text
+internal-edge child is nonzero-internal scan node: 251002
+internal-edge child is zero-internal:             2204023
+of those, child is positive parent:               1325719
+of those, child is nonpositive:                   1129306
+```
+
+Consequently the current v4 stream cannot instantiate `checkNodeScanStream2` with `mem` meaning “is one of the v4 scan-node row lists”. A production checker must either (a) be given a separate intermediate-row membership oracle/bitset, or (b) weaken/redefine `mem` so an internal edge proves only valid/scan-reachable derived rows rather than node membership. This is an open interface decision, not a binary corruption: all edge derivations themselves validate exactly.
+
 ## Binary format
 
 Files are `shardN.swb4` with 96-byte little-endian header:
