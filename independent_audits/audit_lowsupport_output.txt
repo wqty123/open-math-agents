@@ -1,0 +1,2 @@
+target rows 7157240 lowsuppTotal 97169 lowsuppHighcost 49231 highcostTotal 6109290
+VALID states 7256376 edges 12664768 types 7256375,1603266,3805127 scanstates 1147086 candidates 231703329 legal 45108155
