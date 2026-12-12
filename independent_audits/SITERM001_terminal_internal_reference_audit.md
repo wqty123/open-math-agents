@@ -60,3 +60,10 @@ large-block colors:      4 bits per block, at most 44 bits
 ```
 
 This is about 49 bits per terminal state before cursor/metadata, much smaller than explicit 4-bit colors for up to 56 objects.  Fixed89 slots are still the safer first correctness implementation; compacted56 object ordering should be a later optimization because fitting-pair compaction/order is the main soundness risk.
+
+
+## Internal witness payload and cursor audit
+
+Filtering the original edge stream to internal-target edges and keeping the natural candidate-by-parent scan rows gives 16,415 nonempty rows.  With an optimistic compact bit model (2 bits type, 21-bit internal child hint for references, 20-bit permutation/pool payload), the maximum row is only 12,486 bytes (about 25KiB hex), and the total internal witness payload is about 6.78MB (13.56MB hex).  The 512KiB leaf cap is therefore no longer the main reference-edge constraint.
+
+`scanpos` values in `sicm0001_edgepos.bin` are strictly increasing inside every candidate-by-parent scan row.  They are compacted scan-lane ordinals, not catalog parent IDs or raw qpi indices.  Consequently the edge stream order is already the ordered set-bit order of the scan passplane; plaintext per-edge positions are implementation conveniences, not independent semantic information.  A production cursor can in principle consume passplane set bits in order, or use a small first-position/delta hybrid.
