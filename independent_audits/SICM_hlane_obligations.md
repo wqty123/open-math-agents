@@ -251,3 +251,22 @@ Three scan-reflection side conditions must be explicit:
 3. Zero padding rows must not be decoded into the semantic family.  They are harmless as
    bitplane placeholders but must be removed by active-row slicing before applying
    `familyAt` or parent validity theorems.
+
+## Thin indexed-row bridges
+
+`MaskInjectivity.maskToFinset13_inj_on_13bit` and `strictMono_active_injective` compile
+cleanly and provide the needed decode injectivity side of sorted active masks.  This is
+only injectivity of row encodings; applications still need the correct 13-bit bound.
+
+`ActiveRowSlice.activeRows11` is a correct type-level slice: padding rows cannot enter
+`Fin n` family semantics.  It does not by itself prove that `n` equals the actual active
+row count; the edge/parent metadata must supply that.  Passing too small an `n` would
+truncate real lines, so correct `n` remains an application obligation.
+
+`IndexedInterCountBridge` now proves locally, with clean axioms:
+
+- duplicate-free list intersection counts equal Finset `interCount`;
+- index-excluding counts equal line-equality-excluding counts for duplicate-free rows.
+
+This is the exact point where SIPP strict sortedness/injectivity enters the scan
+semantics.
