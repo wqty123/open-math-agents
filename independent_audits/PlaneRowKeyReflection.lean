@@ -203,4 +203,24 @@ theorem laneStateKey_eq_iff_activeFamilyAt_eq {n : ℕ}
 #print axioms laneStateKey_eq_iff_activeFamilyAt_eq
 
 
+
+/-- Decode a fixed-width state key as an unordered row family. -/
+def familyOfStateKey (key : Nat) : Finset (Finset (Fin 13)) :=
+  keyFamily (activeRowsOfKey key)
+
+/-- The key extracted from lane planes decodes back to exactly the lane's active family.
+This direction needs no row sorting: the encoding preserves the row-slot order. -/
+theorem familyOfStateKey_laneStateKey {n : ℕ}
+    (lines : Fin n → Fin 13 → Nat) (lane : Nat) (hn : n ≤ 11) :
+    familyOfStateKey (laneStateKey lines lane) = activeFamilyAt lines lane := by
+  unfold familyOfStateKey laneStateKey
+  have hlen : (activeRowMasksAt lines lane).length ≤ SLOTS := by
+    exact Nat.le_trans (activeRowMasksAt_length_le lines lane) hn
+  rw [activeRowsOfKey_encodeState (activeRowMasksAt lines lane) hlen
+    (activeRowMasksAt_masks_lt lines lane) (activeRowMasksAt_masks_ne_zero lines lane)]
+  exact keyFamily_activeRowMasksAt_eq_activeFamilyAt lines lane
+
+#print axioms familyOfStateKey_laneStateKey
+
+
 end PlaneRowKeyReflection

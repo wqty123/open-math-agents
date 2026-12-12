@@ -536,6 +536,9 @@ keyFamily_activeRowMasksAt_eq_activeFamilyAt
 laneStateKey_eq_iff_activeFamilyAt_eq
 ```
 
-It compiles rc0 and the final theorem has only `[propext, Classical.choice, Quot.sound]`.  Given row bitplanes at two lanes, canonical sortedness of the gathered nonzero row masks makes fixed-width key equality exactly equivalent to equality of the active unordered row families.  This is the missing lightweight interface for exposing scan/reference/terminal state identity without placing row lists in theorem statements.  Zero padding is erased before family semantics, consistent with the active reference bridge.
+It compiles rc0 and the final theorems have only `[propext, Classical.choice, Quot.sound]`.  Given row bitplanes at two lanes, canonical sortedness of the gathered nonzero row masks makes fixed-width key equality exactly equivalent to equality of the active unordered row families.  This is the missing lightweight interface for exposing scan/reference/terminal state identity without placing row lists in theorem statements.  Zero padding is erased before family semantics, consistent with the active reference bridge.
 
 Kernel's terminal deduplication audit is independently consistent with the self-contained reconstruction: exactly6,059,617 distinct terminal-good states versus10,110,033 good terminal edges, a precise40.1% lane reduction if production is target-state/canonical-definition-only.  Kernel's full-Mathlib import measurement also changes production leaf economics: each official step pays several seconds and about7GB fixed semantic-environment cost, so multiple independent bitplane blocks should be packed per step file subject to the512KiB cap rather than using one small-width block per file.
+
+
+Addendum: `familyOfStateKey_laneStateKey` has now been added.  It proves that decoding the extracted lane key returns exactly the lane active family and, importantly, does **not** require sortedness because fixed-width encoding preserves row-slot order.  Sortedness is only needed for canonical cross-artifact key equality/completeness, not for soundly decoding a key produced from the same row ordering.
