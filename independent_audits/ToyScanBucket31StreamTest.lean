@@ -1,5 +1,6 @@
 import L3ConcreteScanStreamAdapter
 import L3EndpointAssembly
+import L3Bucket31Coverage
 
 namespace ToyScanBucket31StreamTest
 
@@ -9,6 +10,7 @@ open E19SIScanInsertionBridge E19ScanStreamAllBranches E19ScanStreamAlignedBridg
 open PermutationAction PermutationNoOmission OrbitClosureAdapter
 open L3ScanStreamAllStepAdapter L3ConcreteScanStreamAdapter QuickScanMaskCompletenessAdapter
 open SizeInterMaskCompute L3EndpointAssembly
+open L3Bucket31Coverage L3ColoringOrbitAdapter
 
 def toy31RootRows : List Nat := []
 def toy31ParentRows : List Nat := [31]
@@ -225,5 +227,84 @@ theorem toy31ScanStep_bucket31 :
     (fun R => bucketCode R = 31) toy31Nodes_sat toy31Perms_ok toy31Parents_bucket31
 
 #print axioms toy31ScanStep_bucket31
+
+theorem toy31Parent_mem_catalog :
+    toy31ParentRows.toFinset.image (decode 13) ∈ catalogFamilies toy31Catalog := by
+  simp [catalogFamilies, toy31Catalog]
+
+theorem toy31Coverage_bucket31 :
+    ∀ F : Finset (Finset (Fin 13)), ValidBigline F → bucketCode F = 31 →
+      CertOrbit (fun Q => Q ∈ catalogFamilies toy31Catalog) F := by
+  intro F hv hb
+  have hu := bucket31_family_unique F hv hb
+  rw [hu, bucket31Family_eq_parentRow31]
+  exact certOrbit_self (fun Q => Q ∈ catalogFamilies toy31Catalog) toy31Parent_mem_catalog
+
+theorem toy31ScanStep_orbit_bucket31 :
+    ∀ F x, CertOrbit (fun Q => Q ∈ catalogFamilies toy31Catalog) F → x ∉ F →
+      ValidBigline (insert x F) → MaximalSI (insert x F) x → bucketCode F = 31 →
+      CertOrbit (fun Q => Q ∈ catalogFamilies toy31Catalog) (insert x F) := by
+  intro F x hcF hxnot hv hmax hb
+  have hvF0 : ValidBigline ((insert x F).erase x) := validBigline_erase (insert x F) x hv
+  have herase : (insert x F).erase x = F := Finset.erase_insert hxnot
+  have hvF : ValidBigline F := by
+    rwa [herase] at hvF0
+  have hu := bucket31_family_unique F hvF hb
+  have hmem : F ∈ catalogFamilies toy31Catalog := by
+    rw [hu, bucket31Family_eq_parentRow31]
+    exact toy31Parent_mem_catalog
+  exact toy31ScanStep_bucket31 F x hmem hb hxnot hv hmax
+
+#print axioms toy31Coverage_bucket31
+#print axioms toy31ScanStep_orbit_bucket31
+
+
+theorem toy31Root_mem_catalog :
+    (∅ : Finset (Finset (Fin 13))) ∈ catalogFamilies toy31Catalog := by
+  simp [catalogFamilies, toy31Catalog, toy31RootRows]
+
+theorem toy31Catalog_valid :
+    ∀ R ∈ catalogFamilies toy31Catalog, ValidBigline R := by
+  intro R hR
+  simp [catalogFamilies, toy31Catalog] at hR
+  rcases hR with rfl | rfl | rfl | rfl
+  all_goals
+    apply MaskValidReflect.validBigline_of_validBlocksBits
+    decide +kernel
+
+theorem toy31Catalog_coloring :
+    ∀ R ∈ catalogFamilies toy31Catalog, 6 ≤ R.card → R.card ≤ 11 →
+      (R.biUnion id).card = 12 → ProperColoring13 R := by
+  intro R hR h6 h11 hsupport
+  simp [catalogFamilies, toy31Catalog] at hR
+  rcases hR with rfl | rfl | rfl | rfl
+  · exfalso
+    have hcard : (toy31RootRows.toFinset.image (decode 13)).card = 0 := by
+      decide +kernel
+    omega
+  · exfalso
+    have hcard : (toy31ParentRows.toFinset.image (decode 13)).card = 1 := by
+      decide +kernel
+    omega
+  · exfalso
+    have hcard : (toy31ChildA.toFinset.image (decode 13)).card = 2 := by
+      decide +kernel
+    omega
+  · exfalso
+    have hcard : (toy31ChildB.toFinset.image (decode 13)).card = 2 := by
+      decide +kernel
+    omega
+
+theorem toy31LeafEndpoint : LeafEndpoint 31 32 :=
+  leafEndpoint_of_bucketWitnesses 31 32 (catalogFamilies toy31Catalog)
+    toy31Root_mem_catalog
+    toy31Catalog_valid
+    (fun F x hcF hxnot hv hmax hlo hhi =>
+      toy31ScanStep_orbit_bucket31 F x hcF hxnot hv hmax (by omega))
+    (fun F hv hlo hhi =>
+      toy31Coverage_bucket31 F hv (by omega))
+    toy31Catalog_coloring
+
+#print axioms toy31LeafEndpoint
 
 end ToyScanBucket31StreamTest
