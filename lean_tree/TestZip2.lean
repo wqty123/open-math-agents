@@ -1,0 +1,9 @@
+import Mathlib.Tactic
+#check List.getElem?_eq_some
+#check List.getElem?_eq_some_iff
+#check List.getElem?_some
+#check List.getElem_of_getElem?
+#check List.getD_eq_getElem?
+#check List.getD_eq_getElem
+#check List.getD
+#check List.getElem?_map

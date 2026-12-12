@@ -1,0 +1,18 @@
+import Order8ComplementScanLightCommon
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 10000000
+
+namespace Order8ComplementScanLight
+
+def complementScanShard29 : CNode :=
+(CNode.branch 13 (CNode.branch 14 (CNode.branch 17 (CNode.branch 18 (CNode.branch 21 (CNode.branch 24 (CNode.branch 6 (CNode.branch 12 (CNode.independent 159) (CNode.branch 15 (CNode.branch 16 (CNode.branch 19 (CNode.branch 20 (CNode.branch 22 (CNode.branch 26 (CNode.branch 10 (CNode.branch 23 (CNode.branch 5 (CNode.branch 25 (CNode.branch 27 (CNode.independent 221) (CNode.cover 4 8 16 33 194)) (CNode.branch 27 (CNode.independent 221) CNode.invalid)) (CNode.branch 25 (CNode.branch 27 (CNode.independent 252) CNode.invalid) CNode.invalid)) (CNode.cover 4 8 33 80 130)) CNode.invalid) (CNode.branch 10 (CNode.branch 23 (CNode.branch 5 (CNode.branch 25 (CNode.branch 27 (CNode.independent 221) CNode.invalid) CNode.invalid) (CNode.branch 25 (CNode.branch 27 (CNode.canonical 605513008) CNode.invalid) CNode.invalid)) (CNode.cover 4 8 33 80 130)) CNode.invalid)) (CNode.branch 26 (CNode.branch 10 (CNode.branch 5 (CNode.branch 23 (CNode.branch 27 (CNode.independent 221) (CNode.cover 1 4 8 48 194)) (CNode.cover 4 8 33 80 130)) (CNode.cover 4 8 48 65 130)) CNode.invalid) CNode.invalid)) (CNode.cover 4 16 33 72 130)) (CNode.branch 23 (CNode.branch 5 (CNode.branch 20 (CNode.branch 27 (CNode.independent 221) (CNode.cover 1 4 16 40 194)) (CNode.cover 4 16 33 72 130)) (CNode.cover 4 16 40 65 130)) (CNode.cover 1 4 40 80 130))) (CNode.cover 8 16 33 68 130)) (CNode.branch 20 (CNode.branch 23 (CNode.branch 5 (CNode.branch 16 (CNode.branch 27 (CNode.independent 221) (CNode.cover 1 8 16 36 194)) (CNode.cover 8 16 33 68 130)) (CNode.cover 8 16 36 65 130)) (CNode.cover 1 8 36 80 130)) (CNode.cover 1 16 36 72 130)))) (CNode.branch 12 (CNode.branch 15 (CNode.branch 16 (CNode.branch 19 (CNode.branch 20 (CNode.branch 22 (CNode.branch 10 (CNode.branch 26 (CNode.independent 190) (CNode.cover 4 8 16 66 161)) (CNode.branch 26 (CNode.branch 23 (CNode.branch 27 (CNode.branch 5 (CNode.branch 25 (CNode.independent 252) CNode.invalid) CNode.invalid) (CNode.branch 5 (CNode.branch 25 (CNode.canonical 1125606688) CNode.invalid) CNode.invalid)) (CNode.cover 4 8 34 80 129)) CNode.invalid)) (CNode.cover 4 8 48 66 129)) (CNode.branch 22 (CNode.branch 10 (CNode.branch 26 (CNode.independent 190) (CNode.cover 2 4 16 72 161)) (CNode.cover 4 16 34 72 129)) (CNode.cover 2 4 48 72 129))) (CNode.cover 4 16 40 66 129)) (CNode.branch 19 (CNode.branch 22 (CNode.branch 10 (CNode.branch 26 (CNode.independent 190) (CNode.cover 2 8 16 68 161)) (CNode.cover 8 16 34 68 129)) (CNode.cover 2 8 48 68 129)) (CNode.cover 2 16 40 68 129))) (CNode.cover 8 16 36 66 129)) (CNode.branch 15 (CNode.branch 16 (CNode.branch 19 (CNode.branch 20 (CNode.branch 22 (CNode.branch 10 (CNode.branch 26 (CNode.branch 23 (CNode.branch 25 (CNode.branch 5 (CNode.branch 27 (CNode.independent 252) CNode.invalid) CNode.invalid) (CNode.branch 5 (CNode.branch 27 (CNode.canonical 1108829488) CNode.invalid) CNode.invalid)) (CNode.cover 4 8 33 80 130)) CNode.invalid) CNode.invalid) (CNode.cover 4 8 48 66 129)) (CNode.cover 4 16 33 72 130)) (CNode.cover 4 16 40 66 129)) (CNode.cover 8 16 33 68 130)) (CNode.cover 8 16 36 66 129)))) (CNode.cover 4 8 33 66 144)) (CNode.cover 4 16 33 66 136)) (CNode.cover 4 24 33 66 128)) (CNode.cover 8 16 33 66 132)) (CNode.cover 8 20 33 66 128)) (CNode.cover 12 16 33 66 128))
+
+/-- Kernel validation of shard 29. -/
+theorem complement_scan_shard29_valid :
+    validCNode 20 2975 2064 complementScanShard29 = true := by
+  decide +kernel
+
+#print axioms complement_scan_shard29_valid
+
+end Order8ComplementScanLight

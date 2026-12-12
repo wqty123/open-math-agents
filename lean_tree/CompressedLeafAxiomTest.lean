@@ -1,0 +1,3 @@
+import CompressedLeaf6144
+#print axioms shardCatalog_properColoring
+#print axioms properColoring_conjunct_of_subset

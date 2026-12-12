@@ -1,0 +1,6 @@
+Build instructions:
+1. Install elan/Lean toolchain leanprover/lean4:v4.33.1.
+2. From this directory run: lake build E19m.Core7QE2E
+   Lake will fetch mathlib v4.33.1 according to lake-manifest.json.
+3. For the larger explicit quotient prototype: lake env lean E19m/Core2QE2E.lean
+4. Expected axioms for core7Q_colorable/core2Q_colorable: [propext, Classical.choice, Quot.sound].

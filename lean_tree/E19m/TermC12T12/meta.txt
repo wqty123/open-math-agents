@@ -1,0 +1,1 @@
+nodes 7 rows 6 supn 6 maxbits 100 type1 0 bounds [(0, 7)]

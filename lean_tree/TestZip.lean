@@ -1,0 +1,10 @@
+import Mathlib.Tactic
+#check List.mem_zipIdx
+#check List.mem_zipIdx_iff_getElem?
+#check List.mem_zipIdx_iff_getElem
+#check List.getElem_mem
+#check List.getD_eq_getElem
+#check List.getElem_map
+#check List.getElem_zipIdx
+#check List.zipIdx_getElem
+#check List.getElem?_zipIdx

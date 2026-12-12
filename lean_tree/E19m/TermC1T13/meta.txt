@@ -1,0 +1,1 @@
+nodes 36 rows 25 supn 25 maxbits 105 type1 0 bounds [(0, 36)]

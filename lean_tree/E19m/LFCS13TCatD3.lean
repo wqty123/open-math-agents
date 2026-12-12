@@ -1,0 +1,13 @@
+import E19m.LowcliqueForwardScanExecTree
+
+open E19LowcliqueRowTree
+
+namespace LFCS13TCatD3
+
+def parentTargetsTree : RowTree := (.node 38 [7,25,98,936] (.node 19 [7,25,97,426] (.node 9 [7,25,42,452] (.node 4 [7,25,42,196] (.node 2 [7,25,42,97] (.node 1 [7,25,42,84] (.node 0 [7,25,42,52] .empty .empty) .empty) (.node 3 [7,25,42,116] .empty .empty)) (.node 7 [7,25,42,244] (.node 6 [7,25,42,225] (.node 5 [7,25,42,212] .empty .empty) .empty) (.node 8 [7,25,42,449] .empty .empty))) (.node 14 [7,25,97,138] (.node 12 [7,25,42,961] (.node 11 [7,25,42,481] (.node 10 [7,25,42,468] .empty .empty) .empty) (.node 13 [7,25,42,964] .empty .empty)) (.node 17 [7,25,97,386] (.node 16 [7,25,97,385] (.node 15 [7,25,97,170] .empty .empty) .empty) (.node 18 [7,25,97,394] .empty .empty)))) (.node 29 [7,25,98,396] (.node 24 [7,25,97,1922] (.node 22 [7,25,97,906] (.node 21 [7,25,97,898] (.node 20 [7,25,97,897] .empty .empty) .empty) (.node 23 [7,25,97,1921] .empty .empty)) (.node 27 [7,25,98,388] (.node 26 [7,25,98,172] (.node 25 [7,25,98,168] .empty .empty) .empty) (.node 28 [7,25,98,392] .empty .empty))) (.node 34 [7,25,98,900] (.node 32 [7,25,98,428] (.node 31 [7,25,98,424] (.node 30 [7,25,98,417] .empty .empty) .empty) (.node 33 [7,25,98,897] .empty .empty)) (.node 36 [7,25,98,908] (.node 35 [7,25,98,904] .empty .empty) (.node 37 [7,25,98,929] .empty .empty))))) (.node 58 [7,25,225,1793] (.node 48 [7,25,106,898] (.node 43 [7,25,106,402] (.node 41 [7,25,98,1928] (.node 40 [7,25,98,1924] (.node 39 [7,25,98,1921] .empty .empty) .empty) (.node 42 [7,25,106,180] .empty .empty)) (.node 46 [7,25,106,420] (.node 45 [7,25,106,416] (.node 44 [7,25,106,404] .empty .empty) .empty) (.node 47 [7,25,106,436] .empty .empty))) (.node 53 [7,25,225,298] (.node 51 [7,25,106,928] (.node 50 [7,25,106,914] (.node 49 [7,25,106,900] .empty .empty) .empty) (.node 52 [7,25,106,929] .empty .empty)) (.node 56 [7,25,225,802] (.node 55 [7,25,225,800] (.node 54 [7,25,225,778] .empty .empty) .empty) (.node 57 [7,25,225,810] .empty .empty)))) (.node 68 [7,25,226,1824] (.node 63 [7,25,226,804] (.node 61 [7,25,225,3841] (.node 60 [7,25,225,1824] (.node 59 [7,25,225,1794] .empty .empty) .empty) (.node 62 [7,25,226,800] .empty .empty)) (.node 66 [7,25,226,1796] (.node 65 [7,25,226,1794] (.node 64 [7,25,226,808] .empty .empty) .empty) (.node 67 [7,25,226,1800] .empty .empty))) (.node 73 [7,57,200,834] (.node 71 [7,57,200,786] (.node 70 [7,57,200,784] (.node 69 [7,57,200,338] .empty .empty) .empty) (.node 72 [7,57,200,833] .empty .empty)) (.node 75 [7,57,200,1794] (.node 74 [7,57,200,1793] .empty .empty) (.node 76 [7,57,200,1808] .empty .empty))))))
+
+def terminalTargetsTree : RowTree := .empty
+
+def targetBits : Nat := 7
+
+end LFCS13TCatD3

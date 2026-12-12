@@ -1,0 +1,10 @@
+name = "e19m"
+defaultTargets = ["E19m"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "E19m"
