@@ -542,3 +542,15 @@ Kernel's terminal deduplication audit is independently consistent with the self-
 
 
 Addendum: `familyOfStateKey_laneStateKey` has now been added.  It proves that decoding the extracted lane key returns exactly the lane active family and, importantly, does **not** require sortedness because fixed-width encoding preserves row-slot order.  Sortedness is only needed for canonical cross-artifact key equality/completeness, not for soundly decoding a key produced from the same row ordering.
+
+
+## Reference-key CertOrbit bridge
+
+`ReferenceKeyCertBridge.lean` closes the generic reference/catalog interface:
+
+```
+KeyCertified key F := F = familyOfStateKey key
+certOrbitStream_of_active_reference_key
+```
+
+It compiles rc0 with clean axioms.  Given active coverage-plane validation, permutation-plane correctness, and the sole cursor binding `key = laneStateKey out lane`, it produces `CertOrbitStream (KeyCertified key)` for the active input family.  No row sorting is needed in this theorem because the fixed-width key preserves the row-slot ordering used by the artifact.  Canonical sortedness remains necessary only when independently produced artifacts must agree on a canonical key for the same unordered family.
