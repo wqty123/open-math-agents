@@ -4,15 +4,11 @@ import E19m.SIMaximalEquivalence
 import E19m.SIScanInsertionBridge
 
 open Finset E19Atomic E19AtomicMask E19Sat
-open SizeInterMaximality E19InvariantSignatureDeletion
+open SizeInterMaximality E19InvariantSignatureDeletion E19SIScanInsertionBridge
 
 namespace E19SIScanToSigGood
 
 abbrev Fam := Finset (Finset (Fin 13))
-
-/-- Artifact-level executable scan predicate for one fresh candidate insertion. -/
-def SIScanInsertionOK (R : Fam) (x : Finset (Fin 13)) : Prop :=
-  x ∉ R ∧ E19Sat.Legal R x ∧ SizeDominates R x ∧ TiedPass R x
 
 /-- Direct bridge from executable scan bits to the exact-child signature predicate used
 by `SIExactKey.si_exactchild_reach`.  No parent-validity invariant is needed for this

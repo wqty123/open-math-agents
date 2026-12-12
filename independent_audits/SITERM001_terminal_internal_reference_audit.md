@@ -169,3 +169,5 @@ and it concludes representative reachability for every completable family, hence
 
 The executable scan predicate is now exactly bridged both ways:
 `SIScanInsertionOK R x ↔ SigGood sikey R x`, rc0/official axioms.  A production-facing theorem `finiteDenseH4_of_scanInsertionOK_completable_coverage` therefore accepts coverage in the executable form `fresh + Legal + SizeDominates + TiedPass`, with `CompletableDense` as the only dead-branch filter.  This is the clean current final certificate contract.
+
+`SIFinalReductionPartition.lean` is the current end-to-end OMA tree interface, rc0/official axioms.  It defines `ProductionAccepted = executable scan acceptance ∧ CompletableDense`, partitions that predicate over `(parent,candidate)`, and uses `CatalogCertified states F := exists i, states i = F` so reference leaves share child theorem vertices instead of copying DAG branches.  Binary/quaternary OMA nodes only compose coverage; scan leaves own the chunk proofs.

@@ -12,7 +12,7 @@ in the executable `SIScanInsertionOK` predicate, with semantic completability as
 only permitted dead-branch filter. -/
 theorem finiteDenseH4_of_scanInsertionOK_completable_coverage
     {ι : Type*} (states : ι → Fam)
-    (hcover : ∀ i B, E19SIScanToSigGood.SIScanInsertionOK (states i) B →
+    (hcover : ∀ i B, E19SIScanInsertionBridge.SIScanInsertionOK (states i) B →
       E19SIScanStepInterface.CompletableDense (insert B (states i)) →
       ∃ j π, states j = img π (insert B (states i)))
     (hterm : ∀ i,
