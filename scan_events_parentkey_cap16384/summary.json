@@ -1,0 +1,1 @@
+{"schema":"erdos19-scan-events-parentkey-modpoly3-keycomplete-cap16384-v1","shard_count":776,"event_count":12664768,"cap_events":16384,"parent_states_sorted_u32":"parent_states_sorted_u32.bin","assignments_by_state":"assignments_by_state.bin"}
