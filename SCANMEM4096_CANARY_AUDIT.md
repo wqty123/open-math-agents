@@ -13,7 +13,12 @@ Lean computational prototype:
 - Verifies bitplane illegal/reject/accept planes exactly by kernel `rfl`.
 - Verifies all 251 perm-index-only derived child rows against position-hint extraction from catalog bitplanes.
 - Verifies the 8-entry permutation table with `permOK5`.
-- Adds a finite scalar reflection check comparing the accept bit with `quickScanMaskL` for every one of the 4096 lanes.
+- Adds a finite scalar reflection check comparing the expected accept bit with `quickScanMaskL` for every one of the 4096 lanes.
+
+Measured optimized prototype (fast parallel popcount + hoisted candidate intersection count):
+- rc0 in 45.01s, peak RSS 2.37GB, file 213,658 bytes.
+- `scanmem_canary_compute`, representative scan-reflection chunks, and all four edge chunks report only `[propext]`.
+- Important implementation rule: lookups must use the constant expected plane (`expAccept`); re-expanding the `accept` DAG inside every lookup is the difference between roughly 2.4GB and more than 13GB.
 
 Known production gaps:
 - This is fixed-candidate scan only; it does not yet exercise full fixed-candidate-order witness consumption across all triple candidates.

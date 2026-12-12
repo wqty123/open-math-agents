@@ -64,8 +64,11 @@ def bitAt (x p : Nat) : Bool := ((x >>> p) &&& 1) == 1
 def permOK5 (w : Nat) : Bool :=
   (List.range 13).all fun i => pos5 w i < 13 &&
     (List.range 13).all (fun j => i == j || pos5 w i != pos5 w j)
-def popc13 (b : Nat) : Nat :=
-  (List.range 13).foldl (fun acc v => acc + (if b.testBit v then 1 else 0)) 0
+def popc13 (x0 : Nat) : Nat :=
+  let x1 := x0 - ((x0 >>> 1) &&& 0x5555)
+  let x2 := (x1 &&& 0x3333) + ((x1 >>> 2) &&& 0x3333)
+  let x3 := (x2 + (x2 >>> 4)) &&& 0x0f0f
+  (x3 + (x3 >>> 8)) &&& 15
 def costofLocal (sz : Nat) : Nat :=
   if sz = 3 then 2 else if sz = 4 then 5 else if sz = 5 then 9 else 99
 def costLLocal (bs : List Nat) : Nat := (bs.map fun u => costofLocal (popc13 u)).sum
@@ -79,9 +82,10 @@ def legalBitsL (bs : List Nat) (b : Nat) : Bool :=
 def sizeDominatesBitsL (bs : List Nat) (b : Nat) : Bool :=
   bs.all fun u => decide (popc13 u ≤ popc13 b)
 def tiedPassBitsL (bs : List Nat) (b : Nat) : Bool :=
+  let cb := interCountBitsL bs b
   bs.all fun u =>
     if popc13 u = popc13 b then
-      decide (interCountBitsL bs u + (if interBitsL u b then 1 else 0) ≤ interCountBitsL bs b)
+      decide (interCountBitsL bs u + (if interBitsL u b then 1 else 0) ≤ cb)
     else true
 def quickScanMaskL (bs : List Nat) (b : Nat) : Bool :=
   legalBitsL bs b && sizeDominatesBitsL bs b && tiedPassBitsL bs b
@@ -190,7 +194,7 @@ for i in range(10):
  for x in range(13):s+=f'def cm{i}_{x} : Nat := 0x{lane(vals,x):x}\n'
 s+='def PARENTPLANES : List (List Nat) := ['+','.join('['+','.join(f'lm{i}_{x}' for x in range(13))+']' for i in range(9))+']\n'
 s+='def CATPLANES : List (List Nat) := ['+','.join('['+','.join(f'cm{i}_{x}' for x in range(13))+']' for i in range(10))+']\n'
-s+='def scanReflectLane (z : Nat) : Bool := bitAt accept z == quickScanMaskL (laneRows PARENTPLANES z) 145\n'
+s+='def scanReflectLane (z : Nat) : Bool := bitAt expAccept z == quickScanMaskL (laneRows PARENTPLANES z) 145\n'
 # perms table sorted by first use as in csv
 rows=list(csv.DictReader(open('/tmp/scanmem_lane251.csv')))
 permorder=[]
@@ -207,7 +211,7 @@ for idx,r in enumerate(rows):
  lanei=int(r['lane']);pidx=permorder.index((int(r['perm5'],16)));pos=int(r['pos']);expected=list(map(int,r['childrows'].split()))
  s+=f'def EROW{idx} : List Nat := {expected}\n'
  # derive parent rows directly from bitplanes, derive child with perm table, compare against catalog lane
- s+=f'def EDGE{idx} : Bool := bitAt accept {lanei} && decide ({pidx} < PERMS.length) && memLookupOK CATPLANES {pos} (deriveChildRows5 PERMS (laneRows PARENTPLANES {lanei}) {CAND} {pidx}) && rowsEq (laneRows CATPLANES {pos}) EROW{idx}\n'
+ s+=f'def EDGE{idx} : Bool := bitAt expAccept {lanei} && decide ({pidx} < PERMS.length) && memLookupOK CATPLANES {pos} (deriveChildRows5 PERMS (laneRows PARENTPLANES {lanei}) {CAND} {pidx}) && rowsEq (laneRows CATPLANES {pos}) EROW{idx}\n'
  checks.append(f'EDGE{idx}')
 # perm table validity and edge conjunction. Split into 4 chunks to reduce a single huge term.
 chunks=[]
@@ -220,10 +224,12 @@ for ci in range(4):
   chunks.append(f'edges_ok{ci}')
 s+='theorem scan_planes_exact : illegalOut = expIllegal ∧ reject = expReject ∧ accept = expAccept := ⟨rfl,rfl,rfl⟩\n'
 s+='theorem perms_ok : PERMS.all permOK5 = true := by decide +kernel\n'
-s+='theorem scan_reflect_all : (List.range 4096).all scanReflectLane = true := by decide +kernel\n'
+for sr in range(16):
+ s+=f'theorem scan_reflect_{sr} : ((List.range 256).map fun z => scanReflectLane (z+{sr*256})).all id = true := by decide +kernel\n'
 s+='theorem scanmem_canary_compute : illegalOut = expIllegal ∧ reject = expReject ∧ accept = expAccept ∧ PERMS.all permOK5 = true := ⟨scan_planes_exact.1,scan_planes_exact.2.1,scan_planes_exact.2.2,perms_ok⟩\n'
 s+='#print axioms scanmem_canary_compute\n'
-s+='#print axioms scan_reflect_all\n'
+s+='#print axioms scan_reflect_0\n'
+s+='#print axioms scan_reflect_15\n'
 for c in chunks:s+=f'#print axioms {c}\n'
 open('/tmp/ScanMem4096Canary.lean','w').write(s)
 print('written',len(s),'acceptlanes',len(acceptlanes),'perms',len(permorder),'cat',n)
