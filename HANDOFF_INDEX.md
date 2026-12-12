@@ -203,3 +203,10 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 
 - `independent_audits/E19mMiniMod.lean` and `E19mBridgeScanTrimmed.lean`: scan-only replacement for the heavy coloring/certificate portion of `E19m.Mod`/`E19m.Bridge`. Keeps encode/decode/count, bit-count lemmas, permutation mask relabeling, and `image_relabel`; drops unused `Colored`/`termRow`/modular-coloring certificate machinery.
 - `proof-toy-scan-bucket31.R1.H1.plane-native.lean` regenerated at 294,711 bytes. Real `tools/check.sh` verdict remains `accepted`: final Lean 17.49 s, total 23.21 s, peak RSS about 7.54 GB, standard axioms. This is a further reduction from 28.67 s/22.88 s/8.12 GB/401,415 bytes before mini-runtime trimming.
+
+## Modular invariant inline-key architecture audit (2026-12-13)
+
+- `independent_audits/ModPolyInvariantKeyClean.lean`: kernel-session round2 wrapping symmetric-polynomial invariant prototype independently recompiled here (rc0 about 4.68s/6.81GB). Proves permutation invariance `key_image`; standard axioms.
+- `independent_audits/InlineModpolyKeyTest.lean`: proves a fully inlined no-auxiliary-def key expression is definitionally equal (`rfl`) to the clean modular key. This addresses the OMA rule that reduction files cannot declare shared helper defs.
+- `independent_audits/CompressedEndpointShapeTest.lean` plus `lint-modpoly-endpoint-shape.json`: full endpoint-shaped H1 with local inline key and validity predicate compiles under strict reduction options and passes real lint with zero errors; 1,947 chars as written (<2,000 cap). This is lint/architecture validation only, not production shard evidence.
+- `independent_audits/MODPOLY_INLINE_KEY_AUDIT.md`: audit writeup and caveats.
