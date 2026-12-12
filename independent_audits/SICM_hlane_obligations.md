@@ -455,3 +455,33 @@ unsoundness in the equal-size theorem itself.
 indexed conflict OR is exactly pairwise intersection at most one for every row in the
 finite-set family.  No nodup or lane-dependent pair-completeness artifact is needed for
 this candidate-vs-parent check.
+
+## CRITICAL: filtered maxbase must not bound smaller lines
+
+The semantic case files are correct: `scanInsertionOK_of_scanTieFormula` requires
+`interCount R m ≤ mb` only when `m.card = x.card`, and the larger/root branch is vacuous.
+Both compile rc0 with standard axioms.
+
+However, static inspection of `LaneInput.takePlane_true_of_scanInsertionOK` strongly
+suggests that `tiedMaxLineConsistent` is being used as an **unconditional** per-row bound
+`base(row) ≤ mb`.  That would be too strong for mixed-size equal scans.  Concrete SIPP
+counterexample at `(lev,sz)=(3,4)`:
+
+```
+parent masks: 0x0007, 0x0019, 0x00e2
+sizes:        3, 3, 4
+base counts:  2, 1, 1
+filtered same-size mb: 1
+smaller-line maximum base: 2
+```
+
+The size-4 line is the only same-size line, so the correct filtered maxbase is 1.  Yet a
+smaller triple has base count 2.  This does not affect SI maximality because smaller lines
+cannot tie lexicographically.  Across SIPP, 6,163 active equal-size rows have some smaller
+line whose base exceeds filtered `mb`.  Therefore any bitplane consistency condition that
+imposes `base≤mb` on all rows is not complete and will falsely reject valid lanes.  The
+bound must be conditional on `card(row)=candidate_size`; only argmax-hit needs the
+same-size filter.
+
+This is an interface completeness bug, not a soundness bug: proofs using the stronger
+premise remain sound but cannot cover all artifact lanes.
