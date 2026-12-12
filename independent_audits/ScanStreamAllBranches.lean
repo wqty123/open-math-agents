@@ -75,6 +75,7 @@ theorem sat_step_scanStreamRowsAll {candC : List (Nat × Nat)}
     (hsat : satOKScanStreamRowsAll candC perms mem quickScan nodes = true)
     (hperm : perms.all (permOK 13) = true)
     (hquickcomplete : ∀ bs x,
+      E19ValidBlocksBitsReflection.validBlocksBits bs = true →
       E19SIScanInsertionBridge.SIScanInsertionOK (bs.toFinset.image (decode 13)) x →
         quickScan bs (encode x, costof (popc (encode x))) = true)
     (bs : List Nat) (ws : List Nat) (hws : (bs, ws) ∈ nodes)
@@ -94,7 +95,7 @@ theorem sat_step_scanStreamRowsAll {candC : List (Nat × Nat)}
     simp only [E19ValidBlocksBitsReflection.validBlocksBits, Bool.and_eq_true] at hvalid
     exact hvalid.1.1.1
   have hqscan : quickScan bs (encode B, costof (popc (encode B))) = true :=
-    hquickcomplete bs B hscan
+    hquickcomplete bs B hvalid hscan
   have hlegalbits : legalBits bs (encode B) = true :=
     legalBits_of_legal hwf hscan.2.1
   have hin : encode B ∈ candList [] := mem_candList (legalBits_core hlegalbits)

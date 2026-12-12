@@ -34,6 +34,7 @@ theorem scanStep_of_scanStreamRowsAll
       perms (memRowsCatalog catalog) quickScan nodes = true)
     (hperm : perms.all (permOK 13) = true)
     (hquickcomplete : ∀ bs x,
+      E19ValidBlocksBitsReflection.validBlocksBits bs = true →
       SIScanInsertionOK (bs.toFinset.image (decode 13)) x →
         quickScan bs (encode x, costof (popc (encode x))) = true)
     (hparents : ∀ R ∈ catalogFamilies catalog,
