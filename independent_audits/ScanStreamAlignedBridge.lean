@@ -1,0 +1,178 @@
+import SIUnionRowsStepInterface
+
+/-!
+Aligned-witness bridge for SPEC-v2 scan streams.
+
+The production bitplane checker should not execute the recursive stream consumer.
+It validates one independent witness slot per candidate.  This file proves that the
+aligned checker implies the exact recursive checker after compressing away skipped
+and terminal slots.
+-/
+
+namespace E19ScanStreamAlignedBridge
+
+open Finset E19Atomic E19AtomicMask E19Sat
+open SizeInterMaximality E19SISatStepInterface
+open E19SIUnionRowsStepInterface
+
+def terminalBranchOK (bs : List Nat) (b : Nat) : Bool :=
+  E19ValidBlocksBitsReflection.validBlocksBits (b :: bs) && decide (22 ≤ costL (b :: bs))
+
+def alignedScanWitnessOK (perms : List Nat) (mem : List Nat → Bool) (bs : List Nat)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (cs : List (Nat × Nat)) (aw : List Nat) : Bool :=
+  decide (aw.length = cs.length) &&
+    (cs.zip aw).all fun cw =>
+      if quickScan bs cw.1 then
+        if costL bs + cw.1.2 ≤ 21 then
+          attemptOKDerived perms mem bs cw.1.1 cw.2
+        else terminalBranchOK bs cw.1.1
+      else true
+
+def compressAlignedWitnesses (bs : List Nat)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (cs : List (Nat × Nat)) (aw : List Nat) : List Nat :=
+  (cs.zip aw).filterMap fun cw =>
+    if quickScan bs cw.1 && decide (costL bs + cw.1.2 ≤ 21) then some cw.2 else none
+
+theorem zip_cons_cons {α β : Type} (c : α) (cs : List α) (w : β) (ws : List β) :
+    (c :: cs).zip (w :: ws) = (c,w) :: cs.zip ws := rfl
+
+theorem compressAlignedWitnesses_cons_internal (bs : List Nat)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (c : Nat × Nat) (cs : List (Nat × Nat)) (w : Nat) (aw : List Nat)
+    (hq : quickScan bs c = true) (hc : costL bs + c.2 ≤ 21) :
+    compressAlignedWitnesses bs quickScan (c :: cs) (w :: aw) =
+      w :: compressAlignedWitnesses bs quickScan cs aw := by
+  simp [compressAlignedWitnesses, hq, hc]
+
+theorem compressAlignedWitnesses_cons_skip (bs : List Nat)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (c : Nat × Nat) (cs : List (Nat × Nat)) (w : Nat) (aw : List Nat)
+    (hskip : ¬ (quickScan bs c = true ∧ costL bs + c.2 ≤ 21)) :
+    compressAlignedWitnesses bs quickScan (c :: cs) (w :: aw) =
+      compressAlignedWitnesses bs quickScan cs aw := by
+  simp [compressAlignedWitnesses]
+  by_cases hq : quickScan bs c = true
+  · by_cases hc : costL bs + c.2 ≤ 21
+    · exact False.elim (hskip ⟨hq, hc⟩)
+    · simp [hq, hc]
+  · simp [hq]
+
+theorem checkNodeScanStream2_of_alignedScanWitnessOK
+    {perms : List Nat} {mem : List Nat → Bool} {bs : List Nat}
+    {quickScan : List Nat → (Nat × Nat) → Bool} :
+    ∀ (cs : List (Nat × Nat)) (aw : List Nat),
+      alignedScanWitnessOK perms mem bs quickScan cs aw = true →
+      checkNodeScanStream2 perms mem bs quickScan cs
+        (compressAlignedWitnesses bs quickScan cs aw) = true := by
+  intro cs
+  induction cs with
+  | nil =>
+      intro aw h
+      unfold alignedScanWitnessOK at h
+      rw [Bool.and_eq_true, decide_eq_true_eq] at h
+      cases aw
+      · rfl
+      · simp at h
+  | cons c cs ih =>
+      intro aw h
+      unfold alignedScanWitnessOK at h
+      rw [Bool.and_eq_true, decide_eq_true_eq] at h
+      cases aw with
+      | nil => simp at h
+      | cons w aw' =>
+          have hlen : aw'.length = cs.length := by
+            simpa using h.1
+          have hzall := (List.all_eq_true.mp h.2)
+          have hhead : (if quickScan bs c then
+              if costL bs + c.2 ≤ 21 then
+                attemptOKDerived perms mem bs c.1 w
+              else terminalBranchOK bs c.1
+            else true) = true := by
+            exact hzall (c,w) (by rw [zip_cons_cons]; exact List.mem_cons_self)
+          have htailzip : (cs.zip aw').all (fun cw =>
+              if quickScan bs cw.1 then
+                if costL bs + cw.1.2 ≤ 21 then
+                  attemptOKDerived perms mem bs cw.1.1 cw.2
+                else terminalBranchOK bs cw.1.1
+              else true) = true := by
+            apply List.all_eq_true.mpr
+            intro cw hcw
+            exact hzall cw (by rw [zip_cons_cons]; exact List.mem_cons.mpr (Or.inr hcw))
+          have htail : alignedScanWitnessOK perms mem bs quickScan cs aw' = true := by
+            unfold alignedScanWitnessOK
+            rw [Bool.and_eq_true, decide_eq_true_eq]
+            exact ⟨hlen, htailzip⟩
+          by_cases hq : quickScan bs c = true
+          · by_cases hc : costL bs + c.2 ≤ 21
+            · have hheadI : attemptOKDerived perms mem bs c.1 w = true := by
+                simpa [hq, hc] using hhead
+              rw [compressAlignedWitnesses_cons_internal bs quickScan c cs w aw' hq hc]
+              unfold checkNodeScanStream2
+              rw [if_pos hq, if_pos hc]
+              simp [hheadI, ih aw' htail]
+            · have hheadT0 : terminalBranchOK bs c.1 = true := by
+                simpa [hq, hc] using hhead
+              have hskip : ¬ (quickScan bs c = true ∧ costL bs + c.2 ≤ 21) := by
+                intro hh
+                exact hc hh.2
+              rw [compressAlignedWitnesses_cons_skip bs quickScan c cs w aw' hskip]
+              unfold checkNodeScanStream2
+              rw [if_pos hq, if_neg hc]
+              unfold terminalBranchOK at hheadT0
+              simp [hheadT0, ih aw' htail]
+          · have hskip : ¬ (quickScan bs c = true ∧ costL bs + c.2 ≤ 21) := by
+              intro hh
+              exact hq hh.1
+            rw [compressAlignedWitnesses_cons_skip bs quickScan c cs w aw' hskip]
+            unfold checkNodeScanStream2
+            rw [if_neg hq]
+            exact ih aw' htail
+
+#print axioms checkNodeScanStream2_of_alignedScanWitnessOK
+
+
+/-- Rows-as-keys catalog checker whose per-node witness arrays are candidate-aligned. -/
+def satOKScanStreamRowsAligned (candC : List (Nat × Nat)) (perms : List Nat) (mem : List Nat → Bool)
+    (nodes : List (List Nat × List Nat)) : Bool :=
+  decide (candC = candCost (candList [])) &&
+    nodes.all fun nw =>
+      E19ValidBlocksBitsReflection.validBlocksBits nw.1 &&
+        alignedScanWitnessOK perms mem nw.1
+          (fun bs bc => E19QuickScanMaskReflection.quickScanMask bs bc.1)
+          candC nw.2
+
+def streamNodesOfAligned (bs : List Nat)
+    (quickScan : List Nat → (Nat × Nat) → Bool)
+    (candC : List (Nat × Nat))
+    (nodes : List (List Nat × List Nat)) : List (List Nat × List Nat) :=
+  nodes.map fun nw => (nw.1, compressAlignedWitnesses bs quickScan candC nw.2)
+
+theorem satOKScanStreamRows_of_aligned {candC : List (Nat × Nat)}
+    {perms : List Nat} {mem : List Nat → Bool}
+    {nodes : List (List Nat × List Nat)}
+    (h : satOKScanStreamRowsAligned candC perms mem nodes = true) :
+    satOKScanStreamRows candC perms mem
+      (nodes.map fun nw =>
+        (nw.1, compressAlignedWitnesses nw.1
+          (fun bs bc => E19QuickScanMaskReflection.quickScanMask bs bc.1) candC nw.2)) = true := by
+  unfold satOKScanStreamRowsAligned at h
+  rw [Bool.and_eq_true, decide_eq_true_eq] at h
+  unfold satOKScanStreamRows
+  rw [Bool.and_eq_true, decide_eq_true_eq]
+  refine ⟨h.1, ?_⟩
+  apply List.all_eq_true.mpr
+  intro x hx
+  rw [List.mem_map] at hx
+  rcases hx with ⟨nw, hnw, rfl⟩
+  have hn := (List.all_eq_true.mp h.2) nw hnw
+  rw [Bool.and_eq_true] at hn
+  rw [Bool.and_eq_true]
+  refine ⟨hn.1, ?_⟩
+  exact checkNodeScanStream2_of_alignedScanWitnessOK candC nw.2 hn.2
+
+#print axioms satOKScanStreamRows_of_aligned
+
+
+end E19ScanStreamAlignedBridge
