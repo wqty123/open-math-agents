@@ -122,3 +122,23 @@ Thus target hints are semantically eliminable: a reference only needs a certifie
 Internal-only witness payload is small: maximum natural candidate scan row about 12,486 binary payload bytes (about 24,972 hex chars), total optimistic witness payload about 6.78MB binary / 13.56MB hex.  The 512KiB leaf cap is therefore not the principal internal-reference bottleneck after terminal direct coloring.
 
 OMA sharing consequence: scan leaves should own candidate-batch coverage, while every type0 definition is a canonical DAG vertex.  References must point to those vertices/theorem constants rather than inline-copying child scan proofs.  The 2-4-way OMA partition algebra only composes coverage; it should not define ownership of shared child certificates.
+
+## Canonical 20-permutation terminal coverage recount
+
+Independent canonical-representative clone statistics reported by the kernel session:
+
+```
+cost>=22 states:                    6,109,290
+  first3 ok                         6,039,514 (98.8586%)
+  all20 ok                          6,109,182
+  hard20                                108
+
+final hterm support-targets:        7,157,240
+  first3 ok                         7,031,529 (98.2426%)
+  all20 ok                          7,156,921
+  hard20                                319
+```
+
+Therefore `directGreedyOK3`/first3-only cannot be the full production interface: it misses 125,711 final-hterm states, of which 125,392 are solved by permutations 3–19.  The earlier 379 count is edge/labeled statistics, not canonical final-hterm statistics.  Production should certify canonical representative rows directly under the final hterm trigger, with a 20-permutation replay or permutation hint, leaving only 319 exact-hard states.
+
+Compression implication: because terminal validation is invariant under producer choice, states can be grouped by first successful permutation index.  Within each group the permutation is fixed, so lane-dependent permutation muxing is unnecessary; pi0–2 cover 98.24%, and the entire pi3–19 tail is only about 31 full 4096-lane batches.  If only large-block colors are stored in fixed-11 slots, payload is 44 bits/state plus negligible batch permutation metadata; per-state 5-bit permutation indices are unnecessary under grouping.  This modular route is much smaller than explicit fixed89/compact66 object colors, but its validation must correctly account for the fixed vertex permutation.
