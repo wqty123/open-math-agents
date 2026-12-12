@@ -30,7 +30,9 @@ with open('/tmp/target_rows_sicm0001.bin', 'rb') as f:
 is_target = cat_target[order]
 
 in_edges = np.bincount(raw[:, 1], minlength=NS).astype(np.int64)
-in_refs = np.bincount(raw[((raw[:, 2] >> 16) & 255) == 1, 1], minlength=NS).astype(np.int64)
+# Treat every nonzero type as a reference edge.  Some expanded-format variants
+# use type 2 for nonidentity-permutation references instead of folding this into type 1.
+in_refs = np.bincount(raw[((raw[:, 2] >> 16) & 255) != 0, 1], minlength=NS).astype(np.int64)
 wt = is_target.astype(np.int64)
 we = in_edges.copy()
 wr = in_refs.copy()
