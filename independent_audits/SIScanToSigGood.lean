@@ -1,6 +1,7 @@
 import E19m.SIExactKey
 import E19m.SizeInterMaximality
 import E19m.SIMaximalEquivalence
+import E19m.SIScanInsertionBridge
 
 open Finset E19Atomic E19AtomicMask E19Sat
 open SizeInterMaximality E19InvariantSignatureDeletion
@@ -30,5 +31,27 @@ theorem sigGood_sikey_of_scanInsertionOK {R : Fam} {x : Finset (Fin 13)}
   exact (hbridge.mp hmax).2
 
 #print axioms sigGood_sikey_of_scanInsertionOK
+
+/-- The converse direction: the exact signature predicate already contains legality
+and signature maximality, hence it is exactly the executable scan predicate. -/
+theorem scanInsertionOK_of_sigGood {R : Fam} {x : Finset (Fin 13)}
+    (h : SigGood E19SIExactKey.sikey R x) :
+    SIScanInsertionOK R x := by
+  have hxnot : x ∉ R := E19SIScanInsertionBridge.not_mem_of_legal h.1
+  have hmax : MaximalSI (insert x R) x :=
+    (E19SIMaximalEquivalence.maximalSI_iff_sigmax_sikey (insert x R) x).mpr
+      ⟨Finset.mem_insert_self x R, h.2⟩
+  obtain ⟨hsz,htie⟩ :=
+    (SizeInterMaximality.pass_iff_maximalSI_insert R x hxnot).mpr hmax
+  exact ⟨hxnot,h.1,hsz,htie⟩
+
+/-- Exact equivalence between executable scan acceptance and the signature deletion
+step predicate. -/
+theorem scanInsertionOK_iff_sigGood {R : Fam} {x : Finset (Fin 13)} :
+    SIScanInsertionOK R x ↔ SigGood E19SIExactKey.sikey R x :=
+  ⟨sigGood_sikey_of_scanInsertionOK, scanInsertionOK_of_sigGood⟩
+
+#print axioms scanInsertionOK_of_sigGood
+#print axioms scanInsertionOK_iff_sigGood
 
 end E19SIScanToSigGood
