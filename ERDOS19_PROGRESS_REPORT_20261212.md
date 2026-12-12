@@ -258,3 +258,61 @@ The scan side also advanced materially after the main report:
 
 Scan/catalog remain unclosed, but the main unresolved risk is now production
 computation and exact stream-data integration rather than missing semantic glue.
+
+## Late-breaking update: frozen endpoint adapters
+
+After kernel froze leaf endpoint v1.1, the semantic endpoint layer advanced much
+further than the earlier assessment:
+
+- `L3EndpointAdapters` proves the inclusive filter-count tied condition is
+  exactly the existing self-exclusive `interCount/MaximalSI` predicate, and
+  proves the inverse-orbit direction needed by the endpoint.
+- `ScanStreamAlignedBridge` now also proves that an unordered rows-catalog hit
+  is literal membership in the semantic base catalog.
+- `OrbitClosureAdapter` defines the finite mathematical orbit closure of a
+  representative catalog and proves base membership and `CertOrbit` membership
+  lift into it. This closure is proof-level mathematics and is not computed by
+  `decide`.
+- `L3ScanEndpointAdapter` proves the endpoint root-membership, member-validity,
+  scan-closure, and coverage conjuncts generically from representative-level
+  scan closure.
+- `L3ScanStreamStepAdapter` instantiates the internal half of that contract
+  from the existing SPEC-v2 rows stream theorem.
+- A real data audit found 49,231 valid scan states with support below 12 and
+  cost at least 22. Therefore terminal coverage cannot be supplied only by the
+  dense support-12 target census. `ScanStreamAllBranches` and
+  `L3ScanStreamAllStepAdapter` implement the direct fix: every positive-scan
+  insertion, including terminal children, consumes a catalog/permutation
+  witness. This yields the full representative scan-step contract without a
+  separate terminal-coverage theorem.
+- `L3ColoringOrbitAdapter` proves exact endpoint colorings transport across
+  vertex-permutation orbits, using the exact endpoint object set.
+- `L3CompleteBlocksColoringAdapter` proves the existing decoded
+  `completeBlocks` object set is exactly the endpoint object set, so existing
+  fixed/cyclic coloring conclusions can be lifted directly to representative
+  `ProperColoring13` and then across the orbit closure.
+- A scan batching audit found only 46 distinct parent size profiles in the real
+  scan stream. Since row order is semantically irrelevant, production can group
+  nodes by size profile instead of generalizing the scan arithmetic planes to
+  lane-varying size tables.
+
+All of these adapter files compile with only `propext`, `Classical.choice`,
+and `Quot.sound` where classical finite-set logic is used.
+
+### Revised assessment
+
+The endpoint v1.1 mathematical/semantic adapter layer is now essentially
+closed in prototype form. This is a substantial change from the earlier report.
+The remaining risk is concentrated in production instantiation rather than
+missing endpoint mathematics:
+
+1. instantiate cyclic plane computation as representative `ProperColoring13`;
+2. generate and plane-validate all-branch scan witnesses, including quickScan
+   completeness and catalog mux/reference validation;
+3. organize parent representatives into size-profile batches and parent-bucket
+   shards;
+4. migrate the adapters into the reduction-chain import discipline;
+5. prove one nontrivial toy bucket end-to-end through the real `tools/check.sh`.
+
+Erdos19 remains unproven. The difference is that the open risk is now much more
+sharply engineering/compute-focused than it was before these adapters existed.
