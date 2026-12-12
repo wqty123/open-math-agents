@@ -349,3 +349,16 @@ This is strong data-level evidence of candidate-domain completeness.  The Lean p
 needs a reflection theorem showing that this artifact order enumerates every size-3/4/5
 `Finset (Fin 13)` exactly once, but no sparse sampling or level-dependent order mismatch
 is present in the data.
+
+## Candidate completeness by counting
+
+`SICandidateEnumeration.lean` now proves the order-independent completeness theorem:
+a nodup list of `choose(13,k)` distinct 13-bit masks, each with popcount `k`, represents
+every `k`-element `Finset (Fin 13)`.  It also gives the exact scan counts
+`choose(13,3)=286`, `choose(13,4)=715`, and `choose(13,5)=1287`.
+
+Consequently the candidate-order artifact need not be reflected through its recursive
+enumeration order.  It is sufficient to verify, for each size-specific candidate list,
+the four inexpensive properties: length, 13-bit bounds, popcount, and nodup.  Cross-level
+identical order is still useful for packing/indexing, but it is not a mathematical
+completeness obligation.
