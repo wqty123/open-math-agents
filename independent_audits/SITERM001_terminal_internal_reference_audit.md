@@ -1,0 +1,62 @@
+# SITERM001: terminal/internal split and reference-scope audit
+
+Date: 2026-12-12
+
+## Exact stream split
+
+Using the authoritative ID-bearing `sicm0001_edges.bin` stream (md5 `2d2ec0e9916c076a57b873ff45831d02`) and terminal criterion `child cost >= 22` with line costs `3/4/5 = 2/5/9`, independent reconstruction gives:
+
+```
+terminal-target total 10,209,743
+internal-target total  2,455,025
+
+terminal type0/1/2 = 6,109,290 / 1,388,550 / 2,711,903
+internal type0/1/2 = 1,147,085 /   214,716 / 1,093,224
+```
+
+Byte 10 of the edge record is a definition/reference flag, not a semantic type.  Semantic type1/2 are derived from identity/nonidentity raw52 permutation.
+
+## Architectural consequence
+
+Terminal insertion edges are recursion leaves: a cost-22-or-higher child cannot accept another size-3/4/5 line within cost 23.  Therefore terminal edges do not need child IDs, target hints, catalog membership, or reference equality.  It is sufficient to validate terminal coloring of the labeled insertion family directly.
+
+The catalog/reference problem is reduced to:
+
+```
+1,147,085 internal type0 constructions
+1,307,940 internal references
+  = 214,716 identity + 1,093,224 nonidentity
+```
+
+This is about 71% fewer nonidentity references than the original all-level count of 3,805,127.  Level-10/cost20 has no internal-target edges.
+
+## Internal permutation clustering
+
+For internal type2 references only:
+
+```
+edges 1,093,224 / distinct permutations 102,187
+top100 permutations cover 51.6%
+group>=64 edge coverage 72.1%, full 64-slot coverage 69.0%
+group>=1024 coverage 50.2%, full 1024-slot coverage 47.1%
+group>=4096 coverage 38.8%, full 4096-slot coverage 36.3%
+```
+
+Most internal type2 edges are at levels 6--9, especially level8 size4 and level9 size3.  High-frequency fixed-permutation unordered coverage is now a plausible main route, with mixed lanes reserved for the long tail.
+
+## Lane-dependent permutation correctness
+
+`PermutationMatrixCore.lean` closes the semantic interface gap for mixed lanes.  Width-parallel row/column one-hot plane validations construct a lane-dependent `Fin 13` equivalence and prove exact `PermPlanesAt`.  Column coverage is unnecessary: row coverage and row disjointness define a function, column disjointness makes it injective, and injectivity on `Fin 13` implies bijectivity.
+
+A generic-lane microshard (`ReferenceMicroShardMatrix001.lean`) proves one universally quantified lane theorem rather than separate lane instances.  It is rc0/official-axiom clean but costs about 13.95s/4.8GB because the prototype validates pairwise matrix disjointness by brute-force `fin_cases`; production artifacts must share/factor permutation-pool validation rather than pay this per batch.
+
+## Terminal certificate payload direction
+
+If the 20-permutation greedy terminal method uses the existing cyclic/modular pair-coloring scheme, explicit object colors are not the payload lower bound.  A witness can in principle contain only:
+
+```
+fixed permutation index: about 5 bits
+large-block colors:      4 bits per block, at most 44 bits
+```
+
+This is about 49 bits per terminal state before cursor/metadata, much smaller than explicit 4-bit colors for up to 56 objects.  Fixed89 slots are still the safer first correctness implementation; compacted56 object ordering should be a later optimization because fitting-pair compaction/order is the main soundness risk.
