@@ -532,3 +532,24 @@ hardcoded `/tmp/target_rows_qs0006.bin` even when validating the SICM certificat
 changing only the target path to `/tmp/target_rows_sicm0001.bin` and recompiling, the full
 check passes exactly: `VALID rows 7157240 valid 7157240 greedyfail 0`.  This was a harness
 path issue, not a certificate failure.
+
+## Catalog validity executable reflection
+
+`ValidBlocksBitsReflection.lean` compiles cleanly and gives, under `wfBlocks bs`, an exact
+iff between executable `validBlocksBits` and semantic `ValidFam` of the decoded row set.
+It checks size 3..5, pairwise intersection at most one, and cost at most 23.  The
+well-formedness premise is essential at the encoding layer because semantic Finset
+validity cannot see duplicate list entries or high mask bits.
+
+`DenseTargetExtraction.lean` and `ValidFamCardBound.lean` also compile cleanly.  Their
+terminal extraction direction is correct: for a valid certified state only active count
+`K≥6` and support `≥12` are needed; `K≤11` follows from cost, and bigline cost agrees
+with scan cost on size-3/4/5 lines.
+
+## One-hot count bitplane boundary audit
+
+`OneHotCountStep` and `OneHotCountBitplane` compile cleanly, and the lane-wise increment
+logic is correct.  However `selectPlane`'s first disjunct is not masked by `ones`, so the
+claimed outside-width zero property requires width-trimmed inputs or a definition change
+to `ones &&& cond &&& a`.  In addition `oneHotIncPlane` lacks the lane-wise step's `k>0`
+guard; the k=0 lane is correct only if the caller supplies a zero previous plane.
