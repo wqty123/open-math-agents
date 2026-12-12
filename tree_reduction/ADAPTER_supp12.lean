@@ -5,7 +5,62 @@ namespace OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R2_H1_R1
 
 open scoped Classical
 
-abbrev Fam13 := Finset (Finset (Fin 13))
+
+private def qf (H : Finset (Finset (Fin 13))) (z : Finset (Fin 13)) : Nat :=
+  (H.filter fun m => m ≠ z ∧ (m ∩ z).Nonempty).card
+private def Mmax (H : Finset (Finset (Fin 13))) (x : Finset (Fin 13)) : Prop :=
+  x ∈ H ∧ (∀ m ∈ H, m.card ≤ x.card) ∧ ∀ m ∈ H, m.card = x.card → qf H m ≤ qf H x
+
+private theorem exists_maxcard (G : Finset (Finset (Fin 13))) (hne : G.Nonempty) :
+    ∃ x ∈ G, ∀ m ∈ G, m.card ≤ x.card := by
+  rcases Finset.exists_max_image G (fun x => x.card) hne with ⟨x, hx, hmax⟩
+  exact ⟨x, hx, fun m hm => hmax m hm⟩
+
+private theorem exists_Mmax (G : Finset (Finset (Fin 13))) (hne : G.Nonempty) :
+    ∃ x, Mmax G x := by
+  rcases exists_maxcard G hne with ⟨x0, hx0, hcard0⟩
+  let S := G.filter fun x => x.card = x0.card
+  have hS : S.Nonempty := ⟨x0, Finset.mem_filter.mpr ⟨hx0, rfl⟩⟩
+  rcases Finset.exists_max_image S (fun x => qf G x) hS with ⟨x, hxS, hqmax⟩
+  have hxS' := Finset.mem_filter.mp hxS
+  refine ⟨x, hxS'.1, ?_, ?_⟩
+  · intro m hm
+    rw [hxS'.2]
+    exact hcard0 m hm
+  · intro m hm hcm
+    have hmS : m ∈ S := Finset.mem_filter.mpr ⟨hm, by rw [hcm, hxS'.2]⟩
+    exact hqmax m hmS
+
+private theorem exists_minWitness (key : Finset (Finset (Fin 13)) → Nat) (G : Finset (Finset (Fin 13))) (hne : G.Nonempty) :
+    ∃ x, Mmax G x ∧ (∀ y, Mmax G y → key (G.erase x) ≤ key (G.erase y)) := by
+  rcases exists_Mmax G hne with ⟨x0, hx0⟩
+  let S := G.filter fun x => Mmax G x
+  have hS : S.Nonempty := ⟨x0, Finset.mem_filter.mpr ⟨hx0.1, hx0⟩⟩
+  rcases Finset.exists_min_image S (fun x => key (G.erase x)) hS with ⟨x, hxS, hmin⟩
+  have hx := (Finset.mem_filter.mp hxS).2
+  refine ⟨x, hx, ?_⟩
+  intro y hy
+  exact hmin y (Finset.mem_filter.mpr ⟨hy.1, hy⟩)
+
+private theorem keybound_generic (key : Finset (Finset (Fin 13)) → Nat) (low : Finset (Finset (Fin 13)) → Nat)
+    (heq : ∀ F, key F = ((F.biUnion id).card * 16 + F.card) * (2 ^ 64) + low F % (2 ^ 64))
+    (F : Finset (Finset (Fin 13))) (hc : F.card ≤ 11) :
+    key F < 220 * (2 ^ 64) := by
+  have hs : (F.biUnion id).card ≤ 13 := by
+    have hsub : F.biUnion id ⊆ Finset.univ := fun y _ => Finset.mem_univ y
+    have h := Finset.card_le_card hsub
+    rwa [Finset.card_univ, Fintype.card_fin] at h
+  have h1 : (F.biUnion id).card * 16 + F.card ≤ 13 * 16 + 11 := by
+    have hmul := Nat.mul_le_mul_right 16 hs
+    omega
+  have h2 : low F % (2 ^ 64) < 2 ^ 64 := Nat.mod_lt _ (by positivity)
+  have h3 : ((F.biUnion id).card * 16 + F.card) * (2 ^ 64) ≤ 219 * (2 ^ 64) := by
+    have e1 : (13 : Nat) * 16 + 11 = 219 := rfl
+    calc ((F.biUnion id).card * 16 + F.card) * (2 ^ 64)
+        ≤ (13 * 16 + 11) * (2 ^ 64) := Nat.mul_le_mul_right _ h1
+      _ = 219 * (2 ^ 64) := by rw [e1]
+  rw [heq F]
+  omega
 
 def H1 : Prop :=
 let key := (fun F => let I := fun v => F.filter fun a => v ∈ a
@@ -88,62 +143,6 @@ A ≠ B → (A ∩ B).Nonempty → c A ≠ c B) ∧
 (∃ x, M G x ∧ (∀ y, M G y → key (G.erase x) ≤ key (G.erase y)) ∧
 3726245640830872555376 ≤ key (G.erase x) ∧ key (G.erase x) < 4058283696216101355520) →
 ∃ F ∈ T, ∃ e : Fin 13 ≃ Fin 13, G = F.image (Finset.map e.toEmbedding))
-
-private def qf (H : Fam13) (z : Finset (Fin 13)) : Nat :=
-  (H.filter fun m => m ≠ z ∧ (m ∩ z).Nonempty).card
-private def Mmax (H : Fam13) (x : Finset (Fin 13)) : Prop :=
-  x ∈ H ∧ (∀ m ∈ H, m.card ≤ x.card) ∧ ∀ m ∈ H, m.card = x.card → qf H m ≤ qf H x
-
-private theorem exists_maxcard (G : Fam13) (hne : G.Nonempty) :
-    ∃ x ∈ G, ∀ m ∈ G, m.card ≤ x.card := by
-  rcases Finset.exists_max_image G (fun x => x.card) hne with ⟨x, hx, hmax⟩
-  exact ⟨x, hx, fun m hm => hmax m hm⟩
-
-private theorem exists_Mmax (G : Fam13) (hne : G.Nonempty) :
-    ∃ x, Mmax G x := by
-  rcases exists_maxcard G hne with ⟨x0, hx0, hcard0⟩
-  let S := G.filter fun x => x.card = x0.card
-  have hS : S.Nonempty := ⟨x0, Finset.mem_filter.mpr ⟨hx0, rfl⟩⟩
-  rcases Finset.exists_max_image S (fun x => qf G x) hS with ⟨x, hxS, hqmax⟩
-  have hxS' := Finset.mem_filter.mp hxS
-  refine ⟨x, hxS'.1, ?_, ?_⟩
-  · intro m hm
-    rw [hxS'.2]
-    exact hcard0 m hm
-  · intro m hm hcm
-    have hmS : m ∈ S := Finset.mem_filter.mpr ⟨hm, by rw [hcm, hxS'.2]⟩
-    exact hqmax m hmS
-
-private theorem exists_minWitness (key : Fam13 → Nat) (G : Fam13) (hne : G.Nonempty) :
-    ∃ x, Mmax G x ∧ (∀ y, Mmax G y → key (G.erase x) ≤ key (G.erase y)) := by
-  rcases exists_Mmax G hne with ⟨x0, hx0⟩
-  let S := G.filter fun x => Mmax G x
-  have hS : S.Nonempty := ⟨x0, Finset.mem_filter.mpr ⟨hx0.1, hx0⟩⟩
-  rcases Finset.exists_min_image S (fun x => key (G.erase x)) hS with ⟨x, hxS, hmin⟩
-  have hx := (Finset.mem_filter.mp hxS).2
-  refine ⟨x, hx, ?_⟩
-  intro y hy
-  exact hmin y (Finset.mem_filter.mpr ⟨hy.1, hy⟩)
-
-private theorem keybound_generic (key : Finset (Finset (Fin 13)) → Nat) (low : Finset (Finset (Fin 13)) → Nat)
-    (heq : ∀ F, key F = ((F.biUnion id).card * 16 + F.card) * (2 ^ 64) + low F % (2 ^ 64))
-    (F : Finset (Finset (Fin 13))) (hc : F.card ≤ 11) :
-    key F < 220 * (2 ^ 64) := by
-  have hs : (F.biUnion id).card ≤ 13 := by
-    have hsub : F.biUnion id ⊆ Finset.univ := fun y _ => Finset.mem_univ y
-    have h := Finset.card_le_card hsub
-    rwa [Finset.card_univ, Fintype.card_fin] at h
-  have h1 : (F.biUnion id).card * 16 + F.card ≤ 13 * 16 + 11 := by
-    have hmul := Nat.mul_le_mul_right 16 hs
-    omega
-  have h2 : low F % (2 ^ 64) < 2 ^ 64 := Nat.mod_lt _ (by positivity)
-  have h3 : ((F.biUnion id).card * 16 + F.card) * (2 ^ 64) ≤ 219 * (2 ^ 64) := by
-    have e1 : (13 : Nat) * 16 + 11 = 219 := rfl
-    calc ((F.biUnion id).card * 16 + F.card) * (2 ^ 64)
-        ≤ (13 * 16 + 11) * (2 ^ 64) := Nat.mul_le_mul_right _ h1
-      _ = 219 * (2 ^ 64) := by rw [e1]
-  rw [heq F]
-  omega
 
 theorem main : H1 → H2 → OMA.R_Erdos19_erdos_19_R2_H2_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R2.H1 := by
   intro h1 h2
