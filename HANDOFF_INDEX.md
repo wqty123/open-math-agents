@@ -222,3 +222,8 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/toy-scan-bucket31.R1.H1.pruned.lean`: real `tools/check.sh` accepted, 139,373 bytes, total 16.35s/final Lean 10.64s, standard axioms.
 - `independent_audits/BUCKET31_DECLARATION_DCE_AUDIT.md`: audit of constant-level dependency closure and why declaration-level rather than module-level pruning is required.
 - `independent_audits/prune_lean_decls.py`, `independent_audits/CollectModuleConstantsTest.lean`: prototype metacollection/pruning tooling.
+
+### Coloring declaration-level DCE (2026-12-13)
+
+- `independent_audits/WL3Shard626.pruned.lean`: uncompressed coloring leaf pruned 458,125→405,163 bytes, direct compile rc0 7.31s/7.16GB.
+- `independent_audits/COLORING_DECLARATION_DCE_AUDIT.md`: residual coloring proof-library estimate and fused-leaf implications when composed with kernel's compressed plane payload.
