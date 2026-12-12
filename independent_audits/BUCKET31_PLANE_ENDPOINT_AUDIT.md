@@ -46,3 +46,23 @@ All key endpoint theorems print exactly standard axioms.
 - The finite completeness enumeration is semantically satisfactory but too slow to duplicate blindly in many production leaves. For this toy endpoint it is within the global batch budget; production needs either shard-local enumeration, a faster bitplane enumeration circuit, or reuse through a parent-level common lemma.
 - Bucket31 uses the old non-invariant `sum(2^v)` key only because it is an architecture canary. Production sharding must switch to the parent-level symmetry quotient plus invariant base-14/WL keys.
 - No Erdos19 root claim follows.
+
+## Real `tools/check.sh` production-shaped canary
+
+The endpoint has now been repackaged as a self-contained production-shaped step and passed the real local checker:
+
+- statement: `production_canary/statement-toy-scan-bucket31.lean`
+- reduction: `production_canary/reduction-toy-scan-bucket31.R1.lean`
+- proof: `production_canary/proof-toy-scan-bucket31.R1.H1.lean`, 392,290 bytes (<512 KiB)
+- verdict: `accepted`; reason `kernel accepted; axioms within propext, Classical.choice, Quot.sound`
+- checker timing: lint 0.69 s, stage 1.30 s, imported-module build 3.84 s, final Lean 46.20 s, audit 0.06 s, total 52.22 s
+- exact axiom line: `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`
+
+The proof inlines 50 audit modules. The first import is exactly `OMAReductions.R_toy_scan_bucket31_R1`, followed only by `Mathlib`; there are no custom helper imports, no `#print`, `#eval`, `#check`, double quotes, or global `set_option`. The final theorem is exactly `theorem OMA.solution : OMA.R_toy_scan_bucket31_R1.H1`.
+
+Important packaging observations:
+
+1. A source file may legally end inside an open namespace. Naively concatenating modules therefore nests all later modules inside that namespace; this initially made root `wfBlocks` invisible. The generator must close each module's still-open namespaces at module boundaries. After that fix the inline proof compiled.
+2. The proof is only the H1 step of a toy reduction. The toy H2 is a lint-shaped auxiliary proposition and has not been separately checked; the production architecture result is the H1 endpoint witness packaging, not the toy root statement.
+3. The toy problem id had to be registered in local `data/extra.json` for lint. That registration is harness plumbing, not mathematical evidence.
+4. The check used the old non-invariant bucket31 interval `[31,32)` because this validates endpoint/certificate architecture. It does not endorse that key for production sharding.
