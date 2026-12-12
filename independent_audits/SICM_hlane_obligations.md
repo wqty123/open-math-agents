@@ -485,3 +485,24 @@ same-size filter.
 
 This is an interface completeness bug, not a soundness bug: proofs using the stronger
 premise remain sound but cannot cover all artifact lanes.
+
+## Constant-DAG / `sat_step` cost assessment
+
+The kernel-side assessment of `sat_step` is consistent with independent inspection.  Its
+mathematical shape is reusable: candidate legality is already candidate-vs-parent only,
+and `attemptOK` is essentially the needed permutation/set-equality edge witness.  However
+its executable data shape cannot be used as a per-state replay engine: a scalar loop over
+2,288 candidates for each of 7.25m states is the wrong complexity class, and explicit
+`mem`/node constants recreate the rejected constant-DAG blowup.
+
+Benchmark literals support the same conclusion.  In `BenchSIScanOpt65536.lean`, about
+86% of the 5.7MB source is hex literal data; the 286 expected planes contribute about
+3.05MB of hex digits and parent line planes about 1.65MB.  Parent-plane reuse is therefore
+not optional.  The exact artifact sharing factor is 400.55 scan chunks per parent-plane
+chunk (74,503 scan chunks versus 186 parent chunks).  Repeating parent constants inside
+scan-chunk certificates would multiply input data by hundreds; caching parent facts by
+`(lev,sz,chunk_in_batch)` is mandatory.
+
+The correct architecture is therefore: scan-position compressed stream plus shared parent
+facts; use `sat_step` only as the semantic theorem shape for individual edges, not as a
+node-by-node executable replay loop.
