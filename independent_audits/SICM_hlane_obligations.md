@@ -436,3 +436,22 @@ equal-size branch: when `msz < x.card`, no same-size parent line can exist, so t
 nonvacuous greater-branch remains `maximalSI_insert_of_gt_maxsize`.  There is no hidden
 branch confusion, but callers should not waste work trying to synthesize an argmax witness
 in the greater branch.
+
+## Take-plane integration and insertion-conflict audit
+
+Static audit of `BitplaneTakeScanBridge` shows no full-child-pair redundancy: its
+`illegalPlane` input is the candidate-pair list, so the lane check is candidate-vs-parent
+conflict only.  Parent-internal linearity can therefore come from the `hcertvalid`
+invariant, as required.
+
+The hard boundary is `hfull : foldOr ... amOf = fullMask width`.  This demands a true
+argmax bit at the lane and is therefore valid only for the equal-size branch.  For
+`sz>maxLineSize(parent)` there is no same-size line, so this premise is impossible; the
+correct branch must instead use `maximalSI_insert_of_gt_maxsize` and must not try to
+validate maxbase/argmax evidence.  This is a completeness branching requirement, not an
+unsoundness in the equal-size theorem itself.
+
+`IndexedInsertionLegalityBridge` compiles cleanly and has the right direction: a false
+indexed conflict OR is exactly pairwise intersection at most one for every row in the
+finite-set family.  No nodup or lane-dependent pair-completeness artifact is needed for
+this candidate-vs-parent check.
