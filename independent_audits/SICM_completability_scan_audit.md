@@ -181,3 +181,34 @@ convert a passing lane into `SigGood`.
 `ValidFamPermutation.validFam_img_iff` proves exact permutation invariance of arithmetic
 validity.  It is the required transport step for maintaining `hcertvalid` across both
 definition children and permutation-reference children.
+
+## Mixed-size filtered-maxbase counterexample
+
+The following independently rechecked family shows why `maxbase` must be filtered by
+candidate line size:
+
+```
+parent:
+  0x0a60 = {5,6,9,11}   size4 base2 hit1
+  0x0681 = {0,7,9,10}   size4 base3 hit0
+  0x0428 = {3,5,10}     size3 base3 hit1
+  0x0510 = {4,8,10}     size3 base2 hit1
+candidate:
+  0x1818 = {3,4,11,12}  size4
+```
+
+All parent pairwise intersections have cardinality at most one; parent cost is 14.
+The candidate has intersections `1,0,1,1`, hence insertion cost is 19 (not 23; the
+cost subtotal does not affect the counterexample) and is legal.  Its candidate
+intersection count is 3.  Correctly restricting ties to size-4 lines gives
+
+```
+max(2+1, 3+0) = 3
+```
+
+so the candidate passes.  Incorrectly using the cross-size global maximum allows the
+size-3 line `0x0428` to contribute `3+1=4`, falsely rejecting the insertion.  Therefore
+kernel reflection must include the size-equality filter in both `maxbase` and `ismax`;
+pure-triple batches do not justify omitting it in mixed-size batches.  The row format of
+`SIPP0001` already stores these quantities per `(lev,sz)` group, which is the correct
+orientation.
