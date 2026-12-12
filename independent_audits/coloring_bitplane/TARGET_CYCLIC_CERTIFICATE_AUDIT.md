@@ -104,3 +104,10 @@ needs:
 The certificates are witness data. The collision checker still has to validate
 all plane-level object/color conflicts; the modular rule is not being assumed as
 an unverified semantic theorem.
+
+As an additional compatibility check, `check_targetcert_against_sample.py` maps
+all 1000 rows of `CanonicalScale1000ChunkMatrix.lean` into the target catalog and
+expands the compact certificates. The resulting big-line and implicit-pair colors
+match the original explicit active packed union certificates nibble-for-nibble
+in 1000/1000 rows. Thus the compact format is exactly the existing certificate
+format, not a new competing coloring construction.
