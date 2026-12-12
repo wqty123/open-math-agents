@@ -607,3 +607,22 @@ Independent parsing confirms exactly 20 exact-composition classes.  The largest 
 465,360 `(8,1,0)`, and 151,936 `(6,2,0)`.  This validates the proposed composition ×
 permutation batching as an execution-scheduling optimization only; it does not alter the
 per-row oracle semantics.
+
+## SI saturation-step and row-index bridge audit
+
+`SatCheckNodeWith`, `SISatStepInterface`, `CatalogIndexReflection`,
+`RowCatalogCertificate`, and `RowIndicesBridge` independently compile cleanly.  The
+corrected checker uses SI `quickScanMask` for candidate acceptance, so scan-rejected
+legal candidates no longer consume witnesses.  `scanNodeValid` includes index-range
+validation, eliminating silent `getD` fallback as a representation concern.  The
+candidate-catalog membership step through `legalBits_core` is correct because
+`blocksOf core candL t` is definitionally `core ++ t.map ...`; witness orientation is
+labeled child -> representative, as required for a reference edge.
+
+`RowIndicesBridge` is mathematically correct: membership of every row mask in `candL`
+is sufficient for in-range indices and exact reconstruction of the row.  The remaining
+obligation is computational/evidential, not mathematical: stream-generated positions or
+a mask→index table must prove the same membership/index equality without linear
+`idxOf` replay.  No semantic scan adaptation gap remains in this interface, apart from
+a possible namespace-level bridge between `SIScanInsertionOK` and upstream
+`ScanInsertionOK`.
