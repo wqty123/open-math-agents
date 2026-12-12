@@ -1,0 +1,1 @@
+{"schema":"erdos19-packed-scan-internal-witness-parentkey-cap32768-v3","shards":388,"events":12664768,"bitpacking":"lsb-first byte bitstream; rows 13bits; witness ids shard bitwidth; perms canonical 4bit-nibble u64"}
