@@ -81,18 +81,26 @@ childMasks = insert x parentMasks
 with permutation `Equiv.refl`.  Because rows store sorted masks, this is a finite mask-list
 equality/insertion-sort reflection, not a nauty/canonicalization proof.
 
-### Reference/type-1 edge
+### Reference edges (type 1 and type 2)
 
-For an already discovered child, the generator emits a packed 4-bit permutation and
-validates in C++ that applying it to every labeled insertion line gives exactly the stored
-child row.  The Lean obligation is the same statement:
+In the packed SICM stream, type 1 is an identity permutation reference and type 2 carries
+a packed 4-bit permutation.  For either type, let `π` be the corresponding explicit
+permutation.  The required semantic fact is
 
 ```
-childMasks = img π (insert x parentMasks)
+childFamily = img π (insert x parentFamily).
 ```
 
-proved by `imageMaskFold`/permutation-mask reflection (`PermMaskBridge`) plus finite sorted
-mask equality.  Orientation is forward:
+Rows are only an encoding of an unordered finite family.  Consequently this equality need
+not be proved through sorted-list equality or an insertion-sort reflection.  The compiled
+`PlanePermutationBridge.planeSet_imageLinePlane_eq` reflects permutation bitplanes to
+`Finset.map e` on each decoded line, and
+`UnorderedFamilyImageBridge.familyAt_eq_img_of_bcover` lifts bidirectional row coverage to
+unordered family equality without row ordering, duplicate-freeness, or sorting networks.
+Sorted masks may still be used as a convenient artifact encoding, but they are not a
+mathematical proof obligation.
+
+Orientation is forward:
 
 ```
 child = img π (insert x R)
@@ -102,8 +110,8 @@ This matches `CertOrbitStream` and `hlane` directly.  The inverse orientation is
 only for interfaces phrased as orbit membership from child back to labeled insertion.
 
 No proof is required that nauty canonicalization is correct.  The artifact only needs the
-explicit permutation equality for each reference edge; canonical labels are a discovery
-mechanism, not a semantic assumption.
+explicit permutation family equality for each reference edge; canonical labels are a
+discovery mechanism, not a semantic assumption.
 
 ## Parent-plane obligations
 
@@ -196,3 +204,12 @@ Group row counts are:
 
 Thus lane position ordering and parent-row ordering are artifact-consistent.  The Lean
 proof still has to reflect the content of those rows, but no index-level mismatch remains.
+
+## Reference-edge bridge audit addendum
+
+`PlanePermutationBridge` and `UnorderedFamilyImageBridge` independently compile rc0 with
+clean axioms.  Their direction is correct for SICM: permutation planes map each decoded
+input line to `Finset.map e`, and bidirectional row coverage is sufficient for unordered
+family equality.  This removes sorting/canonical row order as a mathematical obligation.
+The packed-stream correction is also recorded above: type 1 is identity reference; type 2
+carries the packed permutation.
