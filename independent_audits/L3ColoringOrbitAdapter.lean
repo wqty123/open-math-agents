@@ -136,4 +136,50 @@ theorem properColoring13_orbitClosure
 #print axioms properColoring13_img
 #print axioms properColoring13_orbitClosure
 
+
+theorem card_img (e : Fin 13 ≃ Fin 13) (F : Fam13) :
+    (img e F).card = F.card := by
+  unfold img
+  exact Finset.card_image_of_injective F (Finset.map_injective e.toEmbedding)
+
+theorem card_biUnion_img (e : Fin 13 ≃ Fin 13) (F : Fam13) :
+    ((img e F).biUnion id).card = (F.biUnion id).card := by
+  have hset : (img e F).biUnion id = (F.biUnion id).map e.toEmbedding := by
+    ext x
+    simp only [img, Finset.mem_biUnion, Finset.mem_image, id, Finset.mem_map]
+    constructor
+    · rintro ⟨A, ⟨U, hU, rfl⟩, hx⟩
+      rcases Finset.mem_map.mp hx with ⟨y, hy, rfl⟩
+      exact ⟨y, ⟨U, hU, hy⟩, rfl⟩
+    · rintro ⟨y, ⟨U, hU, hy⟩, rfl⟩
+      exact ⟨U.map e.toEmbedding, ⟨U, hU, rfl⟩, Finset.mem_map_of_mem _ hy⟩
+  rw [hset, Finset.card_map]
+
+/-- Dense representative-level colorings lift to dense members of the orbit closure.
+Non-dense scan catalog members need not carry coloring certificates. -/
+theorem properColoring13_orbitClosure_of_dense
+    {C0 : Finset Fam13}
+    (hcolor0 : ∀ R ∈ C0, 6 ≤ R.card → R.card ≤ 11 →
+      (R.biUnion id).card = 12 → ProperColoring13 R)
+    {F : Fam13} (hF : F ∈ orbitClosure C0)
+    (h6 : 6 ≤ F.card) (h11 : F.card ≤ 11)
+    (hsupport : (F.biUnion id).card = 12) :
+    ProperColoring13 F := by
+  rw [mem_orbitClosure] at hF
+  rcases hF with ⟨π, R, hR, himg⟩
+  have hcardR : R.card = F.card := by
+    rw [← himg, card_img]
+  have hsuppR : (R.biUnion id).card = 12 := by
+    have hs := congrArg Finset.card (congrArg (Finset.biUnion · id) himg)
+    rw [card_biUnion_img] at hs
+    omega
+  have hR6 : 6 ≤ R.card := by omega
+  have hR11 : R.card ≤ 11 := by omega
+  rw [← himg]
+  exact properColoring13_img π (hcolor0 R hR hR6 hR11 hsuppR)
+
+#print axioms card_img
+#print axioms card_biUnion_img
+#print axioms properColoring13_orbitClosure_of_dense
+
 end L3ColoringOrbitAdapter

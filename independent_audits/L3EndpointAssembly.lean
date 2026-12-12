@@ -54,7 +54,7 @@ def LeafEndpoint (LO HI : Nat) : Prop :=
 /-- Representative-level obligations suffice for the full frozen endpoint.
 
 `scanStep` can be supplied either by the all-branch stream adapter or by the
-internal-plus-terminal split.  `hcolor0` is the only coloring-specific input. -/
+internal-plus-terminal split.  `hcolor0` is the only coloring-specific input and is required only for dense representatives. -/
 theorem leafEndpoint_of_representativeCatalog
     (LO HI : Nat)
     (C0 : Finset Fam13)
@@ -63,7 +63,8 @@ theorem leafEndpoint_of_representativeCatalog
     (scanStep : ∀ R x, R ∈ C0 → x ∉ R →
       ValidBigline (insert x R) → MaximalSI (insert x R) x →
       CertOrbit (fun Q => Q ∈ C0) (insert x R))
-    (hcolor0 : ∀ R ∈ C0, ProperColoring13 R) :
+    (hcolor0 : ∀ R ∈ C0, 6 ≤ R.card → R.card ≤ 11 →
+      (R.biUnion id).card = 12 → ProperColoring13 R) :
     LeafEndpoint LO HI := by
   refine ⟨orbitClosure C0, root_mem_orbitClosure hroot, ?_, ?_, ?_, ?_⟩
   · intro F hF
@@ -71,8 +72,8 @@ theorem leafEndpoint_of_representativeCatalog
   · intro F hF x hxnot hsize hlinear hcost hdom htied hbucket
     exact endpoint_scanClosure_of_representative C0 scanStep hF hxnot
       hsize hlinear hcost hdom htied
-  · intro F hF _hsize _hlinear _hcost _hc6 _hc11 _hsupport
-    rcases properColoring13_orbitClosure hcolor0 hF with ⟨c, hc⟩
+  · intro F hF _hsize _hlinear _hcost hc6 hc11 hsupport
+    rcases properColoring13_orbitClosure_of_dense hcolor0 hF hc6 hc11 hsupport with ⟨c, hc⟩
     refine ⟨c, ?_⟩
     intro A B hA hB hne hmeet
     apply hc A B
