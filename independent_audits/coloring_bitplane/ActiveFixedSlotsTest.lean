@@ -52,6 +52,13 @@ theorem activeFixedCompletionSlots_eq_completeBlocks (large : List Nat)
     List.filter_append, filter_padLargeSlots_eq_self large hne,
     filter_fixedPairSlots_eq_implicitPairBlocks]
 
+/-- Color expected at fixed slot `i` when `packed` stores colors only for nonzero/active
+fixed slots in increasing slot order.  Inactive slots receive color zero; they are empty
+objects and therefore cannot participate in collisions. -/
+def fixedColorOfActivePacked (fixedBlocks : List Nat) (packed i : Nat) : Nat :=
+  if fixedBlocks.getD i 0 = 0 then 0
+  else colorAt packed (((fixedBlocks.take i).filter fun x => x != 0).length)
+
 #print axioms activeFixedCompletionSlots_eq_completeBlocks
 
 end E19Split
