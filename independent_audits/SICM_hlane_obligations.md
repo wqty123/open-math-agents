@@ -506,3 +506,15 @@ scan-chunk certificates would multiply input data by hundreds; caching parent fa
 The correct architecture is therefore: scan-position compressed stream plus shared parent
 facts; use `sat_step` only as the semantic theorem shape for individual edges, not as a
 node-by-node executable replay loop.
+
+## Terminal target exactness validation
+
+Independent parsing of `target_rows_sicm0001.bin` confirms 7,157,240 rows, strict
+increasing `gi`, consecutive target ordinals `no`, levels in `6..11`, and no support<12.
+Support distribution is 1,123,151 rows at support 12 and 6,034,089 at support 13.
+
+The arithmetic cross-check also closes: total stream states with `K≥6` from level counts
+is 7,254,409, exactly `7,157,240 + 97,169`.  Thus the terminal target set is exactly the
+`K≥6 ∧ support≥12` stream subset, not a heuristic sample.  Remaining terminal obligations
+are kernel reflection of the extraction predicate and cyclic oracle, not artifact
+alignment.
