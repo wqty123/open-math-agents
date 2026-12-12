@@ -16,7 +16,7 @@ identify their active families up to `e`, while `large` is bound directly to the
 input rows by gathered scalar masks. -/
 theorem properColoring_completeBlocks_of_valid89pair_permuted_planes
     (inp out : Fin 11 → Fin 13 → Nat) (peq : Fin 13 → Fin 13 → Nat)
-    (colors : List (List Nat)) (large : List Nat) (full lane : Nat)
+    (colors : List (List Nat)) (large : List Nat) (full lane ones : Nat)
     (hvalid : valid89pair full (rowsOfLines11 out) colors = true)
     (hf : laneBit full lane = true)
     (hbig : ∀ A ∈ activeFamilyAt inp lane, A.card ≠ 2)

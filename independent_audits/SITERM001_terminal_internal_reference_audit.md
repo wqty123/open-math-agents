@@ -613,3 +613,18 @@ Updated hash:
 PermutationDigitReflection.lean                    ff69e14ddaf363b42f9dff77ff878b9d9b43d943ac18ae6d13eb625393f020da
 TerminalPermutedPlanesCompleteBlocksBridge.lean    79fed9ac88d3c04f576c88372f861769afdc1f5b50c1179e433c598741d2efab
 ```
+
+### Min-encoding canonical terminal chunks and scalar-row metadata
+
+`PrimitiveTerminalSurface.lean` now closes the canonical min-encoding chunk assembly at rc0 with clean axioms.  `HValidTargetColoringMinChunk` uses the primitive row-bitset encoding and a correctly parenthesized orbit-minimality premise.  `validTargetColoring_of_minChunkwise` proves that every valid target family has a minimum-encoding permutation representative, transfers size/linearity/cost/cardinality/support to that representative, applies the appropriate residue chunk, and transports terminal coloring back to the original family.  Thus terminal canonicalization is logically closed; remaining work is producer cost, residue assignment, and artifact permutation completeness.  The older non-invariant fingerprint interface remains only as a comparison artifact.
+
+`TerminalPlanesLargeMetaBridge.lean` shows that scalar canonical metadata `largeBasicOK 13 large=true` implies the active plane-derived row family has no card-2 rows once `hrows` binds canonical masks to row planes.  This removes a separate bitplane size/cardinality reflection requirement.  Kernel also corrected `ones` to an explicit binder in `TerminalPermutedPlanesCompleteBlocksBridge.lean`.
+
+Updated/new hashes:
+
+```text
+PrimitiveTerminalSurface.lean                e778fbf744ce732b6ad61d02ccc28669d6229ae7a72bbacecb8a78f3d38a482e
+TerminalPlanesLargeMetaBridge.lean           5d5cf6c551269217433cd5a9670f59056fc8450a9b9c6b6e32310ddc15417f0f
+```
+
+
