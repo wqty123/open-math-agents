@@ -402,3 +402,13 @@ The theorem intentionally requires an argmax witness; the no-same-size case is h
 `TiedPassVacuity`.  With these two branches, the remaining bitplane obligations are only
 the arithmetic reflections of full candidate `cc`, same-size filtered `mb`, and
 argmax-hit.  I independently compiled the bridge rc0 with only standard axioms.
+
+## Candidate hit-count bridge audit
+
+`CandidateHitCountBridge` compiles cleanly and has the correct semantics.  The row hit
+count is over **all** parent rows, including smaller lines, because it represents the
+candidate's own SI intersection count.  Size filtering belongs only to maxbase/argmax.
+The `Nodup` premise is required to convert indexed rows to a finite-set sum; the
+freshness premise removes the self-exclusion condition because the candidate is not one
+of the parent rows.  Both premises are already necessary scan-domain facts, so this
+bridge introduces no extra mathematical burden.
