@@ -53,13 +53,13 @@ The endpoint has now been repackaged as a self-contained production-shaped step 
 
 - statement: `production_canary/statement-toy-scan-bucket31.lean`
 - reduction: `production_canary/reduction-toy-scan-bucket31.R1.lean`
-- proof: `production_canary/proof-toy-scan-bucket31.R1.H1.plane-native.lean`, 401,415 bytes (<512 KiB)
+- proof: `production_canary/proof-toy-scan-bucket31.R1.H1.plane-native.lean`, 294,711 bytes (<512 KiB)
 - verdict: `accepted`; reason `kernel accepted; axioms within propext, Classical.choice, Quot.sound`
-- structural plane-native checker timing: lint 0.65 s, stage 1.30 s, imported-module build 3.64 s, final Lean 22.88 s, audit 0.07 s, total 28.67 s; peak RSS about 8.12 GB
-- previous bitset/scalar-enumeration timing was total 42.69 s / final Lean 36.38 s; first-pass timing before bitset membership optimization was total 52.22 s / final Lean 46.20 s
+- scan-mini-runtime plane-native checker timing: lint 0.52 s, stage 1.30 s, imported-module build 3.71 s, final Lean 17.49 s, audit 0.05 s, total 23.21 s; peak RSS about 7.54 GB
+- previous plane-native timing before scan-mini-runtime trimming was total 28.67 s / final Lean 22.88 s / 8.12 GB / 401,415 bytes; previous bitset/scalar-enumeration timing was total 42.69 s / final Lean 36.38 s; first-pass timing before bitset membership optimization was total 52.22 s / final Lean 46.20 s
 - exact axiom line: `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`
 
-The proof inlines 52 audit modules. The first import is exactly `OMAReductions.R_toy_scan_bucket31_R1`, followed only by `Mathlib`; there are no custom helper imports, no `#print`, `#eval`, `#check`, double quotes, or global `set_option`. The final theorem is exactly `theorem OMA.solution : OMA.R_toy_scan_bucket31_R1.H1`.
+The proof inlines 52 audit modules. The scan mini-runtime replaces full `E19m.Mod` with `E19m.MiniMod` (encode/decode/count and the few bit-count lemmas needed by scan) and trims coloring-only `Colored`/`termRow` certificate theorems out of `E19m.Bridge`; this removes about 107 KiB of inline source without changing endpoint semantics. The first import is exactly `OMAReductions.R_toy_scan_bucket31_R1`, followed only by `Mathlib`; there are no custom helper imports, no `#print`, `#eval`, `#check`, double quotes, or global `set_option`. The final theorem is exactly `theorem OMA.solution : OMA.R_toy_scan_bucket31_R1.H1`.
 
 Important packaging observations:
 

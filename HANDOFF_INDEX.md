@@ -198,3 +198,8 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/B31PlanePositiveCompleteness.lean`: plane-native finite positive-candidate completeness for bucket31. Proves the converse scan-plane reflection, exact width-8192 lane decode alignment, and pure Nat/Bool kernel coverage `scanPlane &&& not(positivePlane) = 0`; final theorem depends only on `[propext, Classical.choice, Quot.sound]`.
 - `independent_audits/proof-toy-scan-bucket31.R1.H1.plane-native.lean`: regenerated self-contained production-shaped H1 endpoint proof, 401,415 bytes (<512 KiB), 52 inlined audit modules.
 - `independent_audits/check-toy-scan-bucket31.R1.H1.plane-native.json`: real local `tools/check.sh` verdict `accepted`; final Lean 22.88 s, total 28.67 s, peak RSS about 8.12 GB, axioms exactly `[propext, Classical.choice, Quot.sound]`. This replaces the previous 42.69 s bitset/scalar-enumeration result. It is still a bucket31 architecture canary, not an Erdos19 root proof or final production shard design.
+
+### Scan mini-runtime trim for bucket31 plane-native H1 (2026-12-13)
+
+- `independent_audits/E19mMiniMod.lean` and `E19mBridgeScanTrimmed.lean`: scan-only replacement for the heavy coloring/certificate portion of `E19m.Mod`/`E19m.Bridge`. Keeps encode/decode/count, bit-count lemmas, permutation mask relabeling, and `image_relabel`; drops unused `Colored`/`termRow`/modular-coloring certificate machinery.
+- `proof-toy-scan-bucket31.R1.H1.plane-native.lean` regenerated at 294,711 bytes. Real `tools/check.sh` verdict remains `accepted`: final Lean 17.49 s, total 23.21 s, peak RSS about 7.54 GB, standard axioms. This is a further reduction from 28.67 s/22.88 s/8.12 GB/401,415 bytes before mini-runtime trimming.

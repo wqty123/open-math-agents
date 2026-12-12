@@ -1,4 +1,4 @@
-import E19m.Mod
+import E19m.MiniMod
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
