@@ -299,6 +299,15 @@ further than the earlier assessment:
 All of these adapter files compile with only `propext`, `Classical.choice`,
 and `Quot.sound` where classical finite-set logic is used.
 
+## Late-breaking update: concrete scan completeness and bucket-sharding risk
+
+Two additional scan/catalog facts are now established in Lean prototype form:
+
+- `quickScanMask_complete_of_SIScanInsertionOK` proves completeness of the concrete executable `quickScanMask` for every validated rows-stream node. The validity hypothesis is essential: the scan arithmetic is only meaningful for well-formed valid parent states.
+- `scanStep_of_scanStreamRowsAll_quickScanMask` instantiates the all-branch rows-stream scan-step contract with that concrete predicate. Thus scan semantic glue no longer has an abstract quickScan-completeness assumption; only the real witness stream, parent-node presence, and plane-native computation remain.
+
+A new architectural risk was also identified: the frozen endpoint bucket key `∑ a∈F, ∑ v∈a, 2^v.val` is not invariant under vertex permutations. Therefore parent-bitcode sharding does not automatically commute with representative/orbit compression. Unless the scan catalog nodes are full labeled states rather than orbit representatives, a bucket endpoint can require scan evidence for representatives outside that bucket. The shard construction must explicitly account for orbit preimages, share a global scan catalog, or otherwise justify the routing. This is a design issue in the production orchestration, not a counterexample to the endpoint statement itself.
+
 ### Revised assessment
 
 The endpoint v1.1 mathematical/semantic adapter layer is now essentially
