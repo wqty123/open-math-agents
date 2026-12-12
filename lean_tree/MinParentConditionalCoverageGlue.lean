@@ -121,6 +121,59 @@ theorem coverage_of_denseEnumComplete_and_alignment
   have hkeyi : KeyRouted lo hi (target i) := keyRouted_of_image_eq e hge hkey
   exact ⟨target i, halign i hkeyi, e, hge⟩
 
+/-- Exact coloring conjunct shape used by the reduction leaf endpoints. -/
+def EndpointColorable (F : Fam) : Prop :=
+  ∃ c : Finset (Fin 13) → Fin 13, ∀ A B : Finset (Fin 13),
+    A ∈ F ∪ ((Finset.univ.powersetCard 2).filter fun z => ∀ a ∈ F, ¬ z ⊆ a) →
+    B ∈ F ∪ ((Finset.univ.powersetCard 2).filter fun z => ∀ a ∈ F, ¬ z ⊆ a) →
+    A ≠ B → (A ∩ B).Nonempty → c A ≠ c B
+
+/-- Scan-oracle projection exported for one key-routed shard. -/
+def ShardComplete (V D : Fam → Prop) (catalog : Finset Fam) (lo hi : Nat) : Prop :=
+  ∀ G : Fam, V G → D G → KeyRouted lo hi G →
+    ∃ F ∈ catalog, ∃ e : Fin 13 ≃ Fin 13, G = imageFamily e F
+
+/-- Exact minparent witness antecedent shape used by leaf endpoint coverage. -/
+def EndpointKeyWitness (lo hi : Nat) (G : Fam) : Prop :=
+  ∃ x, EndpointM G x ∧ (∀ y, EndpointM G y → key3 (G.erase x) ≤ key3 (G.erase y)) ∧
+    lo ≤ key3 (G.erase x) ∧ key3 (G.erase x) < hi
+
+/-- Generic unconditional leaf endpoint shape, parameterized only by the valid/dense
+predicates so this file stays independent of the exact reduction predicate names. -/
+def LeafEndpointGen (V D : Fam → Prop) (lo hi : Nat) : Prop :=
+  ∃ T : Finset Fam,
+    (∀ F ∈ T, V F ∧ D F) ∧
+    (∀ F ∈ T, EndpointColorable F) ∧
+    (∀ G : Fam, V G → D G → EndpointKeyWitness lo hi G →
+      ∃ F ∈ T, ∃ e : Fin 13 ≃ Fin 13, G = imageFamily e F)
+
+theorem endpointKeyWitness_iff_keyRouted (lo hi : Nat) (G : Fam) :
+    EndpointKeyWitness lo hi G ↔ KeyRouted lo hi G := by
+  constructor
+  · rintro ⟨x,hx,hmin,hlo,hhi⟩
+    refine ⟨x,⟨(endpointM_iff_maximalSI G x).mp hx,?_⟩,hlo,hhi⟩
+    intro y hy
+    exact hmin y ((endpointM_iff_maximalSI G y).mpr hy)
+  · rintro ⟨x,hx,hlo,hhi⟩
+    refine ⟨x,(endpointM_iff_maximalSI G x).mpr hx.1,?_,hlo,hhi⟩
+    intro y hy
+    exact hx.2 y ((endpointM_iff_maximalSI G y).mp hy)
+
+/-- Join the scan-oracle shard coverage fact with the coloring leaf's finite catalog
+member facts.  No key computation or scan evidence is duplicated in the coloring leaf. -/
+theorem leafEndpointGen_of_shardComplete
+    {V D : Fam → Prop} {catalog : Finset Fam} {lo hi : Nat}
+    (hcomplete : ShardComplete V D catalog lo hi)
+    (hmembers : ∀ F ∈ catalog, V F ∧ D F)
+    (hcolored : ∀ F ∈ catalog, EndpointColorable F) :
+    LeafEndpointGen V D lo hi := by
+  refine ⟨catalog,hmembers,hcolored,?_⟩
+  intro G hV hD hkey
+  exact hcomplete G hV hD ((endpointKeyWitness_iff_keyRouted lo hi G).mp hkey)
+
+#print axioms endpointKeyWitness_iff_keyRouted
+#print axioms leafEndpointGen_of_shardComplete
+
 #print axioms endpointM_iff_maximalSI
 #print axioms keyRouted_image
 #print axioms keyRouted_key_unique
