@@ -25,3 +25,10 @@ production-feasible without optimized permutation lookup and plane/chunked scan
 evaluation. A full root-node attempt and full shard0 attempt were manually killed
 after exceeding 16GB/22GB RSS respectively; they are performance evidence only,
 not counterexamples to correctness.
+
+
+`ScanStreamV4Micro500BlockProto.lean` improves the lookup further: 64-entry
+bitpacked permutation blocks plus a balanced block selector. The same high-id 500
+witness slice compiles rc0 in 8.27s/RSS7379652KiB from a 58,107-byte source. This
+is the recommended production representation because its payload overhead over the
+raw permutation list is only the small block-selector skeleton.

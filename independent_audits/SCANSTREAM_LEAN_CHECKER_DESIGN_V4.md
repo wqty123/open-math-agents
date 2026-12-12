@@ -160,6 +160,24 @@ lookup plus scalar quickScan is memory-prohibitive. Production needs the planned
 bitplane scan plus a non-linear permutation lookup representation (or a redesigned
 witness encoding).
 
+## Recommended permutation lookup representation
+
+Do not emit `perms : List Nat` plus `List.getD`. The validated production
+representation is a two-level lookup:
+
+```text
+1. group permutation words in blocks of 64;
+2. bitpack each block as 64 consecutive 65-bit entries;
+3. emit a small balanced binary selector for the block list;
+4. define `permAt pid = bitAt (permBlock (pid/64)) ((pid%64)*65) 65`.
+```
+
+On the hardest high-id 500-root-witness microslice this compiles rc0 in 8.27s /
+7.38GB from only 58,107 source bytes. For comparison, explicit full binary leaves
+take 112,628 bytes for the same test and naive list lookup did not finish above
+17GB. The block representation adds only a small selector skeleton beyond the raw
+permutation payload, so the independent scan shard byte budget remains viable.
+
 ## Open semantic theorem boundary
 
 Still not proved here:
