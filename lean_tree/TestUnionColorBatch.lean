@@ -1,0 +1,503 @@
+import E19m.SplitCompute
+
+open E19Split
+
+def large0 : List Nat := [7, 25, 97, 898, 1153, 6401]
+def w0 : Nat := 14242953856993628192
+def packed0 : Nat := 1170504958582936302422560051229813020841596591176375029908578560553822869
+example : splitRowFastOK 13 w0 large0 packed0 = true := by decide +kernel
+
+def large1 : List Nat := [7, 56, 961, 7169, 1090, 2178]
+def w1 : Nat := 14020103768750921760
+def packed1 : Nat := 18861654184274986946111122750904307324976978500740340596577705200743
+example : splitRowFastOK 13 w1 large1 packed1 = true := by decide +kernel
+
+def large2 : List Nat := [7, 25, 224, 298, 1793, 6177]
+def w2 : Nat := 14242955161388553280
+def packed2 : Nat := 285766202591338702768445194361239495778230969022600305447194887674758
+example : splitRowFastOK 13 w2 large2 packed2 = true := by decide +kernel
+
+def large3 : List Nat := [7, 25, 224, 778, 3348, 4114]
+def w3 : Nat := 14242956261062740994
+def packed3 : Nat := 19650801071224989732712536498909557077868294604015464499655454335060
+example : splitRowFastOK 13 w3 large3 packed3 = true := by decide +kernel
+
+def large4 : List Nat := [7, 25, 234, 801, 7168, 1089]
+def w4 : Nat := 14237366340631468064
+def packed4 : Nat := 17828017500843904594699249333716965042927432068998489473812485486983
+example : splitRowFastOK 13 w4 large4 packed4 = true := by decide +kernel
+
+def large5 : List Nat := [7, 25, 224, 778, 1281, 6657]
+def w5 : Nat := 14242778175651255328
+def packed5 : Nat := 1167343104391681603322351487063664273226509714237602184608954114410042246
+example : splitRowFastOK 13 w5 large5 packed5 = true := by decide +kernel
+
+def large6 : List Nat := [7, 25, 224, 769, 1322, 7169]
+def w6 : Nat := 14237360881728034848
+def packed6 : Nat := 17825843289620869347733488385291677316929426041877702521653582810247
+example : splitRowFastOK 13 w6 large6 packed6 = true := by decide +kernel
+
+def large7 : List Nat := [7, 25, 234, 289, 1537, 6209]
+def w7 : Nat := 14242959521921176608
+def packed7 : Nat := 16266030027314454869305494732118403704659228742344660655935394199702
+example : splitRowFastOK 13 w7 large7 packed7 = true := by decide +kernel
+
+def large8 : List Nat := [7, 25, 224, 801, 3137, 4225]
+def w8 : Nat := 14242959382268810368
+def packed8 : Nat := 1287835418444036352268863242520529008191531121062886241572253716731176075
+example : splitRowFastOK 13 w8 large8 packed8 = true := by decide +kernel
+
+def large9 : List Nat := [7, 25, 97, 385, 7681, 170]
+def w9 : Nat := 14242959422063186976
+def packed9 : Nat := 14258816240222321859106795295386788523172680282480013570959152822918
+example : splitRowFastOK 13 w9 large9 packed9 = true := by decide +kernel
+
+def large10 : List Nat := [7, 25, 97, 385, 7681, 42]
+def w10 : Nat := 14242959524067610656
+def packed10 : Nat := 58404448312427690103761380066398495225270797556829363896596785782638965
+example : splitRowFastOK 13 w10 large10 packed10 = true := by decide +kernel
+
+def large11 : List Nat := [7, 25, 97, 385, 7681, 522]
+def w11 : Nat := 14242749552880848928
+def packed11 : Nat := 24322132554036257210770731971984915571929174810410310083165203510381429
+example : splitRowFastOK 13 w11 large11 packed11 = true := by decide +kernel
+
+def large12 : List Nat := [15, 49, 210, 1792, 100, 6209]
+def w12 : Nat := 14242959518765091904
+def packed12 : Nat := 231847232943917728872550220798078477964036469966142765843839550257511
+example : splitRowFastOK 13 w12 large12 packed12 = true := by decide +kernel
+
+def large13 : List Nat := [15, 49, 210, 1792, 100, 6178]
+def w13 : Nat := 14242959522925841410
+def packed13 : Nat := 285768360482365516750189408584999454483734941822166604549591432329303
+example : splitRowFastOK 13 w13 large13 packed13 = true := by decide +kernel
+
+def large14 : List Nat := [15, 240, 769, 1282, 2308, 4360]
+def w14 : Nat := 14242950763508796481
+def packed14 : Nat := 1287863543127998131520075202878606878898288510297167053966901667833887285
+example : splitRowFastOK 13 w14 large14 packed14 = true := by decide +kernel
+
+def large15 : List Nat := [7, 25, 224, 769, 1057, 6145]
+def w15 : Nat := 14242959524000566336
+def packed15 : Nat := 19637770934227208347542188704665713992682861014774724139371096591469807957420661
+example : splitRowFastOK 13 w15 large15 packed15 = true := by decide +kernel
+
+def large16 : List Nat := [7, 25, 224, 298, 769, 7201]
+def w16 : Nat := 14242955161388553280
+def packed16 : Nat := 16054883497442086037600743724412569809753172373786801767957178047384
+example : splitRowFastOK 13 w16 large16 packed16 = true := by decide +kernel
+
+def large17 : List Nat := [7, 25, 234, 52, 289, 7680]
+def w17 : Nat := 14242959524000566336
+def packed17 : Nat := 14258898512625489470780505496197798262922728608129323165071225485924
+example : splitRowFastOK 13 w17 large17 packed17 = true := by decide +kernel
+
+def large18 : List Nat := [7, 25, 234, 289, 577, 7296]
+def w18 : Nat := 2631380061962731912
+def packed18 : Nat := 12150656492739014200478946266245032684082161682937660152821340382016
+example : splitRowFastOK 13 w18 large18 packed18 = true := by decide +kernel
+
+def large19 : List Nat := [7, 25, 234, 289, 577, 7172]
+def w19 : Nat := 2631380061962731912
+def packed19 : Nat := 12150656504082287097269232875238588377133081523886686491770748543808
+example : splitRowFastOK 13 w19 large19 packed19 = true := by decide +kernel
+
+def large20 : List Nat := [7, 25, 234, 289, 577, 7168]
+def w20 : Nat := 2631380061962731912
+def packed20 : Nat := 84277820726566134571875401737993218038749706998830310643621393709343552
+example : splitRowFastOK 13 w20 large20 packed20 = true := by decide +kernel
+
+def large21 : List Nat := [7, 25, 234, 289, 3585, 4161]
+def w21 : Nat := 14242959521921176608
+def packed21 : Nat := 17847331070700679811139396922881451372987789992666686447399125956726
+example : splitRowFastOK 13 w21 large21 packed21 = true := by decide +kernel
+
+def large22 : List Nat := [7, 25, 224, 801, 3073, 4161]
+def w22 : Nat := 14242959519706681440
+def packed22 : Nat := 4368483871848415142218903061777632491179338269221405446971753280460544583814
+example : splitRowFastOK 13 w22 large22 packed22 = true := by decide +kernel
+
+def large23 : List Nat := [7, 25, 224, 801, 3073, 5162]
+def w23 : Nat := 14236240443877725248
+def packed23 : Nat := 19115199173277717695280328206684212457406248674734826590243223551094
+example : splitRowFastOK 13 w23 large23 packed23 = true := by decide +kernel
+
+def large24 : List Nat := [7, 25, 224, 801, 3073, 5386]
+def w24 : Nat := 14237360881728034848
+def packed24 : Nat := 16075429481193184472324219178921507024522177114256263695851155402887
+example : splitRowFastOK 13 w24 large24 packed24 = true := by decide +kernel
+
+def large25 : List Nat := [7, 25, 42, 449, 1537, 6145]
+def w25 : Nat := 14242959524133669920
+def packed25 : Nat := 4794397914724458306092538715441298374506170668038596525597236746853553059412
+example : splitRowFastOK 13 w25 large25 packed25 = true := by decide +kernel
+
+def large26 : List Nat := [15, 49, 210, 833, 3073, 4225]
+def w26 : Nat := 14242959417898374176
+def packed26 : Nat := 260379049735472992954452506277048244969895961456510773507194809529735
+example : splitRowFastOK 13 w26 large26 packed26 = true := by decide +kernel
+
+def large27 : List Nat := [15, 240, 769, 3073, 1282, 6658]
+def w27 : Nat := 14019813781149030432
+def packed27 : Nat := 121587286572089293540398044985243823640079438307780093777675776517256
+example : splitRowFastOK 13 w27 large27 packed27 = true := by decide +kernel
+
+def large28 : List Nat := [7, 25, 42, 52, 960, 7201]
+def w28 : Nat := 14242959524000566336
+def packed28 : Nat := 16057023831844325358618935799296051240466169223548803199174342579556
+example : splitRowFastOK 13 w28 large28 packed28 = true := by decide +kernel
+
+def large29 : List Nat := [15, 240, 769, 1282, 276, 6408]
+def w29 : Nat := 14242950763508796481
+def packed29 : Nat := 285766766522307339470328918198503038524293429681381526601794874624533
+example : splitRowFastOK 13 w29 large29 packed29 = true := by decide +kernel
+
+def large30 : List Nat := [15, 49, 1984, 2066, 2084, 6145]
+def w30 : Nat := 2631380061962731912
+def packed30 : Nat := 7833325848026263103806960930096876824011978656711644621813665517728
+example : splitRowFastOK 13 w30 large30 packed30 = true := by decide +kernel
+
+def large31 : List Nat := [7, 25, 97, 898, 1153, 6145]
+def w31 : Nat := 14242959353443388448
+def packed31 : Nat := 4794391472423602431047604998160513355751497951846026727272670274760280418916
+example : splitRowFastOK 13 w31 large31 packed31 = true := by decide +kernel
+
+def large32 : List Nat := [7, 56, 961, 7169, 1090, 1156]
+def w32 : Nat := 14232862638092782656
+def packed32 : Nat := 17880671519039862754097334793244962721653105783121522108153450531620
+example : splitRowFastOK 13 w32 large32 packed32 = true := by decide +kernel
+
+def large33 : List Nat := [7, 25, 42, 449, 1537, 6177]
+def w33 : Nat := 14242959524067610656
+def packed33 : Nat := 1170451803797410053165201092796528408307095869837175479815506762413159541
+example : splitRowFastOK 13 w33 large33 packed33 = true := by decide +kernel
+
+def large34 : List Nat := [7, 25, 234, 289, 577, 7170]
+def w34 : Nat := 14242959521921176608
+def packed34 : Nat := 16057023637617292341606712078715131679925429673278775653088515234678
+example : splitRowFastOK 13 w34 large34 packed34 = true := by decide +kernel
+
+def large35 : List Nat := [7, 25, 97, 385, 170, 7684]
+def w35 : Nat := 14242959456456509472
+def packed35 : Nat := 14258843658602699433895171201678382557616438269930118987923163879539
+example : splitRowFastOK 13 w35 large35 packed35 = true := by decide +kernel
+
+def large36 : List Nat := [15, 49, 210, 290, 100, 7680]
+def w36 : Nat := 14242959522925841410
+def packed36 : Nat := 228142376201589358482578234608256900623125909838126627078882702301271
+example : splitRowFastOK 13 w36 large36 packed36 = true := by decide +kernel
+
+def large37 : List Nat := [15, 240, 769, 1041, 2081, 4161]
+def w37 : Nat := 14242959520808768640
+def packed37 : Nat := 1287863859866413856420117159042469178699256762897239943056536734192679593
+example : splitRowFastOK 13 w37 large37 packed37 = true := by decide +kernel
+
+def large38 : List Nat := [7, 25, 42, 52, 225, 7936]
+def w38 : Nat := 14242959524000566336
+def packed38 : Nat := 12461493315752034236277320282487726759734855142217553259045335889252
+example : splitRowFastOK 13 w38 large38 packed38 = true := by decide +kernel
+
+def large39 : List Nat := [7, 25, 98, 897, 1162, 7169]
+def w39 : Nat := 14236240273354069024
+def packed39 : Nat := 285142959216731793803414099533048956629708611482303551190501784144278
+example : splitRowFastOK 13 w39 large39 packed39 = true := by decide +kernel
+
+def large40 : List Nat := [15, 49, 466, 532, 1048, 6145]
+def w40 : Nat := 14242959524129541185
+def packed40 : Nat := 17860500040570620220178029787863305918365508956075577280367813175653
+example : splitRowFastOK 13 w40 large40 packed40 = true := by decide +kernel
+
+def large41 : List Nat := [15, 49, 466, 532, 1048, 6160]
+def w41 : Nat := 14242959524129541185
+def packed41 : Nat := 17860500040570620220178015498799088406495454489264683736519995599205
+example : splitRowFastOK 13 w41 large41 packed41 = true := by decide +kernel
+
+def large42 : List Nat := [15, 49, 466, 532, 1048, 6176]
+def w42 : Nat := 14242959524129541185
+def packed42 : Nat := 17860500039393663620123327617097343909203258354963499799273415616869
+example : splitRowFastOK 13 w42 large42 packed42 = true := by decide +kernel
+
+def large43 : List Nat := [15, 49, 466, 532, 1048, 6208]
+def w43 : Nat := 14242959523089353793
+def packed43 : Nat := 17860500040570511323781281982339823656056348254553413818103698794869
+example : splitRowFastOK 13 w43 large43 packed43 = true := by decide +kernel
+
+def large44 : List Nat := [15, 49, 210, 1792, 2369, 4225]
+def w44 : Nat := 14242956119397079072
+def packed44 : Nat := 314103503630818437806187489947701267506665814422331755549649590298008
+example : splitRowFastOK 13 w44 large44 packed44 = true := by decide +kernel
+
+def large45 : List Nat := [15, 240, 769, 3073, 1282, 6404]
+def w45 : Nat := 14020094121145994304
+def packed45 : Nat := 126812944835994613958439767265536326757447284557950227928911111875687
+example : splitRowFastOK 13 w45 large45 packed45 = true := by decide +kernel
+
+def large46 : List Nat := [7, 56, 961, 7169, 1090, 2116]
+def w46 : Nat := 14020103973800971328
+def packed46 : Nat := 15602808308314759478282216569673642504328866417784277509465628281892
+example : splitRowFastOK 13 w46 large46 packed46 = true := by decide +kernel
+
+def large47 : List Nat := [15, 240, 769, 1282, 2308, 4376]
+def w47 : Nat := 14242950763508796481
+def packed47 : Nat := 231631589995993913513916276126304531726219551564061723551616862042677
+example : splitRowFastOK 13 w47 large47 packed47 = true := by decide +kernel
+
+def large48 : List Nat := [7, 25, 234, 770, 1057, 6209]
+def w48 : Nat := 14242959521921176608
+def packed48 : Nat := 17860500041329868445646761638622457616961484783507593084607883118710
+example : splitRowFastOK 13 w48 large48 packed48 = true := by decide +kernel
+
+def large49 : List Nat := [7, 25, 97, 385, 170, 7682]
+def w49 : Nat := 14242959422063186976
+def packed49 : Nat := 14258816233945217130473774237465857321919447625648434337755973392502
+example : splitRowFastOK 13 w49 large49 packed49 = true := by decide +kernel
+
+def large50 : List Nat := [7, 25, 97, 385, 1537, 6186]
+def w50 : Nat := 14242959524067610656
+def packed50 : Nat := 56601305294209356162172576206620562081659405529029908240737347808499813
+example : splitRowFastOK 13 w50 large50 packed50 = true := by decide +kernel
+
+def large51 : List Nat := [7, 25, 97, 898, 1066, 7169]
+def w51 : Nat := 14236240443944801312
+def packed51 : Nat := 283562897575327630928017798733088824730247535453199744535637925366134
+example : splitRowFastOK 13 w51 large51 packed51 = true := by decide +kernel
+
+def large52 : List Nat := [15, 49, 210, 1792, 321, 6273]
+def w52 : Nat := 14242956119397079072
+def packed52 : Nat := 285556419666068201610588864322551870564298135971606760373837982213528
+example : splitRowFastOK 13 w52 large52 packed52 = true := by decide +kernel
+
+def large53 : List Nat := [15, 49, 210, 1792, 6209, 2068]
+def w53 : Nat := 14027948958086794304
+def packed53 : Nat := 142609437921467877148353116250334243664568985115750056576663718763143
+example : splitRowFastOK 13 w53 large53 packed53 = true := by decide +kernel
+
+def large54 : List Nat := [7, 25, 106, 928, 1089, 6177]
+def w54 : Nat := 14242959521854100544
+def packed54 : Nat := 285766355156707643857480439936344262706760794893159176323343028262262
+example : splitRowFastOK 13 w54 large54 packed54 = true := by decide +kernel
+
+def large55 : List Nat := [15, 49, 210, 1793, 2113, 4225]
+def w55 : Nat := 14242959417898374176
+def packed55 : Nat := 314419936960651047811338703889554943251206742540318906579055339681175
+example : splitRowFastOK 13 w55 large55 packed55 = true := by decide +kernel
+
+def large56 : List Nat := [7, 25, 42, 449, 545, 7169]
+def w56 : Nat := 14242959524067610656
+def packed56 : Nat := 1052313101115106988112770770223992779128626784399940405998415306501698709
+example : splitRowFastOK 13 w56 large56 packed56 = true := by decide +kernel
+
+def large57 : List Nat := [7, 25, 106, 928, 1089, 6146, 1076]
+def w57 : Nat := 14239618142557047840
+def packed57 : Nat := 781032302113458196807709843604703365570247669188588867698915023204
+example : splitRowFastOK 13 w57 large57 packed57 = true := by decide +kernel
+
+def large58 : List Nat := [7, 25, 224, 298, 3616, 4129, 833]
+def w58 : Nat := 14242850738924526656
+def packed58 : Nat := 699834935755627545107885422075775010914664112326444483660149255064
+example : splitRowFastOK 13 w58 large58 packed58 = true := by decide +kernel
+
+def large59 : List Nat := [7, 25, 234, 289, 577, 1044, 6176]
+def w59 : Nat := 14242959524000566336
+def packed59 : Nat := 285766355144572584756570342502292079068548157266187228025841929329508
+example : splitRowFastOK 13 w59 large59 packed59 = true := by decide +kernel
+
+def large60 : List Nat := [15, 49, 210, 833, 388, 1153, 6176]
+def w60 : Nat := 14242958218463808576
+def packed60 : Nat := 1116281144539751146224204961326444980850410995023038633167642208137
+example : splitRowFastOK 13 w60 large60 packed60 = true := by decide +kernel
+
+def large61 : List Nat := [7, 25, 224, 1792, 6186, 289, 2561]
+def w61 : Nat := 14063796409581280320
+def packed61 : Nat := 276579937166884886028301645189619629758775653393064925504281311779992
+example : splitRowFastOK 13 w61 large61 packed61 = true := by decide +kernel
+
+def large62 : List Nat := [7, 25, 106, 388, 3585, 4257, 52]
+def w62 : Nat := 14242959490748122208
+def packed62 : Nat := 910564251677976997256571305243430629878269323745663557880685317220
+example : splitRowFastOK 13 w62 large62 packed62 = true := by decide +kernel
+
+def large63 : List Nat := [7, 25, 97, 898, 1064, 6145, 2132]
+def w63 : Nat := 14100006554208143392
+def packed63 : Nat := 4897084568239556475729794956094270095348237223429260142396958514005843
+example : splitRowFastOK 13 w63 large63 packed63 = true := by decide +kernel
+
+def large64 : List Nat := [7, 25, 106, 388, 1665, 2337, 4161]
+def w64 : Nat := 14242958389159233568
+def packed64 : Nat := 1226554054078790711761681943104051728638503292179748298554390324899
+example : splitRowFastOK 13 w64 large64 packed64 = true := by decide +kernel
+
+def large65 : List Nat := [15, 113, 896, 1154, 2180, 4225, 7424]
+def w65 : Nat := 8292679436563909697
+def packed65 : Nat := 660448788299045893477336668119451057881558118842485354750806548490
+example : splitRowFastOK 13 w65 large65 packed65 = true := by decide +kernel
+
+def large66 : List Nat := [15, 113, 896, 1154, 2180, 4225, 3329]
+def w66 : Nat := 14057251808477416512
+def packed66 : Nat := 353096170175864903811297053796656390167671117483811746436851655097
+example : splitRowFastOK 13 w66 large66 packed66 = true := by decide +kernel
+
+def large67 : List Nat := [15, 113, 896, 1154, 2180, 4225, 152]
+def w67 : Nat := 14242959284723911745
+def packed67 : Nat := 5029020446842528928673145020526517095593872570906678575089134800255653
+example : splitRowFastOK 13 w67 large67 packed67 = true := by decide +kernel
+
+def large68 : List Nat := [7, 25, 224, 298, 340, 3616, 4353]
+def w68 : Nat := 14242952962365362272
+def packed68 : Nat := 1115682267163256733484770458143619290961475508246055780734705691253
+example : splitRowFastOK 13 w68 large68 packed68 = true := by decide +kernel
+
+def large69 : List Nat := [7, 25, 224, 298, 340, 3712, 4353]
+def w69 : Nat := 14242951863020424256
+def packed69 : Nat := 1228003922931187480095060142567023157343777264768975714027014029412
+example : splitRowFastOK 13 w69 large69 packed69 = true := by decide +kernel
+
+def large70 : List Nat := [7, 25, 224, 298, 788, 3328, 4417]
+def w70 : Nat := 14242950763508796481
+def packed70 : Nat := 904861033585521647579807801888229913582399336454053799275015152228
+example : splitRowFastOK 13 w70 large70 packed70 = true := by decide +kernel
+
+def large71 : List Nat := [7, 25, 224, 298, 3616, 4129, 769]
+def w71 : Nat := 14242814459334727744
+def packed71 : Nat := 4455448191363530988709256412258900345575598021156511518871528275008391
+example : splitRowFastOK 13 w71 large71 packed71 = true := by decide +kernel
+
+def large72 : List Nat := [7, 25, 97, 898, 7170, 1164, 2308]
+def w72 : Nat := 14094407707993933856
+def packed72 : Nat := 1205885299520349107449576847192427690884592995206810431060435864483
+example : splitRowFastOK 13 w72 large72 packed72 = true := by decide +kernel
+
+def large73 : List Nat := [7, 25, 97, 898, 7170, 1164, 42]
+def w73 : Nat := 14238492141787614209
+def packed73 : Nat := 1114662650924925658963351156228261712539175731075554387803549780356
+example : splitRowFastOK 13 w73 large73 packed73 = true := by decide +kernel
+
+def large74 : List Nat := [7, 25, 97, 898, 7170, 1164, 2177]
+def w74 : Nat := 14057258438798478368
+def packed74 : Nat := 548192065465689074332240636835701116040539988334258878930002971268
+example : splitRowFastOK 13 w74 large74 packed74 = true := by decide +kernel
+
+def large75 : List Nat := [15, 49, 210, 1792, 2306, 2628, 4610]
+def w75 : Nat := 2631380061962731912
+def packed75 : Nat := 1077702893382901071852696073409963955945226238939488756313304401344
+example : splitRowFastOK 13 w75 large75 packed75 = true := by decide +kernel
+
+def large76 : List Nat := [15, 240, 769, 1296, 290, 3138, 4416]
+def w76 : Nat := 2631380061962731912
+def packed76 : Nat := 55187646284966345414018829739590623275053911478542719253388394880
+example : splitRowFastOK 13 w76 large76 packed76 = true := by decide +kernel
+
+def large77 : List Nat := [15, 240, 769, 1296, 290, 3138, 5152]
+def w77 : Nat := 14235106880674601988
+def packed77 : Nat := 1228012571946005337099284832133702608325601010460441951809260720313
+example : splitRowFastOK 13 w77 large77 packed77 = true := by decide +kernel
+
+def large78 : List Nat := [15, 240, 769, 1296, 290, 3138, 4114]
+def w78 : Nat := 14238484579417857027
+def packed78 : Nat := 1195643975438671135516524691484110655840461072403987456984168632505
+example : splitRowFastOK 13 w78 large78 packed78 = true := by decide +kernel
+
+def large79 : List Nat := [7, 25, 97, 898, 1064, 2122, 4180]
+def w79 : Nat := 14242959520947048480
+def packed79 : Nat := 911359389861226783433508889938654235753739718256051427701361325925
+example : splitRowFastOK 13 w79 large79 packed79 = true := by decide +kernel
+
+def large80 : List Nat := [15, 240, 769, 1296, 290, 324, 6210]
+def w80 : Nat := 14242950758140186659
+def packed80 : Nat := 1083370390137703045896677216987634271782230478186128221842219449001
+example : splitRowFastOK 13 w80 large80 packed80 = true := by decide +kernel
+
+def large81 : List Nat := [7, 25, 97, 385, 170, 3585, 4178]
+def w81 : Nat := 14242959488665590816
+def packed81 : Nat := 1003128495545765088227337693666303245141035964731884648796355279432
+example : splitRowFastOK 13 w81 large81 packed81 = true := by decide +kernel
+
+def large82 : List Nat := [7, 25, 97, 385, 170, 3585, 4612]
+def w82 : Nat := 14242855003926661152
+def packed82 : Nat := 4491406881420283021751572798667448497960326691033150244535441415387523
+example : splitRowFastOK 13 w82 large82 packed82 = true := by decide +kernel
+
+def large83 : List Nat := [7, 25, 97, 385, 170, 3585, 4116]
+def w83 : Nat := 14242959490847705120
+def packed83 : Nat := 4570398480818523962761424321358768340415471591290617409211590915897939
+example : splitRowFastOK 13 w83 large83 packed83 = true := by decide +kernel
+
+def large84 : List Nat := [7, 25, 97, 385, 170, 3585, 4610]
+def w84 : Nat := 14242819785161250848
+def packed84 : Nat := 4464445673212612734135697542803095053395688063866766523683928625494407
+example : splitRowFastOK 13 w84 large84 packed84 = true := by decide +kernel
+
+def large85 : List Nat := [7, 25, 97, 385, 170, 3585, 4114]
+def w85 : Nat := 14242959456453335072
+def packed85 : Nat := 4545011170695045234095052697422830924988774356746985876600277657107015
+example : splitRowFastOK 13 w85 large85 packed85 = true := by decide +kernel
+
+def large86 : List Nat := [15, 49, 210, 1793, 6145, 2084, 4130]
+def w86 : Nat := 7111582152726383648
+def packed86 : Nat := 666950314791876915205511086292276317516780063994490498276534190168
+example : splitRowFastOK 13 w86 large86 packed86 = true := by decide +kernel
+
+def large87 : List Nat := [7, 25, 97, 898, 3201, 4138, 82]
+def w87 : Nat := 14242959488665590816
+def packed87 : Nat := 1003152701200870710960633517981564141818319639069049069153516563016
+example : splitRowFastOK 13 w87 large87 packed87 = true := by decide +kernel
+
+def large88 : List Nat := [15, 240, 769, 1282, 1556, 2568, 4610]
+def w88 : Nat := 14239263072443304994
+def packed88 : Nat := 1082082308948829377943025346378991984171667602196740617170210821941
+example : splitRowFastOK 13 w88 large88 packed88 = true := by decide +kernel
+
+def large89 : List Nat := [15, 240, 769, 1282, 1556, 2568, 5121]
+def w89 : Nat := 14233669856793890912
+def packed89 : Nat := 1172149879147529444023931458747929399576456020681755201654168856662
+example : splitRowFastOK 13 w89 large89 packed89 = true := by decide +kernel
+
+def large90 : List Nat := [15, 49, 210, 1793, 276, 290, 6176]
+def w90 : Nat := 14242955161451566112
+def packed90 : Nat := 1116275835810365273861615641401464105885212663994219821697823324999
+example : splitRowFastOK 13 w90 large90 packed90 = true := by decide +kernel
+
+def large91 : List Nat := [15, 49, 210, 1793, 276, 290, 6152]
+def w91 : Nat := 14242954062040567840
+def packed91 : Nat := 1116274228870501175898463931868017042000360664250520368190427872118
+example : splitRowFastOK 13 w91 large91 packed91 = true := by decide +kernel
+
+def large92 : List Nat := [15, 49, 210, 1793, 276, 100, 6148]
+def w92 : Nat := 14242957358360920161
+def packed92 : Nat := 1116279350987324319911065680388091613287193220567328206079125815384
+example : splitRowFastOK 13 w92 large92 packed92 = true := by decide +kernel
+
+def large93 : List Nat := [15, 49, 210, 1793, 276, 100, 6145]
+def w93 : Nat := 14242957358360921184
+def packed93 : Nat := 1116279350987324319819721773609565320050054845482964689113250778200
+example : splitRowFastOK 13 w93 large93 packed93 = true := by decide +kernel
+
+def large94 : List Nat := [7, 25, 42, 52, 961, 1042, 7168]
+def w94 : Nat := 14238492243821464608
+def packed94 : Nat := 285353618010290572492840212329592823939483908551859304127613948888660
+example : splitRowFastOK 13 w94 large94 packed94 = true := by decide +kernel
+
+def large95 : List Nat := [7, 25, 42, 52, 961, 1042, 6208]
+def w95 : Nat := 14242959524131638304
+def packed95 : Nat := 285767589184274508626231763729929818725050008242403039958111621904980
+example : splitRowFastOK 13 w95 large95 packed95 = true := by decide +kernel
+
+def large96 : List Nat := [7, 25, 42, 52, 961, 1042, 6176]
+def w96 : Nat := 14242959524064563232
+def packed96 : Nat := 285768000661268902963259973254593227019623457457200176617268548627061
+example : splitRowFastOK 13 w96 large96 packed96 = true := by decide +kernel
+
+def large97 : List Nat := [7, 25, 42, 52, 961, 1042, 6146]
+def w97 : Nat := 14242959524131638273
+def packed97 : Nat := 285767589184646906582243160710367669134796592612653675989511220918868
+example : splitRowFastOK 13 w97 large97 packed97 = true := by decide +kernel
+
+def large98 : List Nat := [7, 25, 224, 778, 7172, 1281, 1074]
+def w98 : Nat := 14233986480641018912
+def packed98 : Nat := 1112548444545153850998698240084010071801634190451354928538057884516
+example : splitRowFastOK 13 w98 large98 packed98 = true := by decide +kernel
+
+def large99 : List Nat := [15, 49, 194, 848, 3329, 4384, 4609]
+def w99 : Nat := 8515393550298685504
+def packed99 : Nat := 779284060052904805136929933888438538792053474513113163816299950170
+example : splitRowFastOK 13 w99 large99 packed99 = true := by decide +kernel

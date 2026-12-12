@@ -1,0 +1,25 @@
+import Order8ComplementScanLightCommon
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 10000000
+
+namespace Order8ComplementScanLight
+
+def complementScanPrefixTree : CPrefix :=
+(CPrefix.branch 0 (CPrefix.branch 1 (CPrefix.branch 2 (CPrefix.branch 3 (CPrefix.branch 4 (CPrefix.branch 5 (CPrefix.branch 6 (CPrefix.branch 7 (CPrefix.branch 8 (CPrefix.branch 9 (CPrefix.branch 10 (CPrefix.branch 11 (CPrefix.branch 12 (CPrefix.branch 13 (CPrefix.branch 14 (CPrefix.branch 15 (CPrefix.shard 0) (CPrefix.shard 1)) (CPrefix.shard 2)) (CPrefix.shard 3)) (CPrefix.shard 4)) (CPrefix.shard 5)) (CPrefix.branch 13 (CPrefix.shard 6) (CPrefix.shard 7))) (CPrefix.branch 13 (CPrefix.branch 15 (CPrefix.shard 8) (CPrefix.shard 9)) (CPrefix.shard 10))) (CPrefix.branch 14 (CPrefix.branch 15 (CPrefix.branch 16 (CPrefix.shard 11) (CPrefix.shard 12)) (CPrefix.shard 13)) (CPrefix.shard 14))) (CPrefix.branch 18 (CPrefix.branch 19 (CPrefix.branch 20 (CPrefix.branch 21 (CPrefix.branch 22 (CPrefix.shard 15) (CPrefix.shard 16)) (CPrefix.shard 17)) (CPrefix.shard 18)) (CPrefix.shard 19)) (CPrefix.shard 20))) (CPrefix.shard 21)) (CPrefix.branch 7 (CPrefix.branch 8 (CPrefix.branch 9 (CPrefix.shard 22) (CPrefix.shard 23)) (CPrefix.shard 24)) (CPrefix.shard 25))) (CPrefix.branch 7 (CPrefix.branch 8 (CPrefix.branch 9 (CPrefix.branch 11 (CPrefix.branch 12 (CPrefix.branch 13 (CPrefix.shard 26) (CPrefix.shard 27)) (CPrefix.shard 28)) (CPrefix.shard 29)) (CPrefix.shard 30)) (CPrefix.shard 31)) (CPrefix.shard 32))) (CPrefix.branch 7 (CPrefix.branch 8 (CPrefix.branch 10 (CPrefix.branch 11 (CPrefix.branch 12 (CPrefix.branch 13 (CPrefix.branch 15 (CPrefix.shard 33) (CPrefix.shard 34)) (CPrefix.shard 35)) (CPrefix.shard 36)) (CPrefix.shard 37)) (CPrefix.shard 38)) (CPrefix.shard 39)) (CPrefix.shard 40))) (CPrefix.branch 7 (CPrefix.branch 9 (CPrefix.branch 10 (CPrefix.branch 11 (CPrefix.branch 12 (CPrefix.branch 14 (CPrefix.branch 15 (CPrefix.branch 16 (CPrefix.branch 17 (CPrefix.shard 41) (CPrefix.shard 42)) (CPrefix.shard 43)) (CPrefix.shard 44)) (CPrefix.shard 45)) (CPrefix.shard 46)) (CPrefix.shard 47)) (CPrefix.shard 48)) (CPrefix.shard 49)) (CPrefix.shard 50))) (CPrefix.branch 8 (CPrefix.branch 9 (CPrefix.branch 10 (CPrefix.branch 11 (CPrefix.branch 12 (CPrefix.branch 18 (CPrefix.branch 19 (CPrefix.branch 20 (CPrefix.branch 21 (CPrefix.branch 22 (CPrefix.shard 51) (CPrefix.shard 52)) (CPrefix.shard 53)) (CPrefix.shard 54)) (CPrefix.shard 55)) (CPrefix.shard 56)) (CPrefix.shard 57)) (CPrefix.shard 58)) (CPrefix.shard 59)) (CPrefix.shard 60)) (CPrefix.branch 22 (CPrefix.branch 23 (CPrefix.branch 24 (CPrefix.branch 25 (CPrefix.branch 26 (CPrefix.branch 27 (CPrefix.shard 61) (CPrefix.terminal (CNode.cover 5 10 16 32 192))) (CPrefix.terminal (CNode.cover 5 10 16 64 160))) (CPrefix.terminal (CNode.cover 5 10 16 96 128))) (CPrefix.terminal (CNode.cover 5 10 32 64 144))) (CPrefix.terminal (CNode.cover 5 10 32 80 128))) (CPrefix.terminal (CNode.cover 5 10 48 64 128))))) (CPrefix.branch 13 (CPrefix.branch 14 (CPrefix.branch 15 (CPrefix.branch 16 (CPrefix.branch 17 (CPrefix.branch 18 (CPrefix.branch 19 (CPrefix.branch 20 (CPrefix.branch 21 (CPrefix.branch 22 (CPrefix.branch 23 (CPrefix.shard 62) (CPrefix.shard 63)) (CPrefix.shard 64)) (CPrefix.shard 65)) (CPrefix.shard 66)) (CPrefix.shard 67)) (CPrefix.shard 68)) (CPrefix.shard 69)) (CPrefix.shard 70)) (CPrefix.shard 71)) (CPrefix.shard 72)) (CPrefix.branch 22 (CPrefix.branch 23 (CPrefix.shard 73) (CPrefix.terminal (CNode.cover 3 12 32 80 128))) (CPrefix.terminal (CNode.cover 3 12 48 64 128)))))
+
+/-- Number of adaptive shards. -/
+def complementScanShardCount : Nat := 74
+
+def complementScanShardStates : List (Nat × Nat) :=
+  [(65535,0), (65535,32768), (32767,16384), (16383,8192), (8191,4096), (4095,2048), (10239,1024), (10239,9216), (41983,512), (41983,33280), (9215,8704), (115199,256), (115199,65792), (49663,33024), (16895,16640), (8126719,128), (8126719,4194432), (3932415,2097280), (1835263,1048704), (786687,524416), (262399,262272), (127,64), (959,32), (959,544), (447,288), (191,160), (15263,16), (15263,8208), (7071,4112), (2975,2064), (927,528), (415,272), (159,144), (48527,8), (48527,32776), (15759,8200), (7567,4104), (3471,2056), (1423,1032), (399,264), (143,136), (253575,4), (253575,131076), (122503,65540), (56967,32772), (24199,16388), (7815,4100), (3719,2052), (1671,1028), (647,516), (135,132), (8134403,2), (8134403,4194306), (3940099,2097154), (1842947,1048578), (794371,524290), (270083,262146), (7939,4098), (3843,2050), (1795,1026), (771,514), (264241411,258), (16769025,1), (16769025,8388609), (8380417,4194305), (4186113,2097153), (2088961,1048577), (1040385,524289), (516097,262145), (253953,131073), (122881,65537), (57345,32769), (24577,16385), (12591105,8193)]
+
+theorem complementScanShardStates_length : complementScanShardStates.length = complementScanShardCount := rfl
+
+theorem complement_scan_prefix_valid :
+    validCPrefix 29 0 0 complementScanPrefixTree = true := by
+  decide +kernel
+
+#print axioms complement_scan_prefix_valid
+
+end Order8ComplementScanLight

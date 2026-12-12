@@ -1,0 +1,4 @@
+import FiniteH4SupportSplitIntegration
+#check Order8LowcliqueOMAAdapter.largeBlocks
+open Order8LowcliqueOMAAdapter
+#check largeBlocks
