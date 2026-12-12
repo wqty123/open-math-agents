@@ -120,14 +120,13 @@ def applyPermMaskRowPlanes (lv : List Nat) (sel : List (List Nat)) : List Nat :=
     BitplaneCyclicColoringCompute.foldOr ((List.range 13).map fun x =>
       (lv.getD x 0) &&& ((sel.getD x []).getD q 0))
 
-theorem laneLine_applyPermMaskRowPlanes_eq_image {width lane : Nat} (hl : lane < width)
+theorem laneLine_applyPermMaskRowPlanes_eq_image_of_digitEquiv {width lane : Nat} (hl : lane < width)
     (lv : List Nat) {pd : List (List Nat)} (hlen : pd.length = 13)
-    (hvalid : laneBit (permValidPlane (fullMask width) pd) lane = true) :
-    ∃ e : Fin 13 ≃ Fin 13,
-      laneLine (applyPermMaskRowPlanes lv (permSelectPlanes (fullMask width) pd)) lane =
-        (laneLine lv lane).map e.toEmbedding := by
-  rcases exists_equiv_of_permValidPlane hl hlen hvalid with ⟨e, he⟩
-  refine ⟨e, ?_⟩
+    (hvalid : laneBit (permValidPlane (fullMask width) pd) lane = true)
+    (e : Fin 13 ≃ Fin 13)
+    (he : ∀ z : Fin 13, (e z).val = digitVal4 (pd.getD z.val []) lane) :
+    laneLine (applyPermMaskRowPlanes lv (permSelectPlanes (fullMask width) pd)) lane =
+      (laneLine lv lane).map e.toEmbedding := by
   apply Finset.ext
   intro q
   let x : Fin 13 := e.symm q
@@ -173,6 +172,39 @@ theorem laneLine_applyPermMaskRowPlanes_eq_image {width lane : Nat} (hl : lane <
       exact (Equiv.apply_symm_apply e q).symm
     rw [hyfin] at hy
     exact hy
+
+
+theorem laneLine_applyPermMaskRowPlanes_eq_image {width lane : Nat} (hl : lane < width)
+    (lv : List Nat) {pd : List (List Nat)} (hlen : pd.length = 13)
+    (hvalid : laneBit (permValidPlane (fullMask width) pd) lane = true) :
+    ∃ e : Fin 13 ≃ Fin 13,
+      laneLine (applyPermMaskRowPlanes lv (permSelectPlanes (fullMask width) pd)) lane =
+        (laneLine lv lane).map e.toEmbedding := by
+  rcases exists_equiv_of_permValidPlane hl hlen hvalid with ⟨e, he⟩
+  exact ⟨e, laneLine_applyPermMaskRowPlanes_eq_image_of_digitEquiv hl lv hlen hvalid e he⟩
+
+theorem applyPermMaskPlanes_eq_map_row (slots : List (List Nat)) (sel : List (List Nat)) :
+    applyPermMaskPlanes slots sel =
+      slots.map fun lv => applyPermMaskRowPlanes lv sel := rfl
+
+theorem laneLine_applyPermMaskPlanes_getD_eq_image_of_digitEquiv {width lane : Nat} (hl : lane < width)
+    (slots : List (List Nat)) {pd : List (List Nat)} (hlen : pd.length = 13)
+    (hvalid : laneBit (permValidPlane (fullMask width) pd) lane = true)
+    (e : Fin 13 ≃ Fin 13)
+    (he : ∀ z : Fin 13, (e z).val = digitVal4 (pd.getD z.val []) lane)
+    {i : Nat} (hi : i < slots.length) :
+    laneLine ((applyPermMaskPlanes slots (permSelectPlanes (fullMask width) pd)).getD i []) lane =
+      (laneLine (slots.getD i []) lane).map e.toEmbedding := by
+  rw [applyPermMaskPlanes_eq_map_row]
+  have him : i < (slots.map fun lv => applyPermMaskRowPlanes lv (permSelectPlanes (fullMask width) pd)).length := by
+    simpa using hi
+  rw [List.getD_eq_getElem _ [] him]
+  rw [List.getElem_map]
+  have hslemi : slots.getD i [] = slots[i] := List.getD_eq_getElem slots [] hi
+  rw [hslemi]
+  exact laneLine_applyPermMaskRowPlanes_eq_image_of_digitEquiv hl slots[i] hlen hvalid e he
+
+#print axioms laneLine_applyPermMaskPlanes_getD_eq_image_of_digitEquiv
 
 #print axioms laneLine_applyPermMaskRowPlanes_eq_image
 
