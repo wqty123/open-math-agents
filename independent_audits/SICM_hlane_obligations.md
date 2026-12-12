@@ -569,3 +569,7 @@ Required correction: make the base-bound component conditional,
 `line.card = candidate_size ∧ base = mb`.  Using an unfiltered maximum over smaller lines
 is not a valid alternative because lexicographically smaller lines cannot tie the
 candidate.
+
+The corrected `OneHotCountBitplane` now masks both mux branches and has explicit
+outside-width false lemmas.  It independently compiles cleanly.  The remaining k=0
+contract is correctly documented: the caller must pass a zero previous plane.
