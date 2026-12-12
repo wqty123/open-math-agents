@@ -43,6 +43,23 @@ def KeyRouted (lo hi : Nat) (G : Fam) : Prop :=
   ∃ x, MinParentWitness key3 G x ∧
     lo ≤ key3 (G.erase x) ∧ key3 (G.erase x) < hi
 
+
+theorem minParentWitness_key_unique {G : Fam} {x y : Finset (Fin 13)}
+    (hx : MinParentWitness key3 G x) (hy : MinParentWitness key3 G y) :
+    key3 (G.erase x) = key3 (G.erase y) := by
+  exact le_antisymm (hx.2 y hy.1) (hy.2 x hx.1)
+
+theorem keyRouted_key_unique {lo hi lo' hi' : Nat} {G : Fam}
+    (h : KeyRouted lo hi G) (h' : KeyRouted lo' hi' G) :
+    ∃ x, MinParentWitness key3 G x ∧
+      lo ≤ key3 (G.erase x) ∧ key3 (G.erase x) < hi ∧
+      lo' ≤ key3 (G.erase x) ∧ key3 (G.erase x) < hi' := by
+  rcases h with ⟨x,hx,hlo,hhi⟩
+  rcases h' with ⟨y,hy,hlo',hhi'⟩
+  have hxy : key3 (G.erase x) = key3 (G.erase y) :=
+    minParentWitness_key_unique hx hy
+  exact ⟨x,hx,hlo,hhi,by rwa [hxy],by rwa [hxy]⟩
+
 def DenseEnumComplete (target : Nat → Fam) : Prop :=
   ∀ G : Fam,
     ((∀ a ∈ G, 3 ≤ a.card ∧ a.card ≤ 5) ∧
@@ -106,6 +123,7 @@ theorem coverage_of_denseEnumComplete_and_alignment
 
 #print axioms endpointM_iff_maximalSI
 #print axioms keyRouted_image
+#print axioms keyRouted_key_unique
 #print axioms coverage_of_denseEnumComplete_and_alignment
 
 end MinParentConditionalCoverageGlue
