@@ -591,3 +591,11 @@ convention (`size3..5`, pairwise intersection at most one, cost at most 23).  To
 with `QuickScanMaskReflection`, this supplies independent reference implementations for
 two of the three remaining catalog obligations; only root membership is outside these
 files.
+
+## Explicit catalog row-list/root reflection
+
+`CatalogStateListReflection.lean` compiles cleanly and gives exact boolean reflection for
+row-list validity and root membership.  `RootCatalogValidity.lean` also compiles; the
+empty row is well-formed and valid.  These are representation-level components only: the
+remaining artifact-specific step is extracting the compressed stream's definition states
+as the corresponding row list.
