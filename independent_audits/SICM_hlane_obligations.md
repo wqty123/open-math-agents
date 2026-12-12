@@ -362,3 +362,17 @@ enumeration order.  It is sufficient to verify, for each size-specific candidate
 the four inexpensive properties: length, 13-bit bounds, popcount, and nodup.  Cross-level
 identical order is still useful for packing/indexing, but it is not a mathematical
 completeness obligation.
+
+## Definition-edge coverage bridge audit
+
+`FamilyInsertCoverageBridge` and `DefinitionEdgePlaneBridge` compile independently with
+only the standard three axioms.  The direction is correct: forward bits cover every parent
+row and the candidate in the child; backward bits force every active child row to be either
+a parent row or the candidate.  No sorting, canonicalization, or duplicate-free hypothesis
+is mathematically necessary because equality is proven for unordered finite-set images.
+
+Remaining artifact obligations are positional rather than structural: slice exactly the
+active parent/child rows, use the candidate bitplanes for the same scan lane, and validate
+the three coverage bits lane-wise.  `ones` remains only a bitplane all-ones witness and is
+not an active-lane mask.  If these are supplied, definition-edge family equality is already
+the exact `insert candidate parent` semantic required by `hlane`.
