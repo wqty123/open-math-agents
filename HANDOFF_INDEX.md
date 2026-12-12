@@ -169,3 +169,5 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 ### Rows-as-keys scan semantic interface (2026-12-12)
 
 - `SIUnionRowsStepInterface.lean` sha256 `3402556ab9a1dc256a6aba351a61c6f901c1f418534f121dbb1127a5d606d30f`: prototype semantic interface for SPEC v2 rows-as-keys catalogs. Proves insertion-sort membership reflection, exact fixed-order perm-index witness consumption soundness, and `sat_step_scanStreamRows`: an internal scan step yields a memorized canonical row family and a permutation representative of `insert B`. Compiles rc0 in 5.30s/6.83GB; axioms are only `[propext, Classical.choice, Quot.sound]` for the semantic theorem and `[propext]` for the checker recursion.
+
+- `ScanStreamV2RowsMicro3158.lean`: concrete SS01 parent3158 semantic golden instance for rows-as-keys SPEC v2. Compiles rc0 in 11.80s/7.93GB; `micro3158_semantic_step` proves the actual scan insertion representative for candidate mask652 with only `[propext, Classical.choice, Quot.sound]`.
