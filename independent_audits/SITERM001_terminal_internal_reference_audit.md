@@ -581,3 +581,22 @@ PrimitiveDenseCatalogClosure.lean   e4d2269828b1a553a0ffddfe04c11a951fadb81cf9a9
 ```
 
 Post-review correction: `ones` is now an explicit `Nat` binder in `TerminalPermutedRowBridge`; the theorem remains rc0 with clean axioms.
+
+## 2026-12-12 count-aligned scan completeness, PDIGS reflection, and terminal completeBlocks endpoint
+
+`ScanCountAlignment.lean` independently validates the count-alignment scan completeness architecture at rc0 with clean axioms.  For each certified parent, if full-candidate scan shards determine `passCandidates`, state-major edge shards determine `edgeCandidates`, every edge insertion is scan-sound, and the pass count is at most the edge count, then the two finite sets are equal.  This gives the existing `BatchScanCertificate` lane closure directly.  It eliminates target-definition cursor/catalog lookup as a trusted obligation: reference and definition lanes can both be treated as permutation-equipped scan-edge membership witnesses.  Sortedness/no-duplicate ordering is only a producer performance hint, not a trusted mathematical premise, because the comparison is at `Finset` level.  Remaining production obligations are exact pass-count reflection, per-edge scan/insertion/permutation/child-validity soundness, count equality, and consistent candidate representation between scan and edge shards.
+
+`PermutationDigitReflection.lean` independently validates lane-varying binary 4-bit permutation digits at rc0 with clean axioms.  It reflects range `<13` plus pairwise distinct digit validation into a lane-dependent `Fin 13 ≃ Fin 13`, proves the induced digit-to-constant-label equality planes are exactly that permutation, and instantiates the existing OR-of-AND permutation mux to obtain semantic image equality.  This indicates that 13-bit one-hot permutation input is unnecessary; only exact artifact formula/orientation adapters remain.
+
+Kernel's terminal semantic chain is also source-audited.  `TerminalCompleteBlocksReflection.lean` correctly shows implicit pair blocks are eligible pair-like objects, so a terminal certificate coloring restricts to a proper coloring of `completeBlocks`.  `TerminalFixed89CompleteBlocksBridge.lean` binds fixed89 row planes to scalar canonical rows only through exact decoded active-family equality.  `TerminalPlanesCompleteBlocksBridge.lean` further adapts this to production-shaped `Fin11→Fin13→Nat` row planes.  No hidden row-order or zero-padding trust is needed: duplicates and slot order are absorbed by `toFinset`, while zero padding is filtered before mask-set comparison.  The remaining terminal production gaps are artifact adapter generation, active-row mask/count reflection, permutation transport, chunk assignment, and scan completeness.
+
+Hashes:
+
+```text
+ScanCountAlignment.lean                    aa79fb24e81a9ae7f763e462ee7f3ddc2e76537fbd21f1769e8e3bdb377911ab
+PermutationDigitReflection.lean            10b35729e9bdd749655bda8e1bc16bccda69bb5d27d4907611fa4d751093e743
+TerminalCompleteBlocksReflection.lean      c8eb99cbd2bb3900c57e718f0bb2442c43be16fb9b9c7136126732bf4e833a8a
+TerminalFixed89CompleteBlocksBridge.lean   20a41196318e6c3b7ab44149f5240074608005b2401a179f72ef82b46fd8a127
+TerminalFixed89SingleRowEndToEnd.lean      5c7123717acb6f122490e96af7bdc5f99d5cd850b2a04ac277d4d08e2c9f9bcf
+TerminalPlanesCompleteBlocksBridge.lean    1661d7ea311b768ee19c1a9442bd878e25eb89a914b27b5e0896fb26e0c3926e
+```
