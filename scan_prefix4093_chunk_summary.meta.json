@@ -1,0 +1,17 @@
+{
+  "source_edges": "/tmp/sicm0001_edges.bin",
+  "source_states": "/tmp/unified_states_all.bin",
+  "modulus": 4093,
+  "base": 13,
+  "depth_prefix": 9,
+  "hash": "h=(h*13+rowmask+1) mod 4093 over first min(depth,9) type0 insertion rows",
+  "target_states": 7157240,
+  "definition_edges": 7256375,
+  "reference_edges": 5408393,
+  "target_max": 4726,
+  "target_over4096": 5,
+  "target_plus_ref_max": 8977,
+  "target_plus_ref_over8192": 1,
+  "all_edges_max": 9008,
+  "all_edges_over8192": 1
+}
