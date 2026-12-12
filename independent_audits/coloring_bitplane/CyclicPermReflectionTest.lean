@@ -204,6 +204,90 @@ theorem laneLine_applyPermMaskPlanes_getD_eq_image_of_digitEquiv {width lane : N
   rw [hslemi]
   exact laneLine_applyPermMaskRowPlanes_eq_image_of_digitEquiv hl slots[i] hlen hvalid e he
 
+
+theorem laneBit_cyclicObjectInterPlane_iff_nonempty {width lane : Nat} (hl : lane < width)
+    (x y : List Nat) :
+    laneBit (objectInterPlane x y) lane = true ↔
+      (laneLine x lane ∩ laneLine y lane).Nonempty := by
+  unfold objectInterPlane
+  rw [laneBit_cyclicFoldOr, List.any_map]
+  constructor
+  · intro hany
+    rcases List.any_eq_true.mp hany with ⟨v, hv, hbit⟩
+    have hv13 : v < 13 := List.mem_range.mp hv
+    simp only [Function.comp_apply] at hbit
+    rw [laneBit_land, Bool.and_eq_true] at hbit
+    let z : Fin 13 := ⟨v, hv13⟩
+    refine ⟨z, ?_⟩
+    rw [Finset.mem_inter]
+    constructor
+    · exact (mem_laneLine x lane z).mpr hbit.1
+    · exact (mem_laneLine y lane z).mpr hbit.2
+  · intro hne
+    rcases hne with ⟨z, hz⟩
+    rw [Finset.mem_inter] at hz
+    have hz1 := (mem_laneLine x lane z).mp hz.1
+    have hz2 := (mem_laneLine y lane z).mp hz.2
+    apply List.any_eq_true.mpr
+    refine ⟨z.val, List.mem_range.mpr z.isLt, ?_⟩
+    change laneBit ((x.getD z.val 0) &&& (y.getD z.val 0)) lane = true
+    rw [laneBit_land, Bool.and_eq_true]
+    exact ⟨hz1, hz2⟩
+
+theorem laneBit_cyclicColorEqPlane_iff {width lane : Nat} (hl : lane < width)
+    (x y : List Nat) :
+    laneBit (colorEqPlane (fullMask width) x y) lane = true ↔
+      digitVal4 x lane = digitVal4 y lane := by
+  rw [laneBit_colorEqPlane_eq_digitValueEqPlane hl x y]
+  exact laneBit_digitValueEqPlane_iff hl x y
+
+theorem laneLines_disjoint_of_largeLargeBad_false {width lane : Nat} (hl : lane < width)
+    (slots colors : List (List Nat)) {i j : Nat}
+    (hin : (i,j) ∈ slotPairs slots.length)
+    (hbad : laneBit (largeLargeBadPlane (fullMask width) slots colors) lane = false)
+    (hcolor : digitVal4 (colors.getD i []) lane = digitVal4 (colors.getD j []) lane) :
+    laneLine (slots.getD i []) lane ∩ laneLine (slots.getD j []) lane = ∅ := by
+  unfold largeLargeBadPlane at hbad
+  rw [laneBit_cyclicFoldOr] at hbad
+  let obji := slots.getD i []
+  let objj := slots.getD j []
+  let ci := colors.getD i []
+  let cj := colors.getD j []
+  have htermfalse :
+      laneBit (objectInterPlane obji objj &&& colorEqPlane (fullMask width) ci cj) lane = false := by
+    by_cases ht : laneBit (objectInterPlane obji objj &&& colorEqPlane (fullMask width) ci cj) lane = true
+    · have hany : (((slotPairs slots.length).map fun ab =>
+          objectInterPlane (slots.getD ab.1 []) (slots.getD ab.2 []) &&&
+            colorEqPlane (fullMask width) (colors.getD ab.1 []) (colors.getD ab.2 [])).any
+          fun x => laneBit x lane) = true := by
+        apply List.any_eq_true.mpr
+        refine ⟨objectInterPlane obji objj &&& colorEqPlane (fullMask width) ci cj, ?_, ?_⟩
+        · apply List.mem_map.mpr
+          refine ⟨(i,j), hin, ?_⟩
+          simp [obji, objj, ci, cj]
+        · exact ht
+      rw [hany] at hbad
+      cases hbad
+    · cases h : laneBit (objectInterPlane obji objj &&& colorEqPlane (fullMask width) ci cj) lane
+      · rfl
+      · exact False.elim (ht h)
+  rw [laneBit_land] at htermfalse
+  have hceq : laneBit (colorEqPlane (fullMask width) ci cj) lane = true :=
+    (laneBit_cyclicColorEqPlane_iff hl ci cj).mpr hcolor
+  have hinterfalse : laneBit (objectInterPlane obji objj) lane = false := by
+    cases hi : laneBit (objectInterPlane obji objj) lane
+    · rfl
+    · rw [hi, hceq] at htermfalse
+      cases htermfalse
+  apply Finset.eq_empty_iff_forall_notMem.mpr
+  intro z hz
+  have hne : (laneLine obji lane ∩ laneLine objj lane).Nonempty := ⟨z, hz⟩
+  have htrue := (laneBit_cyclicObjectInterPlane_iff_nonempty hl obji objj).mpr hne
+  rw [htrue] at hinterfalse
+  cases hinterfalse
+
+#print axioms laneLines_disjoint_of_largeLargeBad_false
+
 #print axioms laneLine_applyPermMaskPlanes_getD_eq_image_of_digitEquiv
 
 #print axioms laneLine_applyPermMaskRowPlanes_eq_image
