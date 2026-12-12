@@ -213,3 +213,11 @@ input line to `Finset.map e`, and bidirectional row coverage is sufficient for u
 family equality.  This removes sorting/canonical row order as a mathematical obligation.
 The packed-stream correction is also recorded above: type 1 is identity reference; type 2
 carries the packed permutation.
+
+### Padding caveat for unordered-row reflection
+
+`SIPP/RMB` rows are zero-padded to width 11.  `familyAt` over all 11 row indices would
+decode every padding row as the empty line and incorrectly add `∅` to the represented
+family.  Therefore the unordered-coverage theorem must be applied only to the `lev+1`
+active child rows (or equivalently to a row-valid mask that excludes padding).  This is an
+application-side requirement, not a flaw in `familyAt_eq_img_of_bcover`.
