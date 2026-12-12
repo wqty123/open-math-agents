@@ -197,4 +197,20 @@ theorem quickScanDegMask_iff_scanInsertionOK {bs : List ℕ}
 
 #print axioms quickScanDegMask_iff_scanInsertionOK
 
+/-- Pair/cost-valued adapter with the same shape as the certificate checker's generic
+`quickScan` parameter. -/
+def quickScanDegPair (bs : List ℕ) (bc : ℕ × ℕ) : Bool :=
+  decide (bc.2 = costof (popc bc.1)) && quickScanDegMask bs bc.1
+
+theorem quickScanDegPair_true_of_scanInsertionOK {bs : List ℕ}
+    (hwf : wfBlocks bs = true)
+    (hvalid : ValidFam (bs.toFinset.image (decode 13))) {x : Finset (Fin 13)}
+    (hscan : E19SIScanInsertionBridge.SIScanInsertionOK
+      (bs.toFinset.image (decode 13)) x) :
+    quickScanDegPair bs (encode x, costof (popc (encode x))) = true := by
+  unfold quickScanDegPair
+  simp [quickScanDegMask_iff_scanInsertionOK hwf hvalid x, hscan]
+
+#print axioms quickScanDegPair_true_of_scanInsertionOK
+
 end E19VertexDegreeMaskReflection
