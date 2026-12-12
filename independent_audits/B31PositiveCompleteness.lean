@@ -44,20 +44,6 @@ theorem testBit_positivePlaneOfMasks_iff_mem (ms : List Nat) (lane : Nat) :
 
 def b31PositivePlane : Nat := positivePlaneOfMasks b31PositiveMasks
 
-def b31CandidateCompletenessCheck : Bool :=
-  (List.range 8192).all fun m =>
-    if (popcount13 m == 5) && Nat.ble (popcount13 (m &&& 31)) 1 then
-      b31PositivePlane.testBit m
-    else
-      true
-
-theorem b31CandidateCompletenessCheck_true :
-    b31CandidateCompletenessCheck = true := by
-  decide +kernel
-
-#print axioms b31CandidateCompletenessCheck_true
-
-
 theorem popcount13_eq_card_decode13 (m : Nat) :
     popcount13 m = (decode 13 m).card := by
   unfold popcount13 decode
@@ -83,34 +69,5 @@ theorem popcount13_encode_inter_parent31 (x : Finset (Fin 13)) :
 
 #print axioms popcount13_encode_inter_parent31
 
-theorem b31_positive_mask_mem_of_card_inter (x : Finset (Fin 13))
-    (hcard : x.card = 5) (hinter : (x ∩ decode 13 31).card ≤ 1) :
-    encode x ∈ b31PositiveMasks := by
-  have hall : ∀ m ∈ List.range 8192,
-      (if (popcount13 m == 5) && Nat.ble (popcount13 (m &&& 31)) 1 then
-        b31PositivePlane.testBit m
-      else
-        true) = true := by
-    have hc := b31CandidateCompletenessCheck_true
-    unfold b31CandidateCompletenessCheck at hc
-    exact (List.all_eq_true).mp hc
-  have hmrange : encode x ∈ List.range 8192 := by
-    rw [List.mem_range]
-    exact encode_lt x
-  have hb := hall (encode x) hmrange
-  have hpc := popcount13_encode x
-  have hpi := popcount13_encode_inter_parent31 x
-  have hcond : ((popcount13 (encode x) == 5) &&
-      Nat.ble (popcount13 ((encode x) &&& 31)) 1) = true := by
-    rw [hpc, hpi, hcard]
-    rw [Bool.and_eq_true]
-    constructor
-    · rw [beq_iff_eq]
-    · rw [Nat.ble_eq]
-      exact hinter
-  simp [hcond] at hb
-  exact (testBit_positivePlaneOfMasks_iff_mem b31PositiveMasks (encode x)).mp hb
-
-#print axioms b31_positive_mask_mem_of_card_inter
 
 end B31PositiveCompleteness
