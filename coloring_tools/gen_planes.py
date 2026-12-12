@@ -53,6 +53,8 @@ def planes_for_slow(rows,certs,perms,start,width,ordinals=None):
   ranks.append(certs[ri]&0x1ff)
   gi,ordn,k,ms=rows[ri]
   assert k<=11
+  if len(ms)!=k or any(m>=8192 for m in ms):
+   raise ValueError(f'invalid target row mask at ordinal {ri}')
   bit=1<<lane
   cw=certs[ri];pi=cw&0x1ff;pw=perms[pi]
   for si in range(11):
@@ -80,6 +82,8 @@ def planes_for(rows,certs,perms,start,width,ordinals=None):
   ranks.append(certs[ri]&0x1ff)
   gi,ordn,k,ms=rows[ri]
   assert k<=11
+  if len(ms)!=k or any(m>=8192 for m in ms):
+   raise ValueError(f'invalid target row mask at ordinal {ri}')
   cw=certs[ri];pi=cw&0x1ff;pw=perms[pi]
   msmat[lane,:len(ms)]=ms
   for si in range(len(ms)):

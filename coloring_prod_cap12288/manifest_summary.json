@@ -1,0 +1,30 @@
+{
+  "schema": "erdos19-coloring-production-minparent-modpoly3-cap12288-manifest-v2",
+  "expected_shards": 585,
+  "registered": 585,
+  "missing": 0,
+  "failures": 0,
+  "coverage_rows": 7157240,
+  "expected_rows": 7157240,
+  "bytes": 281003428,
+  "max_bytes": 506410,
+  "min_lint_margin_bytes": 17878,
+  "max_compile_secs": 75.27912211418152,
+  "compile_secs_sum": 15034.425789356234,
+  "kinds": {
+    "coloring_keycomplete_minparent_modpoly3": 390,
+    "coloring_keycomplete_minparent_modpoly3_direct_dce": 116,
+    "coloring_keycomplete_minparent_modpoly3_rankmux": 1,
+    "coloring_keycomplete_minparent_modpoly3_rankmux_packed": 78
+  },
+  "over_512KiB": 0,
+  "hash_mismatches": [],
+  "missing_shards": [],
+  "failure_shards": [],
+  "input_hashes": {
+    "target_rows_sha256": "81f8cf938434b6634ce161a232113b8c78834463eed4d213c01170f175bacc24",
+    "ranked_certificates_sha256": "d32ad2013ab01be65db0a86bc1b788418f8a06960aa8af348b9c07e5057dbc96",
+    "ranked_perms_sha256": "dd977646b3f06f389ca8bc8ff501cb1a64af32467d61e3f845d9310675cf9733",
+    "assignments_sha256": "b9f9bc6fafe35f95f047a2275c59bd667edf00e6404e2f257c297d4801638bb1"
+  }
+}
