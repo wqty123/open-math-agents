@@ -163,3 +163,20 @@ Thus bitplane/chunk verification does not need to reproduce the deletion inducti
 canonical orbit proof.  It only needs to certify parent validity as an invariant and prove
 the lane proposition for every scan lane.  Those two facts instantiate the already-proved
 root coverage theorem.  Both theorems are rc0 with only `[propext, Classical.choice, Quot.sound]`.
+
+## Direct lane-to-final-reduction bridge and validity transport
+
+`SIScanToSigGood.sigGood_sikey_of_scanInsertionOK` proves the forward direction
+
+```
+x∉R ∧ Legal R x ∧ SizeDominates R x ∧ TiedPass R x → SigGood sikey R x
+```
+
+without any parent-validity hypothesis.  This is the correct direction for lane evidence:
+the bitplane scan itself supplies exactly these scan-local facts.  Parent validity is still
+needed for the reverse equivalence and as a compressed-certificate invariant, but not to
+convert a passing lane into `SigGood`.
+
+`ValidFamPermutation.validFam_img_iff` proves exact permutation invariance of arithmetic
+validity.  It is the required transport step for maintaining `hcertvalid` across both
+definition children and permutation-reference children.
