@@ -424,3 +424,31 @@ reconstructed prod sha256 3c69f58be611c6429eb797703b936a84ca201501ce66d11ab29346
 The production expansion layer is mathematically simple but requires explicit shape invariants.  `spreadParent` broadcasts scalar parent-row bits over `[start,start+len)`; `expandParentsGo` overlays disjoint segments.  A generic lane-wise theorem needs uniqueness/coverage of the segment containing each lane.  Because implementation uses `zipWith`, malformed short parent row lists could silently truncate rows; production reflection must enforce fixed parent row count and13 vertex planes.  Row order can remain a construction detail because the semantic target is the active row Finset, but exact active row count/no duplicates and candidate freshness remain necessary.
 
 OMA lint source audit confirms that large proof whitelist is per-problem and capped at4096KiB, but its wording requires the proof's “smallest known/form” to exceed512KiB.  Since terminal width4096 is already about438KB and scan286 width4096 at534,049B exceeds the cap by only about9.5KB, large widths are performance optimizations rather than logical necessity.  A no-whitelist baseline should remain available with slightly narrower scan leaves or small payload compression; width16384 terminal and width32768 scan are optional accelerations if an Erdos19 whitelist is approved.
+
+## Self-contained internal stream reconstruction and reference replay verdict
+
+The authoritative expanded stream `/tmp/sicm0001_edges.bin` is self-sufficient for reconstructing the canonical internal catalog.  Parsing definition edges in stream order (`pid@0,cid@4,cand@8,flag@10,unused@11..15,raw52@16..23`) reconstructs all7,256,375 non-root states with `baddef0/badparent0`, and the reconstructed cost histogram exactly matches the independently exported `dvfec_edges.bin` histogram.  Backward completability using only terminal edges into cost22/23 dense-support states reproduces the corrected kernel totals exactly:
+
+```
+internal states              1,147,086
+internal edges               2,455,025 = def1,147,085 + ref1,307,940
+terminal edges              10,209,743; terminal-good10,110,033
+good internal states           523,115
+good internal edges          1,275,362 = def523,114 + ref752,248
+```
+
+The same self-contained reconstruction gives filtered reference identity/nonidentity `200,835/551,413` (26.70% identity), not the earlier172,160 figure.  Kernel independently confirmed the200,835 figure.  Generated flags in sicm internal-id order have sha256 `682b5d812daac3bd5e0a65b5968065b952d332ef2bbfeeb5107a8b034a8ee5b6`; the independent reproducer is `analyze_sicm_selfcontained.cpp` in the handoff attachments.
+
+Self-contained reference-edge replay is mathematically sound only as a leaf-local equality mechanism, not as a replacement for finite catalog replay.  The final reduction requires a restricted finite/state catalog; if arbitrary families are allowed as catalog states, scan closure becomes trivial and terminal obligations are no longer reduced.  Canonical sorted rows are nevertheless sufficient as state identity: strict sortedness plus unordered row-family equality implies exact list equality, so repeated target rows in separate leaves denote the same Lean object without a trusted lookup.
+
+Scan/cursor linkage can be entirely untrusted.  State-major scan leaves should reflect candidate bits into semantic `SIScanInsertionOK`; a reference-edge proof then uses cursor metadata only to locate the correct leaf/bit.  A wrong cursor makes proof checking fail but is not a soundness assumption.  Candidate-major scan-stream order likewise does not need to be topologically monotone: since target IDs always increase, catalog/replay assembly may reorder edge certificates by target/topological order while leaving scan order only a compression convention.
+
+Payload estimates for filtered internal edges, using transposed13-plane row bitplanes and ignoring list syntax/padding, are:
+
+```
+reference parent+target rows  13,556,484 row-instances ≈44.06MB hex
+definition parent+target rows  9,685,600 row-instances ≈31.48MB hex
+combined internal edge rows                           ≈75.5MB hex
+```
+
+Thus full self-contained rows are a feasible fallback but not a substitute for compressed catalog replay.  Reference equality arithmetic is already cheap; the architectural priority remains canonical finite catalog representation, untrusted scan cursors, and row-data sharing across scan/reference/terminal leaves.
