@@ -651,3 +651,20 @@ completion equality, terminal-certificate coloring of the ambient exact input, a
 orientations of orbit/terminal transport.  Consequently ordering, sorting, and mask/list
 encoding are only certificate representation issues; no additional pair-reconstruction
 mathematics is needed downstream.
+
+## Vertex-degree formulation of SI scan
+
+`PureTripleDegreeScan.lean` and `VertexDegreeMaskReflection.lean` compile cleanly.
+For any linear parent family and legal fresh candidate, candidate intersection count is
+exactly the candidate vertex-degree sum; for any existing line, base intersection count
+is degree sum minus line cardinality.  Therefore
+
+```
+TiedPass F x iff sig F x >= sig F m - x.card + hit
+```
+
+over same-size parent lines.  The subtraction is constant within each scan lane, and no
+line-by-line intersection counters are mathematically needed.  Mask-level executable
+vertex-degree counts (`degBits/sigBits`) are reflected exactly.  Cost-20 active parents
+(numbering 482,568) have only 142 sorted vertex-degree sequences, suggesting substantial
+shared precomputation even though hit planes still depend on the full incidence pattern.
