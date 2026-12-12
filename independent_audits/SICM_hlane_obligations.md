@@ -303,3 +303,21 @@ finite set.
 tree: if candidate size strictly exceeds every parent line size, there is no tied line,
 `TiedPass` is vacuous, and scan maximality follows.  This matches the zero-`maxbase`,
 zero-`ismax` encoding and confirms that no argmax witness may be required in that branch.
+
+## Bitplane scan-logic alignment obligations
+
+Static audit of `BitplaneScanLogic` confirms the intended formulas: candidate hit planes
+are ORs over candidate vertices, conflict planes detect a line containing a pair of
+candidate vertices, and pass is `(cc>mb) ∨ (cc=mb ∧ ¬hit)`.  Two side conditions are not
+inherent in the definitions and must be explicit in the certificate:
+
+1. `hitMaxPlane` uses `ics.zip ams`, so unequal or misaligned lists silently truncate.
+   Parent-plane consistency must prove `ics.length = ams.length` and pointwise row
+   alignment (including active/padding policy), not just equal count values.
+2. Legality reflection requires the `pairs` input to enumerate all unordered pairs of
+   distinct candidate vertices.  Missing pairs can hide a two-point intersection;
+   duplicate pairs are harmless mathematically but wasteful.  Candidate vertices must be
+   the decoded candidate set, not a padded or stale row.
+
+`fullMask width` correctly makes inactive partial-chunk lanes fail; scan semantics should
+therefore only be asserted for active lanes satisfying `lane < width`.
