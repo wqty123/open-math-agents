@@ -487,3 +487,23 @@ Kernel's `TerminalSelfContainedTemplate.lean` (sha256 `2bf228c5dcf5bab2b890e3917
 `BitplaneDerivedUniformTake.lean` was recovered from the kernel session attachment index and independently audited textually.  The forward theorem is structurally sound but still requires certificate-facing uniformity/full-cover/pair completeness/take-bit premises; production `LaneInput` must therefore contain active rows only, never fixed11 zero padding.  The cost-free specialization correctly covers scan-relevant pure-triple states with at most ten rows, while K11 pure-triple candidates are statically cost-rejected.
 
 A reverse adapter `BitplaneDerivedUniformTakeReverse.lean` has been drafted.  It shows that semantic `ScanInsertionOK` forces the computed derived take-plane bit, so production scan certificates need not store trusted expected output planes.  It cannot yet be compiled locally because the owner dependency chain `BitplaneDerivedUniformScan/Base/Max` and `BitplaneCount4/Compare4` is still absent.
+
+
+## Fixed-width state-key canonical identity bridge
+
+A zero-import pure `Nat/List` prototype `StateKeyCore.lean` proves fixed11×13-bit base-8192 key decoding and injectivity:
+
+```
+activeRowsOfKey_encodeState
+encodeState_injective
+```
+
+with axioms only `[propext, Quot.sound]`.  `StateKeyFamilyReflection.lean` then proves
+
+```
+encodeState_eq_iff_keyFamily_eq
+```
+
+so, for strictly sorted nonzero 13-bit active rows of length at most eleven, key equality is exactly equivalent to equality of the unordered decoded row family.  Its axioms are the normal `[propext, Classical.choice, Quot.sound]`.
+
+This key is a compact cross-step identity/witness, not a replacement for scan lane row-bitplanes: scan lanes are distinct states, so per-lane keys would not compress row-plane input.  It should instead let scan leaves expose exact canonical state identity to reference/terminal/reduction steps without putting row lists in theorem statements.  Kernel run-compression measurements independently show direct row planes remain the production terminal baseline; generic segment expansion is not a free compression mechanism.
