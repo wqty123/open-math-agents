@@ -316,6 +316,30 @@ However, direct labeled enumeration then showed that exact bucket 757 is not sma
 
 A useful simplification also follows: because a line mask is exactly the sum of its vertex powers, the endpoint bucket key is simply the integer sum of the encoded row masks.
 
+
+## Late-breaking update: first complete toy LeafEndpoint (scan+coverage)
+
+Bucket key 31 has now been closed end-to-end in the audit/prototype environment
+(handoff commit `13879ee78`). `ToyScanBucket31StreamTest.lean` proves:
+
+```lean
+theorem toy31LeafEndpoint : LeafEndpoint 31 32
+```
+
+with exactly the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+The endpoint includes root membership, catalog validity, orbit-input scan closure,
+literal coverage, and the (vacuous) dense-coloring conjunct. The scan workload is
+nontrivial: all 406 positive insertions, 405 permutation payloads, and both canonical
+child representatives were replayed successfully through the rows-stream checker.
+Coverage was proved directly in Lean by weighted incidence double counting, not merely
+by external census. Scalar/unoptimized compilation is about 22.0s/5.63GB.
+
+This validates the frozen endpoint semantics and the scan/permutation/mem-oracle
+witness architecture end to end. It is not yet a production `tools/check.sh` leaf:
+it uses scalar rows, audit imports, no plane-native/chunked computation, and no
+reduction-chain import discipline. The immediate scan-side task is therefore to
+re-express this toy endpoint in the production plane-native format.
+
 ### Revised assessment
 
 The endpoint v1.1 mathematical/semantic adapter layer is now essentially
@@ -329,7 +353,7 @@ missing endpoint mathematics:
 3. organize parent representatives into size-profile batches and parent-bucket
    shards;
 4. migrate the adapters into the reduction-chain import discipline;
-5. prove one nontrivial toy bucket end-to-end through the real `tools/check.sh`.
+5. migrate the already-closed bucket31 toy endpoint into a plane-native real `tools/check.sh` leaf.
 
 Erdos19 remains unproven. The difference is that the open risk is now much more
 sharply engineering/compute-focused than it was before these adapters existed.
