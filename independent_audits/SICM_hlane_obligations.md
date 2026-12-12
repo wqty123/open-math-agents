@@ -518,3 +518,17 @@ is 7,254,409, exactly `7,157,240 + 97,169`.  Thus the terminal target set is exa
 `K≥6 ∧ support≥12` stream subset, not a heuristic sample.  Remaining terminal obligations
 are kernel reflection of the extraction predicate and cyclic oracle, not artifact
 alignment.
+
+## Terminal support reflection and cyclic validation
+
+`IndexedSupportPlaneBridge` compiles cleanly and has the correct union direction.  It is
+indexed over active rows only, so zero padding is excluded; duplicate rows are harmless
+because support is a finite-set union.  `K≥6` remains an active-row-count fact and
+`support≥12` still needs the mask/cardinality bridge, but no full dense-input recheck is
+needed.
+
+Independent cyclic validation required a tooling correction: the validator source initially
+hardcoded `/tmp/target_rows_qs0006.bin` even when validating the SICM certificate.  After
+changing only the target path to `/tmp/target_rows_sicm0001.bin` and recompiling, the full
+check passes exactly: `VALID rows 7157240 valid 7157240 greedyfail 0`.  This was a harness
+path issue, not a certificate failure.
