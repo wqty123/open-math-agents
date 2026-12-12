@@ -412,3 +412,17 @@ The `Nodup` premise is required to convert indexed rows to a finite-set sum; the
 freshness premise removes the self-exclusion condition because the candidate is not one
 of the parent rows.  Both premises are already necessary scan-domain facts, so this
 bridge introduces no extra mathematical burden.
+
+## Indexed pairwise bridge and legality workload
+
+`IndexedPairwiseBridge` is correct: checking each row-index pair `i<j` once implies the
+finite-set pairwise-linearity condition, even without duplicate-freeness.  This is the
+right static shape for establishing parent validity.
+
+For scan lanes, parent-internal pairs need not be rechecked when `hcertvalid` already
+maintains parent validity.  The existing `BitplaneScanLogic.illegalPlane` is already of
+the cheaper form: it checks pairs of candidate vertices against parent lines, i.e. at most
+`choose(5,2)` vertex pairs across at most 11 active rows.  It does not inherently check
+all child row pairs.  Therefore any implementation that additionally validates child
+parent-parent pairs per lane is redundant; the mathematically required lane workload is
+only candidate-parent conflicts plus scan maximality arithmetic.
