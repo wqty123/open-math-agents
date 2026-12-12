@@ -376,3 +376,16 @@ active parent/child rows, use the candidate bitplanes for the same scan lane, an
 the three coverage bits lane-wise.  `ones` remains only a bitplane all-ones witness and is
 not an active-lane mask.  If these are supplied, definition-edge family equality is already
 the exact `insert candidate parent` semantic required by `hlane`.
+
+## Tied-pass algebra audit
+
+`TiedPassAlgebra.scanPass_formula_iff_all_updated` is mathematically correct and compiles
+with only the standard axioms.  The argument relies on exactly two inputs: every tied-line
+base count is at most `mb`, and at least one tied line attains `mb`.  In the `cc=mb` case,
+a hit on a non-argmax tied line cannot exceed `mb` because its base is strictly below `mb`;
+hence only argmax-hit planes are needed.
+
+This theorem should be instantiated on the same-size filtered row subfamily, not the raw
+parent rows.  It complements the vacuous no-same-size branch.  The remaining interfaces are
+therefore precisely: erase-index base counts, candidate hit planes, candidate hit count,
+filtered maximum/argmax planes, and active-row slicing.
