@@ -554,3 +554,28 @@ certOrbitStream_of_active_reference_key
 ```
 
 It compiles rc0 with clean axioms.  Given active coverage-plane validation, permutation-plane correctness, and the sole cursor binding `key = laneStateKey out lane`, it produces `CertOrbitStream (KeyCertified key)` for the active input family.  No row sorting is needed in this theorem because the fixed-width key preserves the row-slot ordering used by the artifact.  Canonical sortedness remains necessary only when independently produced artifacts must agree on a canonical key for the same unordered family.
+
+## 2026-12-12 primitive OMA terminal surface and permutation bridge
+
+Independent Lean validation confirms the kernel's revised OMA-surface architecture.  `PrimitiveTerminalSurface.lean` defines a 464-character primitive universal terminal-coloring proposition using only `Finset`/`Fin`/`Nat` vocabulary and proves `finiteDenseH4_of_validTargetColoring` rc0 with clean axioms.  Instantiating the existing scan-aware final reduction with the subtype of valid big-line families makes scan closure logically trivial: semantic completability already implies validity of the inserted child.  Therefore scan/catalog/reference artifacts are internal compression evidence, not reduction-surface mathematical facts.
+
+The primitive proposition is:
+
+```lean
+∀ W : Finset (Finset (Fin 13)),
+  valid-linear-cost W → dense-target-dimensions W → terminal-coloring-exists W
+```
+
+where validity, dimensions, and coloring are fully expanded in the file.  This does not lower the terminal payload: the corrected target universe is the full canonical dense-row set of exactly 7,157,240 states, including 1,097,623 states with cost at most 21.
+
+`TerminalPermutedRowBridge.lean` closes the externally prepermuted terminal-row semantic transport gap at rc0 with clean axioms.  Its theorem `terminalCertificateColoring_activeFamilyAt_of_valid89pair_permuted_rows` converts fixed11 row bitplanes to the fixed89 list format, reflects `valid89pair` into terminal coloring of the permuted active row family, uses validated permutation planes plus bidirectional row coverage to identify that family with `img e` of the canonical input family, and transports the coloring back to the canonical family.  The large-row invariant is required only on canonical/input active rows; cardinality preservation under the validated permutation yields it for output rows.
+
+`PrimitiveDenseCatalogClosure.lean` is retained as a comparison artifact showing that even a scan/terminal existential closure package can be written primitively, but the simpler universal terminal surface above supersedes it as the preferred OMA reduction interface.
+
+Hashes:
+
+```text
+PrimitiveTerminalSurface.lean       1a60a65c75eb115bc7fa5066fd4a993c264a164e817134ca360393530c0b519e
+TerminalPermutedRowBridge.lean      6594d19d554d6188ed09510d0fa075338246e8722eb3794d5bea1085bec0231d
+PrimitiveDenseCatalogClosure.lean   e4d2269828b1a553a0ffddfe04c11a951fadb81cf9a9d0c820ca01e34b51e9c5
+```
