@@ -81,3 +81,16 @@ cost<22 but support>=12         1,097,623
 ```
 
 Thus a certificate index covering only cost-terminal states leaves a substantial final-coverage gap.  Conversely, some cost-terminal support<12 states may not be needed by the final theorem.  Terminal success rates must be re-audited under the support-based `hterm` target set.
+
+Object-count audit under the two target sets:
+
+```
+cost-terminal objects: 55 = 3,218,153; 56 = 2,891,137; max 56
+final-hterm objects:   55 = 3,190,881; 56 = 2,868,736;
+                       57 = 471,671;   58 = 486,854;
+                       59 = 56,885;    60 = 67,071;
+                       61 = 5,909;     62 = 7,735;
+                       63 = 567;       64 = 838; 66 = 93
+```
+
+Therefore compacted-56 is valid only for the cost-terminal subset, not for the full final `hterm` certificate universe.  A compacted final format must support up to at least 66 objects, or use fixed89 slots first.
