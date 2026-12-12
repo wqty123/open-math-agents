@@ -216,3 +216,9 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/ModPolyKeyComputeBench.lean`: one-row K6/K11 key validation; first-row key independently matches kernel's value.
 - `independent_audits/ModPolyKeyBatch100Bench.lean`: 100 K11 rows in one `decide +kernel` list equality, rc0 9.93s/7.82GB versus 4.32s/6.80GB baseline. Increment is roughly 55–56ms per row, so naive per-row scalar key validation is not production-viable at leaf widths in the thousands.
 - `independent_audits/MODPOLY_KEY_COMPUTE_BENCH.md`: benchmark summary and architectural implication.
+
+### Bucket31 declaration-level DCE (2026-12-13)
+
+- `independent_audits/toy-scan-bucket31.R1.H1.pruned.lean`: real `tools/check.sh` accepted, 139,373 bytes, total 16.35s/final Lean 10.64s, standard axioms.
+- `independent_audits/BUCKET31_DECLARATION_DCE_AUDIT.md`: audit of constant-level dependency closure and why declaration-level rather than module-level pruning is required.
+- `independent_audits/prune_lean_decls.py`, `independent_audits/CollectModuleConstantsTest.lean`: prototype metacollection/pruning tooling.
