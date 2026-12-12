@@ -46,9 +46,9 @@ theorem fixedSizeMaskList_complete (masks : List ℕ) (k : ℕ)
     rw [← hmB, encode_decode hm13]
   rwa [hmenc]
 
-theorem choose13_size3 : Nat.choose 13 3 = 286 := by norm_num
-theorem choose13_size4 : Nat.choose 13 4 = 715 := by norm_num
-theorem choose13_size5 : Nat.choose 13 5 = 1287 := by norm_num
+theorem choose13_size3 : Nat.choose 13 3 = 286 := by decide
+theorem choose13_size4 : Nat.choose 13 4 = 715 := by decide
+theorem choose13_size5 : Nat.choose 13 5 = 1287 := by decide
 
 /-- The scan uses exactly sizes 3, 4, and 5. -/
 def scanSize (k : ℕ) : Prop := k = 3 ∨ k = 4 ∨ k = 5
