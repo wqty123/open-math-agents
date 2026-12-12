@@ -48,7 +48,7 @@ Most internal type2 edges are at levels 6--9, especially level8 size4 and level9
 
 `PermutationMatrixCore.lean` closes the semantic interface gap for mixed lanes.  Width-parallel row/column one-hot plane validations construct a lane-dependent `Fin 13` equivalence and prove exact `PermPlanesAt`.  Column coverage is unnecessary: row coverage and row disjointness define a function, column disjointness makes it injective, and injectivity on `Fin 13` implies bijectivity.
 
-A generic-lane microshard (`ReferenceMicroShardMatrix001.lean`) proves one universally quantified lane theorem rather than separate lane instances.  It is rc0/official-axiom clean but costs about 13.95s/4.8GB because the prototype validates pairwise matrix disjointness by brute-force `fin_cases`; production artifacts must share/factor permutation-pool validation rather than pay this per batch.
+A generic-lane microshard proves one universally quantified lane theorem rather than separate lane instances.  The first brute-force `fin_cases` validator cost about 13.95s/4.8GB, but `PermutationMatrixCompute.lean` replaces it with recursive Boolean pairwise validators and reflection.  `ReferenceMicroShardMatrixFast001.lean` compiles rc0/official axioms in about 3.53s/1.82GB, so lane-dependent permutation correctness is no longer the main kernel-cost blocker.
 
 ## Terminal certificate payload direction
 
