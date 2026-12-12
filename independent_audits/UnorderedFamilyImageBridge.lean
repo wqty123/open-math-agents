@@ -36,6 +36,7 @@ theorem familyAt_eq_of_bcover {n : ℕ}
     obtain ⟨j,hj⟩ := hforward i
     exact ⟨j, Finset.mem_univ j, hj⟩
 
+
 /-- Image-family version.  If each output row exactly matches the permuted image of an
 input row and vice versa, the represented unordered child family is exactly `img e` of
 the represented input family. -/
@@ -69,7 +70,23 @@ theorem familyAt_eq_img_of_bcover {n : ℕ}
     rw [← hiA] at hBA
     exact hj.trans hBA
 
+/-- Rowwise exact permutation transport is a degenerate but important case of the
+unordered bidirectional cover.  It needs no row sorting, duplicate-freeness, or active-row
+side condition: the row index itself is the alignment. -/
+theorem familyAt_eq_img_of_rowwise {n : ℕ}
+    (inp out : Fin n → Fin 13 → Nat) (lane : Nat) (e : Fin 13 ≃ Fin 13)
+    (h : ∀ i : Fin n,
+      planeSet (out i) lane = (planeSet (inp i) lane).map e.toEmbedding) :
+    familyAt out lane = img e (familyAt inp lane) := by
+  apply familyAt_eq_img_of_bcover inp out lane e
+  · intro i
+    exact ⟨i, h i⟩
+  · intro j
+    exact ⟨j, h j⟩
+
+
 #print axioms familyAt_eq_of_bcover
+#print axioms familyAt_eq_img_of_rowwise
 #print axioms familyAt_eq_img_of_bcover
 
 end E19UnorderedFamilyImageBridge

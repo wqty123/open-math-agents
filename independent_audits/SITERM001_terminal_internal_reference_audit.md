@@ -255,3 +255,53 @@ generic pairwise:           8.44s / 2.05GB
 ```
 
 This is about0.82ms CPU/state, or roughly1.63 CPU-hour for7.16m final-hterm targets.  It is comparable to or cheaper than greedy replay alone and avoids trusting/reflection of the search procedure.  Current production preference should therefore be explicit fixed89/compact66 colors with sparse-type bitplane validation; deterministic greedy replay is a payload-compression backup, not the main path.  Remaining terminal work is lane-wise soundness reflection and exact active-pair/object-order derivation.
+
+## Raw52 permutation orientation and pos65 transcoding
+
+The authoritative edge stream stores reference permutations as thirteen 4-bit labels with the low nibble assigned to vertex 0:
+
+```
+mp[x] = (raw52 >>> (4*x)) & 15
+representative = img mpForward labeledChild
+```
+
+This is not the five-bit `pos` packing used by `MaskPermutationCore`; raw52 bits cannot be passed directly as `pos w i`.  A safe production choice is to transcode to pos65 or to define a separately audited four-bit core.  The first real nonidentity stream reference is:
+
+```
+edge1 pid0 cid1 cand=0xb raw52=0xcba9876542310
+mp=[0,1,3,2,4,5,6,7,8,9,10,11,12]
+labeled child [0xb] -> forward image [0x7] == canonical target
+transcoded pos65 = 0xc5a928398a410c20
+```
+
+`ReferenceRaw52FormatAudit.lean` verifies this example in Lean rc0/official axioms: raw positions, transcoded positions, `permOK`, `applyMaskPos`, and the forward decoded-row equality.  It is the minimal orientation regression spot.  Bitplane row permutation is contravariant, so any `permutePlanesPos` module must explicitly state whether it applies the forward permutation or its inverse and calibrate against this example.
+
+`UnorderedFamilyImageBridge.lean` now also contains `familyAt_eq_img_of_rowwise`, rc0/official axioms.  Rowwise exact permutation transport is sufficient for references and needs no row sorting, duplicate-freeness, or active-row side condition; row index itself is the alignment.  Validity/nonzeroness of rows remains the scan/row-binding layer's obligation.
+
+## Final-hterm terminal production benchmark
+
+The frozen-greedy, final-hterm stratified width4096 explicit-color leaf benchmark reported by kernel is:
+
+```
+BPTermFinalStratifiedK4096 rc0 5.37s / 1.075GB / source437,320B
+about1.31ms CPU/state, about2.61 CPU-hour for 7.16m targets
+rows hex   117,184 chars (26/143 planes zero)
+colors hex 313,609 chars (43/356 planes zero)
+```
+
+Terminal validation does not need permutation metadata; portfolio/permutation indices are producer-only and should not enter the semantic certificate.  The hard319 residue still needs separate exact/SAT/hint artifacts.
+
+Width scaling is nearly flat in kernel cost:
+
+```
+K256   4.76s / 1.027GB /  30,221B
+K1024  4.75s / 1.050GB / 109,137B
+K4096  5.37s / 1.075GB / 437,320B
+K8192  6.06s / 1.113GB / 878,664B (duplicated-width probe)
+```
+
+Thus small leaves are very wasteful.  If homogeneous grouping or color compression can bring width8192 under the leaf cap, terminal CPU may halve.  Colors-only width8192 still appears above the cap before rows sharing, so grouping/compression is necessary.  Row payload sharing with catalog modules would help significantly, but whether that is legal depends on the unresolved OMA generated-import/target-module rule.
+
+## OMA lint consequence for DAG sharing
+
+The strict lint constraint reported by the main session—proof/reduction files import only the target module plus Mathlib, with no shared custom imports—means `SIFinalReductionPartition` is currently a mathematical blueprint, not a lint-compliant artifact shape.  Cross-file scan/definition theorem sharing is impossible unless generated catalog/interface modules count as the target module or generated imports are allowed.  Otherwise the practical choices are a few very large self-contained proof files or massive proof duplication.  This rule may dominate all cursor/DAG compression design and must be resolved before freezing shard layout.
