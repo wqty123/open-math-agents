@@ -163,3 +163,36 @@ unverified here:
 Until those are independently compiled, the main unaudited risk is a field-order or
 freshness mismatch in `ScanInsertionOK`, not a scan-coverage omission in the actual SICM
 generator.
+
+## Full index consistency validation performed here
+
+Independent full passes over the generated indexes confirmed:
+
+- `sicm0001_edgepos.bin` has exactly 12,664,768 positions, equal to summed batch `accepted`;
+- positions are strictly increasing inside every batch and inside every scan chunk;
+- every compacted `(chunk,offset)` position lies within the declared chunk lane count;
+- all 74,503 scan chunks pass these checks with zero errors;
+- every `(lev,sz)` batch has the same active-row count as the corresponding `SIPP0001`
+  parent-row group;
+- summing `rows × candidates` over the 33 parent-row groups gives exactly the 231,703,329
+  scan lanes in the batch/scanchunk indexes.
+
+Group row counts are:
+
+```
+(lev,sz) rows:
+(0,3)1 (0,4)1 (0,5)1
+(1,3)1 (1,4)2 (1,5)3
+(2,3)2 (2,4)6 (2,5)10
+(3,3)5 (3,4)24 (3,5)26
+(4,3)16 (4,4)115 (4,5)87
+(5,3)54 (5,4)484 (5,5)221
+(6,3)250 (6,4)3356 (6,5)250
+(7,3)1419 (7,4)9205 (7,5)1419
+(8,3)9768 (8,4)9768 (8,5)0
+(9,3)71311 (9,4)71311 (9,5)0
+(10,3)482568 (10,4)0 (10,5)0
+```
+
+Thus lane position ordering and parent-row ordering are artifact-consistent.  The Lean
+proof still has to reflect the content of those rows, but no index-level mismatch remains.
