@@ -308,6 +308,14 @@ Two additional scan/catalog facts are now established in Lean prototype form:
 
 A new architectural risk was also identified: the frozen endpoint bucket key `∑ a∈F, ∑ v∈a, 2^v.val` is not invariant under vertex permutations. Therefore parent-bitcode sharding does not automatically commute with representative/orbit compression. Unless the scan catalog nodes are full labeled states rather than orbit representatives, a bucket endpoint can require scan evidence for representatives outside that bucket. The shard construction must explicitly account for orbit preimages, share a global scan catalog, or otherwise justify the routing. This is a design issue in the production orchestration, not a counterexample to the endpoint statement itself.
 
+## Late-breaking update: toy scan stream test and bucket census correction
+
+The exact state3662 stream node for bucket key 757 was validated in Lean scalar form: the all-branch rows-stream checker accepts the single identity witness, and the resulting semantic `scanStep` theorem is axiom-clean. This confirms exact alignment of the stream candidate order, quickScan completeness, permutation-index witness, and rows-catalog membership for that node. It took about 12s/4.7GB for one scalar node, reinforcing the need for plane-native production computation.
+
+However, direct labeled enumeration then showed that exact bucket 757 is not small: it contains 14,952 valid labeled families and about 3.97 million positive scan outgoing insertions. Thus representative-level stream frequency is not a valid measure of endpoint bucket size. This is now a concrete quantified instance of the non-orbit-invariant bucket-key risk. Any production parent-bucket shard design must account for labeled orbit preimages rather than only canonical/type0 representative counts.
+
+A useful simplification also follows: because a line mask is exactly the sum of its vertex powers, the endpoint bucket key is simply the integer sum of the encoded row masks.
+
 ### Revised assessment
 
 The endpoint v1.1 mathematical/semantic adapter layer is now essentially
