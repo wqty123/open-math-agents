@@ -576,6 +576,8 @@ Hashes:
 
 ```text
 PrimitiveTerminalSurface.lean       1a60a65c75eb115bc7fa5066fd4a993c264a164e817134ca360393530c0b519e
-TerminalPermutedRowBridge.lean      6594d19d554d6188ed09510d0fa075338246e8722eb3794d5bea1085bec0231d
+TerminalPermutedRowBridge.lean      529e78aa7bdc356e1a5931e01ec43c6ca87f96ce7344caa88613aa93f4b3af5f
 PrimitiveDenseCatalogClosure.lean   e4d2269828b1a553a0ffddfe04c11a951fadb81cf9a9d0c820ca01e34b51e9c5
 ```
+
+Post-review correction: `ones` is now an explicit `Nat` binder in `TerminalPermutedRowBridge`; the theorem remains rc0 with clean axioms.

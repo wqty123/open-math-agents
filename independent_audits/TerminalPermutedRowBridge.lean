@@ -69,7 +69,7 @@ lane-local row-family image.  This is the production bridge for externally prepe
 allrows shards. -/
 theorem terminalCertificateColoring_activeFamilyAt_of_valid89pair_permuted_rows
     (inp out : Fin 11 → Fin 13 → Nat) (peq : Fin 13 → Fin 13 → Nat)
-    (colors : List (List Nat)) (full lane : Nat)
+    (colors : List (List Nat)) (full lane ones : Nat)
     (hvalid : valid89pair full (rowsOfLines11 out) colors = true)
     (hf : laneBit full lane = true)
     (hbig : ∀ A ∈ activeFamilyAt inp lane, A.card ≠ 2)
