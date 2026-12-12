@@ -90,3 +90,21 @@ For comparison, child-object modpoly round2 key-complete shards at cap4096 numbe
 definitional-parent fanout mean about 13.7. Thus minimum-parent round3 routing has nearly the same
 shard count while eliminating scan-tree fanout and preserving exactly one catalog copy per row.
 Inline statement complexity for round3 plus the universal minimum comparison is the main cost.
+
+## Lean validation artifacts
+
+`LeafMinParentShapeTest.lean` compiles a complete finite-enumeration shard proposition containing
+the inline round-3 modular key, inline maximal-deletion predicate, minimum comparison, validity,
+dense-support, and coloring conjuncts. Its normally formatted proposition is about 2001 characters
+and simple whitespace-minification is about 1873 before real endpoints; replacing dummy endpoints
+by two 21-digit root endpoints remains within the 2000-character budget.
+
+`ExistentialMinParentKey.lean` proves the crucial logical interfaces with standard axioms only:
+
+- `M_iff_MaximalSI`: inline intersection-count maximality is exactly `MaximalSI`;
+- `minPred_image_iff`: the minimum-parent predicate is invariant under vertex permutation;
+- `exists_minimal_maximal_witness`: every nonempty family has a key-minimal maximal-deletion witness.
+
+The proof file instantiates the existing round-2 modular key module, but the maximality/minimum
+transport argument depends on the key only through its permutation-invariance theorem and therefore
+is the intended skeleton for the round-3 production key.

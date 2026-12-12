@@ -243,3 +243,5 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/EXISTENTIAL_PARENT_KEY_AUDIT.md`: full-scale evidence that scan incoming parent-key sets exactly equal maximal-deletion parent-key sets; quantifies existential parent-key shard multiplicity.
 - `independent_audits/audit_parentkey_maximal_exact.cpp`, `independent_audits/analyze_parentkey_shards.cpp`: reproduction/analyzer sources.
 - `independent_audits/analyze_parentkey_shards_minmax.cpp`: minimum/maximum parent-key shard analyzer; round3 minimum assignment gives 1767 cap4096 shards, zero oversize keys, one copy/row.
+- `independent_audits/LeafMinParentShapeTest.lean`: compile-tested round3 minimum-parent shard proposition, about 1873 chars whitespace-minified before endpoints.
+- `independent_audits/ExistentialMinParentKey.lean`: standard-axiom Lean proofs for MaximalSI equivalence, permutation invariance of the minimum-parent predicate, and existence of a minimal maximal-deletion witness.
