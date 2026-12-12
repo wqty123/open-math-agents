@@ -1,6 +1,7 @@
 import E19m.TerminalBPValidateCore
 import E19m.PlaneCoverageReflection
 import E19m.PermutationMatrixCore
+import E19m.ReferenceLaneCoverageBridge
 import Mathlib.Data.Fintype.EquivFin
 
 /-!
@@ -208,8 +209,21 @@ theorem planeSet_digitMuxLinePlanes_eq (full : Nat) (pdigs : List (List Nat))
     (digitEquivAt full pdigs lane hvalid hf)
     (fun x y => digitPermPlanes_correct full pdigs lane hf hvalid x y)
 
+theorem digitMuxLinePlanes_eq_mappedLines {n : Nat} (full : Nat) (pdigs : List (List Nat))
+    (inp : Fin n → Fin 13 → Nat) (i : Fin n) :
+    digitMuxLinePlanes full pdigs (inp i) =
+      E19ReferenceLaneCoverageBridge.mappedLines inp (digitPermPlanes full pdigs) i := rfl
+
+theorem permPlanesAt_digitPermPlanes (full : Nat) (pdigs : List (List Nat)) (lane : Nat)
+    (hf : laneBit full lane = true)
+    (hvalid : laneBit (permDigitsValidPlane full pdigs) lane = true) :
+    PermPlanesAt (digitPermPlanes full pdigs) lane
+      (digitEquivAt full pdigs lane hvalid hf) :=
+  fun x y => digitPermPlanes_correct full pdigs lane hf hvalid x y
+
 #print axioms permDigitsValidPlane_spec
 #print axioms digitPermPlanes_correct
 #print axioms planeSet_digitMuxLinePlanes_eq
+#print axioms permPlanesAt_digitPermPlanes
 
 end PermutationDigitReflection

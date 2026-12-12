@@ -600,3 +600,16 @@ TerminalFixed89CompleteBlocksBridge.lean   20a41196318e6c3b7ab44149f524007460800
 TerminalFixed89SingleRowEndToEnd.lean      5c7123717acb6f122490e96af7bdc5f99d5cd850b2a04ac277d4d08e2c9f9bcf
 TerminalPlanesCompleteBlocksBridge.lean    1661d7ea311b768ee19c1a9442bd878e25eb89a914b27b5e0896fb26e0c3926e
 ```
+
+### PDIGS orientation and permuted production terminal bridge
+
+`PermutationDigitReflection.lean` was strengthened with definitional orientation checks: binary-digit mux planes are exactly `mappedLines inp (digitPermPlanes ...)`, and `permPlanesAt_digitPermPlanes` directly supplies the `PermPlanesAt` premise required by reference/terminal transport.  The orientation is canonical/input vertex to producer/output label; an artifact storing inverse digits must transpose or invert before use.  Coverage is not automatic from PDIGS, but can be derived from reflected mux/target row equality rather than trusted externally.
+
+`TerminalPermutedPlanesCompleteBlocksBridge.lean` is the production-shaped complete bridge from externally permuted validated rows to a `completeBlocks` proper-coloring endpoint.  Source audit finds the mathematical direction correct.  One interface hygiene issue remains: `ones` is auto-bound rather than an explicit `Nat` binder and should be made explicit before freezing production interfaces.
+
+Updated hash:
+
+```text
+PermutationDigitReflection.lean                    ff69e14ddaf363b42f9dff77ff878b9d9b43d943ac18ae6d13eb625393f020da
+TerminalPermutedPlanesCompleteBlocksBridge.lean    79fed9ac88d3c04f576c88372f861769afdc1f5b50c1179e433c598741d2efab
+```
