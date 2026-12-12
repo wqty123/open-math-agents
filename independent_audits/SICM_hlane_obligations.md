@@ -389,3 +389,16 @@ This theorem should be instantiated on the same-size filtered row subfamily, not
 parent rows.  It complements the vacuous no-same-size branch.  The remaining interfaces are
 therefore precisely: erase-index base counts, candidate hit planes, candidate hit count,
 filtered maximum/argmax planes, and active-row slicing.
+
+## Direct `TiedPass` formula bridge audit
+
+`scanTieFormula_iff_tiedPass` is directionally and semantically correct.  The `cc` input
+must be the full parent `interCount F x`, including intersections with smaller lines:
+smaller lines cannot tie lexicographically, but they still contribute to the candidate's
+own SI key.  The `mb`/argmax inputs are restricted to same-size lines.  This distinction is
+exactly what the SICM implementation uses and is not a mixed-size error.
+
+The theorem intentionally requires an argmax witness; the no-same-size case is handled by
+`TiedPassVacuity`.  With these two branches, the remaining bitplane obligations are only
+the arithmetic reflections of full candidate `cc`, same-size filtered `mb`, and
+argmax-hit.  I independently compiled the bridge rc0 with only standard axioms.
