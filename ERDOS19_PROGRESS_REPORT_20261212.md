@@ -191,9 +191,10 @@ Critical missing pieces, in order:
 2. Parent-bucket partitioning and scan union coverage must be independently
    checked against the real stream/catalog data.
 3. Catalog membership must handle permutation/reference semantics plane-natively.
-4. Compact color certificates must be expanded plane-natively:
-   permutation catalog mux, big colors, modular pair colors, active/inactive
-   fixed slots.
+4. Connect the validated plane-wise cyclic checker lane-wise to the existing
+   round-robin semantic glue and completion/relabeling theorems. Ranked catalog
+   mux is probably unnecessary because direct permutation-digit witnesses fit
+   within the file cap.
 5. Scan stream recursion must use bitplanes/chunked lemmas; scalar stream
    recursion is conclusively nonviable.
 6. A real canary shard must pass the technical-advisor performance gate.
@@ -205,11 +206,33 @@ The project has moved forward substantially:
 
 - coloring certificate existence: essentially solved as validated finite data;
 - coloring payload: dramatically reduced and production-plausible;
-- reflection primitives: increasingly aligned with the required plane-native
-  architecture;
+- reflection primitives: substantially de-risked. The cyclic compute layer is
+  plane-native and scalable; the core round-robin semantic glue already exists;
+  permutation lane reflection now has a working inverse-orientation bridge;
 - scan/catalog semantics: still the largest unresolved risk;
 - end-to-end production proof: not yet close enough to claim completion.
 
 So the accurate status is: **major de-risking, not near-final proof**. The next
 decisive milestone is one real parent-bucket shard that combines scan,
 membership, and coloring and passes the final lint/checker pipeline.
+
+
+## Late-breaking update: cyclic compute and semantic chain
+
+After the main report was written, the coloring layer advanced significantly:
+
+- `BitplaneCyclicColoringCompute` was independently replicated on real target
+  rows. Width8192 still compiles in about 1.74s/841MB and the generated leaf is
+  about 303KiB, under the 420KiB cap.
+- Direct permutation-digit witnesses appear viable, so ranked-u64 extraction and
+  the 475-entry permutation catalog mux may be unnecessary for coloring.
+- `CyclicCoveredRoundRobinGlue` already proves the core semantic round-robin
+  proper-coloring argument and is axiom-clean.
+- Parent buckets by unique type0 definitional parent have maximum size only 217,
+  so large shards can be assembled by bin-packing complete parent buckets.
+- The inverse-orientation permutation lane reflection needed by the new compute
+  checker has now been proved in `CyclicPermReflectionTest.lean`.
+
+This does not close Erdos19. The remaining hard work is plane-wise semantic
+assembly, scan/catalog membership, parent-bucket-aligned production shards, and
+the final reduction/checker pipeline.
