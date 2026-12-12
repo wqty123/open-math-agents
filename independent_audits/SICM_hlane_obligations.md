@@ -582,3 +582,12 @@ contract is correctly documented: the caller must pass a zero previous plane.
 explicitly exclude the row itself with a mask inequality and never use subtract-one; tied
 pass is conditional on equal size, avoiding the confirmed mixed-size completeness defect.
 This is a reference implementation for the remaining `quickScan` completeness obligation.
+
+## Catalog validity dense-cost adapter
+
+`ValidBiglineCostReflection.lean` compiles cleanly.  It proves `biglineCost = costF` for
+size-3/4/5 families and reflects `validBlocksBits` exactly onto the dense-H4 cost
+convention (`size3..5`, pairwise intersection at most one, cost at most 23).  Together
+with `QuickScanMaskReflection`, this supplies independent reference implementations for
+two of the three remaining catalog obligations; only root membership is outside these
+files.
