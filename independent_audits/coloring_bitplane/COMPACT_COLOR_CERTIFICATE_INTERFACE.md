@@ -82,6 +82,32 @@ intersecting object pairs. In the 1000-row compatibility audit this expansion
 matches the existing explicit active-packed certificates nibble-for-nibble in
 1000/1000 rows.
 
+## Validated ranked production artifact
+
+The ranked encoding is no longer only a proposal. It has been generated and
+validated for all rows:
+
+```text
+target_color_certificates_ranked_u64.bin
+records: 7,157,240 u64 words
+bit layout: bits 0..8 ranked permutation id, then 4-bit big colors from bit 9
+maximum used width: 53 bits
+validation: 7,157,240 / 7,157,240, zero failures
+sha256: d32ad2013ab01be65db0a86bc1b788418f8a06960aa8af348b9c07e5057dbc96
+compressed sha256: e724cc46567e9729f50ac4b25df62826793e5262893815261e5de6e8429135ac
+
+ranked_cyclic_perms_u64.bin
+records: 475 u64 words, each holding 13 permutation nibbles
+sha256: dd977646b3f06f389ca8bc8ff501cb1a64af32467d61e3f845d9310675cf9733
+
+ranked_cyclic_perms_hex.txt
+sha256: 6105ad612f47d8228048ca4af9867ee4e8802c29ab309781b3e88e84c7d1d745
+```
+
+`validate_ranked_color_certs.cpp` checks the exact final u64 encoding, including
+unused-high-bit zeroing, catalog permutation validity, big-line collisions, and
+modular uncovered-pair conditions.
+
 ## Required Lean architecture
 
 The leaf/chunk must satisfy the technical-advisor gate:
