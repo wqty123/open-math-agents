@@ -9416,10 +9416,38 @@ def popcount13 (m : Nat) : Nat :=
   (if m.testBit 0 then 1 else 0) + (if m.testBit 1 then 1 else 0) + (if m.testBit 2 then 1 else 0) + (if m.testBit 3 then 1 else 0) + (if m.testBit 4 then 1 else 0) + (if m.testBit 5 then 1 else 0) + (if m.testBit 6 then 1 else 0) + (if m.testBit 7 then 1 else 0) + (if m.testBit 8 then 1 else 0) + (if m.testBit 9 then 1 else 0) + (if m.testBit 10 then 1 else 0) + (if m.testBit 11 then 1 else 0) + (if m.testBit 12 then 1 else 0)
 
 
+
+def positivePlaneOfMasks : List Nat → Nat
+  | [] => 0
+  | m :: ms => (1 <<< m) ||| positivePlaneOfMasks ms
+
+theorem testBit_positivePlaneOfMasks_iff_mem (ms : List Nat) (lane : Nat) :
+    (positivePlaneOfMasks ms).testBit lane = true ↔ lane ∈ ms := by
+  induction ms with
+  | nil => simp [positivePlaneOfMasks]
+  | cons m ms ih =>
+      simp [positivePlaneOfMasks, Nat.testBit_lor, ih]
+      constructor
+      · intro h
+        rcases h with h | h
+        · have hz : lane - m = 0 := Nat.testBit_one_eq_true_iff_self_eq_zero.mp h.2
+          have hm : lane = m := by omega
+          exact Or.inl hm
+        · exact Or.inr h
+      · intro h
+        rcases h with rfl | h
+        · exact Or.inl ⟨Nat.le_refl lane, by
+              have hz : lane - lane = 0 := by omega
+              rw [hz]
+              exact Nat.testBit_one_zero⟩
+        · exact Or.inr h
+
+def b31PositivePlane : Nat := positivePlaneOfMasks b31PositiveMasks
+
 def b31CandidateCompletenessCheck : Bool :=
   (List.range 8192).all fun m =>
     if (popcount13 m == 5) && Nat.ble (popcount13 (m &&& 31)) 1 then
-      b31PositiveMasks.contains m
+      b31PositivePlane.testBit m
     else
       true
 
@@ -9456,7 +9484,7 @@ theorem b31_positive_mask_mem_of_card_inter (x : Finset (Fin 13))
     encode x ∈ b31PositiveMasks := by
   have hall : ∀ m ∈ List.range 8192,
       (if (popcount13 m == 5) && Nat.ble (popcount13 (m &&& 31)) 1 then
-        b31PositiveMasks.contains m
+        b31PositivePlane.testBit m
       else
         true) = true := by
     have hc := b31CandidateCompletenessCheck_true
@@ -9477,7 +9505,7 @@ theorem b31_positive_mask_mem_of_card_inter (x : Finset (Fin 13))
     · rw [Nat.ble_eq]
       exact hinter
   simp [hcond] at hb
-  exact hb
+  exact (testBit_positivePlaneOfMasks_iff_mem b31PositiveMasks (encode x)).mp hb
 
 
 end B31PositiveCompleteness

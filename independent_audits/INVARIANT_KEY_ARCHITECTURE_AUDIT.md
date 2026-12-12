@@ -49,11 +49,18 @@ The toy check used the old bucket31 interval solely as a stable architecture tar
 - The inline scan closure is still naive and includes the large `E19m.Mod` plus broad scan/permutation adapters. It is below the 512 KiB cap for the toy, but production data constants will consume much of the remaining slack.
 - Therefore the toy is an accepted architecture canary, not yet a production-performance pass under the stricter plane-native gate.
 
+
+## Child-row WL update
+
+Kernel's streaming child-row incidence-WL census changes the default shard design recommendation. Child-row round2 WL already has no mixed childK/support in the measured 7,157,240 target rows and maximum about 2,401 rows/key; round3 is finer still. Because endpoint quantifiers range over the child big-line family itself, a child-object invariant is conceptually cleaner than a parent-state invariant. The parent key remains useful inside witness generation, but exposing it in endpoint routing now looks like an unnecessary coupling.
+
+This does not eliminate the whole-key rule: whichever child WL round is frozen, key buckets must remain complete unless the endpoint has an explicit secondary predicate.
+
 ## Recommended freeze order
 
 1. Formalize/freeze the parent-level symmetry quotient theorem first.
-2. Freeze primary key semantics as a whole-bucket invariant; current best candidate is round3 incidence WL serialization, pending Lean-computable exact definition.
-3. Decide whether endpoint routing is key-only or key plus explicit secondary predicate. Do this before generating any production shard manifest.
+2. Freeze primary key semantics as a whole-bucket invariant. Kernel's newer child-row measurements make child-row round2 incidence WL a stronger candidate than parent round3 WL for H1/H2 coverage partitioning: it already separates childK and support in the measured rows and has maximum about 2,401 rows/key even under collision-prone 64-bit hashing. Parent WL may still guide scan witness generation and load balancing.
+3. Decide whether endpoint routing is key-only or key plus explicit secondary predicate. Do this before generating any production shard manifest. If child-row WL becomes the primary coverage key, scan completeness must prove each generated representative lands in the correct child-key interval; cross-parent evidence stays witness-internal.
 4. Treat hard rows and support classes as leaf-local secondary structure unless a refined invariant provably separates them.
 5. Build one production-shaped scan leaf using the frozen key/secondary-predicate shape before scaling generation.
 

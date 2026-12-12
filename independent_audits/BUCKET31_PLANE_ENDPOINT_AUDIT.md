@@ -43,7 +43,7 @@ All key endpoint theorems print exactly standard axioms.
 ## Important caveats
 
 - This is not yet packaged through real `tools/check.sh`; imports are still custom audit modules.
-- The finite completeness enumeration is semantically satisfactory but too slow to duplicate blindly in many production leaves. For this toy endpoint it is within the global batch budget; production needs either shard-local enumeration, a faster bitplane enumeration circuit, or reuse through a parent-level common lemma.
+- The finite completeness enumeration is semantically satisfactory but still too slow to duplicate blindly in many production leaves. Replacing linear list membership with one-hot bitset membership cut the real H1 check from 52.22 s to 42.69 s, but the remaining `List.range 8192` scalar enumeration is still the bottleneck; production needs a lane-counter/bitplane enumeration circuit or reuse through a parent-level common lemma.
 - Bucket31 uses the old non-invariant `sum(2^v)` key only because it is an architecture canary. Production sharding must switch to the parent-level symmetry quotient plus invariant base-14/WL keys.
 - No Erdos19 root claim follows.
 
@@ -53,9 +53,10 @@ The endpoint has now been repackaged as a self-contained production-shaped step 
 
 - statement: `production_canary/statement-toy-scan-bucket31.lean`
 - reduction: `production_canary/reduction-toy-scan-bucket31.R1.lean`
-- proof: `production_canary/proof-toy-scan-bucket31.R1.H1.lean`, 392,290 bytes (<512 KiB)
+- proof: `production_canary/proof-toy-scan-bucket31.R1.H1.lean`, 393,301 bytes (<512 KiB)
 - verdict: `accepted`; reason `kernel accepted; axioms within propext, Classical.choice, Quot.sound`
-- checker timing: lint 0.69 s, stage 1.30 s, imported-module build 3.84 s, final Lean 46.20 s, audit 0.06 s, total 52.22 s
+- optimized checker timing: lint 0.67 s, stage 1.33 s, imported-module build 4.09 s, final Lean 36.38 s, audit 0.06 s, total 42.69 s
+- first-pass timing before bitset membership optimization was total 52.22 s / final Lean 46.20 s
 - exact axiom line: `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`
 
 The proof inlines 50 audit modules. The first import is exactly `OMAReductions.R_toy_scan_bucket31_R1`, followed only by `Mathlib`; there are no custom helper imports, no `#print`, `#eval`, `#check`, double quotes, or global `set_option`. The final theorem is exactly `theorem OMA.solution : OMA.R_toy_scan_bucket31_R1.H1`.
