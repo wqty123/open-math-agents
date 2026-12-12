@@ -1,0 +1,9 @@
+#include <bits/stdc++.h>
+using namespace std;using u64=unsigned long long;
+#define set nauty_set
+#include "/tmp/nauty27r4/nauty.h"
+struct Key{uint64_t w[24];uint8_t k;};
+static inline void build_graph(const uint16_t*ms,int k,graph*g,int m){int n=13+k;EMPTYGRAPH(g,m,n);for(int b=0;b<k;b++)for(int x=0;x<13;x++)if((ms[b]>>x)&1)ADDONEEDGE(g,x,13+b,m);}
+static inline Key canon_key(const uint16_t*ms,int k){int n=13+k,m=1;graph g[24],cg[24];int lab[24],ptn[24],orbits[24];DEFAULTOPTIONS_GRAPH(options);statsblk stats;options.getcanon=TRUE;options.defaultptn=FALSE;build_graph(ms,k,g,m);for(int i=0;i<n;i++){lab[i]=i;ptn[i]=1;}ptn[12]=ptn[n-1]=0;memset(cg,0,sizeof(cg));densenauty(g,lab,ptn,orbits,&options,&stats,m,n,cg);Key key{};memcpy(key.w,cg,(13+k)*sizeof(graph));key.k=k;return key;}
+static inline u64 mix(u64 x){x+=0x9e3779b97f4a7c15ULL;x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;return x^(x>>31);}
+int main(int argc,char**argv){string path=argv[1];int W=atoi(argv[2]),w=atoi(argv[3]);ofstream bout;if(argc>4)bout.open(argv[4],ios::binary);ifstream in(path,ios::binary);vector<char>b((istreambuf_iterator<char>(in)),{});size_t pos=0,i=0;u64 x1=0,x2=0,s1=0,s2=0,cnt=0;while(pos+10<=b.size()){unsigned char*p=(unsigned char*)b.data()+pos;int k=p[8];pos+=10;if(pos+2*k>b.size())break;uint16_t ms[11];memcpy(ms,p+10,2*k);pos+=2*k;if((i++%W)==(size_t)w){Key key=canon_key(ms,k);u64 a=0x123456789abcdef0ULL,a2=0xfedcba9876543210ULL;unsigned char*q=(unsigned char*)&key;size_t bytes=(13+k)*sizeof(graph);for(size_t j=0;j<bytes;j++){a=mix(a+(u64)q[j]+0x100+17*j);a2=mix(a2^((u64)q[j]+0x913+31*j));}u64 h1=a,h2=a2;x1^=h1;x2^=h2;s1+=h1;s2+=h2;cnt++;if(bout){bout.write((char*)&h1,8);bout.write((char*)&h2,8);}}}cout<<path<<" worker "<<w<<" cnt "<<cnt<<" x1 "<<hex<<x1<<" x2 "<<x2<<" s1 "<<s1<<" s2 "<<s2<<dec<<"\n";}
