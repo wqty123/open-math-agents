@@ -305,3 +305,80 @@ Thus small leaves are very wasteful.  If homogeneous grouping or color compressi
 ## OMA lint consequence for DAG sharing
 
 The strict lint constraint reported by the main session—proof/reduction files import only the target module plus Mathlib, with no shared custom imports—means `SIFinalReductionPartition` is currently a mathematical blueprint, not a lint-compliant artifact shape.  Cross-file scan/definition theorem sharing is impossible unless generated catalog/interface modules count as the target module or generated imports are allowed.  Otherwise the practical choices are a few very large self-contained proof files or massive proof duplication.  This rule may dominate all cursor/DAG compression design and must be resolved before freezing shard layout.
+
+## Completable-pruned internal DAG changes reference architecture
+
+The main session reported exact backward-completability pruning over the internal catalog:
+
+```
+internal states:       523,115 / 1,147,086
+internal edges:      1,275,362 / 2,455,025
+definition edges:      523,114 (= good states minus root)
+reference edges:       752,248 / 1,307,940
+identity refs:         172,160 / 752,248 = 22.9%
+terminal good edges:10,110,033 / 10,209,743
+```
+
+Thus only about580,088 internal nonidentity references remain.  Even a conservative scalar replay cost near1ms/edge is minute-order rather than hour-order.  Entropy estimates reported for the filtered stream (`target` about17.85 bits/ref, ordinal delta about17.80) leave little room for cursor compression relative to the roughly19-bit state index.  Direct canonical-child theorem references are therefore the preferred reference architecture; permutation clustering/bitplane windows are optional local optimizations, not critical path.
+
+The files themselves were written in the parent session VM and are not visible in this child VM even after being moved under `/home/ubuntu`; independent byte-level audit still requires attachments or a handoff-branch copy.
+
+## Terminal production edge-type counts
+
+Independent reconstruction from `/tmp/sicm0001_edges.bin` gives:
+
+```
+all hterm-child edges:       12,386,393
+  type0/type1/type2           7,157,240 / 1,584,783 / 3,644,370
+
+costterminal subset:         10,110,033
+  type0/type1/type2           6,059,617 / 1,378,436 / 2,671,980
+  refs total                  4,050,416
+
+final-only(cost<22) subset:   2,276,360
+  type0/type1/type2           1,097,623 / 206,347 / 972,390
+```
+
+The costterminal total exactly matches the reported terminal-good edge count.  Canonical finaltarget type0 definition count is exactly7,157,240, confirming that per-state terminal coloring is the correct coverage unit.  Terminal reference transport should be budgeted as about1.378m trivial identity refs plus2.672m nonidentity refs, not as terminal coloring repeated per edge.
+
+## hard319 exact fallback closed at producer level
+
+A local C++ reconstruction of the frozen 20-permutation ordinary greedy producer exactly reproduced the canonical final-hterm census in 11.6s on 8 cores:
+
+```
+first3/all20/hard = 7,031,529 / 7,156,921 / 319
+```
+
+The per-permutation histogram also matched the kernel session exactly.  All319 hard canonical states were exported and solved with CP-SAT exact13-coloring:
+
+```
+319/319 solved
+wall 2.67s on 8 cores
+max single solve 0.107s
+objects range 55..66
+```
+
+The resulting colorings were converted to the same fixed89 format as greedy winners (`slots0..10` original sorted large rows, `slots11..88` lex pair slots, inactive slots zero), independently rechecked pairwise, compressed to14KB xz, and sent to the kernel session.  Producer-side terminal coverage is therefore complete: greedy winners plus exact319 fallback.  Remaining terminal risk is kernel reflection/binding, not producer coverage.
+
+## Terminal validator reflection status and zero-row binding hazard
+
+Kernel's `TerminalBPValidateCore.lean` was locally compiled rc0.  Its key large-large, large-pair, pair-pair, and pair-active theorems depend only on `[propext, Quot.sound]`.  No logical flaw was found in the three conflict inversions themselves.  Two lint warnings remain (one unreachable `omega`, one unused simp argument).
+
+The independent audit identified three production-integration requirements:
+
+1. `rowAt/colorAt/planeAt` use `getD` defaults, so malformed/missing rows or colors silently become empty rows or color0.  The generated artifact's fixed shape must be explicitly enforced or recorded in the binding theorem.
+2. `bn full x = full XOR x` is a finite-width complement only if input planes have no stray bits outside the width mask.  Width boundedness must be guaranteed statically or enforced in the validator.
+3. Fixed11 zero-padded rows cannot be passed through unfiltered `familyAt`: padding rows decode to `∅` and would incorrectly add the empty line to the lane family.
+
+A new local `TerminalRowPlaneBinding.lean` compiles rc0/official axioms and defines `activeFamilyAt`, proving that bitwise row matching reflects to the decoded row family after filtering/erasing empty rows.  A second independent `TerminalDerivedActiveReflection.lean` also compiles rc0/official axioms and proves the lane-level derived-active equivalence: active iff no large row contains both endpoints.  Since kernel's production validator already owns the same pair-active theorem, it should remain the canonical implementation; the independent module is a cross-check/adapter only.
+
+Current terminal correctness-first route is therefore:
+
+```
+canonical final-hterm state, once per state:
+ fixed89 rows/colors, derived active, no act payload, no permutation metadata
+ width4096 leaf, production-mix benchmark 4.26s/928MB/source437,461B
+ exact319 fallback in the same fixed89 format
+```
+
+Remaining critical terminal work is object-slot/order mapping into `completeBlocks`, fixed shape/width binding, and final Finset proper-coloring reflection.
