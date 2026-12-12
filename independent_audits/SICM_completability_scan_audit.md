@@ -106,3 +106,36 @@ The corrected interface should use full `SAT2023EFLInterface.DenseBiglineInput`,
 
 Consequently the scan's size/cost/linearity gates are necessary consequences of exact
 completability, and no valid dense-target deletion chain is omitted by the arithmetic scan.
+
+## Insertion-predicate audit addendum
+
+The corrected artifact-level predicate should include freshness explicitly:
+
+```
+SIScanInsertionOK R x :=
+  x ∉ R ∧ Legal R x ∧ SizeDominates R x ∧ TiedPass R x
+```
+
+`SIScanInsertionBridge.scanInsertionOK_iff_fresh_valid_maximal` proves, under parent
+`ValidFam R`, exact equivalence with
+
+```
+x ∉ R ∧ ValidFam (insert x R) ∧ MaximalSI (insert x R) x
+```
+
+Two semantic points are essential:
+
+1. Freshness cannot be derived from child validity/maximality alone.  If `x∈R`, then
+   `insert x R=R` may remain valid and `x` maximal, even though there is no genuine
+   insertion edge.  The scan itself need not test freshness separately because legality
+   excludes duplicate lines through self-intersection, but the interface should retain it.
+2. Parent validity is not optional.  The scan checks only the candidate against existing
+   lines; it does not rescan internal parent consistency.  Consequently the exact bridge
+   requires the certified-state invariant `Certified R → ValidFam R` (or at least validity
+   of every scan-step parent).  Without that invariant the artifact predicate can accept
+   insertions into internally invalid parents.
+
+`SIMaximalEquivalence.maximalSI_iff_sigmax_sikey` is semantically correct: the concrete
+`MaximalSI` cardinality/intersection comparisons are exactly lexicographic maximality of
+`sikey`, and `icnt` is definitionally the same as `interCount`.  Thus the new scan-step
+interface connects cleanly to the older `SigGood sikey` final-reduction chain.
