@@ -668,3 +668,19 @@ line-by-line intersection counters are mathematically needed.  Mask-level execut
 vertex-degree counts (`degBits/sigBits`) are reflected exactly.  Cost-20 active parents
 (numbering 482,568) have only 142 sorted vertex-degree sequences, suggesting substantial
 shared precomputation even though hit planes still depend on the full incidence pattern.
+
+## SICM stream compression measurements
+
+Sequential parse of `/tmp/sicm0001.bin` (55,525,900 bytes) confirms edge types
+7,256,375 / 1,603,266 / 3,805,127.  Child ids have empirical entropy about 21.06 bits,
+close to the current 24-bit field, so little child-id compression is available.
+Permutations have only 302,863 distinct values and empirical entropy 11.37 bits/type2 edge,
+far below the current 52-bit direct encoding.  Weighted permutation structure is also
+special: 58.8% are involutions, 28.6% are single transpositions, and mean moved points
+are 6.927/13.  Thus permutation-aware encodings are the main stream compression target.
+A negative compression result: canonical catalog states are already orbit representatives,
+so no additional deduplication is possible by merging parents up to vertex permutation.
+
+Cost-20 scan parents are exactly the 482,568 pure-triple K=10 states; cost-18 scan rows
+are pure-triple K=9 states.  This strengthens the case for a specialized pure-triple
+vertex-degree scan implementation for the dominant scan lanes.
