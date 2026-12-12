@@ -17,9 +17,6 @@ open Finset E19Atomic E19AtomicMask
 
 namespace E19Sat
 
-abbrev img (e : Fin 13 ≃ Fin 13) (W : Finset (Finset (Fin 13))) : Finset (Finset (Fin 13)) :=
-  W.image (Finset.map e.toEmbedding)
-
 theorem shift_and_one (b i : ℕ) : ((b >>> i) &&& 1) = if b.testBit i then 1 else 0 := by
   rw [Nat.and_one_is_mod, Nat.shiftRight_eq_div_pow, Nat.testBit_eq_decide_div_mod_eq]
   rcases Nat.mod_two_eq_zero_or_one (b / 2 ^ i) with h | h <;> simp [h]
@@ -35,7 +32,7 @@ theorem card_decode (b : ℕ) : (decode 13 b).card = popc b := by
     constructor
     · rintro ⟨j, hj, rfl⟩; exact ⟨j.isLt, hj⟩
     · rintro ⟨hi, hb⟩; exact ⟨⟨i, hi⟩, hb, rfl⟩
-  rw [← card_map, h, popc_eq_sum, Finset.card_filter]
+  rw [← card_map, h, popc_eq_sum, Finset.card_eq_sum_ones, Finset.sum_filter]
 
 def stateOf (core candL t : List ℕ) : Finset (Finset (Fin 13)) :=
   (blocksOf core candL t).toFinset.image (decode 13)
@@ -52,6 +49,9 @@ def costF (W : Finset (Finset (Fin 13))) : ℕ := ∑ U ∈ W, costof U.card
 
 def Legal (W : Finset (Finset (Fin 13))) (B : Finset (Fin 13)) : Prop :=
   3 ≤ B.card ∧ B.card ≤ 5 ∧ (∀ U ∈ W, (B ∩ U).card ≤ 1) ∧ costF W + costof B.card ≤ 23
+
+abbrev img (e : Fin 13 ≃ Fin 13) (W : Finset (Finset (Fin 13))) : Finset (Finset (Fin 13)) :=
+  W.image (Finset.map e.toEmbedding)
 
 theorem costF_img (e : Fin 13 ≃ Fin 13) (W : Finset (Finset (Fin 13))) :
     costF (img e W) = costF W := by
@@ -171,11 +171,14 @@ theorem testBit_setBits : ∀ (xs : List ℕ) (x : ℕ), (setBits xs).testBit x 
       simp [h, h']
 
 theorem setEqB_toFinset {xs ys : List ℕ} (h : setEqB xs ys = true) : xs.toFinset = ys.toFinset := by
-  simp only [setEqB, beq_iff_eq] at h
-  ext x; simp only [List.mem_toFinset]
-  have := congrArg (fun n => n.testBit x) h
-  simp only [testBit_setBits, decide_eq_decide] at this
-  exact this
+  simp only [setEqB, Bool.and_eq_true, List.all_eq_true] at h
+  ext x
+  simp only [List.mem_toFinset]
+  constructor
+  · intro hx
+    exact List.contains_iff_mem.mp (h.1 x hx)
+  · intro hx
+    exact List.contains_iff_mem.mp (h.2 x hx)
 
 /-! ### Main: checker ⇒ abstract saturation step -/
 
@@ -209,7 +212,7 @@ theorem sat_step {core candL : List ℕ} {candC : List (ℕ × ℕ)} {perms : Li
   have hp : permOK 13 (perms.getD pid 0) = true := by
     rw [List.getD_eq_getElem _ _ hpid]
     exact List.all_eq_true.mp hperm _ (List.getElem_mem hpid)
-  set g := posEquiv (by norm_num : 0 < 13) hp with hg
+  set g := posEquiv (by decide : 0 < 13) hp with hg
   refine ⟨t', hm', e.trans g, ?_⟩
   have h1 : stateOf core candL t' =
       (((encode (B.map e.toEmbedding)) :: bs).toFinset.image (decode 13)).image
