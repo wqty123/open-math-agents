@@ -148,3 +148,11 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `independent_audits/FiniteH4TermRowCertificateInterface.lean`: final canonical term-row interface proving `finiteDenseH4_of_denseCanonicalTermRowCertificate`; enumeration plus executable valid rows plus `termRowOK` certificates imply `FiniteDenseH4`, rc0/official axioms.
 - `SIREF001_reference_microshard_import_audit.md` + `ReferenceMicroShard001.lean`, `MaskPermutationCore.lean`, `ReferenceCertCore.lean`: minimal real type2 reference-edge kernel shard and lightweight import-DAG split (2026-12-12).
 - `ScanStepPartitionCore.lean`: lightweight binary/quaternary scan-step partition algebra for OMA reduction-tree DAG sharing (2026-12-12).
+
+## SS01 SPEC-v2 scanstream and unified terminal certificates (2026-12-12)
+
+- `AuditSpecV2DerivedRows.cpp`: independent all-edge audit of SPEC v2 child-row derivation. Correctly treats the SS01 root as the empty state. Result: `checked 2455025 bad 0 type0_nonident 0`, so canonical child rows are exactly sorted transformed insertion rows and only permutation indices need storing.
+- `ScanStreamV2MicroTests.lean` sha256 `8e84eb0793c8f9910fd7170b8c5261dffbab1cf742fce4225f9829e8e325c4dd`: scalar golden Lean consumer for the final fixed-order union stream with perm-index-only internal witnesses. Compiles rc0 in 18.09s/7.88GB in the pre-granular import environment; all printed axioms are `[propext]`.
+- `GenerateUnifiedTerminalCyclicCertificates.cpp`: full SS01 dense-terminal cyclic-certificate generator. Result: `10110033/10110033` oracle successes, fail0, maxperm811, mean20.6228. Output record format is `u16 permIdx + u64 packed5bitColors` in TE01 dense-edge order.
+- `/tmp/unified_terminal_cyclic_certificates.bin` sha256 `8aff8c572406bca319520fc7240dddfe20d00563cc1488f3fc39192f2e9679eb`, size `101100330` bytes. Not committed because of size.
+- `ValidateUnifiedTerminalCyclicCertificates.cpp`: independent termRowOK-equivalent validator checking `permOK`, color range, intersecting-row color inequality, and the empty-extension modular obstruction condition. Result: `validated 10110033 bad 0` in 2.59s/593MB.
