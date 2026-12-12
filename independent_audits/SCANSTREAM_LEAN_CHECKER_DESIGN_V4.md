@@ -148,6 +148,18 @@ come from the parent reduction/dependency chain or be duplicated under the lint
 rules. The scan shards themselves should be independent leaf evidence feeding a
 single global scan merge/adapter, not copied into the 585 coloring leaves.
 
+## Scalar micro-prototype performance
+
+The valid-child instantiation has been smoke-tested on real shard0 root witnesses:
+first 20/100/500 internal witness slots compile rc0 in 8.88s/9.58s/17.11s with
+peak RSS 7.15/7.24/8.64GB. This validates permutation orientation, candidate-order
+alignment, derived-row validity, and the exact recursive witness consumption
+mechanics. It is not a production compute path: full shard0 has 16067 internal
+witnesses and average permutation dictionary id about4379, so naive linked-list
+lookup plus scalar quickScan is memory-prohibitive. Production needs the planned
+bitplane scan plus a non-linear permutation lookup representation (or a redesigned
+witness encoding).
+
 ## Open semantic theorem boundary
 
 Still not proved here:
