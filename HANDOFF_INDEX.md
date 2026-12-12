@@ -165,3 +165,7 @@ sha256 `3eaa51b5e3a4032839c40bc2b408ff4e6a692bec28a8af56f6f0d964703b8f19` — co
 - `/tmp/internal_support12_cyclic_certificates.bin` sha256 `de551edb98a62d6ba3a0c6890cd0058180d5dce9f3cd98a438d202f2b380ecaf`; xz sha256 `652c519a1629289a7165b6047d5d046363183ffe853144140c699e4beeacb1a6`.
 - Union payload lower-bound statistics: `115851104` row slots; 4-bit colors `463404416` bits (55.24 MiB binary, 110.48 MiB hex), versus 5-bit slots 69.05 MiB binary or 138.11 MiB hex. Permutation indices need 10 fixed bits but have orderless entropy about 5.68 bits/terminal edge and 6.15 bits/internal row.
 - `ValidateUnifiedTerminalCyclicCertificates.cpp` has been corrected for the same strict `fits` semantics; the dense-only certificate remains `10110033 bad0` under the corrected validator.
+
+### Rows-as-keys scan semantic interface (2026-12-12)
+
+- `SIUnionRowsStepInterface.lean` sha256 `3402556ab9a1dc256a6aba351a61c6f901c1f418534f121dbb1127a5d606d30f`: prototype semantic interface for SPEC v2 rows-as-keys catalogs. Proves insertion-sort membership reflection, exact fixed-order perm-index witness consumption soundness, and `sat_step_scanStreamRows`: an internal scan step yields a memorized canonical row family and a permutation representative of `insert B`. Compiles rc0 in 5.30s/6.83GB; axioms are only `[propext, Classical.choice, Quot.sound]` for the semantic theorem and `[propext]` for the checker recursion.
