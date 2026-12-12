@@ -1,0 +1,22 @@
+target rows 7157240 profiles 46
+prof 0 count 482568 lev,n3,n4,n5 10,10,0,0
+prof 1 count 480802 lev,n3,n4,n5 9,8,1,0
+prof 2 count 71311 lev,n3,n4,n5 9,9,0,0
+prof 3 count 62568 lev,n3,n4,n5 8,7,1,0
+prof 4 count 18084 lev,n3,n4,n5 7,5,2,0
+prof 5 count 9768 lev,n3,n4,n5 8,8,0,0
+prof 6 count 7786 lev,n3,n4,n5 7,6,1,0
+prof 7 count 5078 lev,n3,n4,n5 7,6,0,1
+prof 8 count 2073 lev,n3,n4,n5 6,4,2,0
+prof 9 count 2007 lev,n3,n4,n5 6,3,3,0
+prof 10 count 1419 lev,n3,n4,n5 7,7,0,0
+prof 11 count 1033 lev,n3,n4,n5 6,5,1,0
+prof 12 count 814 lev,n3,n4,n5 6,5,0,1
+prof 13 count 354 lev,n3,n4,n5 5,3,1,1
+prof 14 count 263 lev,n3,n4,n5 5,3,2,0
+prof 15 count 250 lev,n3,n4,n5 6,6,0,0
+prof 16 count 213 lev,n3,n4,n5 5,2,3,0
+prof 17 count 167 lev,n3,n4,n5 5,4,1,0
+prof 18 count 148 lev,n3,n4,n5 5,4,0,1
+prof 19 count 56 lev,n3,n4,n5 4,2,1,1
+VALID states 7256376 edges 12664768 types 7256375,1603266,3805127 scanstates 1147086 candidates 231703329 legal 45108155
