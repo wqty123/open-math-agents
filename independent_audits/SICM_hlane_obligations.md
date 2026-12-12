@@ -234,3 +234,20 @@ This is data consistency only.  The kernel still must reflect or recompute the s
 fields.  In particular sortedness/injectivity, active padding, cost, and maxsize are not
 optional metadata: sortedness/injectivity is needed to identify indexed row multiplicity
 with finite-set multiplicity, while cost/maxsize directly enter the scan predicate.
+
+## Vacuous tied-size, duplicate, and padding side conditions
+
+Three scan-reflection side conditions must be explicit:
+
+1. When `sz > maxLineSize(parent)` there are no tied lines.  `TiedPass` is vacuously
+   true; `SIPP` correctly stores `maxbase=0, ismax=0, tiedcount=0`.  The bitplane pass
+   formula also evaluates true because `hit=false` and either `cc>0` or `cc=0`.  Any
+   consistency theorem that requires an argmax/tie witness or `OR(ismax)=FULL` is therefore
+   too strong and would falsely reject this branch.
+2. Indexed row counts must be connected to finite-set `interCount` only after proving
+   active-row injectivity (strictly increasing masks in SIPP).  Otherwise duplicate rows
+   can make indexed multiplicity differ from Finset multiplicity, depending on whether the
+   list model excludes self by index or by line equality.
+3. Zero padding rows must not be decoded into the semantic family.  They are harmless as
+   bitplane placeholders but must be removed by active-row slicing before applying
+   `familyAt` or parent validity theorems.
