@@ -67,3 +67,26 @@ predicate over all maximal deletion parents. The cost is roughly 1.46x terminal-
 duplication plus larger shard count; the benefit is exact alignment with scan type1 reference-edge
 semantics and no ancestor-chain fanout. Oversize parent-key buckets are currently the main blocker
 and motivate round3/round4 or otherwise sharper parent invariants.
+
+## Minimum-parent variant: zero duplication and round3 sufficiency
+
+A sharper assignment is to route each terminal row only to the **minimum** modular key among its
+maximal-deletion parents. This is still intrinsic: it does not choose a canonical parent object,
+only the minimum invariant value. Scan completeness can use the minimum witness supplied by the
+exported predicate; extra catalog rows are harmless, so no negative omission proof is needed.
+
+Measured contiguous whole-key shards:
+
+| parent key | shards cap4096 | oversize keys | max assigned/key | copies/row |
+|---|---:|---:|---:|---:|
+| modpoly round2 minimum | 1841 | 47 | 18,750 | 1.0 |
+| modpoly round3 minimum | **1767** | **0** | **3,218** | **1.0** |
+| modpoly round4 minimum | 1758 | 0 | 1,798 | 1.0 |
+
+Round3 minimum assignment details: 353,903 distinct assigned keys; incidence mean20.22, p50 6,
+p90 59, p99 148. At cap6144 round3 gives 1,174 shards with no oversize key.
+
+For comparison, child-object modpoly round2 key-complete shards at cap4096 numbered 1,755 but had
+definitional-parent fanout mean about 13.7. Thus minimum-parent round3 routing has nearly the same
+shard count while eliminating scan-tree fanout and preserving exactly one catalog copy per row.
+Inline statement complexity for round3 plus the universal minimum comparison is the main cost.
