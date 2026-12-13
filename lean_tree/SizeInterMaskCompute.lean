@@ -25,9 +25,22 @@ theorem mask_intersects_iff_decode_encode {m : Nat} (hm : m < 8192) (x : Finset 
     ((m &&& encode x) != 0) ↔ Intersects (decode 13 m) x := by
   rw [bne_iff_ne]
   have henc : encode (decode 13 m) = m := encode_decode hm
-  have hiff := inter_nonzero_iff (decode 13 m) x
-  rw [henc] at hiff
-  exact hiff
+  conv_lhs => rw [← henc]
+  rw [← encode_inter (decode 13 m) x]
+  constructor
+  · intro hne
+    rw [Intersects, Finset.nonempty_iff_ne_empty]
+    intro hempty
+    rw [hempty] at hne
+    exact hne rfl
+  · intro hnon hzero
+    have hc := count_encode ((decode 13 m) ∩ x)
+    rw [hzero] at hc
+    have hz0 : count 0 = 0 := by simp [count]
+    rw [hz0] at hc
+    have hcard0 : ((decode 13 m) ∩ x).card = 0 := hc.symm
+    have hempty : (decode 13 m) ∩ x = ∅ := Finset.card_eq_zero.mp hcard0
+    exact (Finset.nonempty_iff_ne_empty.mp hnon) hempty
 
 theorem candInterCountMask_encode_eq_intersectsCountList
     (bs : List Nat) (hb : ∀ m ∈ bs, m < 8192) (x : Finset (Fin 13)) :
