@@ -1,0 +1,24 @@
+let key := (fun F => let I := fun v => F.filter fun a => v ∈ a
+let cI := fun v n => ((I v).filter fun a => a.card = n).card
+let v0 := fun v => (I v).card + 12 * cI v 3 + 144 * cI v 4 + 1728 * cI v 5
+let e0 := fun a => a.card
+let mx := fun x c => let y := (x + c) % (2 ^ 16)
+let z := y ^^^ (y >>> 7)
+let w := (z + (z <<< 3) + 31159) % (2 ^ 16)
+w ^^^ (w >>> 5)
+let vs := fun vc ec v => (vc v + (I v).sum fun a => mx (ec a) 54929) % (2 ^ 16)
+let es := fun vc ec a => (ec a + a.sum fun v => mx (vc v) 52015) % (2 ^ 16)
+let v1 := fun v => vs v0 e0 v
+let e1 := fun a => es v0 e0 a
+let v2 := fun v => vs v1 e1 v
+let e2 := fun a => es v1 e1 a
+let v3 := fun v => vs v2 e2 v
+let e3 := fun a => es v2 e2 a
+let v4 := fun v => vs v3 e3 v
+let e4 := fun a => es v3 e3 a
+let fv := fun x => mx x 30731
+let fe := fun x => mx x 39043 + 3 * x
+let s := (F.biUnion id).card
+(s * 16 + F.card) * (2 ^ 16) +
+(F.card + 13 * s + (Finset.univ.sum fun v => fv (v4 v)) +
+F.sum fun a => fe (e4 a)) % (2 ^ 16))
